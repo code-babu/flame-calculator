@@ -1,0 +1,88 @@
+{
+  "theme": "Light romantic theme infused with a premium 'Linear.app' structural discipline. Merges soft organic romance (pink/purple gradients, fluid glassmorphism, floating hearts) with high-end SaaS precision (crisp 1px borders, generous negative space, smooth interactions).",
+  "typography": {
+    "primary_heading_font": "Poppins",
+    "secondary_font": "Cormorant Garamond",
+    "body_font": "Inter",
+    "scale": {
+      "h1": "text-5xl sm:text-6xl lg:text-7xl xl:text-8xl tracking-tighter font-semibold",
+      "h2": "text-4xl sm:text-5xl lg:text-6xl tracking-tight font-medium",
+      "h3": "text-2xl sm:text-3xl font-medium",
+      "body": "text-base sm:text-lg leading-relaxed text-slate-600",
+      "labels": "text-xs tracking-[0.2em] uppercase text-slate-500 font-semibold"
+    },
+    "instructions": "Use Poppins for the kinetic hero headings and sleek interface elements (Calculator). Use Cormorant Garamond (italicized, elegant) for the editorial marquee, quotes, and the large FLAMES letters in the result. Use Inter purely for small UI labels, inputs, and standard body text. Apply framer-motion line-by-line masked reveals to the H1."
+  },
+  "colors": {
+    "background": "#FAFAFA",
+    "foreground": "#0A0A0B",
+    "primary": "#FF2E93",
+    "primary_foreground": "#FFFFFF",
+    "surface": {
+      "glass": "bg-white/60 backdrop-blur-2xl border border-white/40 shadow-[0_8px_32px_rgba(255,192,203,0.15)] backdrop-saturate-150",
+      "solid": "bg-white border border-slate-100 shadow-sm"
+    },
+    "gradients": {
+      "hero_mesh": "radial-gradient(circle at 15% 50%, rgba(255,182,193,0.15), transparent 35%), radial-gradient(circle at 85% 30%, rgba(216,191,216,0.15), transparent 35%)",
+      "text_highlight": "bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent"
+    }
+  },
+  "visual_enhancers": {
+    "borders": "Ultra-thin, structural borders (border-slate-200/50). Use these to create bento-grid layouts.",
+    "shadows": "Ambient colored shadows instead of stark gray. Example: shadow-[0_20px_40px_-15px_rgba(255,105,180,0.1)]",
+    "noise": "Include a subtle CSS/SVG grain/noise overlay on the page body to break the digital flatness and give it a physical feel."
+  },
+  "layouts": {
+    "hero": "Full viewport height (min-h-[90vh]). Top section for kinetic typography. Center/Bottom features a floating Glassmorphic Calculator Card overlapping the space. Subtle framer-motion hearts floating in the background (z-[-1]).",
+    "bento_grid": "For the FLAMES meanings. grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-6. Mix spans: e.g., row-span-2 col-span-4 for main meanings, col-span-4 for supporting.",
+    "manifesto": "Numbered list for 'How it Works'. Massive typography numbers (e.g., text-8xl text-pink-50 absolute -z-10) sitting behind the paragraph content."
+  },
+  "motion": {
+    "smooth_scroll": "MANDATORY: Implement Lenis smooth scrolling for premium momentum.",
+    "hero_reveal": "Framer motion staggered text reveal on load (y: 100%, opacity: 0 -> y: 0, opacity: 1).",
+    "marquee": "Use react-fast-marquee. Slow speed (20), elegant Cormorant Garamond italic text, pale pink background. Text: '— Friends — Love — Affection — Marriage — Enemies — Soulmates —'",
+    "micro_interactions": "Button hover: scale up slightly (scale: 1.02), increase pink glow shadow. Input focus: soft pink ring.",
+    "floating_elements": "Framer motion for subtle floating SVG hearts in hero (y and rotate animation on infinite loop, varying sizes and speeds).",
+    "result_reveal": "Canvas-confetti burst + framer-motion scale-up bounce for the result card. Animate the 'Calculating...' steps before reveal."
+  },
+  "component_guidelines": {
+    "calculator_card": "A crystal glassmorphism card. Requires two large Shadcn inputs with high contrast text. A prominent 'Calculate' button with a vibrant pink gradient and hover glow. Include a discrete 'Clear' button.",
+    "inputs": "Remove default Shadcn aggressive gray rings. Use soft focus rings (focus-visible:ring-pink-400 focus-visible:border-pink-400). Roundness: md or lg.",
+    "accordion": "For FAQ. Clean, border-b only, no side borders. Pink accent on active open state."
+  },
+  "images": [
+    {
+      "url": "https://images.unsplash.com/photo-1662113988373-4a34d5760125?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTJ8MHwxfHNlYXJjaHwzfHxyb21hbnRpYyUyMGFic3RyYWN0JTIwcGluayUyMGZsdWlkfGVufDB8fHx8MTc4NTM5MzMyMnww&ixlib=rb-4.1.0&q=85",
+      "category": "hero_background_texture",
+      "description": "Sweeping pink waves for a subtle background behind the calculator card. Apply low opacity (10-20%) and use as a textured backdrop mask."
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1764380746517-f45e2f31e876?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwyfHxjb3VwbGUlMjBlbGVnYW50JTIwbWluaW1hbGlzdHxlbnwwfHx8fDE3ODUzOTMzMjJ8MA&ixlib=rb-4.1.0&q=85",
+      "category": "editorial_section",
+      "description": "Bride and groom near a concrete wall. Use in the 'How It Works' or 'Meaning' section to inject an architectural, premium editorial elegance to the design."
+    }
+  ],
+  "accessibility": {
+    "contrast": "Ensure pink text on white/light backgrounds meets 4.5:1 ratio (darken to text-pink-600 or pink-700 if necessary).",
+    "motion": "Respect prefers-reduced-motion for the marquee and floating hearts.",
+    "data_testid": "Apply data-testid to Name 1 input, Name 2 input, Calculate button, Clear button, Result card, and Share buttons."
+  },
+  "libraries_to_install": [
+    "@studio-freight/react-lenis",
+    "react-fast-marquee",
+    "canvas-confetti",
+    "@types/canvas-confetti"
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Do not converge toward generic AI slop. Execute the premium Linear.app + Romance fusion.",
+    "Header MUST NOT have a transparent background over content. Use glassmorphism (`backdrop-blur-xl bg-white/70`).",
+    "Layer elements with z-index. The background should have noise, then a mesh gradient, then floating hearts, then the glassmorphism UI on top.",
+    "Do not apply universal transition (`transition: all`). Target specific properties.",
+    "Do not center-align body text. Keep paragraphs left-aligned for reading flow.",
+    "Use 2-3x more spacing (py-24, gap-12) to create a luxury feel.",
+    "Provide sonner toasts for validation errors (e.g., 'Please enter both names').",
+    "Never use AI emoji placeholders (like 🧠 or 🔮) as structural icons. Use Lucide icons.",
+    "All interactive elements MUST include a data-testid attribute.",
+    "Install required missing libraries via yarn before implementing them."
+  ]
+}
