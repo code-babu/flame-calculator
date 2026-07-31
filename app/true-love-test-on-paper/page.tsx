@@ -237,7 +237,8 @@ export default function TrueLoveTestPage() {
                     <p>
                         <em>
                             The best compatibility test is the one you can do right now, with
-                            nothing but a name and a pencil.
+                            nothing but a name and a pencil. If you want a faster digital version,
+                            try the <a href="https://www.flamecalculator.in" className="text-pink-600 underline underline-offset-4">FLAMES Calculator</a> for instant results.
                         </em>
                     </p>
 
