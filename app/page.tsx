@@ -10,6 +10,7 @@ import { HowItWorks } from "@/components/HowItWorks";
 import { Meaning } from "@/components/Meaning";
 import { Faq } from "@/components/Faq";
 import { CtaSection } from "@/components/CtaSection";
+import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import { Footer } from "@/components/Footer";
 
 const softwareApplicationSchema = {
@@ -43,7 +44,7 @@ function Home() {
         />
         <Toaster position="top-center" richColors />
 
-        <Header />
+        {/* <Header /> */}
 
         <main>
           <Hero />
@@ -51,11 +52,30 @@ function Home() {
           <SeoIntro />
           <HowItWorks />
           <Meaning />
+          <RelatedToolsSection
+            items={[
+              {
+                title: "True Love Test on Paper",
+                description: "A step-by-step guide to the classic paper-based compatibility test and how it compares with the modern FLAMES experience.",
+                href: "/true-love-test-on-paper",
+              },
+              // {
+              //   title: "Flames Love Calculator Percentage",
+              //   description: "Learn how the name-based result can be translated into a percentage style score with a playful twist.",
+              //   href: "/flames-love-calculator-percentage",
+              // },
+              // {
+              //   title: "Love Flames by Date of Birth",
+              //   description: "Explore a birthday-based approach to compatibility and how it differs from name-based FLAMES results.",
+              //   href: "/love-flames-by-date-of-birth",
+              // },
+            ]}
+          />
           <Faq />
           <CtaSection />
         </main>
 
-        <Footer />
+        {/* <Footer /> */}
       </div>
     </ReactLenis>
   );
