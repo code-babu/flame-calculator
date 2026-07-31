@@ -14,27 +14,27 @@ interface FAQItem {
 const FAQS: FAQItem[] = [
     {
         q: "What is a FLAMES calculator?",
-        a: "A FLAMES calculator is a fun tool that predicts the relationship between two people using only their names. It reveals one of six outcomes: Friends, Love, Affection, Marriage, Enemies or Soulmates.",
+        a: "A FLAMES calculator is a fun online tool that uses two names to create a playful result about friendship, love, affection, marriage, enemies, or soulmates. It is designed for entertainment, curiosity, and sharing with friends.",
     },
     {
         q: "How accurate is FLAMES?",
-        a: "FLAMES is a light-hearted game made purely for entertainment. It isn't scientific and shouldn't guide real decisions — but it's a delightful, nostalgic way to get a playful prediction about any two names.",
+        a: "FLAMES is not a scientific test of love compatibility or emotional connection. It is a lighthearted game that gives a memorable, creative result based on the letters in two names.",
     },
     {
         q: "How does the FLAMES game work?",
-        a: "First, the common letters shared between both names are removed. The remaining letters are counted, and that number is used to eliminate letters from F-L-A-M-E-S one by one until a single letter is left as your result.",
+        a: "First, the common letters shared between both names are removed. The remaining letters are counted, and that number is used to eliminate letters from F-L-A-M-E-S one by one until only one letter remains.",
     },
     {
         q: "Can I calculate using names?",
-        a: "Absolutely. This is a flames calculator by name, so all it needs is your name and your partner's name. No emails, sign-ups or personal details are required.",
+        a: "Yes. This flames calculator by name only needs your name and your partner's name. There are no emails, sign-ups, or personal details required, so it is simple to use whenever you want a quick result.",
     },
     {
         q: "What does each FLAMES letter mean?",
-        a: "F = Friends, L = Love, A = Affection, M = Marriage, E = Enemies and S = Soulmates. Each represents a different type of bond between two people.",
+        a: "F stands for Friends, L for Love, A for Affection, M for Marriage, E for Enemies, and S for Soulmates. Each letter offers a different way to interpret the relationship between two people.",
     },
     {
         q: "Is this calculator free?",
-        a: "Yes, this love calculator flames tool is 100% free with unlimited calculations. Calculate as many name pairs as you like and share every result.",
+        a: "Yes, this love calculator flames experience is completely free. You can try as many name pairs as you want, compare different outcomes, and share the flames results with friends on social media.",
     },
 ];
 

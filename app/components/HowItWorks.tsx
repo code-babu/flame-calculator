@@ -10,22 +10,22 @@ const STEPS: Step[] = [
     {
         n: "01",
         title: "Write both names",
-        body: "Start with your name and your partner's name. Only the letters matter — spaces, cases and punctuation are ignored automatically.",
+        body: "Start with your name and your partner's name. Spaces, punctuation, and capitalization are ignored so the count stays simple.",
     },
     {
         n: "02",
         title: "Remove common letters",
-        body: "Every letter that appears in both names is cancelled out, one pair at a time. What's left is the unique essence of the two names combined.",
+        body: "Each letter that appears in both names is cancelled out, one pair at a time. What stays behind is the unique part of the two names.",
     },
     {
         n: "03",
         title: "Count what remains",
-        body: "Add up all the leftover letters from both names. This single number becomes the heartbeat of the entire calculation.",
+        body: "Add up the leftover letters from both names. That number becomes the starting point for the next step.",
     },
     {
         n: "04",
         title: "Cycle through F-L-A-M-E-S",
-        body: "Using that count, letters of FLAMES are eliminated one by one in a repeating loop until a single letter survives — your result.",
+        body: "Use that count to remove letters from FLAMES one by one until only one letter remains. That final letter becomes your flames results.",
     },
 ];
 

@@ -7,8 +7,8 @@ import { Calculator } from "@/components/Calculator";
 
 const LINES: readonly string[] = [
     "Discover your",
-    "relationship with the",
-    "FLAMES Calculator",
+    "love compatibility",
+    "with the FLAMES Calculator",
 ];
 
 const lineV: Variants = {
@@ -68,12 +68,10 @@ export const Hero = () => {
                         transition={{ delay: 0.7, duration: 0.7 }}
                         className="mx-auto mt-6 max-w-xl font-inter text-base leading-relaxed text-slate-600 sm:text-lg lg:mx-0"
                     >
-                        Enter two names and let the timeless{" "}
-                        <strong className="font-semibold text-slate-800">
-                            flames calculator
-                        </strong>{" "}
-                        reveal whether you are Friends, Love, Affection, Marriage, Enemies
-                        or Soulmates — instantly and for free.
+                        Enter two names, start counting the letters, and let the FLAMES
+                        algorithm reveal a playful result for friendship, love,
+                        affection, marriage, enemies, or soulmates — instantly and for
+                        free.
                     </motion.p>
 
                     <motion.div

@@ -18,49 +18,26 @@ export const SeoIntro = () => {
                 className="mt-8 space-y-5 font-inter text-base leading-relaxed text-slate-600 sm:text-lg"
             >
                 <p>
-                    A{" "}
-                    <strong className="font-semibold text-slate-800">
-                        flames calculator
-                    </strong>{" "}
-                    is a playful tool that predicts the relationship between two people
-                    based only on their names. FLAMES is an acronym for the six possible
-                    outcomes of the game — Friends, Love, Affection, Marriage, Enemies and
-                    Soulmates — and this calculator brings that timeless schoolyard game
-                    to life with a fast, modern experience you can use anywhere.
+                    A <strong className="font-semibold text-slate-800">FLAMES Calculator</strong>{" "}
+                    is a playful way to explore love compatibility using just two names.
+                    The classic game turns your names into a quick, memorable result
+                    that can spark conversation about friendship, love, affection,
+                    marriage, enemies, or soulmates.
                 </p>
 
                 <p>
-                    Using our{" "}
-                    <strong className="font-semibold text-slate-800">
-                        love calculator flames
-                    </strong>{" "}
-                    tool is effortless. You simply type your name and your partner&apos;s
-                    name, press calculate, and the algorithm removes the letters the two
-                    names share, counts what remains, and cycles through F-L-A-M-E-S until
-                    a single, destined letter is left. The result is revealed with a
-                    delightful animation and confetti so every calculation feels like a
-                    moment worth sharing.
+                    To begin, you enter both names, start counting the leftover letters,
+                    and let the FLAMES algorithm do the rest. The process removes the
+                    letters the names share, counts what remains, and cycles through
+                    F-L-A-M-E-S until only one letter remains. That final letter becomes
+                    your flames results.
                 </p>
 
                 <p>
-                    The beauty of a{" "}
-                    <strong className="font-semibold text-slate-800">
-                        flames calculator by name
-                    </strong>{" "}
-                    is that it needs nothing more than words. There are no sign-ups, no
-                    personal details and no cost — just two names and a little curiosity.
-                    Whether you are checking a crush, a best friend, a celebrity pairing
-                    or a partner of many years, the outcome is always instant and
-                    endlessly re-playable.
-                </p>
-
-                <p>
-                    While FLAMES is meant purely for fun and should never be taken as a
-                    serious measure of any real relationship, it has entertained
-                    generations of friends and couples. Our version keeps that nostalgic
-                    charm intact while adding smooth design, accurate letter-elimination
-                    logic and one-tap sharing to WhatsApp, Facebook and X — making it the
-                    most enjoyable FLAMES experience on the web.
+                    The experience is simple, fast, and fun. There are no sign-ups, no
+                    personal details, and no cost — just two names and a little curiosity.
+                    Whether you are testing a crush, a best friend, or a long-term partner,
+                    the result feels lighthearted and easy to share across social media.
                 </p>
             </Reveal>
         </section>

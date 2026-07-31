@@ -32,9 +32,17 @@ export const CtaSection = (): React.ReactElement => {
                         Try another calculation!
                     </h2>
 
-                    <p className="mx-auto mt-4 max-w-xl font-inter text-base leading-relaxed text-white/90 sm:text-lg">
+                    <p className="mx-auto mt-4 max-w-2xl font-inter text-base leading-relaxed text-white/90 sm:text-lg">
                         Check a crush, a bestie, or a celebrity couple. The flames
-                        calculator is free and ready whenever you are.
+                        calculator is free and ready whenever you are, whether you want
+                        a quick laugh, a playful comparison, or a fun way to explore
+                        love compatibility with a shared story.
+                    </p>
+
+                    <p className="mx-auto mt-4 max-w-2xl font-inter text-sm leading-relaxed text-white/80 sm:text-base">
+                        Each result is easy to understand, simple to share, and built to
+                        spark conversation about friendship, affection, marriage, and
+                        emotional connection in a lighthearted way.
                     </p>
 
                     <Button
