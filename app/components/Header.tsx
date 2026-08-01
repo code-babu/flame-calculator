@@ -14,6 +14,7 @@ const NAV: NavItem[] = [
     { label: "How It Works", href: "#how-it-works" },
     { label: "Meaning", href: "#meaning" },
     { label: "FAQ", href: "#faq" },
+    { label: "Contact", href: "/contact" },
 ];
 
 export const Header = () => {
@@ -34,6 +35,10 @@ export const Header = () => {
 
     const go = (href: string): void => {
         setOpen(false);
+        if (href.startsWith("/")) {
+            window.location.assign(href);
+            return;
+        }
         document.querySelector(href)?.scrollIntoView({
             behavior: "smooth",
         });

@@ -103,7 +103,7 @@ export const Footer = () => {
                         </LegalLink>
 
                         <a
-                            href="mailto:hello@flames-calculator.app"
+                            href="/contact"
                             data-testid="footer-contact"
                             className="flex items-center gap-1.5 font-inter text-sm text-slate-500 transition-colors hover:text-pink-600"
                         >
