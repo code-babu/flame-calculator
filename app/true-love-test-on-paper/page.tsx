@@ -216,14 +216,9 @@ export default function TrueLoveTestPage() {
                         <li>
                             <strong>FLAMES</strong> — assigns a relationship label using a
                             classic elimination method (explore how it works with a
-                            <a
-                                href="https://www.flamecalculator.in/flames-love-calculator-percentage/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="ml-1 text-pink-600 underline underline-offset-4"
-                            >
-                                percentage-based twist
-                            </a>)
+
+                            percentage-based twist
+                            )
                         </li>
                         <li>
                             <strong>Letter Count</strong> — a simpler tally system that produces
@@ -291,14 +286,9 @@ export default function TrueLoveTestPage() {
                     </blockquote>
                     <p>
                         For a variation that factors in birthdays rather than just spelling, a
-                        <a
-                            href="https://www.flamecalculator.in/love-flames-by-date-of-birth/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="ml-1 text-pink-600 underline underline-offset-4"
-                        >
-                            date-based compatibility tool
-                        </a>{" "}
+
+                        date-based compatibility tool
+
                         adds another layer of personalization worth exploring.
                     </p>
                     <p>
