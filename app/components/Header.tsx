@@ -10,10 +10,7 @@ interface NavItem {
 }
 
 const NAV: NavItem[] = [
-    { label: "Calculator", href: "#calculator" },
-    { label: "How It Works", href: "#how-it-works" },
-    { label: "Meaning", href: "#meaning" },
-    { label: "FAQ", href: "#faq" },
+
     { label: "Contact", href: "/contact" },
 ];
 
@@ -48,13 +45,13 @@ export const Header = () => {
         <header
             data-testid="site-header"
             className={`fixed left-0 right-0 top-0 z-50 transition-[background,box-shadow,border] duration-300 ${scrolled
-                    ? "glass shadow-sm"
-                    : "bg-white/70 backdrop-blur-md"
+                ? "glass shadow-sm"
+                : "bg-white/70 backdrop-blur-md"
                 }`}
         >
             <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
                 <a
-                    href="#top"
+                    href="/"
                     data-testid="logo"
                     className="flex items-center gap-2 font-poppins text-lg font-semibold text-foreground"
                 >
