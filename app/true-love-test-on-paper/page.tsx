@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const pageTitle = "True Love Test on Paper: Calculate Your Compatibility in Seconds";
+const pageTitle = "True Love Test on Paper";
 const pageDescription =
     "Discover your relationship potential with our easy true love test on paper. Learn how to calculate compatibility using the classic FLAMES method in seconds.";
 
