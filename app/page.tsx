@@ -11,8 +11,7 @@ import { Meaning } from "@/components/Meaning";
 import { Faq } from "@/components/Faq";
 import { CtaSection } from "@/components/CtaSection";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
-import { Footer } from "@/components/Footer";
-
+import { SpeedInsights } from "@vercel/speed-insights/next"
 const softwareApplicationSchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -42,9 +41,9 @@ function Home() {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareApplicationSchema) }}
         />
+        <SpeedInsights />
         <Toaster position="top-center" richColors />
 
-        {/* <Header /> */}
 
         <main>
           <Hero />
@@ -59,23 +58,12 @@ function Home() {
                 description: "A step-by-step guide to the classic paper-based compatibility test and how it compares with the modern FLAMES experience.",
                 href: "/true-love-test-on-paper",
               },
-              // {
-              //   title: "Flames Love Calculator Percentage",
-              //   description: "Learn how the name-based result can be translated into a percentage style score with a playful twist.",
-              //   href: "/flames-love-calculator-percentage",
-              // },
-              // {
-              //   title: "Love Flames by Date of Birth",
-              //   description: "Explore a birthday-based approach to compatibility and how it differs from name-based FLAMES results.",
-              //   href: "/love-flames-by-date-of-birth",
-              // },
             ]}
           />
           <Faq />
           <CtaSection />
         </main>
 
-        {/* <Footer /> */}
       </div>
     </ReactLenis>
   );
