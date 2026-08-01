@@ -1,0 +1,21 @@
+# FLAMES Calculator
+
+## Overview
+FLAMES Calculator is a playful online experience for generating a classic FLAMES result from two names. It is designed for entertainment, nostalgia, and sharing with friends.
+
+## Main Pages
+- Home: / 
+- About: /about
+- Contact: /contact
+- Privacy Policy: /privacy-policy
+- Disclaimer: /disclaimer
+- Terms and Conditions: /terms-and-conditions
+- True Love Test on Paper: /true-love-test-on-paper
+
+## Content Summary
+- The calculator uses a simple name-based FLAMES process.
+- The site includes educational information about how the FLAMES game works.
+- The experience is intended for fun and lighthearted entertainment.
+
+## Contact
+- Website: https://www.flamecalculator.in/contact
