@@ -5,6 +5,9 @@ import { InfoPage } from "@/components/InfoPage";
 export const metadata: Metadata = {
     title: "Disclaimer",
     description: "Understand the limits of the FLAMES result and how the calculator should be interpreted.",
+    alternates: {
+        canonical: "https://www.flamecalculator.in/disclaimer",
+    },
 };
 
 export default function DisclaimerPage() {

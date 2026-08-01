@@ -5,6 +5,9 @@ import { InfoPage } from "@/components/InfoPage";
 export const metadata: Metadata = {
     title: "Terms and Conditions",
     description: "Review the simple terms for using Flames Calculator and its content.",
+    alternates: {
+        canonical: "https://www.flamecalculator.in/terms-and-conditions",
+    },
 };
 
 export default function TermsAndConditionsPage() {
