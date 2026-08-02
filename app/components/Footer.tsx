@@ -33,7 +33,7 @@ export const Footer = () => {
                         </div>
 
                         <p className="mt-4 font-inter text-sm leading-relaxed text-slate-500">
-                            The definitive free flames calculator by name. A modern take on
+                            The definitive free flame calculator by name. A modern take on
                             the classic love game — fun, fast and endlessly shareable.
                         </p>
                     </div>

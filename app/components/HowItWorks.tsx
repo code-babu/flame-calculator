@@ -43,7 +43,7 @@ export const HowItWorks = () => {
                     </h2>
 
                     <p className="mt-5 font-inter text-base leading-relaxed text-slate-600 sm:text-lg">
-                        The flames calculator follows four simple steps. Here is exactly
+                        The flame calculator follows four simple steps. Here is exactly
                         what happens the moment you press calculate.
                     </p>
                 </Reveal>

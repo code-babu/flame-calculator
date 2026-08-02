@@ -33,7 +33,7 @@ export const CtaSection = (): React.ReactElement => {
                     </h2>
 
                     <p className="mx-auto mt-4 max-w-2xl font-inter text-base leading-relaxed text-white/90 sm:text-lg">
-                        Check a crush, a bestie, or a celebrity couple. The flames
+                        Check a crush, a bestie, or a celebrity couple. The flame
                         calculator is free and ready whenever you are, whether you want
                         a quick laugh, a playful comparison, or a fun way to explore
                         love compatibility with a shared story.

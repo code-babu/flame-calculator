@@ -44,7 +44,7 @@ export const Meaning = () => {
                     </h2>
 
                     <p className="mt-5 font-inter text-base leading-relaxed text-slate-600 sm:text-lg">
-                        Each letter of the flames calculator stands for a different kind of
+                        Each letter of the flame calculator stands for a different kind of
                         connection. Here is what every result means.
                     </p>
                 </Reveal>
