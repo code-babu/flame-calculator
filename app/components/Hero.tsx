@@ -29,7 +29,7 @@ export const Hero = () => {
     return (
         <section
             id="top"
-            className="hero-mesh relative min-h-[100vh] overflow-hidden px-5 pb-24 pt-32 sm:pt-36"
+            className="hero-mesh relative min-h-screen overflow-hidden px-5 pb-24 pt-32 sm:pt-36"
         >
             <FloatingHearts />
 
@@ -78,6 +78,26 @@ export const Hero = () => {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.9 }}
+                        className="mt-6 flex flex-wrap items-center justify-center gap-3 font-inter text-sm text-slate-500 lg:justify-start"
+                    >
+                        <a
+                            href="/name-compatibility-game"
+                            className="rounded-full border border-pink-200 bg-white/80 px-4 py-2 font-medium text-pink-600 transition-colors hover:border-pink-300 hover:bg-pink-50"
+                        >
+                            Read the paper romance guide
+                        </a>
+                        <a
+                            href="/#calculator"
+                            className="rounded-full border border-slate-200 bg-white/80 px-4 py-2 font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
+                        >
+                            Open the FLAMES calculator
+                        </a>
+                    </motion.div>
+
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 1.0 }}
                         className="mt-6 flex items-center justify-center gap-6 font-inter text-sm text-slate-500 lg:justify-start"
                     >
                         <span>❤️ 6 possible outcomes</span>

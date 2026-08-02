@@ -63,6 +63,11 @@ function Home() {
                 description: "A step-by-step guide to the classic paper-based compatibility test and how it compares with the modern FLAMES experience.",
                 href: "/true-love-test-on-paper",
               },
+              {
+                title: "Retro Name Compatibility Games",
+                description: "Relive the nostalgic charm of paper-and-pen romance games with classic FLAMES, MASH, and love-percentage methods.",
+                href: "/name-compatibility-game",
+              },
             ]}
           />
           <Faq />

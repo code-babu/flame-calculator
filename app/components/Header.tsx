@@ -10,7 +10,7 @@ interface NavItem {
 }
 
 const NAV: NavItem[] = [
-
+    { label: "Name Compatibility Game", href: "/name-compatibility-game" },
     { label: "Contact", href: "/contact" },
 ];
 
@@ -46,7 +46,7 @@ export const Header = () => {
             data-testid="site-header"
             className={`fixed left-0 right-0 top-0 z-50 transition-[background,box-shadow,border] duration-300 ${scrolled
                 ? "glass shadow-sm"
-                : "bg-white/70 backdrop-blur-md"
+                : "bg-white/90 backdrop-blur-md"
                 }`}
         >
             <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
@@ -55,7 +55,7 @@ export const Header = () => {
                     data-testid="logo"
                     className="flex items-center gap-2 font-poppins text-lg font-semibold text-foreground"
                 >
-                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-pink-500 to-purple-500 text-white shadow-md">
+                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-linear-to-br from-pink-500 to-purple-500 text-white shadow-md">
                         <Heart size={18} fill="white" />
                     </span>
                     Flames Calculator
@@ -76,7 +76,7 @@ export const Header = () => {
                     <Button
                         data-testid="header-cta"
                         onClick={() => go("#calculator")}
-                        className="rounded-full bg-gradient-to-r from-pink-500 to-purple-500 px-5 font-poppins font-medium text-white shadow-md transition-transform hover:scale-[1.03] hover:shadow-lg"
+                        className="rounded-full bg-linear-to-r from-pink-500 to-purple-500 px-5 font-poppins font-medium text-white shadow-md transition-transform hover:scale-[1.03] hover:shadow-lg"
                     >
                         Calculate Now
                     </Button>
@@ -109,7 +109,7 @@ export const Header = () => {
                         <Button
                             data-testid="mobile-header-cta"
                             onClick={() => go("#calculator")}
-                            className="mt-2 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 font-poppins text-white"
+                            className="mt-2 rounded-full bg-linear-to-r from-pink-500 to-purple-500 font-poppins text-white"
                         >
                             Calculate Now
                         </Button>
