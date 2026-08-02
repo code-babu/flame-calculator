@@ -68,6 +68,11 @@ function Home() {
                 description: "Relive the nostalgic charm of paper-and-pen romance games with classic FLAMES, MASH, and love-percentage methods.",
                 href: "/name-compatibility-game",
               },
+              {
+                title: "Time Calculator Online",
+                description: "Effortlessly calculate time differences, add or subtract durations, and convert between time formats with our free online time calculator.",
+                href: "/time-calculator-online",
+              },
             ]}
           />
           <Faq />
