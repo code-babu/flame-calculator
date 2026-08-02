@@ -54,6 +54,11 @@ function Home() {
           <RelatedToolsSection
             items={[
               {
+                title: "FLAMES Calculator Guide",
+                description: "A comprehensive guide to understanding the FLAMES calculator, its origins, and how to use it effectively for fun and entertainment.",
+                href: "/flames-calculator-guide",
+              },
+              {
                 title: "True Love Test on Paper",
                 description: "A step-by-step guide to the classic paper-based compatibility test and how it compares with the modern FLAMES experience.",
                 href: "/true-love-test-on-paper",

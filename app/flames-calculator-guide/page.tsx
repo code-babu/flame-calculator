@@ -104,16 +104,7 @@ export default function FlamesCalculatorGuidePage() {
                             The Flames Calculator is simple and requires no high-tech gadgets.
                             Just a pen, some paper, and perhaps a touch of nostalgia.
                         </p>
-                        <figure className="mx-auto max-w-3xl overflow-hidden rounded-3xl border border-slate-200 bg-slate-50">
-                            <img
-                                className="h-[320px] w-full object-cover"
-                                src="https://via.placeholder.com/1200x800?text=Image+Placeholder"
-                                alt="Visualization of the FLAMES letters and meanings"
-                            />
-                            <figcaption className="bg-white px-4 py-3 text-sm text-slate-500">
-                                Visualization of FLAMES letters and their meanings.
-                            </figcaption>
-                        </figure>
+
                         <p>
                             This game offers an amusing peek into the dynamics of human
                             relationships. Whether at home or school, it remains a charming
@@ -288,16 +279,7 @@ export default function FlamesCalculatorGuidePage() {
                             calculates results instantly, allowing for multiple rounds without
                             hassle.
                         </p>
-                        <figure className="mx-auto max-w-3xl overflow-hidden rounded-3xl border border-slate-200 bg-slate-50">
-                            <img
-                                className="h-[320px] w-full object-cover"
-                                src="https://via.placeholder.com/1200x800?text=Image+Placeholder"
-                                alt="Side-by-side illustration of classic and online Flames game"
-                            />
-                            <figcaption className="bg-white px-4 py-3 text-sm text-slate-500">
-                                Side-by-side illustration of classic and online Flames game.
-                            </figcaption>
-                        </figure>
+
                         <ul className="list-disc space-y-2 pl-6">
                             <li>Classic play needs paper and pen.</li>
                             <li>Online play offers speed and ease.</li>
@@ -353,16 +335,7 @@ export default function FlamesCalculatorGuidePage() {
                             <li>Engages creativity and imagination</li>
                             <li>Serves as a social icebreaker</li>
                         </ul>
-                        <figure className="mx-auto max-w-3xl overflow-hidden rounded-3xl border border-slate-200 bg-slate-50">
-                            <img
-                                className="h-[320px] w-full object-cover"
-                                src="https://via.placeholder.com/1200x800?text=Image+Placeholder"
-                                alt="Group of friends playing a paper-based game"
-                            />
-                            <figcaption className="bg-white px-4 py-3 text-sm text-slate-500">
-                                Group of friends playing a paper-based game.
-                            </figcaption>
-                        </figure>
+
                     </section>
 
                     <section>
@@ -385,16 +358,7 @@ export default function FlamesCalculatorGuidePage() {
                             <li>Schoolyard adaptations</li>
                             <li>Cultural interpretations of outcomes</li>
                         </ul>
-                        <figure className="mx-auto max-w-3xl overflow-hidden rounded-3xl border border-slate-200 bg-slate-50">
-                            <img
-                                className="h-[320px] w-full object-cover"
-                                src="https://via.placeholder.com/1200x800?text=Image+Placeholder"
-                                alt="Children from different cultures playing a game"
-                            />
-                            <figcaption className="bg-white px-4 py-3 text-sm text-slate-500">
-                                Children from different cultures playing a game.
-                            </figcaption>
-                        </figure>
+
                     </section>
 
                     <section>
@@ -419,16 +383,7 @@ export default function FlamesCalculatorGuidePage() {
                             <li>Icebreaker at events</li>
                             <li>Online group challenges</li>
                         </ul>
-                        <figure className="mx-auto max-w-3xl overflow-hidden rounded-3xl border border-slate-200 bg-slate-50">
-                            <img
-                                className="h-[320px] w-full object-cover"
-                                src="https://via.placeholder.com/1200x800?text=Image+Placeholder"
-                                alt="Friends gathered around a table playing a game"
-                            />
-                            <figcaption className="bg-white px-4 py-3 text-sm text-slate-500">
-                                Friends gathered around a table playing a game.
-                            </figcaption>
-                        </figure>
+
                     </section>
 
                     <section>
