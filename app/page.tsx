@@ -77,6 +77,11 @@ function Home() {
                 title: "Name Matching for Marriage",
                 description: "Discover the art of name matching for marriage compatibility and how it can enhance your romantic journey.",
                 href: "/name-matching-for-marriage",
+              },
+              {
+                title: "Gun Milan: Essential Horoscope Matching for Marriage",
+                description: "Discover the art of gun milan in marriage astrology. Explore horoscope matching, including online methods, to ensure marital harmony and compatibility.",
+                href: "/gun-milan",
               }
             ]}
           />
