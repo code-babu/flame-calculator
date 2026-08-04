@@ -392,7 +392,7 @@ export default function NameMatchingForMarriagePage() {
 
                     <section>
                         <h2 className="text-2xl font-semibold text-slate-900">
-                            Conclusion: The Role of Name Matching in Modern Relationships
+                            The Role of Name Matching in Modern Relationships
                         </h2>
                         <p>
                             Name matching in modern relationships offers a blend of curiosity and tradition. While not rooted in empirical evidence, it still holds intrigue for many. Couples enjoy exploring how their names align through various mystical practices.
