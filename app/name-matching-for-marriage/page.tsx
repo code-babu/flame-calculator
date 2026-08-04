@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Name Matching for Marriage: Discover Compatibility Insights",
+    title: "Name Matching for Marriage",
     description:
         "Explore the benefits of name matching for marriage, a unique method combining numerology and astrology to assess relationship compatibility and growth.",
     keywords: [
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
         canonical: "https://www.flamecalculator.in/name-matching-for-marriage",
     },
     openGraph: {
-        title: "Name Matching for Marriage: Discover Compatibility Insights",
+        title: "Name Matching for Marriage",
         description:
             "Explore the benefits of name matching for marriage, a unique method combining numerology and astrology to assess relationship compatibility and growth.",
         url: "https://www.flamecalculator.in/name-matching-for-marriage",
