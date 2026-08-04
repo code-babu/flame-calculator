@@ -79,7 +79,7 @@ function Home() {
                 href: "/name-matching-for-marriage",
               },
               {
-                title: "Gun Milan: Essential Horoscope Matching for Marriage",
+                title: "Gun Milan Horoscope Matching for Marriage",
                 description: "Discover the art of gun milan in marriage astrology. Explore horoscope matching, including online methods, to ensure marital harmony and compatibility.",
                 href: "/gun-milan",
               }
