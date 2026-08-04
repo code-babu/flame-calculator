@@ -73,6 +73,11 @@ function Home() {
                 description: "Effortlessly calculate time differences, add or subtract durations, and convert between time formats with our free online time calculator.",
                 href: "/time-calculator-online",
               },
+              {
+                title: "Name Matching for Marriage",
+                description: "Discover the art of name matching for marriage compatibility and how it can enhance your romantic journey.",
+                href: "/name-matching-for-marriage",
+              }
             ]}
           />
           <Faq />
