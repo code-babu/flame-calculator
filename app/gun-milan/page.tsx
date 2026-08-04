@@ -140,7 +140,7 @@ export default function GunMilanPage() {
                             The Ashtakoota system is integral for making an informed decision about marriage. With astrology's guidance, it helps align couple expectations and enhance mutual understanding.
                         </p>
                         <img
-                            src="https://images.unsplash.com/photo-1500534623283-312aade485b7?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85"
+                            src="/media/gun-milan/gun-milan-1.webp"
                             alt="Ashtakoota System Diagram"
                             className="my-6 w-full rounded-2xl border border-slate-200 object-cover shadow-sm"
                         />
@@ -427,7 +427,7 @@ export default function GunMilanPage() {
 
                     <section>
                         <h2 className="text-2xl font-semibold text-slate-900">
-                            Conclusion: The Enduring Relevance of Gun Milan
+                            The Enduring Relevance of Gun Milan
                         </h2>
                         <p>
                             The practice of Gun Milan continues to hold significance in modern marriage astrology. It provides valuable insights into compatibility and potential marital dynamics.
