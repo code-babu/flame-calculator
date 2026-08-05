@@ -87,6 +87,11 @@ function Home() {
                 title: "Engage with a Fun Friendship Quiz for WhatsApp",
                 description: "Discover how to create a fun and engaging friendship quiz for WhatsApp, strengthen connections, and spark laughter with your friends. Dive into quiz formats, and questions, and explore popular BFF tests in this ultimate guide.",
                 href: "/friendship-quiz-for-whatsapp",
+              },
+              {
+                title: "Best Friend test Questions",
+                description: "Discover the ultimate guide to best friend test questions that strengthen bonds and spark meaningful conversations.",
+                href: "/best-friend-test-questions",
               }
             ]}
           />
