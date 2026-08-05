@@ -1,3 +1,4 @@
+import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -406,6 +407,41 @@ export default function NameMatchingForMarriagePage() {
                     </section>
                 </div>
             </article>
+            <RelatedToolsSection
+                items={[
+                    {
+                        title: "FLAMES Calculator Guide",
+                        description: "A comprehensive guide to understanding the FLAMES calculator, its origins, and how to use it effectively for fun and entertainment.",
+                        href: "https://www.flamecalculator.in/flames-calculator-guide",
+                    },
+                    {
+                        title: "True Love Test on Paper",
+                        description: "A step-by-step guide to the classic paper-based compatibility test and how it compares with the modern FLAMES experience.",
+                        href: "https://www.flamecalculator.in/true-love-test-on-paper",
+                    },
+                    {
+                        title: "Retro Name Compatibility Games",
+                        description: "Relive the nostalgic charm of paper-and-pen romance games with classic FLAMES, MASH, and love-percentage methods.",
+                        href: "https://www.flamecalculator.in/name-compatibility-game",
+                    },
+                    {
+                        title: "Time Calculator Online",
+                        description: "Effortlessly calculate time differences, add or subtract durations, and convert between time formats with our free online time calculator.",
+                        href: "https://www.flamecalculator.in/time-calculator-online",
+                    },
+                    {
+                        title: "Gun Milan Horoscope Matching for Marriage",
+                        description: "Discover the art of gun milan in marriage astrology. Explore horoscope matching, including online methods, to ensure marital harmony and compatibility.",
+                        href: "https://www.flamecalculator.in/gun-milan",
+                    },
+                    {
+                        title: "Engage with a Fun Friendship Quiz for WhatsApp",
+                        description: "Discover how to create a fun and engaging friendship quiz for WhatsApp, strengthen connections, and spark laughter with your friends. Dive into quiz formats, and questions, and explore popular BFF tests in this ultimate guide.",
+                        href: "https://www.flamecalculator.in/friendship-quiz-for-whatsapp",
+                    }
+
+                ]}
+            />
         </main>
     );
 }

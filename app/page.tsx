@@ -82,6 +82,11 @@ function Home() {
                 title: "Gun Milan Horoscope Matching for Marriage",
                 description: "Discover the art of gun milan in marriage astrology. Explore horoscope matching, including online methods, to ensure marital harmony and compatibility.",
                 href: "/gun-milan",
+              },
+              {
+                title: "Engage with a Fun Friendship Quiz for WhatsApp",
+                description: "Discover how to create a fun and engaging friendship quiz for WhatsApp, strengthen connections, and spark laughter with your friends. Dive into quiz formats, and questions, and explore popular BFF tests in this ultimate guide.",
+                href: "/friendship-quiz-for-whatsapp",
               }
             ]}
           />

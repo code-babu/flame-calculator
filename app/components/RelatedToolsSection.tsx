@@ -17,9 +17,9 @@ interface RelatedToolsSectionProps {
 
 export const RelatedToolsSection = ({
   id = "related-tools",
-  eyebrow = "Related tools",
-  title = "Explore more FLAMES tools",
-  description = "These pages support the main calculator with different angles, methods, and relationship ideas.",
+  eyebrow = "Related Articles",
+  title = "Read more about FLAMES and relationship fun",
+  description = "Explore our curated selection of articles and guides to enhance your understanding of the FLAMES calculator, relationship compatibility, and fun quizzes. Dive into these resources to learn more about love, friendship, and entertainment.",
   items,
 }: RelatedToolsSectionProps) => {
   return (
