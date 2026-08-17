@@ -151,6 +151,82 @@ class SoundManager {
             // Gracefully ignore audio synthesis errors
         }
     }
+
+    /**
+     * Tactile ballpoint pen scratch sound effect on notebook paper.
+     * Uses bandpass-filtered noise burst with sharp envelope.
+     */
+    public playPenScratch(): void {
+        if (!this.enabled) return;
+        const ctx = this.getContext();
+        if (!ctx) return;
+
+        try {
+            const bufferSize = Math.floor(ctx.sampleRate * 0.08); // 80ms
+            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = Math.random() * 2 - 1;
+            }
+
+            const noise = ctx.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = ctx.createBiquadFilter();
+            filter.type = "bandpass";
+            filter.frequency.setValueAtTime(2400, ctx.currentTime);
+            filter.Q.setValueAtTime(3.5, ctx.currentTime);
+
+            const gain = ctx.createGain();
+            const now = ctx.currentTime;
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+
+            noise.start(now);
+            noise.stop(now + 0.08);
+        } catch {
+            // Gracefully ignore
+        }
+    }
+
+    /**
+     * Tactile pen circle & victory sound when circling the winning letter.
+     */
+    public playPenCircle(): void {
+        if (!this.enabled) return;
+        const ctx = this.getContext();
+        if (!ctx) return;
+
+        try {
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(587.33, now); // D5
+            osc.frequency.exponentialRampToValueAtTime(880, now + 0.2); // A5
+
+            gain.gain.setValueAtTime(0, now);
+            gain.gain.linearRampToValueAtTime(0.12, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc.start(now);
+            osc.stop(now + 0.35);
+
+            // Trigger scratch alongside the chime
+            this.playPenScratch();
+        } catch {
+            // Gracefully ignore
+        }
+    }
 }
 
 export const soundManager = new SoundManager();

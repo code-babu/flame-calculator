@@ -23,10 +23,12 @@ import {
     Check,
     Flame,
     Camera,
+    BookOpen,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { StoryCardModal } from "@/components/StoryCardModal";
+import { NotebookSimulator } from "@/components/NotebookSimulator";
 import {
     calculateFlames,
     type FlamesResult,
@@ -108,6 +110,7 @@ export const Calculator = (): React.ReactElement => {
     const [showBreakdown, setShowBreakdown] = useState<boolean>(false);
     const [copied, setCopied] = useState<boolean>(false);
     const [storyModalOpen, setStoryModalOpen] = useState<boolean>(false);
+    const [showNotebook, setShowNotebook] = useState<boolean>(false);
 
     const calcTimerRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -509,8 +512,48 @@ export const Calculator = (): React.ReactElement => {
                             ))}
                         </div>
 
-                        {/* Step-by-Step Breakdown Accordion */}
+                        {/* Interactive Notebook Simulator Drawer */}
                         <div className="mt-5 w-full text-left">
+                            <button
+                                type="button"
+                                data-testid="toggle-notebook-sim"
+                                onClick={() => {
+                                    soundManager.playPop();
+                                    setShowNotebook((v) => !v);
+                                }}
+                                className={`flex w-full items-center justify-between rounded-2xl border p-3.5 font-poppins text-xs font-bold transition-all shadow-xs ${
+                                    showNotebook
+                                        ? "border-amber-400 bg-amber-50/90 text-amber-900 shadow-md"
+                                        : "border-amber-200/80 bg-gradient-to-r from-amber-50/90 via-orange-50/60 to-rose-50/90 text-amber-900 hover:border-amber-300 hover:bg-amber-100/50"
+                                }`}
+                            >
+                                <span className="flex items-center gap-2">
+                                    <BookOpen size={16} className="text-amber-600" />
+                                    <span>📓 Interactive School Notebook Simulator</span>
+                                </span>
+                                <span className="rounded-full bg-amber-200/80 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-amber-900">
+                                    {showNotebook ? "Close Paper" : "Play On Paper"}
+                                </span>
+                            </button>
+
+                            {showNotebook && (
+                                <motion.div
+                                    initial={{ opacity: 0, height: 0 }}
+                                    animate={{ opacity: 1, height: "auto" }}
+                                    exit={{ opacity: 0, height: 0 }}
+                                    className="mt-3"
+                                >
+                                    <NotebookSimulator
+                                        name1={name1}
+                                        name2={name2}
+                                        result={result}
+                                    />
+                                </motion.div>
+                            )}
+                        </div>
+
+                        {/* Step-by-Step Breakdown Accordion */}
+                        <div className="mt-3 w-full text-left">
                             <button
                                 type="button"
                                 onClick={() => setShowBreakdown((v) => !v)}
