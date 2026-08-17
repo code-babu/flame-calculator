@@ -75,7 +75,7 @@ export const HowItWorks = () => {
                     <Reveal delay={0.15}>
                         <figure className="relative overflow-hidden rounded-[2rem] shadow-xl">
                             <Image
-                                src="https://images.unsplash.com/photo-1764380746517-f45e2f31e876?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwyfHxjb3VwbGUlMjBlbGVnYW50JTIwbWluaW1hbGlzdHxlbnwwfHx8fDE3ODUzOTMzMjJ8MA&ixlib=rb-4.1.0&q=85&w=800"
+                                src="/assets/photo-flame-calculator.webp"
                                 alt="Elegant couple representing a flames calculator love match result"
                                 width={800}
                                 height={560}
