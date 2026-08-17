@@ -79,6 +79,9 @@ export const HowItWorks = () => {
                                 alt="Elegant couple representing a flames calculator love match result"
                                 width={800}
                                 height={560}
+                                loading="lazy"
+                                decoding="async"
+                                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 800px"
                                 className="h-full max-h-[560px] w-full object-cover"
                             />
 

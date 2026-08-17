@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
-import confetti from "canvas-confetti";
 import { toast } from "sonner";
+
 import {
     Heart,
     Users,
@@ -27,8 +28,16 @@ import {
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { StoryCardModal } from "@/components/StoryCardModal";
-import { NotebookSimulator } from "@/components/NotebookSimulator";
+
+const StoryCardModal = dynamic(
+    () => import("@/components/StoryCardModal").then((mod) => mod.StoryCardModal),
+    { ssr: false }
+);
+
+const NotebookSimulator = dynamic(
+    () => import("@/components/NotebookSimulator").then((mod) => mod.NotebookSimulator),
+    { ssr: false }
+);
 import {
     calculateFlames,
     type FlamesResult,
@@ -66,7 +75,8 @@ const SAMPLE_PAIRS = [
 
 type Phase = "idle" | "calculating" | "result";
 
-const fireConfetti = (): void => {
+const fireConfetti = async (): Promise<void> => {
+    const confetti = (await import("canvas-confetti")).default;
     const colors = ["#ff2e93", "#b14dff", "#ff5c72", "#ffb0d3", "#f59e0b"];
 
     confetti({
