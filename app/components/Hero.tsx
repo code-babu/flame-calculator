@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import { FloatingHearts } from "@/components/FloatingHearts";
 import { Calculator } from "@/components/Calculator";
@@ -12,19 +12,6 @@ const LINES: readonly string[] = [
     "with the FLAMES Calculator",
 ];
 
-const lineV: Variants = {
-    hidden: {
-        y: "110%",
-    },
-    show: (i: number) => ({
-        y: "0%",
-        transition: {
-            delay: 0.15 * i,
-            duration: 0.8,
-            ease: [0.22, 1, 0.36, 1],
-        },
-    }),
-};
 
 export const Hero = () => {
     return (
@@ -48,14 +35,17 @@ export const Hero = () => {
 
                     <h1 className="mt-6 font-poppins text-5xl font-semibold leading-[1.02] tracking-tighter text-foreground sm:text-6xl lg:text-7xl">
                         {LINES.map((line, i) => (
-                            <span key={i} className="block overflow-hidden">
+                            <span key={i} className="block">
                                 <motion.span
                                     className={`inline-block ${i === 2 ? "text-gradient" : ""
                                         }`}
-                                    variants={lineV}
-                                    custom={i}
-                                    initial="hidden"
-                                    animate="show"
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{
+                                        delay: 0.15 * i,
+                                        duration: 0.8,
+                                        ease: [0.22, 1, 0.36, 1],
+                                    }}
                                 >
                                     {line}
                                 </motion.span>
