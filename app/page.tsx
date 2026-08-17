@@ -11,6 +11,7 @@ import { Faq } from "@/components/Faq";
 import { CtaSection } from "@/components/CtaSection";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Analytics } from "@vercel/analytics/next"
 
 const webApplicationSchema = {
   "@context": "https://schema.org",
@@ -134,6 +135,7 @@ function Home() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageSchema) }}
         />
 
+        <Analytics />
         <SpeedInsights />
         <Toaster position="top-center" richColors />
 
