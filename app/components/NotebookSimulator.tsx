@@ -27,7 +27,7 @@ interface LetterSlot {
     char: string;
     index: number;
     nameIndex: 1 | 2;
-    cancelledInStep?: number; // step index when it gets struck through
+    cancelledInStep?: number;
 }
 
 interface SimulationStep {
@@ -36,9 +36,9 @@ interface SimulationStep {
     subtitle: string;
     type: "intro" | "strike" | "count" | "flames_round" | "winner";
     activeLetterPair?: string;
-    struckSlots?: string[]; // IDs of slots struck in or before this step
-    eliminatedFlames?: string[]; // Letters of FLAMES eliminated in or before this step
-    activeFlamesLetter?: string; // Currently counting pointer
+    struckSlots?: string[];
+    eliminatedFlames?: string[];
+    activeFlamesLetter?: string;
     winningLetter?: string;
 }
 
@@ -84,7 +84,7 @@ export function NotebookSimulator({
         builtSteps.push({
             id: "intro",
             title: "1. Write Both Names on Paper",
-            subtitle: "Looking for identical letters in both names to strike out.",
+            subtitle: "Looking for matching letters to cross off.",
             type: "intro",
             struckSlots: [],
             eliminatedFlames: [],
@@ -116,7 +116,7 @@ export function NotebookSimulator({
                     builtSteps.push({
                         id: `strike-${charLower}-${i}-${j}`,
                         title: `2. Strike Out Common Letter '${charLower.toUpperCase()}'`,
-                        subtitle: `Cancelling matching pair '${s1.char}' in ${n1Clean} and '${s2.char}' in ${n2Clean}.`,
+                        subtitle: `Cancelling matching '${s1.char}' in ${n1Clean} and '${s2.char}' in ${n2Clean}.`,
                         type: "strike",
                         activeLetterPair: charLower.toUpperCase(),
                         struckSlots: [...struckAccumulator],
@@ -130,8 +130,8 @@ export function NotebookSimulator({
         // Step: Count Leftover Letters
         builtSteps.push({
             id: "count-leftovers",
-            title: "3. Count Remaining Non-Cancelled Letters",
-            subtitle: `Leftovers: ${result.trace.remainingName1} (${name1}) + ${result.trace.remainingName2} (${name2}) = ${result.trace.remainingCount} letters.`,
+            title: "3. Count Remaining Letters",
+            subtitle: `Leftovers: ${result.trace.remainingName1} + ${result.trace.remainingName2} = ${result.trace.remainingCount} letters.`,
             type: "count",
             struckSlots: [...struckAccumulator],
             eliminatedFlames: [],
@@ -144,7 +144,7 @@ export function NotebookSimulator({
             builtSteps.push({
                 id: `flames-round-${round.round}`,
                 title: `4. Elimination Round ${round.round} (Count: ${result.trace.remainingCount})`,
-                subtitle: `Counting ${result.trace.remainingCount} times lands on '${round.eliminatedLetter}' (${round.eliminatedLabel}). Cross it off!`,
+                subtitle: `Count ${result.trace.remainingCount} lands on '${round.eliminatedLetter}' (${round.eliminatedLabel}). Cross it off!`,
                 type: "flames_round",
                 struckSlots: [...struckAccumulator],
                 eliminatedFlames: [...eliminatedFlamesAccum],
@@ -210,7 +210,7 @@ export function NotebookSimulator({
             return;
         }
 
-        const intervalMs = speed === 1 ? 1200 : 650;
+        const intervalMs = speed === 1 ? 1100 : 600;
 
         timerRef.current = setInterval(() => {
             setCurrentStepIndex((prev) => {
@@ -263,59 +263,59 @@ export function NotebookSimulator({
     ];
 
     return (
-        <div className="w-full space-y-4">
-            {/* Lined Notebook Sheet */}
-            <div className="relative overflow-hidden rounded-3xl border-2 border-amber-200/80 bg-[#fffdfa] shadow-[0_20px_50px_-20px_rgba(217,119,6,0.25)]">
+        <div className="w-full space-y-2">
+            {/* Lined Notebook Sheet (Compact, 1-screen fit) */}
+            <div className="relative overflow-hidden rounded-2xl border border-amber-200/90 bg-[#fffdfa] shadow-md">
                 {/* Spiral Ring Binder Header */}
-                <div className="flex h-7 items-center justify-between border-b border-amber-200 bg-amber-100/60 px-6">
-                    <div className="flex gap-4">
-                        {[...Array(12)].map((_, i) => (
+                <div className="flex h-6 items-center justify-between border-b border-amber-200 bg-amber-100/70 px-4">
+                    <div className="flex gap-2.5">
+                        {[...Array(10)].map((_, i) => (
                             <span
                                 key={i}
-                                className="h-3 w-3 rounded-full border border-amber-300 bg-slate-100/80 shadow-inner"
+                                className="h-2.5 w-2.5 rounded-full border border-amber-300 bg-slate-100 shadow-inner"
                             />
                         ))}
                     </div>
-                    <span className="font-mono text-[10px] font-bold tracking-widest text-amber-800/60 uppercase">
-                        Notebook Simulation • 90s Edition
+                    <span className="font-mono text-[9px] font-bold tracking-widest text-amber-800/70 uppercase">
+                        Paper Notebook Simulator
                     </span>
                 </div>
 
                 {/* Notebook Page Body with Ruled Blue Lines & Red Left Margin */}
                 <div
-                    className="relative px-6 py-8 sm:px-10"
+                    className="relative px-3 py-3.5 sm:px-6"
                     style={{
                         backgroundImage: `
-                            linear-gradient(to bottom, transparent 27px, #e2e8f0 28px),
-                            linear-gradient(to right, transparent 52px, #fca5a5 53px, transparent 55px)
+                            linear-gradient(to bottom, transparent 23px, #e2e8f0 24px),
+                            linear-gradient(to right, transparent 38px, #fca5a5 39px, transparent 41px)
                         `,
-                        backgroundSize: "100% 28px, 100% 100%",
+                        backgroundSize: "100% 24px, 100% 100%",
                         backgroundColor: "#fffdfa",
                     }}
                 >
                     {/* Step Title Badge */}
-                    <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-slate-300 pb-3">
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-1.5 border-b border-dashed border-slate-300 pb-2">
                         <div>
-                            <span className="font-poppins text-xs font-bold uppercase tracking-wider text-rose-600">
+                            <span className="font-poppins text-[11px] font-bold uppercase tracking-wide text-rose-600">
                                 {currentStep.title}
                             </span>
-                            <p className="mt-0.5 font-inter text-xs text-slate-600">
+                            <p className="font-inter text-[11px] text-slate-600 leading-tight">
                                 {currentStep.subtitle}
                             </p>
                         </div>
-                        <span className="rounded-full bg-amber-100 px-3 py-1 font-mono text-xs font-bold text-amber-900">
-                            Step {currentStepIndex + 1} / {steps.length}
+                        <span className="rounded-full bg-amber-100 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-900">
+                            {currentStepIndex + 1}/{steps.length}
                         </span>
                     </div>
 
                     {/* NAMES ON RULED LINES */}
-                    <div className="space-y-6 pl-14 sm:pl-16">
+                    <div className="space-y-2.5 pl-10 sm:pl-12">
                         {/* Name 1 Line */}
-                        <div className="flex items-center gap-3">
-                            <span className="w-16 shrink-0 font-poppins text-xs font-bold text-slate-400 uppercase">
+                        <div className="flex items-center gap-2">
+                            <span className="w-12 shrink-0 font-poppins text-[10px] font-bold text-slate-400 uppercase">
                                 Name 1:
                             </span>
-                            <div className="flex flex-wrap gap-2 sm:gap-3">
+                            <div className="flex flex-wrap gap-1 sm:gap-2">
                                 {name1Slots.map((slot) => {
                                     const struck = isStruck(slot.id);
                                     const isLeftover =
@@ -328,36 +328,34 @@ export function NotebookSimulator({
                                     return (
                                         <div
                                             key={slot.id}
-                                            className="relative flex h-10 w-8 items-center justify-center font-serif-display text-2xl font-bold tracking-wider text-slate-900 sm:h-12 sm:w-10 sm:text-3xl"
+                                            className="relative flex h-7 w-6 items-center justify-center font-serif-display text-xl font-bold tracking-wider text-slate-900 sm:h-8 sm:w-7 sm:text-2xl"
                                         >
-                                            {/* Highlighter glow for leftovers */}
                                             {isLeftover && (
                                                 <motion.span
                                                     layoutId={`hl-${slot.id}`}
                                                     initial={{ opacity: 0, scale: 0.8 }}
                                                     animate={{ opacity: 1, scale: 1 }}
-                                                    className="absolute inset-0 rounded-lg bg-yellow-200/70"
+                                                    className="absolute inset-0 rounded bg-yellow-200/80"
                                                 />
                                             )}
 
                                             <span className="relative z-10">{slot.char}</span>
 
-                                            {/* Red Ballpoint Pen Strike-Through Line */}
                                             {struck && (
                                                 <motion.svg
                                                     initial={{ pathLength: 0 }}
                                                     animate={{ pathLength: 1 }}
-                                                    transition={{ duration: 0.25, ease: "easeOut" }}
+                                                    transition={{ duration: 0.2, ease: "easeOut" }}
                                                     className="absolute inset-0 h-full w-full stroke-rose-600"
-                                                    viewBox="0 0 40 48"
+                                                    viewBox="0 0 30 36"
                                                     fill="none"
                                                 >
                                                     <line
-                                                        x1="4"
-                                                        y1="40"
-                                                        x2="36"
-                                                        y2="8"
-                                                        strokeWidth="3.5"
+                                                        x1="3"
+                                                        y1="32"
+                                                        x2="27"
+                                                        y2="4"
+                                                        strokeWidth="3"
                                                         strokeLinecap="round"
                                                     />
                                                 </motion.svg>
@@ -369,11 +367,11 @@ export function NotebookSimulator({
                         </div>
 
                         {/* Name 2 Line */}
-                        <div className="flex items-center gap-3">
-                            <span className="w-16 shrink-0 font-poppins text-xs font-bold text-slate-400 uppercase">
+                        <div className="flex items-center gap-2">
+                            <span className="w-12 shrink-0 font-poppins text-[10px] font-bold text-slate-400 uppercase">
                                 Name 2:
                             </span>
-                            <div className="flex flex-wrap gap-2 sm:gap-3">
+                            <div className="flex flex-wrap gap-1 sm:gap-2">
                                 {name2Slots.map((slot) => {
                                     const struck = isStruck(slot.id);
                                     const isLeftover =
@@ -386,14 +384,14 @@ export function NotebookSimulator({
                                     return (
                                         <div
                                             key={slot.id}
-                                            className="relative flex h-10 w-8 items-center justify-center font-serif-display text-2xl font-bold tracking-wider text-slate-900 sm:h-12 sm:w-10 sm:text-3xl"
+                                            className="relative flex h-7 w-6 items-center justify-center font-serif-display text-xl font-bold tracking-wider text-slate-900 sm:h-8 sm:w-7 sm:text-2xl"
                                         >
                                             {isLeftover && (
                                                 <motion.span
                                                     layoutId={`hl-${slot.id}`}
                                                     initial={{ opacity: 0, scale: 0.8 }}
                                                     animate={{ opacity: 1, scale: 1 }}
-                                                    className="absolute inset-0 rounded-lg bg-yellow-200/70"
+                                                    className="absolute inset-0 rounded bg-yellow-200/80"
                                                 />
                                             )}
 
@@ -403,17 +401,17 @@ export function NotebookSimulator({
                                                 <motion.svg
                                                     initial={{ pathLength: 0 }}
                                                     animate={{ pathLength: 1 }}
-                                                    transition={{ duration: 0.25, ease: "easeOut" }}
+                                                    transition={{ duration: 0.2, ease: "easeOut" }}
                                                     className="absolute inset-0 h-full w-full stroke-rose-600"
-                                                    viewBox="0 0 40 48"
+                                                    viewBox="0 0 30 36"
                                                     fill="none"
                                                 >
                                                     <line
-                                                        x1="4"
-                                                        y1="40"
-                                                        x2="36"
-                                                        y2="8"
-                                                        strokeWidth="3.5"
+                                                        x1="3"
+                                                        y1="32"
+                                                        x2="27"
+                                                        y2="4"
+                                                        strokeWidth="3"
                                                         strokeLinecap="round"
                                                     />
                                                 </motion.svg>
@@ -425,13 +423,13 @@ export function NotebookSimulator({
                         </div>
 
                         {/* FLAMES ELIMINATION ROW ON RULED PAPER */}
-                        <div className="mt-8 border-t border-dashed border-slate-300 pt-5">
+                        <div className="mt-3 border-t border-dashed border-slate-300 pt-2.5">
                             <div className="flex items-center gap-2">
-                                <span className="w-16 shrink-0 font-poppins text-xs font-bold text-slate-400 uppercase">
+                                <span className="w-12 shrink-0 font-poppins text-[10px] font-bold text-slate-400 uppercase">
                                     FLAMES:
                                 </span>
 
-                                <div className="flex flex-wrap items-center gap-3 sm:gap-6">
+                                <div className="flex flex-wrap items-center gap-2 sm:gap-4">
                                     {FLAMES_LETTERS.map((item) => {
                                         const eliminated = isFlamesEliminated(item.key);
                                         const isWinner =
@@ -441,9 +439,9 @@ export function NotebookSimulator({
                                         return (
                                             <div
                                                 key={item.key}
-                                                className="relative flex flex-col items-center justify-center p-1"
+                                                className="relative flex flex-col items-center justify-center p-0.5"
                                             >
-                                                <div className="relative flex h-12 w-12 items-center justify-center font-serif-display text-3xl font-extrabold sm:h-14 sm:w-14 sm:text-4xl">
+                                                <div className="relative flex h-8 w-8 items-center justify-center font-serif-display text-2xl font-extrabold sm:h-9 sm:w-9 sm:text-3xl">
                                                     <span
                                                         className={`relative z-10 transition-colors ${
                                                             eliminated
@@ -456,38 +454,36 @@ export function NotebookSimulator({
                                                         {item.key}
                                                     </span>
 
-                                                    {/* Struck through line on eliminated letter */}
                                                     {eliminated && (
                                                         <motion.svg
                                                             initial={{ pathLength: 0 }}
                                                             animate={{ pathLength: 1 }}
                                                             className="absolute inset-0 h-full w-full stroke-rose-600"
-                                                            viewBox="0 0 50 50"
+                                                            viewBox="0 0 40 40"
                                                         >
                                                             <line
-                                                                x1="5"
-                                                                y1="45"
-                                                                x2="45"
-                                                                y2="5"
-                                                                strokeWidth="4"
+                                                                x1="4"
+                                                                y1="36"
+                                                                x2="36"
+                                                                y2="4"
+                                                                strokeWidth="3.5"
                                                                 strokeLinecap="round"
                                                             />
                                                         </motion.svg>
                                                     )}
 
-                                                    {/* Animated Heart Circle around the Winner */}
                                                     {isWinner && (
                                                         <motion.div
                                                             initial={{ scale: 0, rotate: -20 }}
                                                             animate={{ scale: 1, rotate: 0 }}
                                                             transition={{ type: "spring", stiffness: 260 }}
-                                                            className="absolute -inset-2.5 rounded-2xl border-3 border-rose-500 bg-rose-50/60 shadow-md"
+                                                            className="absolute -inset-1.5 rounded-xl border-2 border-rose-500 bg-rose-50/60 shadow-xs"
                                                         />
                                                     )}
                                                 </div>
 
                                                 <span
-                                                    className={`mt-1 font-poppins text-[10px] font-bold uppercase transition ${
+                                                    className={`font-poppins text-[9px] font-bold uppercase transition ${
                                                         isWinner
                                                             ? "text-rose-600"
                                                             : eliminated
@@ -505,20 +501,20 @@ export function NotebookSimulator({
                         </div>
                     </div>
 
-                    {/* Result Banner when reached the end */}
+                    {/* Result Verdict Box */}
                     <AnimatePresence>
                         {currentStep.type === "winner" && (
                             <motion.div
-                                initial={{ opacity: 0, y: 10 }}
+                                initial={{ opacity: 0, y: 6 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0 }}
-                                className="mt-6 pl-14 sm:pl-16"
+                                className="mt-3 pl-10 sm:pl-12"
                             >
-                                <div className="rounded-2xl border border-rose-200 bg-gradient-to-r from-rose-50 to-pink-50 p-4 shadow-xs">
-                                    <div className="flex items-center gap-2 font-poppins text-sm font-bold text-rose-700">
-                                        <Sparkles size={16} /> Paper Verdict: {result.meaning.label.toUpperCase()} ({result.compatibilityScore}% Compatibility)
+                                <div className="rounded-xl border border-rose-200 bg-gradient-to-r from-rose-50 to-pink-50 p-2.5 shadow-2xs">
+                                    <div className="flex items-center gap-1.5 font-poppins text-xs font-bold text-rose-700">
+                                        <Sparkles size={14} /> Paper Verdict: {result.meaning.label.toUpperCase()} ({result.compatibilityScore}%)
                                     </div>
-                                    <p className="mt-1 font-inter text-xs text-slate-600">
+                                    <p className="mt-0.5 font-inter text-[11px] text-slate-600 leading-normal">
                                         {result.meaning.summary}
                                     </p>
                                 </div>
@@ -528,76 +524,69 @@ export function NotebookSimulator({
                 </div>
             </div>
 
-            {/* Playback Control Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white/90 p-3 shadow-sm backdrop-blur-md">
-                <div className="flex items-center gap-1.5">
-                    {/* Play / Pause */}
+            {/* Compact Playback Control Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white/95 p-2 shadow-xs">
+                <div className="flex items-center gap-1">
                     <Button
                         type="button"
                         size="sm"
                         onClick={() => setIsPlaying((p) => !p)}
-                        className={`h-9 rounded-xl font-poppins font-semibold ${
+                        className={`h-7 rounded-lg px-2.5 font-poppins text-xs font-semibold ${
                             isPlaying
                                 ? "bg-amber-500 text-white hover:bg-amber-600"
                                 : "bg-gradient-to-r from-pink-500 to-rose-600 text-white"
                         }`}
                     >
-                        {isPlaying ? <Pause size={14} className="mr-1" /> : <Play size={14} className="mr-1" />}
-                        {isPlaying ? "Pause" : "Play Math"}
+                        {isPlaying ? <Pause size={12} className="mr-1" /> : <Play size={12} className="mr-1" />}
+                        {isPlaying ? "Pause" : "Play"}
                     </Button>
 
-                    {/* Step Back */}
                     <button
                         type="button"
                         onClick={() => handleStepChange(currentStepIndex - 1)}
                         disabled={currentStepIndex === 0}
-                        className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 text-slate-700 transition hover:bg-slate-100 disabled:opacity-40"
+                        className="grid h-7 w-7 place-items-center rounded-lg border border-slate-200 text-slate-700 transition hover:bg-slate-100 disabled:opacity-30"
                         title="Previous Step"
                     >
-                        <SkipBack size={15} />
+                        <SkipBack size={12} />
                     </button>
 
-                    {/* Step Forward */}
                     <button
                         type="button"
                         onClick={() => handleStepChange(currentStepIndex + 1)}
                         disabled={currentStepIndex === steps.length - 1}
-                        className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 text-slate-700 transition hover:bg-slate-100 disabled:opacity-40"
+                        className="grid h-7 w-7 place-items-center rounded-lg border border-slate-200 text-slate-700 transition hover:bg-slate-100 disabled:opacity-30"
                         title="Next Step"
                     >
-                        <SkipForward size={15} />
+                        <SkipForward size={12} />
                     </button>
 
-                    {/* Reset */}
                     <button
                         type="button"
                         onClick={resetSimulation}
-                        className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 text-slate-700 transition hover:bg-slate-100"
+                        className="grid h-7 w-7 place-items-center rounded-lg border border-slate-200 text-slate-700 transition hover:bg-slate-100"
                         title="Replay from Beginning"
                     >
-                        <RotateCcw size={15} />
+                        <RotateCcw size={12} />
                     </button>
                 </div>
 
-                {/* Right controls: Speed & Audio */}
-                <div className="flex items-center gap-2 font-inter text-xs">
-                    {/* Speed Toggle */}
+                <div className="flex items-center gap-1.5 font-inter text-[11px]">
                     <button
                         type="button"
                         onClick={() => setSpeed((s) => (s === 1 ? 2 : 1))}
-                        className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono font-bold text-slate-700 transition hover:bg-slate-100"
+                        className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 font-mono font-bold text-slate-700 transition hover:bg-slate-100"
                     >
-                        Speed: {speed}x
+                        {speed}x
                     </button>
 
-                    {/* Sound Toggle */}
                     <button
                         type="button"
                         onClick={toggleSound}
-                        className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 text-slate-700 transition hover:bg-slate-100"
+                        className="grid h-7 w-7 place-items-center rounded-lg border border-slate-200 text-slate-700 transition hover:bg-slate-100"
                         title={soundOn ? "Mute Pen Sounds" : "Unmute Pen Sounds"}
                     >
-                        {soundOn ? <Volume2 size={15} /> : <VolumeX size={15} />}
+                        {soundOn ? <Volume2 size={13} /> : <VolumeX size={13} />}
                     </button>
                 </div>
             </div>

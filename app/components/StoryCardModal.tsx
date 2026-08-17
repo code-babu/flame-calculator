@@ -167,27 +167,27 @@ export function StoryCardModal({
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="max-h-[92vh] max-w-4xl overflow-y-auto rounded-[2rem] border-slate-200 bg-white/95 p-6 shadow-2xl backdrop-blur-2xl sm:p-8">
-                <DialogHeader>
-                    <div className="flex items-center gap-2 font-inter text-xs font-bold uppercase tracking-wider text-pink-600">
-                        <Sparkles size={16} /> Viral Story Card Generator
+            <DialogContent className="max-h-[96vh] w-[95vw] max-w-3xl overflow-hidden rounded-3xl border-slate-200 bg-white/95 p-4 shadow-2xl backdrop-blur-2xl sm:p-6">
+                <DialogHeader className="space-y-1 pb-1">
+                    <div className="flex items-center gap-1.5 font-inter text-[11px] font-bold uppercase tracking-wider text-pink-600">
+                        <Sparkles size={14} /> Viral Story Card Generator
                     </div>
-                    <DialogTitle className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                    <DialogTitle className="font-poppins text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
                         Share Your FLAMES Story Card
                     </DialogTitle>
-                    <DialogDescription className="font-inter text-sm text-slate-500">
-                        Customize and export an HD aesthetic story card for Instagram, WhatsApp, TikTok, or Snapchat.
+                    <DialogDescription className="font-inter text-xs text-slate-500">
+                        HD aesthetic card customized for Instagram Stories, WhatsApp Status &amp; TikTok.
                     </DialogDescription>
                 </DialogHeader>
 
-                <div className="mt-4 grid gap-6 lg:grid-cols-12 lg:items-start">
-                    {/* LEFT: Live Preview Canvas */}
-                    <div className="flex flex-col items-center justify-center rounded-3xl border border-slate-200/80 bg-slate-950 p-4 shadow-inner lg:col-span-6">
+                <div className="mt-2 grid gap-4 lg:grid-cols-12 lg:items-center">
+                    {/* LEFT: Live Preview Canvas (Scaled to fit single screen) */}
+                    <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-200/80 bg-slate-950 p-2.5 shadow-inner lg:col-span-5">
                         <div
-                            className={`relative flex items-center justify-center overflow-hidden rounded-2xl shadow-2xl transition-all duration-300 ${
+                            className={`relative flex items-center justify-center overflow-hidden rounded-xl shadow-xl transition-all duration-300 ${
                                 ratio === "story"
-                                    ? "aspect-[9/16] w-full max-w-[280px] sm:max-w-[320px]"
-                                    : "aspect-square w-full max-w-[280px] sm:max-w-[320px]"
+                                    ? "aspect-[9/16] h-[340px] max-h-[44vh] sm:h-[400px] sm:max-h-[48vh]"
+                                    : "aspect-square h-[280px] max-h-[38vh] sm:h-[320px] sm:max-h-[42vh]"
                             }`}
                         >
                             <canvas
@@ -196,45 +196,45 @@ export function StoryCardModal({
                             />
                             {isRendering && (
                                 <div className="absolute inset-0 flex items-center justify-center bg-black/40 backdrop-blur-xs">
-                                    <Loader2 className="animate-spin text-pink-400" size={32} />
+                                    <Loader2 className="animate-spin text-pink-400" size={28} />
                                 </div>
                             )}
                         </div>
-                        <p className="mt-3 font-mono text-[11px] text-slate-400">
-                            High-Res Export: {ratio === "story" ? "1080 × 1920 (9:16)" : "1080 × 1080 (1:1)"}
+                        <p className="mt-1.5 font-mono text-[10px] text-slate-400">
+                            {ratio === "story" ? "Story (1080 × 1920)" : "Square (1080 × 1080)"}
                         </p>
                     </div>
 
-                    {/* RIGHT: Customization Controls */}
-                    <div className="space-y-5 lg:col-span-6">
+                    {/* RIGHT: Compact Controls (All visible without scrolling) */}
+                    <div className="space-y-3 lg:col-span-7">
                         {/* Format / Ratio Selector */}
                         <div>
-                            <label className="mb-2 block font-poppins text-xs font-semibold uppercase tracking-wider text-slate-700">
+                            <span className="mb-1 block font-poppins text-[11px] font-bold uppercase tracking-wider text-slate-600">
                                 Aspect Ratio
-                            </label>
+                            </span>
                             <div className="grid grid-cols-2 gap-2">
                                 <button
                                     type="button"
                                     onClick={() => setRatio("story")}
-                                    className={`flex items-center justify-center gap-2 rounded-2xl border p-3 font-inter text-sm font-semibold transition ${
+                                    className={`flex items-center justify-center gap-1.5 rounded-xl border p-2 font-inter text-xs font-semibold transition ${
                                         ratio === "story"
-                                            ? "border-pink-500 bg-pink-50/80 text-pink-700 shadow-xs"
+                                            ? "border-pink-500 bg-pink-50 text-pink-700 shadow-2xs font-bold"
                                             : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
                                     }`}
                                 >
-                                    <Smartphone size={18} />
+                                    <Smartphone size={15} />
                                     <span>Story (9:16)</span>
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => setRatio("square")}
-                                    className={`flex items-center justify-center gap-2 rounded-2xl border p-3 font-inter text-sm font-semibold transition ${
+                                    className={`flex items-center justify-center gap-1.5 rounded-xl border p-2 font-inter text-xs font-semibold transition ${
                                         ratio === "square"
-                                            ? "border-pink-500 bg-pink-50/80 text-pink-700 shadow-xs"
+                                            ? "border-pink-500 bg-pink-50 text-pink-700 shadow-2xs font-bold"
                                             : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
                                     }`}
                                 >
-                                    <Square size={18} />
+                                    <Square size={15} />
                                     <span>Square (1:1)</span>
                                 </button>
                             </div>
@@ -242,10 +242,10 @@ export function StoryCardModal({
 
                         {/* Theme Switcher */}
                         <div>
-                            <label className="mb-2 block font-poppins text-xs font-semibold uppercase tracking-wider text-slate-700">
+                            <span className="mb-1 block font-poppins text-[11px] font-bold uppercase tracking-wider text-slate-600">
                                 Card Aesthetic Theme
-                            </label>
-                            <div className="grid gap-2 sm:grid-cols-3">
+                            </span>
+                            <div className="grid grid-cols-3 gap-2">
                                 {(["neon", "receipt", "polaroid"] as CardTheme[]).map((t) => {
                                     const cfg = THEME_CONFIGS[t];
                                     const active = theme === t;
@@ -254,14 +254,14 @@ export function StoryCardModal({
                                             key={t}
                                             type="button"
                                             onClick={() => setTheme(t)}
-                                            className={`flex flex-col items-start rounded-2xl border p-3 text-left transition ${
+                                            className={`flex flex-col items-center rounded-xl border p-2 text-center transition ${
                                                 active
-                                                    ? "border-pink-500 bg-pink-500 text-white shadow-md"
+                                                    ? "border-pink-500 bg-pink-500 text-white shadow-xs"
                                                     : "border-slate-200 bg-white text-slate-800 hover:bg-slate-50"
                                             }`}
                                         >
-                                            <span className="text-xl">{cfg.icon}</span>
-                                            <span className="mt-1 font-poppins text-xs font-bold">
+                                            <span className="text-base">{cfg.icon}</span>
+                                            <span className="mt-0.5 font-poppins text-[11px] font-bold truncate w-full">
                                                 {cfg.label}
                                             </span>
                                         </button>
@@ -274,7 +274,7 @@ export function StoryCardModal({
                         <div>
                             <label
                                 htmlFor="card-tagline"
-                                className="mb-2 block font-poppins text-xs font-semibold uppercase tracking-wider text-slate-700"
+                                className="mb-1 block font-poppins text-[11px] font-bold uppercase tracking-wider text-slate-600"
                             >
                                 Custom Tagline / Quote (Optional)
                             </label>
@@ -284,27 +284,24 @@ export function StoryCardModal({
                                 value={tagline}
                                 onChange={(e) => setTagline(e.target.value)}
                                 maxLength={60}
-                                className="rounded-xl border-slate-200 font-inter text-sm"
+                                className="h-9 rounded-xl border-slate-200 font-inter text-xs"
                             />
-                            <p className="mt-1 font-inter text-[11px] text-slate-400">
-                                Leave blank to use the automated romantic summary.
-                            </p>
                         </div>
 
                         {/* Action Buttons */}
-                        <div className="space-y-2.5 pt-2">
+                        <div className="space-y-2 pt-1">
                             <Button
                                 type="button"
                                 onClick={handleNativeShare}
-                                className="w-full rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 py-6 font-poppins font-bold text-white shadow-lg shadow-pink-500/25 transition-transform hover:scale-[1.01]"
+                                className="h-11 w-full rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 font-poppins text-xs font-bold text-white shadow-md transition-transform hover:scale-[1.01]"
                             >
                                 {shared ? (
                                     <>
-                                        <Check size={18} /> Shared Successfully!
+                                        <Check size={16} /> Shared Successfully!
                                     </>
                                 ) : (
                                     <>
-                                        <Share2 size={18} /> Share to WhatsApp / Instagram
+                                        <Share2 size={16} /> Share to WhatsApp / Instagram
                                     </>
                                 )}
                             </Button>
@@ -314,23 +311,23 @@ export function StoryCardModal({
                                     type="button"
                                     variant="outline"
                                     onClick={handleDownload}
-                                    className="rounded-2xl border-slate-200 font-poppins text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                                    className="h-9 rounded-xl border-slate-200 font-poppins text-xs font-semibold text-slate-700 hover:bg-slate-100"
                                 >
-                                    <Download size={15} /> Download PNG
+                                    <Download size={14} /> Download PNG
                                 </Button>
                                 <Button
                                     type="button"
                                     variant="outline"
                                     onClick={handleCopyImage}
-                                    className="rounded-2xl border-slate-200 font-poppins text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                                    className="h-9 rounded-xl border-slate-200 font-poppins text-xs font-semibold text-slate-700 hover:bg-slate-100"
                                 >
                                     {copied ? (
                                         <>
-                                            <Check size={15} className="text-emerald-500" /> Copied!
+                                            <Check size={14} className="text-emerald-500" /> Copied!
                                         </>
                                     ) : (
                                         <>
-                                            <Copy size={15} /> Copy Image
+                                            <Copy size={14} /> Copy Image
                                         </>
                                     )}
                                 </Button>
