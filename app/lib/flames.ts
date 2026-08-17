@@ -164,6 +164,7 @@ export interface FlamesResult {
     mode: FlameMode;
     meaning: FlameMeaning;
     compatibilityScore: number;
+    shipName: string;
     trace: FlamesTrace;
 }
 
@@ -271,6 +272,7 @@ export function calculateFlames(
             mode,
             meaning: meaningsDict[defaultLetter],
             compatibilityScore: 99,
+            shipName: generateShipName(rawName1, rawName2),
             trace,
         };
     }
@@ -314,6 +316,7 @@ export function calculateFlames(
         finalLetter,
         remainingCount
     );
+    const shipName = generateShipName(rawName1, rawName2);
 
     const trace: FlamesTrace = {
         rawName1,
@@ -334,6 +337,30 @@ export function calculateFlames(
         mode,
         meaning: meaningsDict[finalLetter],
         compatibilityScore,
+        shipName,
         trace,
     };
+}
+
+/**
+ * Generates a playful celebrity-style "Ship Name" mashup.
+ * Example: "Romeo" + "Juliet" -> "Romiet"
+ */
+export function generateShipName(name1: string, name2: string): string {
+    const clean1 = name1.trim().replace(/[^a-zA-Z]/g, "");
+    const clean2 = name2.trim().replace(/[^a-zA-Z]/g, "");
+
+    if (!clean1 || !clean2) return `${name1} & ${name2}`;
+
+    const mid1 = Math.max(2, Math.ceil(clean1.length / 2));
+    const mid2 = Math.max(1, Math.floor(clean2.length / 2));
+
+    const part1 = clean1.slice(0, mid1);
+    const part2 = clean2.slice(mid2);
+
+    const ship =
+        part1.charAt(0).toUpperCase() +
+        part1.slice(1).toLowerCase() +
+        part2.toLowerCase();
+    return ship.length < 3 ? `${clean1}${clean2}` : ship;
 }

@@ -22,9 +22,11 @@ import {
     Sparkle,
     Check,
     Flame,
+    Camera,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { StoryCardModal } from "@/components/StoryCardModal";
 import {
     calculateFlames,
     type FlamesResult,
@@ -105,6 +107,7 @@ export const Calculator = (): React.ReactElement => {
     const [result, setResult] = useState<FlamesResult | null>(null);
     const [showBreakdown, setShowBreakdown] = useState<boolean>(false);
     const [copied, setCopied] = useState<boolean>(false);
+    const [storyModalOpen, setStoryModalOpen] = useState<boolean>(false);
 
     const calcTimerRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -456,6 +459,18 @@ export const Calculator = (): React.ReactElement => {
                             {result.meaning.label}
                         </h3>
 
+                        {/* Ship Name Badge */}
+                        {result.shipName && (
+                            <motion.span
+                                initial={{ opacity: 0, y: 5 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-pink-200 bg-pink-50/90 px-3.5 py-1 font-poppins text-xs font-bold text-pink-700 shadow-2xs"
+                            >
+                                <Sparkle size={12} className="text-pink-500" />
+                                Ship Name: #{result.shipName}
+                            </motion.span>
+                        )}
+
                         {/* Love Score Meter */}
                         <div className="mt-4 w-full max-w-sm rounded-2xl border border-pink-100 bg-white/70 p-3.5 backdrop-blur-xs">
                             <div className="flex items-center justify-between font-inter text-xs font-semibold">
@@ -556,6 +571,19 @@ export const Calculator = (): React.ReactElement => {
 
                         {/* Action Buttons */}
                         <div className="mt-6 flex w-full flex-col gap-3">
+                            {/* Primary Viral CTA: Story Card */}
+                            <Button
+                                data-testid="create-story-card-btn"
+                                onClick={() => {
+                                    soundManager.playPop();
+                                    setStoryModalOpen(true);
+                                }}
+                                className="h-14 w-full rounded-2xl bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 font-poppins text-base font-bold text-white shadow-[0_10px_28px_-6px_rgba(255,46,147,0.55)] transition-all hover:scale-[1.02] hover:shadow-[0_14px_32px_-6px_rgba(255,46,147,0.7)]"
+                            >
+                                <Camera className="mr-2" size={20} />
+                                Create &amp; Share Story Card (HD PNG)
+                            </Button>
+
                             <div className="grid grid-cols-3 gap-2 sm:gap-3">
                                 <button
                                     data-testid="share-whatsapp"
@@ -613,6 +641,15 @@ export const Calculator = (): React.ReactElement => {
                     </motion.div>
                 )}
             </AnimatePresence>
+
+            {/* Story Card Modal */}
+            <StoryCardModal
+                open={storyModalOpen}
+                onOpenChange={setStoryModalOpen}
+                name1={name1}
+                name2={name2}
+                result={result}
+            />
         </div>
     );
 };
