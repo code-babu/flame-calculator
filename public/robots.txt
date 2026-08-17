@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://www.flamecalculator.in/sitemap.xml
-Host: www.flamecalculator.in
