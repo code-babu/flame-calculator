@@ -113,7 +113,7 @@ export function ContactUsPage() {
                                 Flames Calculator. Whether you have a question
                                 about using our FLAMES Calculator, discovered a
                                 bug, want to suggest a new feature, or simply
-                                wish to share your experience, we'd love to hear
+                                wish to share your experience, we&apos;d love to hear
                                 from you. Every message received through this
                                 page is reviewed carefully by our team because
                                 user feedback plays an important role in helping
@@ -125,8 +125,8 @@ export function ContactUsPage() {
                             <p className="mt-5 max-w-3xl font-inter text-base leading-8 text-slate-600">
                                 Our goal is to provide one of the most accurate,
                                 easy-to-use, and enjoyable FLAMES Calculator
-                                experiences on the web. If something isn't
-                                working correctly, you've found incorrect
+                                experiences on the web. If something isn&apos;t
+                                working correctly, you&apos;ve found incorrect
                                 information, or you have ideas that could make
                                 the website even better, please let us know.
                                 Every genuine suggestion helps us continue
@@ -155,7 +155,7 @@ export function ContactUsPage() {
 
                                     <p className="mt-2 leading-7 text-slate-600">
                                         Have an idea that could improve Flames
-                                        Calculator? We're always looking for new
+                                        Calculator? We&apos;re always looking for new
                                         features, better user experiences,
                                         design improvements, and helpful tools.
                                         Your suggestions help shape future
@@ -181,9 +181,9 @@ export function ContactUsPage() {
                                     </h2>
 
                                     <p className="mt-2 leading-7 text-slate-600">
-                                        If you've encountered an error while
+                                        If you&apos;ve encountered an error while
                                         using our FLAMES Calculator, noticed a
-                                        page that isn't working correctly, or
+                                        page that isn&apos;t working correctly, or
                                         found inaccurate information, please
                                         describe the issue in as much detail as
                                         possible. Including your browser, device,
@@ -236,7 +236,7 @@ export function ContactUsPage() {
                             <p className="mt-5 leading-8 text-slate-600">
                                 Our website continues to improve because of the
                                 valuable feedback we receive from users every
-                                day. Whether you're using our FLAMES Calculator
+                                day. Whether you&apos;re using our FLAMES Calculator
                                 for entertainment, sharing it with friends, or
                                 simply exploring relationship compatibility for
                                 fun, your opinions help us understand what works
@@ -267,9 +267,9 @@ export function ContactUsPage() {
 
                         <p className="mt-3 text-sm leading-7 text-slate-300">
                             Complete the contact form below with your name,
-                            email address, and message. Whether you're reporting
+                            email address, and message. Whether you&apos;re reporting
                             an issue, asking a question, or sharing feedback,
-                            we'll review your inquiry and respond as soon as
+                            we&apos;ll review your inquiry and respond as soon as
                             possible.
                         </p>
 
@@ -405,7 +405,7 @@ export function ContactUsPage() {
 
                                     <p className="mt-2 text-sm leading-7 text-slate-300">
                                         Absolutely. If you notice anything that
-                                        isn't working properly, please include
+                                        isn&apos;t working properly, please include
                                         as much detail as possible, such as your
                                         browser, device, and the steps that led
                                         to the issue. This helps us identify and

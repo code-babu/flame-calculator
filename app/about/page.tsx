@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { HeartHandshake, Sparkles } from "lucide-react";
+import { HeartHandshake } from "lucide-react";
 import { InfoPage } from "@/components/InfoPage";
 
 export const metadata: Metadata = {

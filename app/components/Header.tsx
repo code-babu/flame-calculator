@@ -1,119 +1,140 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Heart, Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Heart, Menu, X, Sparkles } from "lucide-react";
 
 interface NavItem {
     label: string;
     href: string;
+    isAnchor?: boolean;
 }
 
 const NAV: NavItem[] = [
-    { label: "Name Compatibility Game", href: "/name-compatibility-game" },
+    { label: "Calculator", href: "/#calculator", isAnchor: true },
+    { label: "How It Works", href: "/#how-it-works", isAnchor: true },
+    { label: "Meanings", href: "/#meaning", isAnchor: true },
+    { label: "Guide", href: "/flames-calculator-guide" },
     { label: "Contact", href: "/contact" },
 ];
 
 export const Header = () => {
     const [scrolled, setScrolled] = useState<boolean>(false);
     const [open, setOpen] = useState<boolean>(false);
+    const pathname = usePathname();
 
     useEffect(() => {
         const onScroll = (): void => {
             setScrolled(window.scrollY > 20);
         };
 
-        window.addEventListener("scroll", onScroll);
-
-        return () => {
-            window.removeEventListener("scroll", onScroll);
-        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
     }, []);
 
-    const go = (href: string): void => {
-        setOpen(false);
-        if (href.startsWith("/")) {
-            window.location.assign(href);
-            return;
+    const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+        if (href.startsWith("/#") && pathname === "/") {
+            e.preventDefault();
+            setOpen(false);
+            const targetId = href.replace("/#", "");
+            const element = document.getElementById(targetId);
+            if (element) {
+                element.scrollIntoView({ behavior: "smooth" });
+            }
+        } else {
+            setOpen(false);
         }
-        document.querySelector(href)?.scrollIntoView({
-            behavior: "smooth",
-        });
     };
 
     return (
         <header
             data-testid="site-header"
-            className={`fixed left-0 right-0 top-0 z-50 transition-[background,box-shadow,border] duration-300 ${scrolled
-                ? "glass shadow-sm"
-                : "bg-white/90 backdrop-blur-md"
-                }`}
+            className={`fixed left-0 right-0 top-0 z-50 transition-[background,box-shadow,backdrop-filter] duration-300 ${
+                scrolled
+                    ? "border-b border-pink-100/60 bg-white/80 shadow-xs backdrop-blur-xl"
+                    : "bg-white/60 backdrop-blur-md"
+            }`}
         >
-            <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-                <a
+            <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-6">
+                <Link
                     href="/"
                     data-testid="logo"
-                    className="flex items-center gap-2 font-poppins text-lg font-semibold text-foreground"
+                    className="group flex items-center gap-2.5 font-poppins text-lg font-bold tracking-tight text-slate-900 transition-opacity hover:opacity-90"
                 >
-                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-linear-to-br from-pink-500 to-purple-500 text-white shadow-md">
+                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-pink-500 via-rose-500 to-purple-500 text-white shadow-[0_4px_12px_rgba(255,46,147,0.35)] transition-transform group-hover:scale-105">
                         <Heart size={18} fill="white" />
                     </span>
-                    Flames Calculator
-                </a>
+                    <span className="flex items-center gap-1.5">
+                        FLAMES <span className="bg-gradient-to-r from-pink-500 to-purple-600 bg-clip-text text-transparent">Calculator</span>
+                    </span>
+                </Link>
 
-                <nav className="hidden items-center gap-8 md:flex">
+                {/* Desktop Navigation */}
+                <nav className="hidden items-center gap-7 lg:flex" aria-label="Main Navigation">
                     {NAV.map((n) => (
-                        <button
+                        <Link
                             key={n.href}
-                            data-testid={`nav-${n.href.slice(1)}`}
-                            onClick={() => go(n.href)}
-                            className="font-inter text-sm font-medium text-slate-600 transition-colors hover:text-pink-600"
+                            href={n.href}
+                            onClick={(e) => handleAnchorClick(e, n.href)}
+                            data-testid={`nav-${n.label.toLowerCase().replace(/\s+/g, "-")}`}
+                            className={`font-inter text-sm font-medium transition-colors ${
+                                pathname === n.href
+                                    ? "font-semibold text-pink-600"
+                                    : "text-slate-600 hover:text-pink-600"
+                            }`}
                         >
                             {n.label}
-                        </button>
+                        </Link>
                     ))}
 
-                    <Button
-                        data-testid="header-cta"
-                        onClick={() => go("#calculator")}
-                        className="rounded-full bg-linear-to-r from-pink-500 to-purple-500 px-5 font-poppins font-medium text-white shadow-md transition-transform hover:scale-[1.03] hover:shadow-lg"
+                    <Link
+                        href="/#calculator"
+                        onClick={(e) => handleAnchorClick(e, "/#calculator")}
+                        className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-purple-500 px-5 py-2 font-poppins text-sm font-semibold text-white shadow-[0_8px_20px_-4px_rgba(255,46,147,0.45)] transition-all hover:scale-[1.03] hover:shadow-[0_12px_24px_-4px_rgba(255,46,147,0.6)]"
                     >
+                        <Sparkles size={15} />
                         Calculate Now
-                    </Button>
+                    </Link>
                 </nav>
 
+                {/* Mobile Menu Button */}
                 <button
                     data-testid="mobile-menu-toggle"
-                    className="text-slate-700 md:hidden"
+                    className="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white/80 text-slate-700 transition-colors hover:bg-slate-100 lg:hidden"
                     onClick={() => setOpen((v) => !v)}
-                    aria-label="Toggle menu"
+                    aria-label={open ? "Close menu" : "Open menu"}
+                    aria-expanded={open}
                 >
-                    {open ? <X /> : <Menu />}
+                    {open ? <X size={20} /> : <Menu size={20} />}
                 </button>
             </div>
 
+            {/* Mobile Dropdown Drawer */}
             {open && (
-                <div className="glass border-t border-white/50 px-5 pb-5 md:hidden">
-                    <div className="flex flex-col gap-1 pt-2">
+                <div className="border-b border-pink-100/60 bg-white/95 px-5 py-5 shadow-xl backdrop-blur-2xl lg:hidden">
+                    <nav className="flex flex-col gap-2">
                         {NAV.map((n) => (
-                            <button
+                            <Link
                                 key={n.href}
-                                data-testid={`mobile-nav-${n.href.slice(1)}`}
-                                onClick={() => go(n.href)}
-                                className="rounded-lg px-2 py-3 text-left font-inter text-sm font-medium text-slate-700 hover:bg-pink-50"
+                                href={n.href}
+                                onClick={(e) => handleAnchorClick(e, n.href)}
+                                data-testid={`mobile-nav-${n.label.toLowerCase().replace(/\s+/g, "-")}`}
+                                className="rounded-xl px-4 py-3 font-inter text-base font-medium text-slate-700 transition-colors hover:bg-pink-50 hover:text-pink-600"
                             >
                                 {n.label}
-                            </button>
+                            </Link>
                         ))}
 
-                        <Button
-                            data-testid="mobile-header-cta"
-                            onClick={() => go("#calculator")}
-                            className="mt-2 rounded-full bg-linear-to-r from-pink-500 to-purple-500 font-poppins text-white"
+                        <Link
+                            href="/#calculator"
+                            onClick={(e) => handleAnchorClick(e, "/#calculator")}
+                            className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-purple-500 py-3.5 font-poppins text-base font-semibold text-white shadow-md"
                         >
-                            Calculate Now
-                        </Button>
-                    </div>
+                            <Sparkles size={18} />
+                            Calculate FLAMES Now
+                        </Link>
+                    </nav>
                 </div>
             )}
         </header>

@@ -5,18 +5,20 @@ import {
     Gem,
     Swords,
     Sparkles,
+    Smile,
 } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
-import { FLAMES_MEANINGS, FLAMES_ORDER } from "@/lib/flames";
+import { FLAMES_MEANINGS, FLAMES_ORDER, type FlameIcon } from "@/lib/flames";
 
-const ICONS = {
+const ICONS: Record<FlameIcon, React.ComponentType<{ size?: number; className?: string }>> = {
     Users,
     Heart,
     HeartHandshake,
     Gem,
     Swords,
     Sparkles,
-} as const;
+    Smile,
+};
 
 const SPANS = {
     F: "md:col-span-4",

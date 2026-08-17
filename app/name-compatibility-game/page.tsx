@@ -1,6 +1,7 @@
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 
 const pageTitle = "Retro Name Compatibility Games: Paper & Pen Romance";
 const pageDescription =
@@ -89,9 +90,11 @@ export default function NameCompatibilityGamePage() {
                         Today, we are revisiting these charming offline activities. From striking out matching vowels to working out number-based destiny scores, this guide will walk you through the most loved paper-and-pen romance tests. Whether you want a trip down memory lane or a fun activity for date night, grab a pen and explore the timeless world of handwritten romance.
                     </p>
 
-                    <img
+                    <Image
                         src="/media/name-compatibility-game/flames-calculator_1.webp"
                         alt="Two people smiling and writing names on a piece of notebook paper with a pen"
+                        width={800}
+                        height={450}
                         className="w-full rounded-3xl border border-slate-200 object-cover shadow-sm"
                     />
 
@@ -138,9 +141,11 @@ export default function NameCompatibilityGamePage() {
                         <p>
                             Notably, there are many common variations of the name strike-off method. Some players use full first and last names for more accuracy, while others include middle names just to make the game last longer. Some regions replace Affection with Adoration or swap Enemies for Engagement. Whatever version you play, it stays a fun way to explore possible futures.
                         </p>
-                        <img
+                        <Image
                             src="/media/name-compatibility-game/flames-calculator_2.webp"
                             alt="A close up of a piece of paper showing the word FLAMES with letters crossed out"
+                            width={800}
+                            height={450}
                             className="mt-4 w-full rounded-3xl border border-slate-200 object-cover shadow-sm"
                         />
                     </section>
@@ -190,9 +195,11 @@ export default function NameCompatibilityGamePage() {
                         <p className="mt-4">
                             The final, uncrossed results will tell you who you will marry, where you will live, what vehicle you will drive, and what you will do for a living. It is a broad, story-led game that turns simple lists into funny future stories.
                         </p>
-                        <img
+                        <Image
                             src="/media/name-compatibility-game/flames-calculator_3.webp"
                             alt="A handwritten MASH game board with categories for partner, car, job, and housing"
+                            width={800}
+                            height={450}
                             className="mt-4 w-full rounded-3xl border border-slate-200 object-cover shadow-sm"
                         />
                     </section>
@@ -241,9 +248,11 @@ export default function NameCompatibilityGamePage() {
                         <p>
                             Additionally, you can practice decoding secret meanings in name initials. In name studies, the first letter of your first name is known as the Cornerstone. It shows your core style and how you approach chances and roadblocks. Comparing your Cornerstone with your partner&apos;s can give you useful insight into how you tackle life&apos;s daily challenges as a team.
                         </p>
-                        <img
+                        <Image
                             src="/media/name-compatibility-game/flames-calculator_4.webp"
                             alt="A numerology chart mapping the alphabet letters to numbers one through nine"
+                            width={800}
+                            height={450}
                             className="mt-4 w-full rounded-3xl border border-slate-200 object-cover shadow-sm"
                         />
                     </section>
@@ -276,9 +285,11 @@ export default function NameCompatibilityGamePage() {
                         <p>
                             However, from a social view, these games absolutely serve a valid purpose. They are great, low-stakes conversation starters. Playing a compatibility game with a partner can easily open the door to deeper discussions about your future goals, your secret desires, and your relationship expectations in a humorous setting. They bring a needed sense of playfulness to romance. So, while they might not accurately predict whether you will end up in a mansion or a shack, they still work well as a tool for bonding, laughing, and sharing a real moment of connection.
                         </p>
-                        <img
+                        <Image
                             src="/media/name-compatibility-game/flames-calculator_5.webp"
                             alt="A happy couple looking at a piece of notebook paper and laughing together"
+                            width={800}
+                            height={450}
                             className="mt-4 w-full rounded-3xl border border-slate-200 object-cover shadow-sm"
                         />
                     </section>

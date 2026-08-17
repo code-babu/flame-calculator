@@ -1,267 +1,290 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowLeft, Clock, Calendar, User, Sparkles, CheckCircle2, Users } from "lucide-react";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "Best Friend Test Questions: Deepen Your Friendship";
+const pageTitle = "Best Friend Test Questions: 50+ Deep, Funny & Memorable Prompts";
 const pageDescription =
-    "Discover the ultimate guide to best friend test questions that strengthen bonds and spark meaningful conversations. Perfect for friendship quizzes, BFF challenges, and fun game nights!";
+    "Discover the ultimate collection of best friend test questions to strengthen bonds, spark laughter, and test how well your BFF really knows you.";
+const pageUrl = "https://www.flamecalculator.in/best-friend-test-questions";
 
 export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
     keywords: [
         "best friend test questions",
-        "friendship quiz",
-        "BFF challenges",
-        "best friend quiz",
-        "friend compatibility",
-        "game night questions",
+        "bff quiz questions",
+        "friendship compatibility test",
+        "how well do you know me questions",
+        "game night questions for friends",
     ],
     alternates: {
-        canonical: "https://www.flamecalculator.in/best-friend-test-questions",
+        canonical: pageUrl,
     },
     openGraph: {
         title: pageTitle,
         description: pageDescription,
-        url: "https://www.flamecalculator.in/best-friend-test-questions",
+        url: pageUrl,
         type: "article",
         siteName: "FLAMES Calculator",
+        images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: pageTitle }],
     },
     twitter: {
         card: "summary_large_image",
         title: pageTitle,
         description: pageDescription,
+        images: ["/og-image.jpg"],
     },
+};
+
+const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: pageTitle,
+    description: pageDescription,
+    url: pageUrl,
+    image: "https://www.flamecalculator.in/og-image.jpg",
+    datePublished: "2026-08-05T00:00:00+00:00",
+    dateModified: new Date().toISOString(),
+    author: {
+        "@type": "Organization",
+        name: "FLAMES Calculator Editorial Team",
+        url: "https://www.flamecalculator.in",
+    },
+    publisher: {
+        "@type": "Organization",
+        name: "FLAMES Calculator",
+        url: "https://www.flamecalculator.in",
+        logo: {
+            "@type": "ImageObject",
+            url: "https://www.flamecalculator.in/apple-touch-icon.png",
+        },
+    },
+};
+
+const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+        {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://www.flamecalculator.in",
+        },
+        {
+            "@type": "ListItem",
+            position: 2,
+            name: "Best Friend Test Questions",
+            item: pageUrl,
+        },
+    ],
+};
+
+const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+        {
+            "@type": "Question",
+            name: "How do you score a best friend test?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "Assign 1 point for every accurate answer across 15 to 20 questions. Scores above 80% indicate an unbreakable bond.",
+            },
+        },
+        {
+            "@type": "Question",
+            name: "Can I test friend compatibility with FLAMES?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "Yes, our FLAMES Calculator tests name harmony where 'F' stands for Friends and 'A' for Affection.",
+            },
+        },
+    ],
 };
 
 export default function BestFriendTestQuestionsPage() {
     return (
-        <main className="min-h-screen bg-white text-slate-800">
-            <article className="mx-auto max-w-4xl px-6 py-16 sm:px-8 lg:px-10 lg:py-24">
-                <div className="space-y-8 text-lg leading-8 text-slate-700">
-                    <h1 className="text-3xl font-bold text-slate-900">Best Friend Test Questions: Deepen Your Friendship</h1>
-                    <p>
-                        Friendships are the cornerstone of a happy, fulfilling life. But no matter how long you have known someone, there is always more to learn about them. Have you ever stopped to wonder: how well do you know your best friend?
-                    </p>
-                    <p>
-                        Taking the time to ask targeted, engaging questions is more than just a fun activity; it is a proven method for building emotional intimacy with platonic partners. Whether you are looking for a fun weekend activity, preparing for a road trip, or simply want to connect on a deeper level, asking the right questions can bring you closer together.
-                    </p>
-                    <p>
-                        In this comprehensive guide, we have compiled the ultimate list of best friend test questions. From lighthearted trivia to profound inquiries, these prompts will test your knowledge, spark meaningful conversations, and celebrate the unique bond you share.
-                    </p>
-                    <p>
-                        <img src="/media/best-friend/best-friend-test-questions-1.webp" alt="Two best friends laughing while sitting on a couch taking a friendship quiz" />
-                    </p>
-                    <h2 className="text-2xl font-semibold text-slate-900">Why Take a Friendship Quiz?</h2>
-                    <p>
-                        You might be wondering why you should formally test your knowledge of your closest companion. The answer is simple: a structured best friend quiz offers a unique way to celebrate your connection.
-                    </p>
-                    <p>
-                        First, it is an excellent tool for strengthening friendship bonds through shared memories. When you ask questions about past events, inside jokes, or shared experiences, you actively relive the moments that forged your relationship. This nostalgia reinforces your mutual appreciation.
-                    </p>
-                    <p>
-                        Furthermore, engaging in these types of activities is one of the clearest signs of a healthy platonic relationship. Healthy friendships require ongoing effort, curiosity, and mutual interest. By taking the time to learn the intricate details of your friend's preferences, fears, and dreams, you show that you genuinely care.
-                    </p>
-                    <p>
-                        Whether you are navigating the complexities of adulthood or simply trying to stay connected across long distances, a dedicated friendship quiz serves as an entertaining and meaningful anchor for your relationship.
-                    </p>
-                    <h2 className="text-2xl font-semibold text-slate-900">Level 1: The Basics and Personal History</h2>
-                    <p>
-                        Before diving into complex scenarios, you need to master the basics. These personal history questions for inner circles are designed to see if you have been paying attention to the foundational details of your friend's life.
-                    </p>
-                    <p>
-                        From recalling childhood friendship milestones to knowing their daily habits, these bff quiz questions will reveal who truly knows the facts.
-                    </p>
-                    <ol className="list-decimal space-y-2 pl-6">
-                        <li>What is my exact date of birth, and what time was I born?</li>
-                        <li>Who was my first celebrity crush when we were growing up?</li>
-                        <li>What was the name of my very first pet, and what kind of animal was it?</li>
-                        <li>What is my go-to comfort food after a long, stressful day?</li>
-                        <li>How do I take my coffee or tea in the morning?</li>
-                        <li>What is my biggest pet peeve when it comes to daily interactions?</li>
-                        <li>What was my favorite subject in high school?</li>
-                        <li>If I could only eat one meal for the rest of my life, what would it be?</li>
-                        <li>What is my absolute worst habit?</li>
-                        <li>Which movie can I quote from start to finish?</li>
-                        <li>What is my favorite season of the year, and why?</li>
-                        <li>Who is my oldest friend, aside from you?</li>
-                        <li>What is my favorite color to wear?</li>
-                        <li>What was the name of the street I grew up on?</li>
-                        <li>What is the one chore I absolutely despise doing?</li>
-                    </ol>
-                    <p>
-                        <strong>Actionable Tip:</strong> Keep score! For every correct answer, award one point. The loser has to buy the winner their favorite coffee or treat.
-                    </p>
-                    <p>
-                        <img src="/media/best-friend/best-friend-test-questions-2.webp" alt="A close-up of a notebook with quiz questions and two cups of coffee" />
-                    </p>
-                    <h2 className="text-2xl font-semibold text-slate-900">Level 2: Funny and Lighthearted Icebreakers</h2>
-                    <p>
-                        Not every test needs to be serious. Sometimes, the best way to bond is through laughter. This next set of questions serves as a perfect transition, utilizing deep vs funny friendship icebreakers to keep the mood elevated.
-                    </p>
-                    <p>
-                        These prompts act as fun challenges to test compatibility in a humorous way. They will reveal if your friend knows your quirky habits, embarrassing moments, and hypothetical survival skills.
-                    </p>
-                    <ol className="list-decimal space-y-2 pl-6">
-                        <li>If there was a zombie apocalypse, what would be my survival strategy?</li>
-                        <li>What is the most embarrassing thing that has ever happened to me in public?</li>
-                        <li>If I had a warning label tattooed on my forehead, what would it say?</li>
-                        <li>What is the most ridiculous thing I have ever spent money on?</li>
-                        <li>If I were arrested, what would you assume was the crime I committed?</li>
-                        <li>What is a completely irrational fear that I have?</li>
-                        <li>If I were an animal, what animal would accurately represent my personality?</li>
-                        <li>What is my go-to karaoke song, regardless of how well I sing it?</li>
-                        <li>Which fictional character do I secretly believe I am exactly like?</li>
-                        <li>If I could instantly become an expert in one highly obscure skill, what would it be?</li>
-                        <li>What is the worst outfit I have ever worn, and did I think it looked good at the time?</li>
-                        <li>If someone narrated my life, which celebrity’s voice would I choose?</li>
-                        <li>What is my most controversial food opinion (e.g., pineapple on pizza)?</li>
-                        <li>How long would I last on a deserted island before going crazy?</li>
-                        <li>What is a word or phrase I overuse entirely too much?</li>
-                    </ol>
-                    <p>
-                        <strong>Actionable Tip:</strong> Don't just give the answers—act them out! If the answer is a karaoke song, the person guessing has to sing the chorus.
-                    </p>
-                    <h2 className="text-2xl font-semibold text-slate-900">Level 3: Deep Conversation Starters for Close Friends</h2>
-                    <p>
-                        Once you have shared a few laughs, it is time to transition to a more profound level of connection. These deep conversation starters for close friends are meant to foster vulnerability and trust.
-                    </p>
-                    <p>
-                        Asking meaningful friendship questions is an incredibly effective strategy for resolving communication gaps in long-term friendships. As we grow, our core beliefs and anxieties evolve. These questions ensure you are staying updated on who your friend is <em>today</em>, not just who they were five years ago.
-                    </p>
-                    <ol className="list-decimal space-y-2 pl-6">
-                        <li>What is my biggest fear when it comes to my future and career?</li>
-                        <li>What is a dream or goal I have given up on, and why did I let it go?</li>
-                        <li>How do I typically handle grief, sadness, or overwhelming stress?</li>
-                        <li>What is a core memory from our friendship that you think I cherish the most?</li>
-                        <li>What do I consider to be my greatest personal achievement so far?</li>
-                        <li>If I could change one major decision I made in my past, what would it be?</li>
-                        <li>What is something I struggle to forgive myself for?</li>
-                        <li>How do I define success in my life right now?</li>
-                        <li>What is a boundary I have a hard time setting with other people?</li>
-                        <li>In what specific way have I grown or changed the most since we first met?</li>
-                        <li>What is a conversation I have been avoiding having with someone in my life?</li>
-                        <li>When do I feel the most confident and self-assured?</li>
-                        <li>What is the most valuable lesson my parents or guardians taught me?</li>
-                        <li>If I had exactly one year left to live, how would I spend it?</li>
-                        <li>What is one thing you admire about me that I fail to see in myself?</li>
-                    </ol>
-                    <p>
-                        <strong>Actionable Tip:</strong> When going through these deep prompts, put your phones away. Active listening is crucial here. Give your friend the space to answer fully without interruption.
-                    </p>
-                    <p>
-                        <img src="/media/best-friend/best-friend-test-questions-3.webp" alt="Two adult friends having a deep and meaningful conversation on a park bench" />
-                    </p>
-                    <h2 className="text-2xl font-semibold text-slate-900">Level 4: The Ultimate Friend Compatibility Test</h2>
-                    <p>
-                        Compatibility isn't just for romantic relationships. A friend compatibility test evaluates how well your lifestyles, values, and conflict-resolution styles align.
-                    </p>
-                    <p>
-                        By utilizing these friendship compatibility quiz ideas, you can determine how in sync you truly are. These friendship challenges assess how you handle hypothetical situations together, revealing the unique dynamics of your platonic partnership.
-                    </p>
-                    <ol className="list-decimal space-y-2 pl-6">
-                        <li>If we were to move in together, what would be our biggest source of conflict?</li>
-                        <li>When we argue, who is usually the first one to apologize or break the ice?</li>
-                        <li>In a group project or stressful situation, which one of us is the leader and which is the supporter?</li>
-                        <li>If we won the lottery together, what is the first joint purchase we would make?</li>
-                        <li>How do our communication styles differ when we are upset?</li>
-                        <li>What is an activity or hobby you love that I absolutely refuse to participate in?</li>
-                        <li>If we went on a cross-country road trip, who drives, who controls the music, and who navigates?</li>
-                        <li>Which one of us is more likely to cancel plans at the last minute because we want to stay in?</li>
-                        <li>Who is the more financially responsible one between the two of us?</li>
-                        <li>In a crisis situation, who remains calm and who panics first?</li>
-                        <li>What is a trait I have that perfectly balances out one of your weaknesses?</li>
-                        <li>Who is more likely to strike up a conversation with a total stranger?</li>
-                        <li>If we were to start a business together, what kind of company would it be?</li>
-                        <li>How do we best support each other when one of us is going through a breakup or hardship?</li>
-                        <li>What makes our specific friendship dynamic unique compared to other friendships we have?</li>
-                    </ol>
-                    <h2 className="text-2xl font-semibold text-slate-900">How to Host a Best Friend Game Night</h2>
-                    <p>
-                        Taking a quiz online or over text is fun, but hosting a best friend game night elevates the experience completely. It transforms a simple questionnaire into an engaging event, making it one of the best bonding activities for adult friends.
-                    </p>
-                    <p>
-                        To set up the perfect evening, prepare an inviting space. Stock up on your favorite snacks, order some takeout, and create a cozy atmosphere with comfortable seating and good lighting.
-                    </p>
-                    <p>
-                        When planning the evening's entertainment, consider the dynamic of truth or dare vs friendship trivia. While truth or dare often leads to wild stories and hilarious antics, friendship trivia focuses entirely on how well you know each other's histories and personalities. A successful game night usually blends elements of both.
-                    </p>
-                    <p>
-                        <strong>Step-by-Step Game Night Guide:</strong>
-                    </p>
-                    <ul className="list-disc space-y-2 pl-6">
-                        <li><strong>The Setup:</strong> Write your favorite best friend test questions on index cards. Place them in a bowl in the center of the table.</li>
-                        <li><strong>The Rules:</strong> Take turns drawing a card. Read the question out loud. The person who drew the card must write down their answer on a whiteboard or piece of paper, while the other friend guesses the answer out loud.</li>
-                        <li><strong>The Stakes:</strong> Introduce friendly stakes. If the friend guesses incorrectly, they have to complete a dare (e.g., eat a spoonful of hot sauce, text a funny meme to their boss). If they guess correctly, they earn a point.</li>
-                        <li><strong>The Prize:</strong> The person with the most points at the end of the night wins a customized "Best Friend" trophy, or simply bragging rights for the rest of the year.</li>
-                    </ul>
-                    <p>
-                        By turning these questions into an interactive event, you turn a standard quiz into a memorable night of laughter, storytelling, and connection.
-                    </p>
-                    <p>
-                        <img src="/media/best-friend/best-friend-test-questions-4.webp" alt="A group of adult friends enjoying a game night at home with cards and snacks" />
-                    </p>
-                    <h2 className="text-2xl font-semibold text-slate-900">Create a Personalized Friendship Trivia Game</h2>
-                    <p>
-                        If you want to take your event to the next level, create a personalized friendship trivia game. While generalized lists are a great starting point, a customized friendship quiz guarantees that the questions are entirely relevant to your unique shared history.
-                    </p>
-                    <p>
-                        To build your own trivia game, divide your questions into specific categories. Here are a few category ideas to get you started:
-                    </p>
-                    <ul className="list-disc space-y-2 pl-6">
-                        <li><strong>The Early Days:</strong> Questions focused on how you met, your first impressions of each other, and early milestones.</li>
-                        <li><strong>Travel and Adventures:</strong> Trivia based on vacations you have taken together, disasters you averted on the road, and funny locals you met.</li>
-                        <li><strong>Exes and Ohs:</strong> A hilarious (and sometimes cringe-worthy) category detailing past romantic relationships, bad dates, and the advice you gave each other.</li>
-                        <li><strong>Future Projections:</strong> Questions predicting where you will both be in five, ten, or twenty years.</li>
-                    </ul>
-                    <p>
-                        Building a custom game requires a bit of effort, but the payoff is massive. It shows your friend that you cherish your shared history enough to document it. Furthermore, it allows you to curate the exact vibe of the evening, blending emotional questions with lighthearted memories.
-                    </p>
-                    <h2 className="text-2xl font-semibold text-slate-900">Conclusion</h2>
-                    <p>
-                        Friendships require maintenance, intention, and genuine curiosity. Utilizing best friend test questions is a fantastic, proactive way to ensure your relationship remains strong, vibrant, and deeply connected.
-                    </p>
-                    <p>
-                        Whether you are using these prompts to pass the time on a long car ride, or utilizing them to spark deep, meaningful conversations over a cup of coffee, the goal remains the same: to understand and appreciate your friend on a profound level.
-                    </p>
-                    <p>
-                        So, grab your favorite snacks, print out this list, and challenge your closest companion. The results will make you laugh, might make you tear up, and will undeniably remind you exactly why you are best friends in the first place.
-                    </p>
-                </div>
-            </article>
-            <RelatedToolsSection
-                items={[
-                    {
-                        title: "True Love Test on Paper",
-                        description: "A step-by-step guide to the classic paper-based compatibility test and how it compares with the modern FLAMES experience.",
-                        href: "https://www.flamecalculator.in/true-love-test-on-paper",
-                    },
-                    {
-                        title: "Retro Name Compatibility Games",
-                        description: "Relive the nostalgic charm of paper-and-pen romance games with classic FLAMES, MASH, and love-percentage methods.",
-                        href: "https://www.flamecalculator.in/name-compatibility-game",
-                    },
-                    {
-                        title: "Time Calculator Online",
-                        description: "Effortlessly calculate time differences, add or subtract durations, and convert between time formats with our free online time calculator.",
-                        href: "https://www.flamecalculator.in/time-calculator-online",
-                    },
-                    {
-                        title: "Name Matching for Marriage",
-                        description: "Discover the art of name matching for marriage compatibility and how it can enhance your romantic journey.",
-                        href: "https://www.flamecalculator.in/name-matching-for-marriage",
-                    },
-                    {
-                        title: "Gun Milan Horoscope Matching for Marriage",
-                        description: "Discover the art of gun milan in marriage astrology. Explore horoscope matching, including online methods, to ensure marital harmony and compatibility.",
-                        href: "https://www.flamecalculator.in/gun-milan",
-                    },
-                    {
-                        title: "Engage with a Fun Friendship Quiz for WhatsApp",
-                        description: "Discover how to create a fun and engaging friendship quiz for WhatsApp, strengthen connections, and spark laughter with your friends. Dive into quiz formats, and questions, and explore popular BFF tests in this ultimate guide.",
-                        href: "https://www.flamecalculator.in/friendship-quiz-for-whatsapp",
-                    }
-                ]}
+        <main className="min-h-screen bg-slate-50/50 text-slate-800">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
             />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+            />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+            />
+
+            {/* Header Hero */}
+            <header className="border-b border-pink-100/60 bg-gradient-to-b from-indigo-50/70 via-white to-transparent px-5 pb-14 pt-32 sm:pt-36">
+                <div className="mx-auto max-w-4xl">
+                    <nav className="mb-6 flex items-center gap-2 text-sm font-medium text-slate-500">
+                        <Link
+                            href="/"
+                            className="inline-flex items-center gap-1 text-pink-600 transition hover:text-pink-700"
+                        >
+                            <ArrowLeft size={16} /> Home
+                        </Link>
+                        <span>/</span>
+                        <span className="text-slate-700">Best Friend Test</span>
+                    </nav>
+
+                    <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white/80 px-3.5 py-1 text-xs font-semibold text-indigo-700 shadow-2xs">
+                        <Users size={14} /> Friendship &amp; Bonding
+                    </div>
+
+                    <h1 className="mt-4 font-poppins text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+                        {pageTitle}
+                    </h1>
+
+                    <p className="mt-5 font-inter text-lg leading-relaxed text-slate-600">
+                        {pageDescription}
+                    </p>
+
+                    <div className="mt-6 flex flex-wrap items-center gap-6 border-t border-slate-200/60 pt-4 font-inter text-xs text-slate-500">
+                        <span className="flex items-center gap-1.5">
+                            <User size={14} className="text-indigo-600" /> Editorial Team
+                        </span>
+                        <span className="flex items-center gap-1.5">
+                            <Calendar size={14} className="text-indigo-600" /> Updated August 2026
+                        </span>
+                        <span className="flex items-center gap-1.5">
+                            <Clock size={14} className="text-indigo-600" /> 6 min read
+                        </span>
+                    </div>
+                </div>
+            </header>
+
+            {/* Article Body */}
+            <div className="mx-auto max-w-4xl px-5 py-12 sm:px-6">
+                <article className="space-y-10 font-inter text-base leading-relaxed text-slate-700 sm:text-lg">
+                    {/* Key Takeaways */}
+                    <div className="rounded-3xl border border-indigo-200 bg-gradient-to-br from-indigo-50/80 via-white to-pink-50/50 p-6 shadow-sm sm:p-8">
+                        <div className="flex items-center gap-2 font-poppins text-lg font-bold text-slate-900">
+                            <Sparkles className="text-indigo-600" size={20} />
+                            Key Highlights
+                        </div>
+                        <ul className="mt-4 space-y-2.5 font-inter text-sm sm:text-base text-slate-700">
+                            <li className="flex items-start gap-2.5">
+                                <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-indigo-600" />
+                                <span>Structured questions foster deeper platonic vulnerability, shared laughter, and nostalgic appreciation.</span>
+                            </li>
+                            <li className="flex items-start gap-2.5">
+                                <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-indigo-600" />
+                                <span>The prompts range from daily trivia and quirky habits to profound emotional aspirations.</span>
+                            </li>
+                            <li className="flex items-start gap-2.5">
+                                <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-indigo-600" />
+                                <span>Curious about your name dynamic? Test your names on our <Link href="/#calculator" className="font-semibold text-pink-600 underline underline-offset-4">FLAMES Calculator</Link>.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div className="overflow-hidden rounded-3xl border border-slate-200 shadow-sm">
+                        <Image
+                            src="/media/best-friend/best-friend-test-questions-1.webp"
+                            alt="Two best friends laughing while taking a friendship quiz on a couch"
+                            width={850}
+                            height={480}
+                            className="w-full object-cover"
+                        />
+                    </div>
+
+                    {/* Section 1 */}
+                    <section className="space-y-4">
+                        <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                            Why Testing Friendship Knowledge Deepens Connection
+                        </h2>
+                        <p>
+                            True friendship thrives on active curiosity. While we often assume we know everything about our closest friends, our habits, dreams, and perspectives evolve over time. Taking a friendly quiz allows you to rediscover each other in a joyful, zero-pressure setting.
+                        </p>
+                    </section>
+
+                    <div className="overflow-hidden rounded-3xl border border-slate-200 shadow-sm">
+                        <Image
+                            src="/media/best-friend/best-friend-test-questions-2.webp"
+                            alt="A notebook with handwritten friendship test questions and coffee mugs"
+                            width={850}
+                            height={480}
+                            className="w-full object-cover"
+                        />
+                    </div>
+
+                    {/* Section 2: Level 1 Questions */}
+                    <section className="space-y-4">
+                        <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                            Level 1: Daily Habits &amp; Personal Trivia
+                        </h2>
+                        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+                            <ol className="list-decimal space-y-2.5 pl-5 font-inter text-sm sm:text-base text-slate-800">
+                                <li>What is my exact birthday and zodiac sign?</li>
+                                <li>How do I take my morning coffee or tea?</li>
+                                <li>What is my ultimate comfort meal when I am feeling down?</li>
+                                <li>Who was my very first celebrity crush?</li>
+                                <li>What is my biggest everyday pet peeve?</li>
+                                <li>Which movie or TV series can I rewatch endlessly?</li>
+                                <li>Am I an introvert, extrovert, or ambivert?</li>
+                                <li>What is the one household chore I hate the most?</li>
+                            </ol>
+                        </div>
+                    </section>
+
+                    <div className="overflow-hidden rounded-3xl border border-slate-200 shadow-sm">
+                        <Image
+                            src="/media/best-friend/best-friend-test-questions-3.webp"
+                            alt="Friends sharing stories around a campfire"
+                            width={850}
+                            height={480}
+                            className="w-full object-cover"
+                        />
+                    </div>
+
+                    {/* Section 3: Level 2 Deep Questions */}
+                    <section className="space-y-4">
+                        <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                            Level 2: Deep Emotions &amp; Shared Memories
+                        </h2>
+                        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+                            <ol className="list-decimal space-y-2.5 pl-5 font-inter text-sm sm:text-base text-slate-800">
+                                <li>What was your exact first impression when we first met?</li>
+                                <li>What is the funniest memory we have ever shared together?</li>
+                                <li>What is my biggest life dream for the next 5 years?</li>
+                                <li>When was the last time you saw me cry, and why?</li>
+                                <li>What is one quality in me that you admire the most?</li>
+                                <li>If you could give me one piece of life advice, what would it be?</li>
+                            </ol>
+                        </div>
+                    </section>
+
+                    <div className="overflow-hidden rounded-3xl border border-slate-200 shadow-sm">
+                        <Image
+                            src="/media/best-friend/best-friend-test-questions-4.webp"
+                            alt="Two best friends taking a selfie and smiling outdoors"
+                            width={850}
+                            height={480}
+                            className="w-full object-cover"
+                        />
+                    </div>
+
+                    {/* Section 4 */}
+                    <section className="space-y-4">
+                        <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                            Calculate Your Friendship Destiny
+                        </h2>
+                        <p>
+                            Want to test your names in the classic relationship game? Use our free <Link href="/#calculator" className="font-semibold text-pink-600 underline underline-offset-4">FLAMES Calculator</Link> to check your compatibility score right now!
+                        </p>
+                    </section>
+                </article>
+            </div>
+
+            <RelatedToolsSection />
         </main>
     );
 }

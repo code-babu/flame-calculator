@@ -7,23 +7,65 @@ export interface InternalLinkItem {
   href: string;
 }
 
+export const DEFAULT_RELATED_ITEMS: InternalLinkItem[] = [
+  {
+    title: "FLAMES Calculator Master Guide",
+    description:
+      "A comprehensive breakdown of the FLAMES calculation algorithm, letter cancellations, and full acronym meanings.",
+    href: "/flames-calculator-guide",
+  },
+  {
+    title: "Retro Name Compatibility Games",
+    description:
+      "Relive nostalgic paper-and-pen romance games including classic FLAMES, MASH, and love-percentage methods.",
+    href: "/name-compatibility-game",
+  },
+  {
+    title: "True Love Test on Paper",
+    description:
+      "Step-by-step guide to the classic paper-based compatibility test and how it compares to online calculators.",
+    href: "/true-love-test-on-paper",
+  },
+  {
+    title: "Name Matching for Marriage",
+    description:
+      "Discover the art of name matching for marriage compatibility and numerology insights.",
+    href: "/name-matching-for-marriage",
+  },
+  {
+    title: "Gun Milan Horoscope Matching",
+    description:
+      "Explore the Vedic Ashtakoota 36 Guna matchmaking system and how horoscopes compare compatibility.",
+    href: "/gun-milan",
+  },
+  {
+    title: "Friendship Quiz for WhatsApp",
+    description:
+      "Fun and engaging friendship quiz templates and questions to challenge your best friends on WhatsApp.",
+    href: "/friendship-quiz-for-whatsapp",
+  },
+];
+
 interface RelatedToolsSectionProps {
   id?: string;
   eyebrow?: string;
   title?: string;
   description?: string;
-  items: InternalLinkItem[];
+  items?: InternalLinkItem[];
 }
 
 export const RelatedToolsSection = ({
   id = "related-tools",
-  eyebrow = "Related Articles",
-  title = "Read more about FLAMES and relationship fun",
-  description = "Explore our curated selection of articles and guides to enhance your understanding of the FLAMES calculator, relationship compatibility, and fun quizzes. Dive into these resources to learn more about love, friendship, and entertainment.",
-  items,
+  eyebrow = "Related Articles & Tools",
+  title = "Explore More Relationship & Compatibility Guides",
+  description = "Dive into our curated selection of articles to learn more about name compatibility, friendship quizzes, and relationship dynamics.",
+  items = DEFAULT_RELATED_ITEMS,
 }: RelatedToolsSectionProps) => {
   return (
-    <section id={id} className="bg-[radial-gradient(circle_at_top,_rgba(255,192,203,0.16),_transparent_60%)] px-5 py-24">
+    <section
+      id={id}
+      className="bg-[radial-gradient(circle_at_top,_rgba(255,192,203,0.16),_transparent_60%)] px-5 py-24"
+    >
       <div className="mx-auto max-w-6xl">
         <div className="max-w-3xl">
           <p className="font-inter text-xs font-semibold uppercase tracking-[0.2em] text-pink-500">

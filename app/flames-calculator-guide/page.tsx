@@ -1,479 +1,363 @@
-import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowLeft, Clock, Calendar, User, Sparkles, CheckCircle2, Flame, BookOpen } from "lucide-react";
+import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "Understanding the Flames Calculator: A Guide";
+const pageTitle = "The Complete Guide to FLAMES Calculator: History, Rules, Math & Meanings";
 const pageDescription =
-    "Explore the timeless charm of the Flames Calculator, a fun childhood game that predicts relationship dynamics using only names. Dive into its history, rules, and playful appeal in this engaging guide.";
+    "Explore the origins, step-by-step mathematical algorithm, and full acronym meanings of the classic FLAMES game. Learn how letter cancellation works and test your relationship destiny online.";
+const pageUrl = "https://www.flamecalculator.in/flames-calculator-guide";
 
 export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
     keywords: [
-        "flames calculator",
-        "love calculator flames",
-        "how to play flames",
-        "flames full form",
-        "how to do flames",
-        "flames childhood game",
-        "flames game",
+        "flames calculator guide",
+        "how to play flames game",
+        "flames acronym meaning",
+        "flames calculation method",
+        "flames relationship test rules",
+        "flames love calculator math",
     ],
     alternates: {
-        canonical: "https://www.flamecalculator.in/flames-calculator-guide",
+        canonical: pageUrl,
     },
     openGraph: {
         title: pageTitle,
         description: pageDescription,
-        url: "https://www.flamecalculator.in/flames-calculator-guide",
+        url: pageUrl,
         type: "article",
         siteName: "FLAMES Calculator",
+        images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: pageTitle }],
     },
     twitter: {
         card: "summary_large_image",
         title: pageTitle,
         description: pageDescription,
+        images: ["/og-image.jpg"],
     },
+};
+
+const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: pageTitle,
+    description: pageDescription,
+    url: pageUrl,
+    image: "https://www.flamecalculator.in/og-image.jpg",
+    datePublished: "2026-08-01T00:00:00+00:00",
+    dateModified: new Date().toISOString(),
+    author: {
+        "@type": "Organization",
+        name: "FLAMES Calculator Editorial Team",
+        url: "https://www.flamecalculator.in",
+    },
+    publisher: {
+        "@type": "Organization",
+        name: "FLAMES Calculator",
+        url: "https://www.flamecalculator.in",
+        logo: {
+            "@type": "ImageObject",
+            url: "https://www.flamecalculator.in/apple-touch-icon.png",
+        },
+    },
+};
+
+const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+        {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://www.flamecalculator.in",
+        },
+        {
+            "@type": "ListItem",
+            position: 2,
+            name: "FLAMES Calculator Guide",
+            item: pageUrl,
+        },
+    ],
+};
+
+const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+        {
+            "@type": "Question",
+            name: "What does the acronym FLAMES stand for?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "FLAMES stands for Friends, Love, Affection, Marriage, Enemies, and Soulmates (or Siblings in the 1990s retro paper version).",
+            },
+        },
+        {
+            "@type": "Question",
+            name: "Can FLAMES predict real-life relationship success?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "No, FLAMES is a nostalgic, recreational game based on alphanumeric counting. Real relationship harmony depends on communication, shared values, and mutual emotional respect.",
+            },
+        },
+        {
+            "@type": "Question",
+            name: "What happens if all letters in both names cancel out?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "When two names share identical letters and the remaining letter count is zero, the result is traditionally classified as a perfect harmonic match (Soulmates).",
+            },
+        },
+    ],
 };
 
 export default function FlamesCalculatorGuidePage() {
     return (
-        <main className="min-h-screen bg-white text-slate-800">
-            <article className="mx-auto max-w-4xl px-6 py-16 sm:px-8 lg:px-10 lg:py-24">
-                <header className="mb-10">
-                    <h1 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+        <main className="min-h-screen bg-slate-50/50 text-slate-800">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+            />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+            />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+            />
+
+            {/* Header Hero */}
+            <header className="border-b border-pink-100/60 bg-gradient-to-b from-pink-50/70 via-white to-transparent px-5 pb-14 pt-32 sm:pt-36">
+                <div className="mx-auto max-w-4xl">
+                    <nav className="mb-6 flex items-center gap-2 text-sm font-medium text-slate-500">
+                        <Link
+                            href="/"
+                            className="inline-flex items-center gap-1 text-pink-600 transition hover:text-pink-700"
+                        >
+                            <ArrowLeft size={16} /> Home
+                        </Link>
+                        <span>/</span>
+                        <span className="text-slate-700">Guide</span>
+                    </nav>
+
+                    <div className="inline-flex items-center gap-2 rounded-full border border-pink-200 bg-white/80 px-3.5 py-1 text-xs font-semibold text-pink-600 shadow-2xs">
+                        <BookOpen size={14} /> Complete Master Guide
+                    </div>
+
+                    <h1 className="mt-4 font-poppins text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
                         {pageTitle}
                     </h1>
-                    <p className="mt-6 border-l-4 border-slate-300 pl-4 text-lg italic text-slate-600">
+
+                    <p className="mt-5 font-inter text-lg leading-relaxed text-slate-600">
                         {pageDescription}
                     </p>
-                </header>
 
-                <div className="space-y-8 text-lg leading-8 text-slate-700">
-                    <p>
-                        The Flames Calculator is a nostalgic game that many remember fondly
-                        from their childhood. It’s a simple yet intriguing way to explore
-                        relationship dynamics.
-                    </p>
-                    <p>
-                        This game, often referred to as the love calculator flames, is both
-                        playful and imaginative. It requires nothing more than names and a
-                        bit of creativity.
-                    </p>
-                    <p>
-                        The Flames game is a delightful blend of letters and numbers. It offers
-                        a light-hearted approach to understanding relationships.
-                    </p>
-                    <p>
-                        Each letter in "FLAMES" stands for a different relationship outcome.
-                        This adds an element of surprise and fun.
-                    </p>
-                    <p>
-                        Despite its simplicity, the Flames Calculator has captured the hearts
-                        of many. It remains a popular pastime across generations.
-                    </p>
-                    <p>
-                        Join us as we delve into the world of the Flames Calculator. Discover
-                        its origins, rules, and enduring charm.
-                    </p>
+                    <div className="mt-6 flex flex-wrap items-center gap-6 border-t border-slate-200/60 pt-4 font-inter text-xs text-slate-500">
+                        <span className="flex items-center gap-1.5">
+                            <User size={14} className="text-pink-500" /> FLAMES Editorial Team
+                        </span>
+                        <span className="flex items-center gap-1.5">
+                            <Calendar size={14} className="text-pink-500" /> Updated August 2026
+                        </span>
+                        <span className="flex items-center gap-1.5">
+                            <Clock size={14} className="text-pink-500" /> 6 min read
+                        </span>
+                    </div>
+                </div>
+            </header>
 
-                    <section>
-                        <h2 className="text-2xl font-semibold text-slate-900">
-                            What Is the Flames Calculator?
-                        </h2>
-                        <p>
-                            The Flames Calculator is a classic game that predicts relationship
-                            outcomes. It connects childhood memories with playful curiosity and
-                            captures imaginations worldwide.
-                        </p>
-                        <p>
-                            At its core, the game relies on the letters "FLAMES," which stand
-                            for unique relationship outcomes. These are:
-                        </p>
-                        <ul className="list-disc space-y-2 pl-6">
-                            <li>Friends</li>
-                            <li>Love</li>
-                            <li>Affection</li>
-                            <li>Marriage</li>
-                            <li>Enemy</li>
-                            <li>Siblings</li>
-                        </ul>
-                        <p>
-                            Players use the first names of two people to begin the game. By
-                            analyzing the letters in each name, a relationship category is
-                            revealed.
-                        </p>
-                        <p>
-                            The Flames Calculator is simple and requires no high-tech gadgets.
-                            Just a pen, some paper, and perhaps a touch of nostalgia.
-                        </p>
-
-                        <p>
-                            This game offers an amusing peek into the dynamics of human
-                            relationships. Whether at home or school, it remains a charming
-                            pastime for many.
-                        </p>
-                    </section>
-
-                    <section>
-                        <h2 className="text-2xl font-semibold text-slate-900">
-                            The Origins and History of the Flames Game
-                        </h2>
-                        <p>
-                            The Flames game, a staple of childhood fun, dates back several
-                            decades. Its simplicity and appeal have helped it endure through
-                            generations. The game is thought to have originated in schools where
-                            kids sought to uncover romantic fates.
-                        </p>
-                        <p>
-                            Word-of-mouth played a significant role in spreading the Flames
-                            game. Before modern technology, this game circulated rapidly among
-                            different countries and cultures. Its charm lies in the minimal
-                            setup and its imaginative outcomes.
-                        </p>
-                        <p>Here are key moments from its history:</p>
-                        <ul className="list-disc space-y-2 pl-6">
-                            <li>Became popular in schools worldwide</li>
-                            <li>Known primarily among teenagers for many years</li>
-                            <li>Transitioned from paper-based to digital formats</li>
-                        </ul>
-                        <p>
-                            Despite its unknown exact origin, the game is now a global cultural
-                            icon. Its presence in both analog and digital forms ensures its
-                            continued popularity.
-                        </p>
-                    </section>
-
-                    <section>
-                        <h2 className="text-2xl font-semibold text-slate-900">
-                            FLAMES Full Form: What Does Each Letter Mean?
-                        </h2>
-                        <p>
-                            The Flames game centers around the acronym "FLAMES." Each letter
-                            stands for a different relationship type. Understanding these
-                            meanings enhances the game's charm.
-                        </p>
-                        <dl className="space-y-4 pl-6 text-slate-700">
-                            <div>
-                                <dt className="font-semibold text-slate-900">F for Friends</dt>
-                                <dd className="ml-4">A close but platonic bond.</dd>
-                            </div>
-                            <div>
-                                <dt className="font-semibold text-slate-900">L for Love</dt>
-                                <dd className="ml-4">A romantic connection, the most sought-after result.</dd>
-                            </div>
-                            <div>
-                                <dt className="font-semibold text-slate-900">A for Affection</dt>
-                                <dd className="ml-4">A tender, caring relationship.</dd>
-                            </div>
-                            <div>
-                                <dt className="font-semibold text-slate-900">M for Marriage</dt>
-                                <dd className="ml-4">A future together in matrimony.</dd>
-                            </div>
-                            <div>
-                                <dt className="font-semibold text-slate-900">E for Enemy</dt>
-                                <dd className="ml-4">A playful hint of friction, not actual animosity.</dd>
-                            </div>
-                            <div>
-                                <dt className="font-semibold text-slate-900">S for Siblings</dt>
-                                <dd className="ml-4">A familial bond, care without romance.</dd>
-                            </div>
-                        </dl>
-                        <p>
-                            Each result sparks imagination and laughter, keeping players hooked.
-                        </p>
-                    </section>
-
-                    <section>
-                        <h2 className="text-2xl font-semibold text-slate-900">
-                            How to Play the Flames Game: Step-by-Step Guide
-                        </h2>
-                        <p>
-                            Playing the Flames game is straightforward. You only need two names
-                            and a bit of basic counting. Follow these steps to unlock the fun
-                            that this game offers.
-                        </p>
-                        <ol className="list-decimal space-y-2 pl-6">
-                            <li>
-                                Write down the names of the two people. It could be your name and
-                                a friend's or a love interest's name.
+            {/* Article Content */}
+            <div className="mx-auto max-w-4xl px-5 py-12 sm:px-6">
+                <article className="space-y-10 font-inter text-base leading-relaxed text-slate-700 sm:text-lg">
+                    {/* Key Takeaways Card */}
+                    <div className="rounded-3xl border border-pink-200 bg-gradient-to-br from-pink-50/80 via-white to-purple-50/50 p-6 shadow-sm sm:p-8">
+                        <div className="flex items-center gap-2 font-poppins text-lg font-bold text-slate-900">
+                            <Sparkles className="text-pink-600" size={20} />
+                            Key Takeaways
+                        </div>
+                        <ul className="mt-4 space-y-2.5 font-inter text-sm sm:text-base text-slate-700">
+                            <li className="flex items-start gap-2.5">
+                                <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-pink-600" />
+                                <span><strong>FLAMES</strong> is a 6-letter acronym representing <em>Friends, Love, Affection, Marriage, Enemies, and Soulmates (or Siblings)</em>.</span>
                             </li>
-                            <li>
-                                Cross out the common letters in both names. Eliminate each letter
-                                that appears in both names.
+                            <li className="flex items-start gap-2.5">
+                                <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-pink-600" />
+                                <span>The method eliminates matching letter pairs across two names, sums the remaining count, and cycles through circular modular subtraction.</span>
                             </li>
-                            <li>
-                                Count the remaining letters. This count will determine the magic
-                                number you use for the game.
+                            <li className="flex items-start gap-2.5">
+                                <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-pink-600" />
+                                <span>Modern digital calculators have revived the game with rich compatibility scoring, instant trace visualization, and mobile sharing.</span>
                             </li>
-                            <li>
-                                Apply this number to the word "FLAMES." Start with the first letter
-                                'F' and count up to the number obtained from the previous step.
-                            </li>
-                            <li>
-                                Continue counting cyclically through the word. When you reach the
-                                count, eliminate the current letter from "FLAMES."
-                            </li>
-                            <li>
-                                Repeat the process until only one letter remains. That final
-                                letter reveals your relationship result.
-                            </li>
-                        </ol>
-                        <p>
-                            Whether it lands on Friends or Marriage, the final letter is part of
-                            the game's playful appeal.
-                        </p>
-                        <p>
-                            Enjoy this simple game anywhere with just paper and pen. It's a
-                            delightful pastime that brings nostalgia and fun exploration into
-                            human relationships.
-                        </p>
-                    </section>
-
-                    <section>
-                        <h2 className="text-2xl font-semibold text-slate-900">
-                            How Does the Flames Calculator Work?
-                        </h2>
-                        <p>
-                            The Flames Calculator operates by digitizing the traditional game.
-                            It simplifies the process into a few easy steps.
-                        </p>
-                        <p>
-                            To begin, enter the two names into the calculator's input fields.
-                            The software then automatically counts and evaluates the letters.
-                        </p>
-                        <p>
-                            Next, it identifies unique and common letters between both names. The
-                            calculator carries out these functions much like manually crossing
-                            out letters.
-                        </p>
-                        <p>
-                            Finally, the program uses the remaining count to determine the
-                            relationship outcome. The result shows which letter in "FLAMES"
-                            applies to your pairing.
-                        </p>
-                        <ul className="list-disc space-y-2 pl-6">
-                            <li>Enter the names into the calculator.</li>
-                            <li>The program computes letter counts.</li>
-                            <li>It determines the final Flames result.</li>
                         </ul>
+                    </div>
+
+                    {/* Interactive CTA Banner */}
+                    <div className="flex flex-col items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 p-6 text-white shadow-lg sm:flex-row sm:p-8">
+                        <div>
+                            <h2 className="font-poppins text-xl font-bold">Ready to test your compatibility?</h2>
+                            <p className="mt-1 font-inter text-sm text-pink-100">Try our free online FLAMES calculator with instant step-by-step breakdown.</p>
+                        </div>
+                        <Link
+                            href="/#calculator"
+                            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 font-poppins text-sm font-bold text-pink-600 shadow-md transition hover:scale-105"
+                        >
+                            <Flame size={18} className="fill-pink-600 text-pink-600" />
+                            Calculate FLAMES Now
+                        </Link>
+                    </div>
+
+                    {/* Section 1 */}
+                    <section className="space-y-4">
+                        <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                            What Is the FLAMES Game?
+                        </h2>
                         <p>
-                            Using the online tool adds convenience and speed to this nostalgic
-                            game. The Flames Calculator also ensures a delightful experience with
-                            just a few clicks.
+                            The <strong>FLAMES Calculator</strong> is one of the most beloved paper-and-pen relationship games in modern history. Originating in school classrooms across the globe during the late 20th century, the game provided an exciting, secretive, and lighthearted way for friends and secret admirers to test compatibility using nothing more than two handwritten names.
+                        </p>
+                        <p>
+                            Despite the advent of advanced matchmaking algorithms and artificial intelligence, the nostalgic charm of FLAMES remains undefeated. Today, online tools celebrate this classic pastime by offering instant, accurate calculations alongside visual breakdowns of every mathematical step.
                         </p>
                     </section>
 
-                    <section>
-                        <h2 className="text-2xl font-semibold text-slate-900">
-                            Playing FLAMES: Classic vs. Online Calculator
+                    {/* Section 2 */}
+                    <section className="space-y-4">
+                        <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                            The Meaning Behind Each FLAMES Letter
                         </h2>
                         <p>
-                            Playing FLAMES can be done in two ways: the traditional method or an
-                            online calculator. Both offer unique experiences.
-                        </p>
-                        <p>
-                            The classic version involves paper and pen, where you manually count
-                            and cross letters. It provides a tactile and nostalgic feel,
-                            reminiscent of childhood games in classrooms.
-                        </p>
-                        <p>
-                            Alternatively, the online version is quick and efficient. It
-                            calculates results instantly, allowing for multiple rounds without
-                            hassle.
+                            Each letter in the word <strong>FLAMES</strong> corresponds to a distinct interpersonal outcome:
                         </p>
 
-                        <ul className="list-disc space-y-2 pl-6">
-                            <li>Classic play needs paper and pen.</li>
-                            <li>Online play offers speed and ease.</li>
-                            <li>Both methods are engaging and fun.</li>
-                        </ul>
-                        <p>
-                            Whether you prefer nostalgia or convenience, each method brings the
-                            joy of exploring relationship outcomes with ease.
-                        </p>
-                    </section>
-
-                    <section>
-                        <h2 className="text-2xl font-semibold text-slate-900">
-                            Is the Flames Calculator Accurate?
-                        </h2>
-                        <p>
-                            The Flames Calculator is a fun game, not a scientific tool. It lacks
-                            any grounding in psychological or relational theory.
-                        </p>
-                        <p>
-                            The results are purely for entertainment and should not be taken
-                            seriously. The game is designed to amuse, not to predict.
-                        </p>
-                        <ul className="list-disc space-y-2 pl-6">
-                            <li>It has no scientific basis.</li>
-                            <li>Results are random and playful.</li>
-                            <li>It's meant for enjoyment only.</li>
-                        </ul>
-                        <p>
-                            Ultimately, the Flames Calculator offers light-hearted fun by
-                            sparking curiosity, without pretending to be accurate or predictive.
-                        </p>
-                    </section>
-
-                    <section>
-                        <h2 className="text-2xl font-semibold text-slate-900">
-                            Why Is the Flames Game So Popular?
-                        </h2>
-                        <p>
-                            The Flames game has cemented its place in many childhood memories
-                            because of its simplicity and charm. It requires no special
-                            materials—just a piece of paper and a pen. Its enduring appeal lies
-                            in its accessibility.
-                        </p>
-                        <p>
-                            Furthermore, it serves as a delightful icebreaker at gatherings.
-                            Playing the game often results in shared laughter and light-hearted
-                            teasing. These elements make the game a staple in playful
-                            gatherings.
-                        </p>
-                        <ul className="list-disc space-y-2 pl-6">
-                            <li>Simple setup and rules</li>
-                            <li>Engages creativity and imagination</li>
-                            <li>Serves as a social icebreaker</li>
-                        </ul>
-
-                    </section>
-
-                    <section>
-                        <h2 className="text-2xl font-semibold text-slate-900">
-                            Cultural Significance and Variations Around the World
-                        </h2>
-                        <p>
-                            The Flames game enjoys a unique place in different cultures. While
-                            its core remains consistent, variations exist globally. Each
-                            version carries a local cultural flavor, adding depth and variety.
-                        </p>
-                        <p>
-                            In some regions, it's tied to specific festivals and community
-                            gatherings. In others, it's a common activity during school breaks,
-                            building friendships and memories. Different cultures may even have
-                            unique interpretations for each letter in FLAMES.
-                        </p>
-                        <ul className="list-disc space-y-2 pl-6">
-                            <li>Festive versions</li>
-                            <li>Schoolyard adaptations</li>
-                            <li>Cultural interpretations of outcomes</li>
-                        </ul>
-
-                    </section>
-
-                    <section>
-                        <h2 className="text-2xl font-semibold text-slate-900">
-                            Fun Ways to Use the Flames Calculator Today
-                        </h2>
-                        <p>
-                            The Flames Calculator isn’t just a nostalgic game of the past. It has
-                            modern applications that keep it relevant.
-                        </p>
-                        <p>
-                            Incorporate it into social gatherings for some lighthearted fun.
-                            You can use it as an icebreaker in new social settings. This game
-                            becomes especially engaging during themed parties or game nights.
-                        </p>
-                        <p>
-                            Introduce its online version to tech-savvy friends for quick rounds
-                            and easy sharing.
-                        </p>
-                        <ul className="list-disc space-y-2 pl-6">
-                            <li>Party entertainment</li>
-                            <li>Icebreaker at events</li>
-                            <li>Online group challenges</li>
-                        </ul>
-
-                    </section>
-
-                    <section>
-                        <h2 className="text-2xl font-semibold text-slate-900">
-                            Frequently Asked Questions About the Flames Calculator
-                        </h2>
-                        <div className="space-y-6">
-                            <div>
-                                <p className="font-semibold text-slate-900">What is the Flames game?</p>
-                                <p>The Flames game is a playful way to explore relationship possibilities using names.</p>
+                        <div className="grid gap-4 sm:grid-cols-2">
+                            <div className="rounded-2xl border border-blue-100 bg-blue-50/50 p-5">
+                                <h3 className="font-poppins text-lg font-bold text-blue-700">F &mdash; Friends</h3>
+                                <p className="mt-1.5 font-inter text-sm text-slate-600">
+                                    Signifies a foundation of mutual trust, great conversations, shared humor, and enduring loyalty.
+                                </p>
                             </div>
-                            <div>
-                                <p className="font-semibold text-slate-900">How do I use a Flames Calculator?</p>
-                                <p>Enter two names, calculate the unique letters, and apply them to the FLAMES acronym.</p>
+
+                            <div className="rounded-2xl border border-pink-100 bg-pink-50/50 p-5">
+                                <h3 className="font-poppins text-lg font-bold text-pink-700">L &mdash; Love</h3>
+                                <p className="mt-1.5 font-inter text-sm text-slate-600">
+                                    Represents deep romantic chemistry, magnetic attraction, butterflies, and passionate devotion.
+                                </p>
                             </div>
-                            <div>
-                                <p className="font-semibold text-slate-900">Does the Flames game predict real outcomes?</p>
-                                <p>The game is purely for entertainment. It doesn't predict real-life relationships.</p>
+
+                            <div className="rounded-2xl border border-orange-100 bg-orange-50/50 p-5">
+                                <h3 className="font-poppins text-lg font-bold text-orange-700">A &mdash; Affection</h3>
+                                <p className="mt-1.5 font-inter text-sm text-slate-600">
+                                    A gentle, caring bond characterized by emotional safety, tender warmth, and supportive fondness.
+                                </p>
                             </div>
-                            <div>
-                                <p className="font-semibold text-slate-900">Where can I find a Flames Calculator?</p>
-                                <p>Search online to find various digital versions of the game.</p>
+
+                            <div className="rounded-2xl border border-purple-100 bg-purple-50/50 p-5">
+                                <h3 className="font-poppins text-lg font-bold text-purple-700">M &mdash; Marriage</h3>
+                                <p className="mt-1.5 font-inter text-sm text-slate-600">
+                                    A harmonious, long-term commitment built on aligned life visions, maturity, and lifelong resilience.
+                                </p>
                             </div>
-                            <div>
-                                <p className="font-semibold text-slate-900">Can adults play Flames?</p>
-                                <p>Absolutely! Flames is fun for all ages, making it timeless.</p>
+
+                            <div className="rounded-2xl border border-red-100 bg-red-50/50 p-5">
+                                <h3 className="font-poppins text-lg font-bold text-red-700">E &mdash; Enemies</h3>
+                                <p className="mt-1.5 font-inter text-sm text-slate-600">
+                                    Opposing energies and passionate friction. While tempestuous, it often hides strong underlying curiosity.
+                                </p>
                             </div>
-                            <div>
-                                <p className="font-semibold text-slate-900">Is the Flames game based on science?</p>
-                                <p>No, it's a fun, imaginative game without scientific backing.</p>
+
+                            <div className="rounded-2xl border border-violet-100 bg-violet-50/50 p-5">
+                                <h3 className="font-poppins text-lg font-bold text-violet-700">S &mdash; Soulmates (or Siblings)</h3>
+                                <p className="mt-1.5 font-inter text-sm text-slate-600">
+                                    In modern digital editions, <strong>S</strong> stands for Soulmates (an intuitive cosmic connection). In traditional 90s school editions, it represented Siblings (familial camaraderie).
+                                </p>
                             </div>
                         </div>
                     </section>
 
-                    <section>
-                        <h2 className="text-2xl font-semibold text-slate-900">Conclusion: The Enduring Charm of the Flames Game</h2>
+                    {/* Section 3 */}
+                    <section className="space-y-4">
+                        <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                            How the FLAMES Mathematical Algorithm Works
+                        </h2>
                         <p>
-                            The Flames game continues to enchant people with its simplicity and
-                            nostalgic charm. Despite its lack of scientific evidence, it offers a
-                            whimsical look at relationships.
+                            The calculation follows four disciplined algorithmic steps:
                         </p>
-                        <p>
-                            Moreover, its adaptability, allowing for both traditional and modern
-                            play, keeps it relevant today. From childhood memories to modern
-                            digital interactions, the Flames game remains a delightful way to
-                            spark joy and imagination across generations.
-                        </p>
-                        <p>
-                            It is a testament to the timeless nature of simple, engaging games.
-                        </p>
+
+                        <div className="space-y-4">
+                            <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
+                                <h3 className="font-poppins text-lg font-bold text-slate-900">Step 1: Normalize &amp; Cancel Shared Letters</h3>
+                                <p className="mt-1 font-inter text-sm text-slate-600">
+                                    Both names are cleaned of special characters, spaces, and diacritics. For every occurrence of a letter present in both names, that pair is struck out.
+                                </p>
+                            </div>
+
+                            <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
+                                <h3 className="font-poppins text-lg font-bold text-slate-900">Step 2: Calculate the Leftover Letter Count</h3>
+                                <p className="mt-1 font-inter text-sm text-slate-600">
+                                    Add together all the remaining unmatched characters from Name 1 and Name 2. This integer is designated as the <strong>Count Number (N)</strong>.
+                                </p>
+                            </div>
+
+                            <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
+                                <h3 className="font-poppins text-lg font-bold text-slate-900">Step 3: Circular Modular Elimination</h3>
+                                <p className="mt-1 font-inter text-sm text-slate-600">
+                                    Starting at &apos;F&apos; in the sequence [F, L, A, M, E, S], count up to N in a circle. The letter where the count terminates is eliminated. In the next round, counting resumes immediately from the subsequent position.
+                                </p>
+                            </div>
+
+                            <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
+                                <h3 className="font-poppins text-lg font-bold text-slate-900">Step 4: Final Letter Destiny</h3>
+                                <p className="mt-1 font-inter text-sm text-slate-600">
+                                    After 5 elimination rounds, exactly one letter survives. That final letter determines the FLAMES outcome.
+                                </p>
+                            </div>
+                        </div>
                     </section>
-                </div>
-            </article>
-            <RelatedToolsSection
-                items={[
 
-                    {
-                        title: "True Love Test on Paper",
-                        description: "A step-by-step guide to the classic paper-based compatibility test and how it compares with the modern FLAMES experience.",
-                        href: "https://www.flamecalculator.in/true-love-test-on-paper",
-                    },
-                    {
-                        title: "Retro Name Compatibility Games",
-                        description: "Relive the nostalgic charm of paper-and-pen romance games with classic FLAMES, MASH, and love-percentage methods.",
-                        href: "https://www.flamecalculator.in/name-compatibility-game",
-                    },
-                    {
-                        title: "Time Calculator Online",
-                        description: "Effortlessly calculate time differences, add or subtract durations, and convert between time formats with our free online time calculator.",
-                        href: "https://www.flamecalculator.in/time-calculator-online",
-                    },
-                    {
-                        title: "Name Matching for Marriage",
-                        description: "Discover the art of name matching for marriage compatibility and how it can enhance your romantic journey.",
-                        href: "https://www.flamecalculator.in/name-matching-for-marriage",
-                    },
-                    {
-                        title: "Gun Milan Horoscope Matching for Marriage",
-                        description: "Discover the art of gun milan in marriage astrology. Explore horoscope matching, including online methods, to ensure marital harmony and compatibility.",
-                        href: "https://www.flamecalculator.in/gun-milan",
-                    },
-                    {
-                        title: "Engage with a Fun Friendship Quiz for WhatsApp",
-                        description: "Discover how to create a fun and engaging friendship quiz for WhatsApp, strengthen connections, and spark laughter with your friends. Dive into quiz formats, and questions, and explore popular BFF tests in this ultimate guide.",
-                        href: "https://www.flamecalculator.in/friendship-quiz-for-whatsapp",
-                    }
+                    {/* Section 4 */}
+                    <section className="space-y-4">
+                        <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                            Worked Example: Romeo &amp; Juliet
+                        </h2>
+                        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-7">
+                            <ul className="space-y-3 font-inter text-sm text-slate-700">
+                                <li>
+                                    <strong>Name 1:</strong> ROMEO &nbsp;|&nbsp; <strong>Name 2:</strong> JULIET
+                                </li>
+                                <li>
+                                    <strong>Common Letters:</strong> &apos;E&apos; (1 pair), &apos;O&apos; (none in Juliet), &apos;R&apos;, &apos;M&apos;.
+                                </li>
+                                <li>
+                                    <strong>Remaining in Romeo:</strong> R, O, M, O (4 letters)
+                                </li>
+                                <li>
+                                    <strong>Remaining in Juliet:</strong> J, U, L, I, T (5 letters)
+                                </li>
+                                <li>
+                                    <strong>Total Remaining Count:</strong> 4 + 5 = <strong>9</strong>
+                                </li>
+                                <li>
+                                    <strong>Circular Elimination with Count = 9:</strong>
+                                    <ul className="mt-2 list-disc pl-5 space-y-1 text-slate-600">
+                                        <li>Round 1: [F, L, A, M, E, S] &rarr; Strike &apos;A&apos; (3rd index) &rarr; Remaining: [F, L, M, E, S]</li>
+                                        <li>Round 2: Count 9 from M &rarr; Strike &apos;M&apos; &rarr; Remaining: [F, L, E, S]</li>
+                                        <li>Round 3: Count 9 from E &rarr; Strike &apos;F&apos; &rarr; Remaining: [L, E, S]</li>
+                                        <li>Round 4: Count 9 from L &rarr; Strike &apos;S&apos; &rarr; Remaining: [L, E]</li>
+                                        <li>Round 5: Count 9 from L &rarr; Strike &apos;E&apos; &rarr; Remaining: <strong>&apos;L&apos; (LOVE)</strong></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            <div className="mt-4 rounded-xl bg-pink-50 p-3 text-center font-poppins text-sm font-bold text-pink-700">
+                                Result: Romeo &amp; Juliet = L (Love) ❤️
+                            </div>
+                        </div>
+                    </section>
+                </article>
+            </div>
 
-                ]}
-            />
+            <RelatedToolsSection />
         </main>
     );
 }

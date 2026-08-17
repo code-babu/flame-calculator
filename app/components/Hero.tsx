@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import { FloatingHearts } from "@/components/FloatingHearts";
@@ -80,18 +81,18 @@ export const Hero = () => {
                         transition={{ delay: 0.9 }}
                         className="mt-6 flex flex-wrap items-center justify-center gap-3 font-inter text-sm text-slate-500 lg:justify-start"
                     >
-                        <a
+                        <Link
                             href="/name-compatibility-game"
                             className="rounded-full border border-pink-200 bg-white/80 px-4 py-2 font-medium text-pink-600 transition-colors hover:border-pink-300 hover:bg-pink-50"
                         >
                             Read the paper romance guide
-                        </a>
-                        <a
+                        </Link>
+                        <Link
                             href="/#calculator"
                             className="rounded-full border border-slate-200 bg-white/80 px-4 py-2 font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
                         >
                             Open the FLAMES calculator
-                        </a>
+                        </Link>
                     </motion.div>
 
                     <motion.div
