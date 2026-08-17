@@ -2,9 +2,14 @@ import type { Metadata } from "next";
 import { ClientShell } from "@/components/ClientShell";
 import { Hero } from "@/components/Hero";
 import { EditorialMarquee } from "@/components/EditorialMarquee";
+import { TableOfContents } from "@/components/TableOfContents";
 import { SeoIntro } from "@/components/SeoIntro";
+import { FlamesFullForm } from "@/components/FlamesFullForm";
 import { HowItWorks } from "@/components/HowItWorks";
 import { Meaning } from "@/components/Meaning";
+import { FlamesExamples } from "@/components/FlamesExamples";
+import { FlamesHistory } from "@/components/FlamesHistory";
+import { FlamesComparison } from "@/components/FlamesComparison";
 import { Faq } from "@/components/Faq";
 import { CtaSection } from "@/components/CtaSection";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
@@ -133,6 +138,14 @@ const faqPageSchema = {
     },
     {
       "@type": "Question",
+      name: "What is the full form of FLAMES?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "The full form of FLAMES is Friends, Love, Affection, Marriage, Enemies, and Soulmates. In the classic 90s school version, S stood for Siblings.",
+      },
+    },
+    {
+      "@type": "Question",
       name: "How accurate is the FLAMES game?",
       acceptedAnswer: {
         "@type": "Answer",
@@ -149,6 +162,38 @@ const faqPageSchema = {
     },
     {
       "@type": "Question",
+      name: "How to play FLAMES with names?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Write down two names, cross out common letters one pair at a time, count the remaining letters, then use that count to cycle through F-L-A-M-E-S, removing one letter each round until one letter survives.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Can I calculate FLAMES between two names?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes, enter both names in the calculator at the top of the page. The algorithm will instantly cancel common letters, count the remainder, and cycle through F-L-A-M-E-S to reveal your result.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What does S mean in FLAMES?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "In modern versions S stands for Soulmates — a cosmic connection. In the original 1990s school version, S stood for Siblings.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What does A mean in FLAMES?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "A stands for Affection — a gentle, caring bond characterized by emotional warmth, tender fondness, and genuine closeness.",
+      },
+    },
+    {
+      "@type": "Question",
       name: "What does each FLAMES letter stand for?",
       acceptedAnswer: {
         "@type": "Answer",
@@ -157,10 +202,10 @@ const faqPageSchema = {
     },
     {
       "@type": "Question",
-      name: "What is the full form of FLAMES?",
+      name: "Does the FLAMES calculator give a percentage?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The full form of FLAMES is Friends, Love, Affection, Marriage, Enemies, and Soulmates. In the classic 90s school version, S stood for Siblings.",
+        text: "The traditional FLAMES game gives one of six relationship outcomes, not a percentage. Our calculator shows a step-by-step mathematical breakdown of how the result was determined.",
       },
     },
     {
@@ -221,9 +266,14 @@ export default function Home() {
         <main>
           <Hero />
           <EditorialMarquee />
+          <TableOfContents />
           <SeoIntro />
+          <FlamesFullForm />
           <HowItWorks />
           <Meaning />
+          <FlamesExamples />
+          <FlamesHistory />
+          <FlamesComparison />
           <RelatedToolsSection
             items={[
               {
