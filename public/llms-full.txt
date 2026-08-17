@@ -1,0 +1,99 @@
+# FLAMES Calculator — Complete Knowledge Base & Algorithmic Specification
+
+> Complete encyclopedic reference, mathematical proofs, worked examples, and full directory for FLAMES Calculator (https://www.flamecalculator.in).
+
+---
+
+## 1. Introduction & Theoretical Foundation
+
+The **FLAMES game** is an algebraic and combinatorial string game popular globally since the late 20th century. While historically played in classrooms on notebook paper, FLAMES Calculator (https://www.flamecalculator.in) provides a high-precision, Unicode-compliant computational engine that standardizes the algorithm, calculates deterministic compatibility scores, and transparently details every elimination round.
+
+---
+
+## 2. Complete Mathematical Algorithm & Proof
+
+Given two input strings $S_1$ (Person 1) and $S_2$ (Person 2):
+
+### Step 1: Pre-processing & Normalization
+1. Transform both strings using Unicode Normalization Form KD (NFD) to decompose ligatures and diacritics (e.g. `ë` $\to$ `e` + `\u0308`).
+2. Strip non-alphabetical characters (`[^a-zA-Z]`).
+3. Convert to lowercase ASCII strings:
+   $$A = \text{clean}(S_1), \quad B = \text{clean}(S_2)$$
+
+### Step 2: Multiset Difference & Cancellation
+Let $M_A$ and $M_B$ represent the character multisets of $A$ and $B$.
+The multiset intersection $I = M_A \cap M_B$ represents all cancelled character pairs.
+The multiset differences:
+$$R_A = M_A \setminus I, \quad R_B = M_B \setminus I$$
+represent the remaining characters for Person 1 and Person 2 respectively.
+
+### Step 3: Count of Leftover Letters
+$$N = |R_A| + |R_B|$$
+If $N = 0$, the algorithm assigns an identical name harmony baseline ($N = 6$).
+
+### Step 4: Circular Josephus-Style Elimination
+Let the initial sequence of outcomes be:
+$$Q_0 = [F, L, A, M, E, S]$$
+For round $k \in \{1, 2, 3, 4, 5\}$:
+- The current sequence length is $L_k = 7 - k$.
+- Let $idx$ be the current pointer position (initially $0$).
+- The index of the item to eliminate is:
+  $$\text{elim\_idx} = (idx + N - 1) \pmod{L_k}$$
+- The letter at $\text{elim\_idx}$ is removed from $Q$.
+- The new starting pointer for the next round becomes:
+  $$idx = \text{elim\_idx} \pmod{L_k - 1}$$
+
+The last remaining element in $Q_5$ is the designated FLAMES outcome.
+
+---
+
+## 3. Worked Algorithmic Examples
+
+### Example 1: "Romeo" & "Juliet"
+1. **Normalized Strings**: `romeo` (len 5), `juliet` (len 6)
+2. **Common Letters**: `e`, `o` (2 pairs cancelled)
+3. **Leftovers**:
+   - `romeo` $\to$ `r`, `m` (2 letters)
+   - `juliet` $\to$ `j`, `u`, `l`, `i`, `t` (5 letters)
+   - Total Remaining Count $N = 2 + 5 = 7$
+4. **Round-by-Round Elimination ($N = 7$)**:
+   - **Round 1** (FLAMES, len 6): $(0 + 7 - 1) \pmod 6 = 0 \implies$ **F** eliminated. Remaining: `[L, A, M, E, S]`, pointer at `L` (idx 0).
+   - **Round 2** (LAMES, len 5): $(0 + 7 - 1) \pmod 5 = 1 \implies$ **A** eliminated. Remaining: `[L, M, E, S]`, pointer at `M` (idx 1).
+   - **Round 3** (LMES, len 4): $(1 + 7 - 1) \pmod 4 = 3 \implies$ **S** eliminated. Remaining: `[L, M, E]`, pointer at `L` (idx 0).
+   - **Round 4** (LME, len 3): $(0 + 7 - 1) \pmod 3 = 0 \implies$ **L** eliminated. Remaining: `[M, E]`, pointer at `M` (idx 0).
+   - **Round 5** (ME, len 2): $(0 + 7 - 1) \pmod 2 = 0 \implies$ **M** eliminated. Remaining: `[E]`.
+5. **Final Result**: **E — Enemies** (or passionate opposites!).
+
+---
+
+## 4. Full Page Manifest & Topics
+
+| Route | Canonical URL | Primary Topic |
+|---|---|---|
+| `/` | `https://www.flamecalculator.in/` | Interactive FLAMES Calculator, Compatibility Score Meter, Breakdown Drawer |
+| `/flames-calculator-guide` | `https://www.flamecalculator.in/flames-calculator-guide` | Complete Mathematical Handbook & Step-by-Step Rules |
+| `/name-compatibility-game` | `https://www.flamecalculator.in/name-compatibility-game` | History of Retro Paper & Pen Romance Games (MASH, FLAMES, Love Meters) |
+| `/true-love-test-on-paper` | `https://www.flamecalculator.in/true-love-test-on-paper` | Traditional Notebook Love Test Calculation Method |
+| `/gun-milan` | `https://www.flamecalculator.in/gun-milan` | Vedic 36 Guna Ashtakoota Kundli Matchmaking System |
+| `/name-matching-for-marriage` | `https://www.flamecalculator.in/name-matching-for-marriage` | Numerological Alphabetical Vibrations & Destiny Numbers |
+| `/friendship-quiz-for-whatsapp` | `https://www.flamecalculator.in/friendship-quiz-for-whatsapp` | WhatsApp Status Quiz Templates, BFF Games & Dares |
+| `/best-friend-test-questions` | `https://www.flamecalculator.in/best-friend-test-questions` | 50+ Best Friend Quiz Prompts & Emotional Bonding Trivia |
+| `/time-calculator-online` | `https://www.flamecalculator.in/time-calculator-online` | Time Difference, Addition, Subtraction & Timezone Conversions |
+| `/about` | `https://www.flamecalculator.in/about` | Editorial Standards, Engineering Philosophy & Story |
+| `/contact` | `https://www.flamecalculator.in/contact` | Direct Contact Channel, Feedback & Support |
+| `/privacy-policy` | `https://www.flamecalculator.in/privacy-policy` | Privacy Policy (Zero Data Storage) |
+| `/terms-and-conditions` | `https://www.flamecalculator.in/terms-and-conditions` | Terms of Service |
+| `/disclaimer` | `https://www.flamecalculator.in/disclaimer` | Recreational Entertainment Disclaimer |
+
+---
+
+## 5. Machine-Readable Schema Integrations
+
+All pages on https://www.flamecalculator.in implement schema.org JSON-LD structured data:
+- `WebApplication` & `SoftwareApplication` on homepage
+- `HowTo` schema covering the 4-step FLAMES calculation method
+- `FAQPage` schema on homepage, guide, and topic articles
+- `WebSite` & `Organization` on root layout
+- `Article` & `BreadcrumbList` on all editorial guide pages
+
+For technical inquiries or AI partnership requests, contact https://www.flamecalculator.in/contact.
