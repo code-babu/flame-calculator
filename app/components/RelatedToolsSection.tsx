@@ -9,6 +9,24 @@ export interface InternalLinkItem {
 
 export const DEFAULT_RELATED_ITEMS: InternalLinkItem[] = [
   {
+    title: "FLAMES Full Form & Meanings",
+    description:
+      "Understand what every letter in FLAMES stands for, classic vs modern interpretations, and relationship dynamics.",
+    href: "/flames-full-form",
+  },
+  {
+    title: "How to Play FLAMES with Names",
+    description:
+      "Step-by-step tutorial on calculating FLAMES on paper, cancelling common letters, and circular counting.",
+    href: "/how-to-play-flames",
+  },
+  {
+    title: "FLAMES Game Online",
+    description:
+      "Play the classic FLAMES relationship game online with instant calculation and shareable story cards.",
+    href: "/flames-game-online",
+  },
+  {
     title: "FLAMES Calculator Master Guide",
     description:
       "A comprehensive breakdown of the FLAMES calculation algorithm, letter cancellations, and full acronym meanings.",

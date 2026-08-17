@@ -277,6 +277,24 @@ export default function Home() {
           <RelatedToolsSection
             items={[
               {
+                title: "FLAMES Full Form & Acronym Guide",
+                description:
+                  "Understand what every letter in FLAMES stands for, classic vs modern interpretations, and relationship outcomes.",
+                href: "/flames-full-form",
+              },
+              {
+                title: "How to Play FLAMES with Names",
+                description:
+                  "Step-by-step tutorial on calculating FLAMES on paper, cancelling common letters, and circular counting.",
+                href: "/how-to-play-flames",
+              },
+              {
+                title: "FLAMES Game Online (Free Match)",
+                description:
+                  "Play the classic FLAMES relationship game online with instant calculation and shareable story cards.",
+                href: "/flames-game-online",
+              },
+              {
                 title: "FLAMES Calculator Complete Guide",
                 description:
                   "A comprehensive guide to understanding the FLAMES calculator, its mathematical origins, rules, and how to use it effectively.",

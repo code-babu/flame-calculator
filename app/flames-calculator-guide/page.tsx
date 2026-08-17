@@ -215,10 +215,10 @@ export default function FlamesCalculatorGuidePage() {
                             What Is the FLAMES Game?
                         </h2>
                         <p>
-                            The <strong>FLAMES Calculator</strong> is one of the most beloved paper-and-pen relationship games in modern history. Originating in school classrooms across the globe during the late 20th century, the game provided an exciting, secretive, and lighthearted way for friends and secret admirers to test compatibility using nothing more than two handwritten names.
+                            The <Link href="/" className="font-semibold text-pink-600 underline decoration-pink-200 underline-offset-2 hover:decoration-pink-400">FLAMES Calculator</Link> is one of the most beloved paper-and-pen relationship games in modern history. Originating in school classrooms across the globe during the late 20th century, the game provided an exciting, secretive, and lighthearted way for friends and secret admirers to test compatibility using nothing more than two handwritten names.
                         </p>
                         <p>
-                            Despite the advent of advanced matchmaking algorithms and artificial intelligence, the nostalgic charm of FLAMES remains undefeated. Today, online tools celebrate this classic pastime by offering instant, accurate calculations alongside visual breakdowns of every mathematical step.
+                            Despite the advent of advanced matchmaking algorithms and artificial intelligence, the nostalgic charm of FLAMES remains undefeated. Today, you can play the <Link href="/flames-game-online" className="font-medium text-pink-600 underline decoration-pink-200 underline-offset-2 hover:decoration-pink-400">FLAMES game online</Link> with instant calculations, learn <Link href="/how-to-play-flames" className="font-medium text-pink-600 underline decoration-pink-200 underline-offset-2 hover:decoration-pink-400">how to play FLAMES on paper</Link>, or explore the full meaning behind every letter in our <Link href="/flames-full-form" className="font-medium text-pink-600 underline decoration-pink-200 underline-offset-2 hover:decoration-pink-400">FLAMES full form guide</Link>.
                         </p>
                     </section>
 
@@ -228,7 +228,7 @@ export default function FlamesCalculatorGuidePage() {
                             The Meaning Behind Each FLAMES Letter
                         </h2>
                         <p>
-                            Each letter in the word <strong>FLAMES</strong> corresponds to a distinct interpersonal outcome:
+                            Each letter in the word <strong>FLAMES</strong> corresponds to a distinct interpersonal outcome (see our <Link href="/flames-full-form" className="font-medium text-pink-600 underline decoration-pink-200 underline-offset-2 hover:decoration-pink-400">full form reference</Link>):
                         </p>
 
                         <div className="grid gap-4 sm:grid-cols-2">

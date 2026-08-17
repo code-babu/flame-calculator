@@ -602,37 +602,35 @@ export default function TrueLoveTestPage() {
             <RelatedToolsSection
                 items={[
                     {
-                        title: "FLAMES Calculator Guide",
-                        description: "A comprehensive guide to understanding the FLAMES calculator, its origins, and how to use it effectively for fun and entertainment.",
-                        href: "https://www.flamecalculator.in/flames-calculator-guide",
+                        title: "FLAMES Full Form & Acronym Meanings",
+                        description: "Learn what every letter in FLAMES stands for, classic 90s vs modern rules, and full letter breakdowns.",
+                        href: "/flames-full-form",
                     },
-
+                    {
+                        title: "How to Play FLAMES on Paper",
+                        description: "Step-by-step tutorial on calculating FLAMES with names, letter cancellation rules, and manual worked examples.",
+                        href: "/how-to-play-flames",
+                    },
+                    {
+                        title: "FLAMES Game Online (Instant Match)",
+                        description: "Play the classic FLAMES relationship game online with instant calculations and shareable story cards.",
+                        href: "/flames-game-online",
+                    },
+                    {
+                        title: "FLAMES Calculator Master Guide",
+                        description: "A comprehensive guide to understanding the FLAMES calculator, its origins, and mathematical rules.",
+                        href: "/flames-calculator-guide",
+                    },
                     {
                         title: "Retro Name Compatibility Games",
                         description: "Relive the nostalgic charm of paper-and-pen romance games with classic FLAMES, MASH, and love-percentage methods.",
-                        href: "https://www.flamecalculator.in/name-compatibility-game",
-                    },
-                    {
-                        title: "Time Calculator Online",
-                        description: "Effortlessly calculate time differences, add or subtract durations, and convert between time formats with our free online time calculator.",
-                        href: "https://www.flamecalculator.in/time-calculator-online",
+                        href: "/name-compatibility-game",
                     },
                     {
                         title: "Name Matching for Marriage",
-                        description: "Discover the art of name matching for marriage compatibility and how it can enhance your romantic journey.",
-                        href: "https://www.flamecalculator.in/name-matching-for-marriage",
+                        description: "Discover the art of name matching for marriage compatibility and how it shapes relationship dynamics.",
+                        href: "/name-matching-for-marriage",
                     },
-                    {
-                        title: "Gun Milan Horoscope Matching for Marriage",
-                        description: "Discover the art of gun milan in marriage astrology. Explore horoscope matching, including online methods, to ensure marital harmony and compatibility.",
-                        href: "https://www.flamecalculator.in/gun-milan",
-                    },
-                    {
-                        title: "Engage with a Fun Friendship Quiz for WhatsApp",
-                        description: "Discover how to create a fun and engaging friendship quiz for WhatsApp, strengthen connections, and spark laughter with your friends. Dive into quiz formats, and questions, and explore popular BFF tests in this ultimate guide.",
-                        href: "https://www.flamecalculator.in/friendship-quiz-for-whatsapp",
-                    }
-
                 ]}
             />
         </main>

@@ -13,8 +13,9 @@ interface NavItem {
 
 const NAV: NavItem[] = [
     { label: "Calculator", href: "/#calculator", isAnchor: true },
-    { label: "How It Works", href: "/#how-it-works", isAnchor: true },
-    { label: "Meanings", href: "/#meaning", isAnchor: true },
+    { label: "Full Form", href: "/flames-full-form" },
+    { label: "How to Play", href: "/how-to-play-flames" },
+    { label: "Game Online", href: "/flames-game-online" },
     { label: "Guide", href: "/flames-calculator-guide" },
     { label: "Contact", href: "/contact" },
 ];

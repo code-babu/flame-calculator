@@ -19,6 +19,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.9,
         },
         {
+            url: `${BASE_URL}/flames-full-form`,
+            lastModified: now,
+            changeFrequency: "weekly",
+            priority: 0.9,
+        },
+        {
+            url: `${BASE_URL}/how-to-play-flames`,
+            lastModified: now,
+            changeFrequency: "weekly",
+            priority: 0.9,
+        },
+        {
+            url: `${BASE_URL}/flames-game-online`,
+            lastModified: now,
+            changeFrequency: "weekly",
+            priority: 0.9,
+        },
+        {
             url: `${BASE_URL}/name-compatibility-game`,
             lastModified: now,
             changeFrequency: "weekly",
