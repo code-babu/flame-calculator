@@ -13,90 +13,88 @@ interface FAQItem {
 
 const FAQS: FAQItem[] = [
     {
-        q: "What is a FLAMES calculator?",
-        a: "A FLAMES calculator is a fun online tool that uses two names to create a playful result about friendship, love, affection, marriage, enemies, or soulmates. It is designed for entertainment, curiosity, and sharing with friends.",
+        q: "What is a love calculator FLAMES game?",
+        a: "A love calculator FLAMES game is an interactive compatibility test that takes two names, removes matching letters, and counts down through the acronym F-L-A-M-E-S to reveal one of 6 relationship outcomes: Friends, Love, Affection, Marriage, Enemies, or Soulmates.",
     },
     {
-        q: "What is the full form of FLAMES?",
-        a: "The full form of FLAMES is Friends, Love, Affection, Marriage, Enemies, and Soulmates. In the classic 90s school version, S stood for Siblings instead of Soulmates. Each letter represents a different possible relationship outcome between two people.",
+        q: "What is the full form of FLAMES in love calculator?",
+        a: "The full form of FLAMES stands for Friends (F), Love (L), Affection (A), Marriage (M), Enemies (E), and Soulmates (S). In the classic 1990s school notebook edition, S stood for Siblings.",
     },
     {
-        q: "How accurate is FLAMES?",
-        a: "FLAMES is not a scientific test of love compatibility or emotional connection. It is a lighthearted game that gives a memorable, creative result based on the letters in two names.",
+        q: "How accurate is the love calculator FLAMES?",
+        a: "The FLAMES love calculator is designed for fun, curiosity, and nostalgic entertainment. It uses a consistent mathematical letter-elimination formula rather than arbitrary random numbers, ensuring that the same two names always produce the exact same destiny result.",
     },
     {
-        q: "How does the FLAMES game work?",
-        a: "First, the common letters shared between both names are removed. The remaining letters are counted, and that number is used to eliminate letters from F-L-A-M-E-S one by one until only one letter remains.",
+        q: "How does the love calculator FLAMES algorithm work?",
+        a: "First, all common letters shared between both names are crossed out in pairs. Second, the total count of remaining letters is calculated. Finally, that number is used to circularly count through F-L-A-M-E-S, eliminating one letter per round until only one destiny letter remains.",
     },
     {
-        q: "How to play FLAMES with names?",
-        a: "Write down two names, cross out the letters that appear in both names one pair at a time, count the total remaining letters, then use that number to count through F-L-A-M-E-S in a circle, removing one letter each round until only one letter survives. That final letter is your FLAMES result.",
+        q: "How to play love calculator FLAMES with names?",
+        a: "Simply enter your name and your crush's or partner's name in the calculator above. The tool automatically removes shared letters, counts the remainder, and walks you through the step-by-step circular elimination to display your result.",
     },
     {
-        q: "Can I calculate FLAMES between two names?",
-        a: "Yes, you can calculate FLAMES between any two names using the calculator at the top of this page. Simply enter both names and the algorithm will instantly cancel common letters, count the remainder, and cycle through F-L-A-M-E-S to reveal your result.",
+        q: "What does 'S' stand for in modern love calculator FLAMES?",
+        a: "In modern online versions, 'S' stands for Soulmates — representing a profound cosmic connection. In the original 1990s retro classroom game, 'S' stood for Siblings. You can switch between Classic and Modern modes on our calculator.",
     },
     {
-        q: "What does S mean in FLAMES?",
-        a: "In modern versions of the FLAMES game, S stands for Soulmates — a cosmic, once-in-a-lifetime connection where two souls naturally belong together. In the original 1990s school version, S stood for Siblings, representing a familial, non-romantic bond.",
+        q: "What does 'A' mean in the FLAMES test?",
+        a: "'A' stands for Affection — a tender, caring emotional bond characterized by warmth, mutual respect, and gentle fondness that goes beyond standard friendship.",
     },
     {
-        q: "What does A mean in FLAMES?",
-        a: "A stands for Affection in the FLAMES game. It represents a gentle, caring bond characterized by emotional warmth, tender fondness, and genuine closeness — more than friendship but expressed through care rather than intense romance.",
+        q: "Does the love calculator FLAMES provide a percentage score?",
+        a: "The traditional FLAMES game reveals one of 6 qualitative relationship destinies rather than a simple 0-100% percentage. However, our interactive calculator shows the exact letter counts, matching pairs, and step-by-step breakdown for maximum transparency.",
     },
     {
-        q: "Can I calculate using names?",
-        a: "Yes. This flames calculator by name only needs your name and your partner's name. There are no emails, sign-ups, or personal details required, so it is simple to use whenever you want a quick result.",
+        q: "Is this love calculator FLAMES 100% free and private?",
+        a: "Yes, this love calculator flames tool is 100% free with unlimited tests. It requires zero sign-ups, no email addresses, and no personal data storage — your calculations stay private in your browser.",
     },
     {
-        q: "What does each FLAMES letter mean?",
-        a: "F stands for Friends, L for Love, A for Affection, M for Marriage, E for Enemies, and S for Soulmates. Each letter offers a different way to interpret the relationship between two people.",
-    },
-    {
-        q: "Does the FLAMES calculator give a percentage?",
-        a: "The traditional FLAMES game gives one of six relationship outcomes (F, L, A, M, E, or S), not a percentage. However, our calculator also shows a step-by-step mathematical breakdown of how the result was determined, including the letter cancellation count.",
-    },
-    {
-        q: "Is this calculator free?",
-        a: "Yes, this love calculator flames experience is completely free. You can try as many name pairs as you want, compare different outcomes, and share the flames results with friends on social media.",
+        q: "Can I share my love calculator FLAMES result with friends?",
+        a: "Yes! Once your calculation is complete, click 'Share Result' to generate a downloadable story card or copy a shareable link for WhatsApp, Instagram, TikTok, and Snapchat.",
     },
 ];
 
 export const Faq = () => {
     return (
-        <section id="faq" className="bg-white py-24">
+        <section id="faq" className="bg-white py-20">
             <div className="mx-auto max-w-3xl px-5">
                 <Reveal className="text-center">
-                    <p className="font-inter text-xs font-semibold uppercase tracking-[0.2em] text-pink-500">
-                        Questions
-                    </p>
+                    <div className="inline-flex items-center gap-2">
+                        <span className="inline-flex h-2 w-2 rounded-full bg-pink-500" />
+                        <p className="font-inter text-xs font-semibold uppercase tracking-[0.2em] text-pink-500">
+                            Got Questions?
+                        </p>
+                    </div>
 
-                    <h2 className="mt-4 font-poppins text-4xl font-medium tracking-tight text-foreground sm:text-5xl">
-                        Frequently asked questions
+                    <h2 className="mt-3 font-poppins text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+                        Frequently Asked Questions
                     </h2>
+                    <p className="mt-3 font-inter text-base text-slate-600">
+                        Everything you need to know about the love calculator flames game and calculation rules.
+                    </p>
                 </Reveal>
 
-                <Reveal delay={0.1} className="mt-12">
+                <Reveal delay={0.1} className="mt-10">
                     <Accordion
                         type="single"
                         collapsible
-                        className="w-full"
+                        className="w-full divide-y divide-slate-100"
                         data-testid="faq-accordion"
                     >
                         {FAQS.map((f, i) => (
                             <AccordionItem
                                 key={i}
                                 value={`item-${i}`}
-                                className="border-b border-slate-200"
+                                className="border-b border-slate-100 py-1"
                             >
                                 <AccordionTrigger
                                     data-testid={`faq-trigger-${i}`}
-                                    className="py-6 font-poppins text-left text-lg font-medium text-slate-800 hover:no-underline hover:text-pink-600 [&[data-state=open]]:text-pink-600"
+                                    className="py-4 font-poppins text-left text-base sm:text-lg font-medium text-slate-800 hover:no-underline hover:text-pink-600 [&[data-state=open]]:text-pink-600"
                                 >
                                     {f.q}
                                 </AccordionTrigger>
 
-                                <AccordionContent className="pb-6 font-inter text-base leading-relaxed text-slate-600">
+                                <AccordionContent className="pb-5 font-inter text-sm sm:text-base leading-relaxed text-slate-600">
                                     {f.a}
                                 </AccordionContent>
                             </AccordionItem>

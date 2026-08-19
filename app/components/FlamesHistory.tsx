@@ -1,100 +1,103 @@
+import { BookOpen, Clock, Share2, Sparkles } from "lucide-react";
+
 export const FlamesHistory = () => {
     return (
-        <section id="flames-history" className="bg-gradient-to-b from-pink-50/60 to-white py-24">
+        <section id="flames-history" className="bg-gradient-to-b from-pink-50/60 to-white py-20">
             <div className="mx-auto max-w-4xl px-5">
-                <p className="font-inter text-xs font-semibold uppercase tracking-[0.2em] text-pink-500">
-                    Origin story
-                </p>
+                <div className="flex items-center gap-2">
+                    <span className="inline-flex h-2 w-2 rounded-full bg-pink-500" />
+                    <p className="font-inter text-xs font-semibold uppercase tracking-[0.2em] text-pink-500">
+                        Origin &amp; Evolution
+                    </p>
+                </div>
 
-                <h2 className="mt-4 font-poppins text-4xl font-medium tracking-tight text-foreground sm:text-5xl">
-                    History of the FLAMES game
+                <h2 className="mt-3 font-poppins text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+                    The Nostalgic History of the FLAMES Love Calculator
                 </h2>
 
-                <div className="mt-8 space-y-5 font-inter text-base leading-relaxed text-slate-600 sm:text-lg">
+                <div className="mt-6 space-y-4 font-inter text-base leading-relaxed text-slate-600 sm:text-lg">
                     <p>
-                        The <strong className="font-semibold text-slate-800">FLAMES game</strong> originated
-                        as a pen-and-paper classroom pastime in the late 1980s and early
-                        1990s. While there is no single documented inventor, the game
-                        spread organically through school classrooms across India, the
-                        Philippines, Malaysia, and parts of South America. Students would
-                        scribble two names on the back of their notebooks during breaks,
-                        cross out matching letters, and count through F-L-A-M-E-S to
-                        discover a playful &ldquo;relationship destiny.&rdquo;
+                        Long before dating apps and AI matchmaking algorithms, school students across the world tested romantic compatibility using the classic <strong className="font-semibold text-slate-900">love calculator flames</strong> on paper notebooks.
                     </p>
-
                     <p>
-                        The game gained massive popularity because of its simplicity — it
-                        required nothing more than a pen, a piece of paper, and two names.
-                        Unlike horoscope-based compatibility methods that required birth
-                        dates and star charts, FLAMES provided an instant, repeatable
-                        result that anyone could calculate in under a minute. The element
-                        of secrecy added excitement: students would fold the paper and pass
-                        it to friends, revealing the outcome with dramatic flair.
-                    </p>
-
-                    <p>
-                        By the early 2000s, the first online FLAMES calculators appeared on
-                        personal websites and forums. These digital versions automated the
-                        letter-counting algorithm, making it possible to test compatibility
-                        instantly without manual calculations. The rise of social media
-                        platforms like Facebook, Instagram, and WhatsApp gave the game a
-                        second life — people began sharing their{" "}
-                        <strong className="font-semibold text-slate-800">FLAMES results</strong> as
-                        stories, status updates, and chat messages.
-                    </p>
-
-                    <p>
-                        Today, the FLAMES calculator continues to thrive as a nostalgic
-                        entertainment tool. Modern versions feature step-by-step visual
-                        breakdowns, animated results, social sharing capabilities, and even
-                        percentage-based compatibility scores. Despite the availability of
-                        sophisticated AI-powered matchmaking tools, the enduring charm of
-                        the FLAMES game lies in its simplicity, nostalgia, and the genuine
-                        joy of sharing a lighthearted result with someone you care about.
+                        Originating during the 1980s and 1990s in school classrooms across India, the Philippines, and Southeast Asia, friends would scribble two names on the back pages of their notebooks, cross out common letters, and eagerly count down to discover their relationship destiny.
                     </p>
                 </div>
 
                 {/* Timeline cards */}
-                <div className="mt-12 grid gap-4 sm:grid-cols-2">
-                    <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
-                        <span className="font-poppins text-3xl font-bold text-pink-200">1990s</span>
-                        <h3 className="mt-2 font-poppins text-lg font-semibold text-slate-800">
-                            Classroom origins
+                <div className="mt-10 grid gap-4 sm:grid-cols-2">
+                    <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-xs transition-shadow hover:shadow-sm">
+                        <div className="flex items-center justify-between">
+                            <span className="font-poppins text-2xl font-bold text-pink-500">1990s</span>
+                            <BookOpen size={20} className="text-pink-300" />
+                        </div>
+                        <h3 className="mt-2 font-poppins text-base font-semibold text-slate-800 sm:text-lg">
+                            Classroom Paper Origins
                         </h3>
-                        <p className="mt-1 font-inter text-sm text-slate-600">
-                            Students play the game on paper during school breaks across India and Southeast Asia. The game spreads through word of mouth.
+                        <p className="mt-1 font-inter text-xs leading-relaxed text-slate-600 sm:text-sm">
+                            Played on notebook margins during lunch breaks. Passed secretly between classmates with S representing Siblings.
                         </p>
                     </div>
 
-                    <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
-                        <span className="font-poppins text-3xl font-bold text-pink-200">2000s</span>
+                    <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-xs transition-shadow hover:shadow-sm">
+                        <div className="flex items-center justify-between">
+                            <span className="font-poppins text-2xl font-bold text-pink-500">2000s</span>
+                            <Clock size={20} className="text-pink-300" />
+                        </div>
                         <h3 className="mt-2 font-poppins text-lg font-semibold text-slate-800">
-                            First online calculators
+                            Early Web Calculators
                         </h3>
-                        <p className="mt-1 font-inter text-sm text-slate-600">
-                            Personal websites and forums build the first digital FLAMES calculators, automating the letter-counting algorithm.
+                        <p className="mt-1 font-inter text-xs leading-relaxed text-slate-600 sm:text-sm">
+                            Automated JavaScript love calculator flames tools emerged on early internet forums and personal web portals.
                         </p>
                     </div>
 
-                    <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
-                        <span className="font-poppins text-3xl font-bold text-pink-200">2010s</span>
+                    <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-xs transition-shadow hover:shadow-sm">
+                        <div className="flex items-center justify-between">
+                            <span className="font-poppins text-2xl font-bold text-pink-500">2010s</span>
+                            <Share2 size={20} className="text-pink-300" />
+                        </div>
                         <h3 className="mt-2 font-poppins text-lg font-semibold text-slate-800">
-                            Social media revival
+                            Social Media &amp; WhatsApp Viral Wave
                         </h3>
-                        <p className="mt-1 font-inter text-sm text-slate-600">
-                            Facebook, WhatsApp, and Instagram sharing gives the FLAMES game a second wave of popularity among teens and young adults.
+                        <p className="mt-1 font-inter text-xs leading-relaxed text-slate-600 sm:text-sm">
+                            Result screenshots and status quizzes spread virally on Facebook, Instagram, and WhatsApp friendship groups.
                         </p>
                     </div>
 
-                    <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
-                        <span className="font-poppins text-3xl font-bold text-pink-200">2020s</span>
+                    <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-xs transition-shadow hover:shadow-sm">
+                        <div className="flex items-center justify-between">
+                            <span className="font-poppins text-2xl font-bold text-pink-500">2026+</span>
+                            <Sparkles size={20} className="text-pink-300" />
+                        </div>
                         <h3 className="mt-2 font-poppins text-lg font-semibold text-slate-800">
-                            Modern calculators
+                            Modern Interactive Experience
                         </h3>
-                        <p className="mt-1 font-inter text-sm text-slate-600">
-                            Animated step-by-step breakdowns, visual results, percentage scores, and instant social sharing on modern platforms.
+                        <p className="mt-1 font-inter text-xs leading-relaxed text-slate-600 sm:text-sm">
+                            Real-time letter-by-letter animations, story card generators, sound effects, and classic vs modern mode switching.
                         </p>
                     </div>
+                </div>
+
+                {/* Readability takeaway box */}
+                <div className="mt-8 rounded-2xl border border-pink-100 bg-gradient-to-r from-pink-50/70 via-white to-purple-50/70 p-5 sm:p-6">
+                    <h3 className="font-poppins text-base font-semibold text-slate-900">
+                        Why Has the FLAMES Love Calculator Endured for Decades?
+                    </h3>
+                    <ul className="mt-3 space-y-2 font-inter text-xs leading-relaxed text-slate-600 sm:text-sm">
+                        <li className="flex items-start gap-2">
+                            <span className="text-pink-500 font-bold">•</span>
+                            <span><strong>Zero setup:</strong> Needs only two names to compute an instantaneous match.</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                            <span className="text-pink-500 font-bold">•</span>
+                            <span><strong>100% Repeatable:</strong> The mathematical letter-cancellation produces the same result every time.</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                            <span className="text-pink-500 font-bold">•</span>
+                            <span><strong>Pure Nostalgia:</strong> Brings back the sweet, innocent thrill of school and college romance.</span>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </section>

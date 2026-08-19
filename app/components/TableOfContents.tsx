@@ -1,14 +1,14 @@
 import Link from "next/link";
 
 const TOC_ITEMS = [
-    { id: "#calculator", label: "FLAMES Calculator" },
-    { id: "#flames-full-form", label: "FLAMES Full Form" },
-    { id: "#how-it-works", label: "How It Works" },
-    { id: "#meaning", label: "FLAMES Meanings" },
+    { id: "#calculator", label: "Love Calculator FLAMES" },
+    { id: "#flames-full-form", label: "FLAMES Full Form Meaning" },
+    { id: "#how-it-works", label: "How the Algorithm Works" },
+    { id: "#meaning", label: "All 6 Result Meanings" },
     { id: "#flames-examples", label: "Famous Couple Examples" },
-    { id: "#flames-history", label: "History of FLAMES" },
-    { id: "#flames-vs-others", label: "FLAMES vs Other Calculators" },
-    { id: "#faq", label: "FAQ" },
+    { id: "#flames-history", label: "History of the Game" },
+    { id: "#flames-vs-others", label: "FLAMES vs Other Love Tests" },
+    { id: "#faq", label: "Frequently Asked Questions" },
 ] as const;
 
 export const TableOfContents = () => {

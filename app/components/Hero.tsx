@@ -30,7 +30,7 @@ export const Hero = () => {
                         className="mx-auto inline-flex items-center gap-2 rounded-full border border-pink-200 bg-white/70 px-4 py-1.5 font-inter text-xs font-semibold uppercase tracking-[0.15em] text-pink-600 backdrop-blur lg:mx-0"
                     >
                         <Sparkles size={14} />
-                        The classic love game, reimagined
+                        Love Calculator FLAMES — 100% Free &amp; Instant
                     </motion.span>
 
                     <h1 className="mt-6 font-poppins text-5xl font-semibold leading-[1.02] tracking-tighter text-foreground sm:text-6xl lg:text-7xl">
@@ -59,10 +59,10 @@ export const Hero = () => {
                         transition={{ delay: 0.7, duration: 0.7 }}
                         className="mx-auto mt-6 max-w-xl font-inter text-base leading-relaxed text-slate-600 sm:text-lg lg:mx-0"
                     >
-                        Enter two names, start counting the letters, and let the FLAMES
-                        algorithm reveal a playful result for friendship, love,
-                        affection, marriage, enemies, or soulmates — instantly and for
-                        free.
+                        Test your relationship compatibility with our online{" "}
+                        <strong className="font-semibold text-slate-800">love calculator flames</strong>{" "}
+                        game. Enter two names to see an instant, step-by-step breakdown for
+                        Friends, Love, Affection, Marriage, Enemies, or Soulmates.
                     </motion.p>
 
                     <motion.div
@@ -89,11 +89,11 @@ export const Hero = () => {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 1.0 }}
-                        className="mt-6 flex items-center justify-center gap-6 font-inter text-sm text-slate-500 lg:justify-start"
+                        className="mt-6 flex flex-wrap items-center justify-center gap-3 font-inter text-xs sm:text-sm text-slate-500 lg:justify-start"
                     >
-                        <span>❤️ 6 possible outcomes</span>
-                        <span className="h-4 w-px bg-slate-300" />
-                        <span>⚡ Instant results</span>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-pink-50 px-3 py-1 font-medium text-pink-700">❤️ 6 Destiny Outcomes</span>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-50 px-3 py-1 font-medium text-purple-700">⚡ Instant Calculation</span>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 font-medium text-blue-700">🔒 100% Free &amp; Private</span>
                     </motion.div>
                 </div>
 

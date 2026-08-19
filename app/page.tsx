@@ -130,90 +130,82 @@ const faqPageSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "What is a FLAMES calculator?",
+      name: "What is a love calculator FLAMES game?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "A FLAMES calculator is a popular relationship compatibility game that takes two names, eliminates common letters, and determines a relationship outcome: Friends, Love, Affection, Marriage, Enemies, or Soulmates (or Siblings).",
+        text: "A love calculator FLAMES game is an interactive compatibility test that takes two names, removes matching letters, and counts down through the acronym F-L-A-M-E-S to reveal one of 6 relationship outcomes: Friends, Love, Affection, Marriage, Enemies, or Soulmates.",
       },
     },
     {
       "@type": "Question",
-      name: "What is the full form of FLAMES?",
+      name: "What is the full form of FLAMES in love calculator?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The full form of FLAMES is Friends, Love, Affection, Marriage, Enemies, and Soulmates. In the classic 90s school version, S stood for Siblings.",
+        text: "The full form of FLAMES stands for Friends (F), Love (L), Affection (A), Marriage (M), Enemies (E), and Soulmates (S). In the classic 1990s school notebook edition, S stood for Siblings.",
       },
     },
     {
       "@type": "Question",
-      name: "How accurate is the FLAMES game?",
+      name: "How accurate is the love calculator FLAMES?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "FLAMES is a lighthearted, nostalgic game designed for entertainment, curiosity, and fun conversation rather than scientific relationship analysis.",
+        text: "The FLAMES love calculator is designed for fun, curiosity, and nostalgic entertainment. It uses a consistent mathematical letter-elimination formula rather than arbitrary random numbers, ensuring that the same two names always produce the exact same destiny result.",
       },
     },
     {
       "@type": "Question",
-      name: "How does the FLAMES calculation algorithm work?",
+      name: "How does the love calculator FLAMES algorithm work?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Common letters in both names are removed pair by pair. The remaining letter count is used to count circularly through F-L-A-M-E-S, eliminating one letter per round until the final destiny letter remains.",
+        text: "First, all common letters shared between both names are crossed out in pairs. Second, the total count of remaining letters is calculated. Finally, that number is used to circularly count through F-L-A-M-E-S, eliminating one letter per round until only one destiny letter remains.",
       },
     },
     {
       "@type": "Question",
-      name: "How to play FLAMES with names?",
+      name: "How to play love calculator FLAMES with names?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Write down two names, cross out common letters one pair at a time, count the remaining letters, then use that count to cycle through F-L-A-M-E-S, removing one letter each round until one letter survives.",
+        text: "Simply enter your name and your crush's or partner's name in the calculator above. The tool automatically removes shared letters, counts the remainder, and walks you through the step-by-step circular elimination to display your result.",
       },
     },
     {
       "@type": "Question",
-      name: "Can I calculate FLAMES between two names?",
+      name: "What does 'S' stand for in modern love calculator FLAMES?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes, enter both names in the calculator at the top of the page. The algorithm will instantly cancel common letters, count the remainder, and cycle through F-L-A-M-E-S to reveal your result.",
+        text: "In modern online versions, 'S' stands for Soulmates — representing a profound cosmic connection. In the original 1990s retro classroom game, 'S' stood for Siblings. You can switch between Classic and Modern modes on our calculator.",
       },
     },
     {
       "@type": "Question",
-      name: "What does S mean in FLAMES?",
+      name: "What does 'A' mean in the FLAMES test?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "In modern versions S stands for Soulmates — a cosmic connection. In the original 1990s school version, S stood for Siblings.",
+        text: "'A' stands for Affection — a tender, caring emotional bond characterized by warmth, mutual respect, and gentle fondness that goes beyond standard friendship.",
       },
     },
     {
       "@type": "Question",
-      name: "What does A mean in FLAMES?",
+      name: "Does the love calculator FLAMES provide a percentage score?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "A stands for Affection — a gentle, caring bond characterized by emotional warmth, tender fondness, and genuine closeness.",
+        text: "The traditional FLAMES game reveals one of 6 qualitative relationship destinies rather than a simple 0-100% percentage. However, our interactive calculator shows the exact letter counts, matching pairs, and step-by-step breakdown for maximum transparency.",
       },
     },
     {
       "@type": "Question",
-      name: "What does each FLAMES letter stand for?",
+      name: "Is this love calculator FLAMES 100% free and private?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "F stands for Friends, L for Love, A for Affection, M for Marriage, E for Enemies, and S for Soulmates (or Siblings in the classic 90s school game).",
+        text: "Yes, this love calculator flames tool is 100% free with unlimited tests. It requires zero sign-ups, no email addresses, and no personal data storage — your calculations stay private in your browser.",
       },
     },
     {
       "@type": "Question",
-      name: "Does the FLAMES calculator give a percentage?",
+      name: "Can I share my love calculator FLAMES result with friends?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The traditional FLAMES game gives one of six relationship outcomes, not a percentage. Our calculator shows a step-by-step mathematical breakdown of how the result was determined.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Is this online FLAMES calculator free?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes, our FLAMES calculator is 100% free with unlimited calculations, zero sign-ups, and instant social sharing.",
+        text: "Yes! Once your calculation is complete, click 'Share Result' to generate a downloadable story card or copy a shareable link for WhatsApp, Instagram, TikTok, and Snapchat.",
       },
     },
   ],
