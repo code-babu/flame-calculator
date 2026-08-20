@@ -33,7 +33,7 @@ export const Footer = () => {
                         </h3>
                         <ul className="mt-4 space-y-2.5 font-inter text-sm text-slate-600">
                             <li>
-                                <Link href="/#calculator" className="transition-colors hover:text-pink-600">
+                                <Link href="/" className="transition-colors hover:text-pink-600">
                                     FLAMES Calculator
                                 </Link>
                             </li>

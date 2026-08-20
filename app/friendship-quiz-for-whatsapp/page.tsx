@@ -182,7 +182,7 @@ export default function FriendshipQuizForWhatsAppPage() {
                             </li>
                             <li className="flex items-start gap-2.5">
                                 <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-emerald-600" />
-                                <span>You can also test your friendship compatibility directly using our <Link href="/#calculator" className="font-semibold text-pink-600 underline underline-offset-4">FLAMES Calculator</Link>.</span>
+                                <span>You can also test your friendship compatibility directly using our <Link href="/" className="font-semibold text-pink-600 underline underline-offset-4">FLAMES Calculator</Link>.</span>
                             </li>
                         </ul>
                     </div>
@@ -264,7 +264,7 @@ export default function FriendshipQuizForWhatsAppPage() {
                             Did you know that the letter <strong>F</strong> in the FLAMES acronym stands for <em>Friends</em>? In the classic paper-and-pen game, discovering whether you and someone share a genuine friendship bond was just as thrilling as testing for romance.
                         </p>
                         <p>
-                            Try our free online <Link href="/#calculator" className="font-semibold text-pink-600 underline underline-offset-4">FLAMES Calculator</Link> to discover if your bond lands on Friends, Affection, or Soulmates!
+                            Try our free online <Link href="/" className="font-semibold text-pink-600 underline underline-offset-4">FLAMES Calculator</Link> to discover if your bond lands on Friends, Affection, or Soulmates!
                         </p>
                     </section>
                 </article>

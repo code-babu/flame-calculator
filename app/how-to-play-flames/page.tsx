@@ -245,7 +245,7 @@ export default function HowToPlayFlamesPage() {
                             <p className="mt-1 font-inter text-sm text-pink-100">Use our instant FLAMES calculator with step-by-step visual animation.</p>
                         </div>
                         <Link
-                            href="/#calculator"
+                            href="/"
                             className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 font-poppins text-sm font-bold text-pink-600 shadow-md transition hover:scale-105"
                         >
                             <Flame size={18} className="fill-pink-600 text-pink-600" />

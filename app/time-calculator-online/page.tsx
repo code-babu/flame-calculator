@@ -181,7 +181,7 @@ export default function TimeCalculatorPage() {
                             </li>
                             <li className="flex items-start gap-2.5">
                                 <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-blue-600" />
-                                <span>Looking for relationship calculators? Try our free <Link href="/#calculator" className="font-semibold text-pink-600 underline underline-offset-4">FLAMES Calculator</Link>.</span>
+                                <span>Looking for relationship calculators? Try our free <Link href="/" className="font-semibold text-pink-600 underline underline-offset-4">FLAMES Calculator</Link>.</span>
                             </li>
                         </ul>
                     </div>
@@ -225,7 +225,7 @@ export default function TimeCalculatorPage() {
                             Accurate time math is essential for timesheet tracking, payroll computation, project milestone estimation, athletic interval pacing, and flight itineraries.
                         </p>
                         <p>
-                            When planning your romantic date nights or scheduling time with someone special, you can also explore how well your names align using our free <Link href="/#calculator" className="font-semibold text-pink-600 underline underline-offset-4">FLAMES Calculator</Link>!
+                            When planning your romantic date nights or scheduling time with someone special, you can also explore how well your names align using our free <Link href="/" className="font-semibold text-pink-600 underline underline-offset-4">FLAMES Calculator</Link>!
                         </p>
                     </section>
                 </article>

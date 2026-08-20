@@ -181,7 +181,7 @@ export default function BestFriendTestQuestionsPage() {
                             </li>
                             <li className="flex items-start gap-2.5">
                                 <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-indigo-600" />
-                                <span>Curious about your name dynamic? Test your names on our <Link href="/#calculator" className="font-semibold text-pink-600 underline underline-offset-4">FLAMES Calculator</Link>.</span>
+                                <span>Curious about your name dynamic? Test your names on our <Link href="/" className="font-semibold text-pink-600 underline underline-offset-4">FLAMES Calculator</Link>.</span>
                             </li>
                         </ul>
                     </div>
@@ -278,7 +278,7 @@ export default function BestFriendTestQuestionsPage() {
                             Calculate Your Friendship Destiny
                         </h2>
                         <p>
-                            Want to test your names in the classic relationship game? Use our free <Link href="/#calculator" className="font-semibold text-pink-600 underline underline-offset-4">FLAMES Calculator</Link> to check your compatibility score right now!
+                            Want to test your names in the classic relationship game? Use our free <Link href="/" className="font-semibold text-pink-600 underline underline-offset-4">FLAMES Calculator</Link> to check your compatibility score right now!
                         </p>
                     </section>
                 </article>

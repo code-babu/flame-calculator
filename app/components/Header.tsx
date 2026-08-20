@@ -12,6 +12,7 @@ interface NavItem {
 }
 
 const NAV: NavItem[] = [
+    { label: "Home", href: "/" },
     { label: "Calculator", href: "/#calculator", isAnchor: true },
     { label: "Full Form", href: "/flames-full-form" },
     { label: "How to Play", href: "/how-to-play-flames" },

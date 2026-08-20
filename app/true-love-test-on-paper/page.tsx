@@ -540,12 +540,12 @@ export default function TrueLoveTestPage() {
                         </tbody>
                     </table>
                     <p className="mt-6">
-                        <a
+                        <Link
                             className="inline-block rounded-full bg-pink-600 px-6 py-3 font-semibold text-white transition hover:bg-pink-700"
-                            href="https://www.flamecalculator.in"
+                            href="/"
                         >
                             Calculate Your Love Score Now — Free & Instant
-                        </a>
+                        </Link>
                     </p>
                     <p>
                         <em>

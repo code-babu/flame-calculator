@@ -267,7 +267,7 @@ export default function FlamesFullFormPage() {
                             <p className="mt-1 font-inter text-sm text-pink-100">Try our free calculator — just enter two names for an instant result.</p>
                         </div>
                         <Link
-                            href="/#calculator"
+                            href="/"
                             className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 font-poppins text-sm font-bold text-pink-600 shadow-md transition hover:scale-105"
                         >
                             Calculate FLAMES Now
@@ -335,7 +335,7 @@ export default function FlamesFullFormPage() {
                             Modern online calculators, including ours, have updated <strong>S to mean Soulmates</strong> — a cosmic, once-in-a-lifetime connection that represents the deepest possible compatibility. This change reflects how the game is now primarily used by adults and teenagers exploring romantic relationships rather than just childhood friendships.
                         </p>
                         <p>
-                            Our <Link href="/#calculator" className="font-medium text-pink-600 underline decoration-pink-200 underline-offset-2 hover:decoration-pink-400">FLAMES calculator</Link> lets you switch between both interpretations, so you can play the game in whichever style you prefer.
+                            Our <Link href="/" className="font-medium text-pink-600 underline decoration-pink-200 underline-offset-2 hover:decoration-pink-400">FLAMES calculator</Link> lets you switch between both interpretations, so you can play the game in whichever style you prefer.
                         </p>
                     </section>
 

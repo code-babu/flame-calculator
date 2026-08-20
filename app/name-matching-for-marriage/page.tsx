@@ -190,7 +190,7 @@ export default function NameMatchingForMarriagePage() {
                             </li>
                             <li className="flex items-start gap-2.5">
                                 <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-pink-600" />
-                                <span>Try our free <Link href="/#calculator" className="font-semibold text-pink-600 underline underline-offset-4">FLAMES Calculator</Link> to check your relationship destiny instantly.</span>
+                                <span>Try our free <Link href="/" className="font-semibold text-pink-600 underline underline-offset-4">FLAMES Calculator</Link> to check your relationship destiny instantly.</span>
                             </li>
                         </ul>
                     </div>
@@ -276,7 +276,7 @@ export default function NameMatchingForMarriagePage() {
                             While name matching tools provide an engaging conversation starter, successful marriages are built on everyday choices: active listening, mutual respect, shared financial values, and empathetic communication during life&apos;s trials.
                         </p>
                         <p>
-                            Use these tools as an enjoyable way to bond with your partner. If you want to check your name compatibility right now without any manual math, try our interactive <Link href="/#calculator" className="font-semibold text-pink-600 underline underline-offset-4">FLAMES Calculator</Link> for free!
+                            Use these tools as an enjoyable way to bond with your partner. If you want to check your name compatibility right now without any manual math, try our interactive <Link href="/" className="font-semibold text-pink-600 underline underline-offset-4">FLAMES Calculator</Link> for free!
                         </p>
                     </section>
                 </article>

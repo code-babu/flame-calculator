@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     "true love test",
   ],
   alternates: {
-    canonical: "/",
+    canonical: "https://www.flamecalculator.in",
   },
 };
 

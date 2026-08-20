@@ -224,6 +224,11 @@ export default function FlamesGameOnlinePage() {
                             </p>
                             <ul className="list-disc pl-6 space-y-2 text-pink-600 font-medium">
                                 <li>
+                                    <Link href="/" className="hover:underline">
+                                        FLAMES Calculator Online — Full Compatibility Calculator
+                                    </Link>
+                                </li>
+                                <li>
                                     <Link href="/how-to-play-flames" className="hover:underline">
                                         How to play FLAMES manually on paper
                                     </Link>
