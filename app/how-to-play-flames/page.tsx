@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, Clock, Calendar, User, BookOpen, CheckCircle2, Flame, Sparkles } from "lucide-react";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "How to Play FLAMES with Names — Step-by-Step Guide & Calculation Method";
+const pageTitle = "How to Play FLAMES: Step-by-Step Guide";
 const pageDescription =
     "Learn exactly how to play the FLAMES game using two names on paper or online. Step-by-step tutorial on cancelling common letters, circular counting, and finding relationship destiny.";
 const pageUrl = "https://www.flamecalculator.in/how-to-play-flames";

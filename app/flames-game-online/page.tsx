@@ -5,7 +5,7 @@ import { Calculator } from "@/components/Calculator";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import { ClientShell } from "@/components/ClientShell";
 
-const pageTitle = "FLAMES Game Online — Play Free Classic Love Game by Name";
+const pageTitle = "FLAMES Game Online — Play Free Love Game";
 const pageDescription =
     "Play the original FLAMES game online for free. Enter your name and your crush's name to instantly reveal love compatibility, mathematical step breakdown, and shareable results.";
 const pageUrl = "https://www.flamecalculator.in/flames-game-online";

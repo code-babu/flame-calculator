@@ -18,7 +18,9 @@ import { Analytics } from "@vercel/analytics/next";
 
 /* ─── Page-level metadata (only works in a Server Component) ─── */
 export const metadata: Metadata = {
-  title: "FLAMES Calculator Online — Free Love & Relationship Test by Name (2026)",
+  title: {
+    absolute: "FLAMES Calculator Online — Free Love Test by Name (2026)",
+  },
   description:
     "Free FLAMES Calculator ❤️ Enter two names, get instant compatibility results. Step-by-step letter breakdown, 6 outcomes, no sign-up. Try now!",
   keywords: [

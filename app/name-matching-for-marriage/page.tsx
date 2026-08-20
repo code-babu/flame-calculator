@@ -4,7 +4,7 @@ import Image from "next/image";
 import { ArrowLeft, Clock, Calendar, User, Sparkles, CheckCircle2, HeartHandshake } from "lucide-react";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "Name Matching for Marriage: Numerology, Compatibility & Traditions";
+const pageTitle = "Name Matching for Marriage & Numerology";
 const pageDescription =
     "Discover how name matching for marriage uses Chaldean and Pythagorean numerology to analyze compatibility, communication harmony, and long-term marital alignment.";
 const pageUrl = "https://www.flamecalculator.in/name-matching-for-marriage";

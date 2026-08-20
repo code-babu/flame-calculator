@@ -4,7 +4,7 @@ import Image from "next/image";
 import { ArrowLeft, Clock, Calendar, User, Sparkles, CheckCircle2, MessageCircle } from "lucide-react";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "Fun Friendship Quiz for WhatsApp: Templates, Questions & BFF Games";
+const pageTitle = "Friendship Quiz for WhatsApp & BFF Games";
 const pageDescription =
     "Create engaging friendship quizzes for WhatsApp status and chats. Explore 50+ fun BFF questions, dare challenges, and compatibility games to test your bond.";
 const pageUrl = "https://www.flamecalculator.in/friendship-quiz-for-whatsapp";

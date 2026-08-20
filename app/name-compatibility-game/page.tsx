@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 
-const pageTitle = "Retro Name Compatibility Games: Paper & Pen Romance";
+const pageTitle = "Retro Name Compatibility Games on Paper";
 const pageDescription =
     "Relive the charm of the classic name compatibility game on paper. Discover fun, handwritten methods to test your relationship names and enjoy nostalgic romance predictions.";
 

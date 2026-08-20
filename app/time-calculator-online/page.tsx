@@ -4,7 +4,7 @@ import Image from "next/image";
 import { ArrowLeft, Clock, Calendar, User, Sparkles, CheckCircle2, Timer } from "lucide-react";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "Online Time Calculator: Calculate Time Differences & Durations";
+const pageTitle = "Online Time Calculator: Time Differences";
 const pageDescription =
     "Master time calculations with our comprehensive guide. Learn how to calculate time differences, add or subtract hours and minutes, and convert time zones with ease.";
 const pageUrl = "https://www.flamecalculator.in/time-calculator-online";

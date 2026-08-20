@@ -4,7 +4,7 @@ import Image from "next/image";
 import { ArrowLeft, Clock, Calendar, User, Sparkles, CheckCircle2, Users } from "lucide-react";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "Best Friend Test Questions: 50+ Deep, Funny & Memorable Prompts";
+const pageTitle = "Best Friend Test Questions & BFF Quiz";
 const pageDescription =
     "Discover the ultimate collection of best friend test questions to strengthen bonds, spark laughter, and test how well your BFF really knows you.";
 const pageUrl = "https://www.flamecalculator.in/best-friend-test-questions";

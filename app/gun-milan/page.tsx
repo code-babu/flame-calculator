@@ -4,7 +4,7 @@ import Image from "next/image";
 import { ArrowLeft, Clock, Calendar, User, Sparkles, CheckCircle2, Compass } from "lucide-react";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "Gun Milan: Complete Guide to 36 Guna Horoscope Matching for Marriage";
+const pageTitle = "Gun Milan: 36 Guna Matching for Marriage";
 const pageDescription =
     "Explore the Vedic Ashtakoota 36 Guna matching system in Kundli matchmaking. Learn scoring thresholds, the 8 Gunas, Nadi Dosha, and how online astrology compares with name compatibility.";
 const pageUrl = "https://www.flamecalculator.in/gun-milan";

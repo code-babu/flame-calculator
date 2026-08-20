@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, Clock, Calendar, User, BookOpen, CheckCircle2 } from "lucide-react";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "FLAMES Full Form — What Does Each Letter Stand For?";
+const pageTitle = "FLAMES Full Form & Letter Meaning";
 const pageDescription =
     "FLAMES stands for Friends, Love, Affection, Marriage, Enemies, and Soulmates. Learn the full form, meaning of each letter, the classic vs modern versions, and how the acronym drives the popular relationship game.";
 const pageUrl = "https://www.flamecalculator.in/flames-full-form";

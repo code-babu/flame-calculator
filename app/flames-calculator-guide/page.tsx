@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, Clock, Calendar, User, Sparkles, CheckCircle2, Flame, BookOpen } from "lucide-react";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "The Complete Guide to FLAMES Calculator: History, Rules, Math & Meanings";
+const pageTitle = "FLAMES Calculator Guide: Rules & Meaning";
 const pageDescription =
     "Explore the origins, step-by-step mathematical algorithm, and full acronym meanings of the classic FLAMES game. Learn how letter cancellation works and test your relationship destiny online.";
 const pageUrl = "https://www.flamecalculator.in/flames-calculator-guide";
