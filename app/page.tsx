@@ -46,25 +46,7 @@ export const metadata: Metadata = {
   },
 };
 
-/* ─── Structured Data: WebApplication (AggregateRating removed) ─── */
-const webApplicationSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  name: "FLAMES Calculator",
-  url: "https://www.flamecalculator.in",
-  applicationCategory: "EntertainmentApplication",
-  operatingSystem: "All modern web browsers",
-  browserRequirements: "Requires JavaScript. Requires HTML5.",
-  description:
-    "Free online FLAMES Calculator for relationship compatibility, love matching, and step-by-step mathematical name breakdown.",
-  offers: {
-    "@type": "Offer",
-    price: "0",
-    priceCurrency: "USD",
-  },
-};
-
-/* ─── Structured Data: Game (NEW — tells Google this is a game) ─── */
+/* ─── Structured Data: Game (tells Google this is a game) ─── */
 const gameSchema = {
   "@context": "https://schema.org",
   "@type": "Game",
@@ -233,10 +215,6 @@ export default function Home() {
     <ClientShell>
       <div className="relative min-h-screen bg-background">
         {/* Structured data rendered on the server — always visible to crawlers */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(webApplicationSchema) }}
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(gameSchema) }}
