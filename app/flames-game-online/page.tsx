@@ -5,9 +5,9 @@ import { Calculator } from "@/components/Calculator";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import { ClientShell } from "@/components/ClientShell";
 
-const pageTitle = "FLAMES Game Online — Play Free Love Game";
+const pageTitle = "Play FLAMES Game Online — Free Love & Match Generator";
 const pageDescription =
-    "Play the original FLAMES game online for free. Enter your name and your crush's name to instantly reveal love compatibility, mathematical step breakdown, and shareable results.";
+    "Play the FLAMES game online for free! Enter two names in our instant love game generator to reveal matching letters, circular elimination, and relationship compatibility results.";
 const pageUrl = "https://www.flamecalculator.in/flames-game-online";
 
 export const metadata: Metadata = {
@@ -15,14 +15,18 @@ export const metadata: Metadata = {
     description: pageDescription,
     keywords: [
         "flames game online",
+        "play flames game online",
+        "flames online match",
+        "flames love game",
+        "flame app",
+        "flames game",
+        "flames name game",
+        "love name game",
+        "true love game with names",
+        "flames generator",
         "flames online",
-        "flame game online",
         "flames game calculator",
-        "love flames game",
-        "flames game love",
-        "online flames calculator",
         "flames website",
-        "flames a name game calculator",
     ],
     alternates: {
         canonical: pageUrl,

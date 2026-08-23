@@ -13,13 +13,40 @@ export const FlamesComparison = () => {
                 </div>
 
                 <h2 className="mt-3 font-poppins text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-                    Love Calculator FLAMES vs Other Compatibility Tests
+                    FLAMES Calculator Percentage vs Astrology &amp; Love Meters
                 </h2>
 
                 <div className="mt-6 space-y-4 font-inter text-base leading-relaxed text-slate-600 sm:text-lg">
                     <p>
-                        How does the <strong className="font-semibold text-slate-900">love calculator flames</strong> compare to percentage-based love meters, numerology calculators, and astrology matching? Here is a clear side-by-side comparison:
+                        How does the <strong className="font-semibold text-slate-900">love calculator flames</strong> compare to a <strong className="font-semibold text-pink-600">flames percentage calculator</strong>, numerology, or <strong className="font-semibold text-slate-900">love flames by astrology</strong>? While astrology requires exact birth times, FLAMES uses pure alphanumeric letter cancellation.
                     </p>
+                </div>
+
+                {/* Percentage Score Mapping Table */}
+                <div className="mt-8 rounded-2xl border border-pink-200/80 bg-gradient-to-r from-pink-50/70 via-white to-purple-50/70 p-5 sm:p-6 shadow-xs">
+                    <h3 className="font-poppins text-base font-bold text-slate-900 sm:text-lg">
+                        📊 FLAMES Calculator Percentage Conversion Score
+                    </h3>
+                    <p className="mt-1 font-inter text-xs text-slate-600 sm:text-sm">
+                        Wondering how to convert qualitative FLAMES outcomes into percentage compatibility? Here is the standard score benchmark:
+                    </p>
+
+                    <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+                        {[
+                            { letter: "S", label: "Soulmates", pct: "100%", color: "text-violet-700 bg-violet-50 border-violet-200" },
+                            { letter: "L", label: "Love", pct: "90%", color: "text-pink-700 bg-pink-50 border-pink-200" },
+                            { letter: "M", label: "Marriage", pct: "85%", color: "text-purple-700 bg-purple-50 border-purple-200" },
+                            { letter: "A", label: "Affection", pct: "75%", color: "text-amber-700 bg-amber-50 border-amber-200" },
+                            { letter: "F", label: "Friends", pct: "65%", color: "text-blue-700 bg-blue-50 border-blue-200" },
+                            { letter: "E", label: "Enemies", pct: "35%", color: "text-red-700 bg-red-50 border-red-200" },
+                        ].map((score) => (
+                            <div key={score.letter} className={`flex flex-col items-center rounded-xl border p-3 text-center ${score.color}`}>
+                                <span className="font-poppins text-xl font-bold">{score.letter}</span>
+                                <span className="text-xs font-semibold">{score.label}</span>
+                                <span className="mt-1 font-poppins text-sm font-extrabold">{score.pct}</span>
+                            </div>
+                        ))}
+                    </div>
                 </div>
 
                 {/* Comparison table */}
@@ -29,10 +56,10 @@ export const FlamesComparison = () => {
                             <thead>
                                 <tr className="bg-gradient-to-r from-pink-50 to-purple-50">
                                     <th className="px-4 py-3.5 font-poppins font-semibold text-slate-900 sm:px-5">Feature</th>
-                                    <th className="px-4 py-3.5 font-poppins font-bold text-pink-600 sm:px-5">FLAMES</th>
+                                    <th className="px-4 py-3.5 font-poppins font-bold text-pink-600 sm:px-5">FLAMES Calculator</th>
                                     <th className="px-4 py-3.5 font-poppins font-semibold text-slate-800 sm:px-5">Love % Meters</th>
                                     <th className="px-4 py-3.5 font-poppins font-semibold text-slate-800 sm:px-5">Numerology</th>
-                                    <th className="hidden px-4 py-3.5 font-poppins font-semibold text-slate-800 sm:table-cell sm:px-5">Horoscope Match</th>
+                                    <th className="hidden px-4 py-3.5 font-poppins font-semibold text-slate-800 sm:table-cell sm:px-5">Astrology Kundli</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-100">
@@ -48,7 +75,7 @@ export const FlamesComparison = () => {
                                     <td className="px-4 py-3 text-pink-600 font-bold sm:px-5">6 Specific Bonds</td>
                                     <td className="px-4 py-3 text-slate-600 sm:px-5">0-100% Score</td>
                                     <td className="px-4 py-3 text-slate-600 sm:px-5">Life path #</td>
-                                    <td className="hidden px-4 py-3 text-slate-600 sm:table-cell sm:px-5">36 Gunas</td>
+                                    <td className="hidden px-4 py-3 text-slate-600 sm:table-cell sm:px-5">36 Gunas Score</td>
                                 </tr>
                                 <tr className="hover:bg-pink-50/30 transition-colors">
                                     <td className="px-4 py-3 font-semibold text-slate-800 sm:px-5">Speed</td>
@@ -72,11 +99,11 @@ export const FlamesComparison = () => {
                                     <td className="hidden px-4 py-3 text-emerald-600 sm:table-cell sm:px-5">✓ Consistent</td>
                                 </tr>
                                 <tr className="hover:bg-pink-50/30 transition-colors">
-                                    <td className="px-4 py-3 font-semibold text-slate-800 sm:px-5">Sign-up Required</td>
-                                    <td className="px-4 py-3 text-emerald-600 font-bold sm:px-5">✓ No (100% Free)</td>
-                                    <td className="px-4 py-3 text-slate-600 sm:px-5">Usually No</td>
-                                    <td className="px-4 py-3 text-amber-600 sm:px-5">Often Yes</td>
-                                    <td className="hidden px-4 py-3 text-amber-600 sm:table-cell sm:px-5">Often Yes</td>
+                                    <td className="px-4 py-3 font-semibold text-slate-800 sm:px-5">Is It True / Scientific?</td>
+                                    <td className="px-4 py-3 text-slate-700 font-semibold sm:px-5">Mathematical Fun Game</td>
+                                    <td className="px-4 py-3 text-slate-500 sm:px-5">Casual Novelty</td>
+                                    <td className="px-4 py-3 text-slate-600 sm:px-5">Numerology Symbolism</td>
+                                    <td className="hidden px-4 py-3 text-slate-600 sm:table-cell sm:px-5">Astrological System</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -91,7 +118,7 @@ export const FlamesComparison = () => {
                             <span>100% Deterministic</span>
                         </div>
                         <p className="mt-1 font-inter text-xs leading-relaxed text-slate-600">
-                            Same names always give the exact same result. No random pseudo-logic.
+                            Same names always yield the exact same outcome. Zero random pseudo-logic.
                         </p>
                     </div>
 
@@ -101,7 +128,7 @@ export const FlamesComparison = () => {
                             <span>Transparent Math</span>
                         </div>
                         <p className="mt-1 font-inter text-xs leading-relaxed text-slate-600">
-                            Watch every common letter get crossed out with instant live feedback.
+                            Watch every common letter get crossed out with instant live visual feedback.
                         </p>
                     </div>
 

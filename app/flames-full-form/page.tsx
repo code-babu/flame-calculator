@@ -3,9 +3,9 @@ import Link from "next/link";
 import { ArrowLeft, Clock, Calendar, User, BookOpen, CheckCircle2 } from "lucide-react";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "FLAMES Full Form & Letter Meaning";
+const pageTitle = "FLAMES Full Form: Letter Meanings & Acronym Guide";
 const pageDescription =
-    "FLAMES stands for Friends, Love, Affection, Marriage, Enemies, and Soulmates. Learn the full form, meaning of each letter, the classic vs modern versions, and how the acronym drives the popular relationship game.";
+    "What is the full form of FLAMES? FLAMES stands for Friends, Love, Affection, Marriage, Enemies, and Soulmates (or Siblings). Explore the complete acronym guide and meaning of each letter!";
 const pageUrl = "https://www.flamecalculator.in/flames-full-form";
 
 export const metadata: Metadata = {
@@ -13,15 +13,19 @@ export const metadata: Metadata = {
     description: pageDescription,
     keywords: [
         "flames full form",
+        "flames game full form",
+        "what is the full form of flames",
+        "what is a in flames",
+        "a in flames",
+        "flames full form game",
+        "full form of flames game",
+        "flames abbreviation",
+        "what is flames in love",
         "flame full form",
         "what does flames stand for",
         "flames acronym meaning",
-        "flames meaning each letter",
-        "f.l.a.m.e.s game meaning",
-        "flames game full form",
-        "what is s in flames",
-        "what is a in flames",
-        "what does a mean in flames",
+        "sister calculator",
+        "hate calculator",
     ],
     alternates: {
         canonical: pageUrl,

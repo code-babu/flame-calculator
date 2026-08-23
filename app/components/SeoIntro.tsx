@@ -13,7 +13,7 @@ export const SeoIntro = () => {
                 </div>
 
                 <h2 className="mt-3 font-poppins text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-                    What is the Love Calculator FLAMES Game?
+                    What is the FLAMES Game &amp; Love Calculator?
                 </h2>
             </Reveal>
 
@@ -27,7 +27,7 @@ export const SeoIntro = () => {
                                 Quick Summary at a Glance
                             </h3>
                             <p className="mt-1 font-inter text-sm leading-relaxed text-slate-600 sm:text-base">
-                                The <strong className="font-semibold text-slate-900">love calculator flames</strong> is a legendary name-compatibility game. By eliminating common letters from two names and counting the remainder, it reveals whether a pair is destined for <strong className="text-pink-600">Friends, Love, Affection, Marriage, Enemies, or Soulmates</strong>.
+                                The <strong className="font-semibold text-slate-900">FLAMES game</strong> is a legendary <strong className="text-pink-600">name compatibility game on paper</strong> and online love test. Played as the iconic <strong className="text-slate-900">FLAMES childhood game</strong> of the 1990s, it eliminates common letters between two names and counts the remainder to reveal: <strong className="text-pink-600">Friends, Love, Affection, Marriage, Enemies, or Soulmates</strong>.
                             </p>
                         </div>
                     </div>
@@ -40,10 +40,10 @@ export const SeoIntro = () => {
                 className="mt-8 space-y-5 font-inter text-base leading-relaxed text-slate-600 sm:text-lg"
             >
                 <p>
-                    Unlike random percentage generators, this <strong className="font-semibold text-slate-800">love calculator flames</strong> tool uses a 100% deterministic mathematical formula. Every calculation follows the time-tested classroom rules passed down through generations.
+                    Whether you remember it as the <strong className="font-semibold text-slate-800">FLAMES 90s game</strong> scribbled secretly in school notebooks, the classic <strong className="font-semibold text-slate-800">FLAMES paper game</strong>, or are looking for the <strong className="font-semibold text-pink-600">best FLAMES website</strong> (often searched as <em>falmes</em> or <em>flames name game</em>), our platform provides 100% deterministic mathematical accuracy.
                 </p>
                 <p>
-                    Whether you are testing a high school crush, evaluating a new match, or sharing a nostalgic laugh with your best friend, the FLAMES test delivers instant clarity and entertaining insights.
+                    Unlike random percentage generators, this authentic <strong className="font-semibold text-slate-800">true love game with names</strong> follows the strict circular modular elimination rules. Whether you are checking compatibility with a high school crush, evaluating a partner, or testing your best friend, you get instant clarity and deep relationship insights.
                 </p>
             </Reveal>
 
@@ -57,7 +57,7 @@ export const SeoIntro = () => {
                         Pure Letter Math
                     </h4>
                     <p className="mt-1 font-inter text-xs leading-relaxed text-slate-500 sm:text-sm">
-                        Calculates destiny based strictly on matching letter elimination — no random numbers.
+                        Deterministic letter cancellation algorithm based on authentic 90s school rules — no random numbers.
                     </p>
                 </div>
 
@@ -66,10 +66,10 @@ export const SeoIntro = () => {
                         <HeartHandshake size={18} />
                     </div>
                     <h4 className="mt-3 font-poppins text-base font-semibold text-slate-800">
-                        6 Clear Outcomes
+                        6 Destiny Outcomes
                     </h4>
                     <p className="mt-1 font-inter text-xs leading-relaxed text-slate-500 sm:text-sm">
-                        Get meaningful relationship categorizations instead of an arbitrary percentage score.
+                        Get qualitative relationship classifications: Friends, Love, Affection, Marriage, Enemies, or Soulmates.
                     </p>
                 </div>
 
@@ -81,7 +81,7 @@ export const SeoIntro = () => {
                         Private &amp; Free
                     </h4>
                     <p className="mt-1 font-inter text-xs leading-relaxed text-slate-500 sm:text-sm">
-                        Zero sign-ups or personal logs. Your names remain strictly in your browser.
+                        Zero sign-ups or server data logging. Calculations execute securely right in your browser.
                     </p>
                 </div>
             </Reveal>

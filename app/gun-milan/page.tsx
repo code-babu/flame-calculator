@@ -14,12 +14,15 @@ export const metadata: Metadata = {
     description: pageDescription,
     keywords: [
         "gun milan",
+        "love flames by astrology",
+        "jayshree online marriage and friendship",
         "gun milan for marriage",
         "ashtakoota system",
         "36 gunas matching",
         "kundli matching astrology",
         "horoscope compatibility",
         "nadi dosha meaning",
+        "flames calculator true",
     ],
     alternates: {
         canonical: pageUrl,

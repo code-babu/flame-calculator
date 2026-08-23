@@ -13,12 +13,12 @@ export const FlamesFullForm = () => {
                 </div>
 
                 <h2 className="mt-3 font-poppins text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-                    What is the Full Form of FLAMES in Love Calculator?
+                    What is the Full Form of FLAMES in Love Game?
                 </h2>
 
                 <div className="mt-6 space-y-4 font-inter text-base leading-relaxed text-slate-600 sm:text-lg">
                     <p>
-                        In the <strong className="font-semibold text-slate-900">love calculator flames</strong> system, each letter of the acronym <strong className="text-pink-600">F-L-A-M-E-S</strong> stands for a unique relationship dimension:
+                        The <strong className="font-semibold text-slate-900">FLAMES abbreviation</strong> is a 6-letter acronym. In this <strong className="font-semibold text-slate-900">full form of FLAMES game</strong>, each letter in <strong className="text-pink-600">F-L-A-M-E-S</strong> predicts a specific romantic or social compatibility dynamic:
                     </p>
                 </div>
 
@@ -30,43 +30,43 @@ export const FlamesFullForm = () => {
                                 letter: "F",
                                 word: "Friends",
                                 color: "bg-blue-50 text-blue-700 border-blue-200",
-                                desc: "A dependable bond built on trust, laughter, shared loyalty, and mutual support.",
-                                tag: "Trust & Companionship",
+                                desc: "A dependable bond built on trust, laughter, shared loyalty, and mutual companionship.",
+                                tag: "Friendship Calculator FLAMES",
                             },
                             {
                                 letter: "L",
                                 word: "Love",
                                 color: "bg-pink-50 text-pink-700 border-pink-200",
-                                desc: "Deep romantic attraction, emotional passion, butterflies, and strong devotion.",
-                                tag: "Passionate Romance",
+                                desc: "Deep romantic chemistry, passionate devotion, butterflies, and profound intimacy.",
+                                tag: "True Love Flame",
                             },
                             {
                                 letter: "A",
                                 word: "Affection",
                                 color: "bg-amber-50 text-amber-700 border-amber-200",
-                                desc: "Tender warmth, fondness, and gentle care — a sweet bond deeper than platonic friendship.",
-                                tag: "Tenderness & Warmth",
+                                desc: "What is A in FLAMES? 'A' represents tender affection, warm emotional safety, and sweet caring fondess.",
+                                tag: "A in FLAMES",
                             },
                             {
                                 letter: "M",
                                 word: "Marriage",
                                 color: "bg-purple-50 text-purple-700 border-purple-200",
                                 desc: "Long-term commitment, harmonious partnership, and building a shared future together.",
-                                tag: "Lifelong Union",
+                                tag: "Marriage Match",
                             },
                             {
                                 letter: "E",
                                 word: "Enemies",
                                 color: "bg-red-50 text-red-700 border-red-200",
-                                desc: "Fiery friction, clashing personalities, intense rivalry, or secret undeniable curiosity.",
-                                tag: "Electric Tension",
+                                desc: "Known playfully as the 'hate calculator' outcome — intense friction, rivalry, or unspoken passionate tension.",
+                                tag: "Hate Calculator Dynamic",
                             },
                             {
                                 letter: "S",
                                 word: "Soulmates (or Siblings)",
                                 color: "bg-violet-50 text-violet-700 border-violet-200",
-                                desc: "Cosmic resonance where two people feel destined to meet (modern) or family-like kinship (classic).",
-                                tag: "Cosmic Connection",
+                                desc: "Modern: Cosmic resonance and destined harmony. Classic 90s: Known as the 'sister calculator' or sibling bond.",
+                                tag: "Sister Calculator / Soulmate",
                             },
                         ].map((item) => (
                             <div
@@ -104,10 +104,10 @@ export const FlamesFullForm = () => {
                         <Info className="mt-1 h-5 w-5 shrink-0 text-blue-600" />
                         <div>
                             <h4 className="font-poppins text-sm font-semibold text-blue-950 sm:text-base">
-                                Classic School Version vs Modern Love Calculator FLAMES
+                                Classic 90s Sibling Mode vs Modern Soulmates
                             </h4>
                             <p className="mt-1 font-inter text-xs leading-relaxed text-blue-900 sm:text-sm">
-                                In 1990s school notebooks, <strong className="font-semibold text-blue-950">S</strong> traditionally stood for <em className="italic">Siblings</em>. Modern online love calculator flames tools commonly replace Siblings with <strong className="font-semibold text-blue-950">Soulmates</strong> for a more romantic 6-way outcome. Our calculator allows you to toggle both modes at any time!
+                                In 1990s school notebooks, <strong className="font-semibold text-blue-950">S</strong> traditionally stood for <em className="italic">Siblings</em> (often called the sister calculator). Modern online FLAMES games replace Siblings with <strong className="font-semibold text-blue-950">Soulmates</strong> for a full romantic spectrum. You can toggle between both modes on our tool!
                             </p>
                         </div>
                     </div>
@@ -116,12 +116,12 @@ export const FlamesFullForm = () => {
                 <div className="mt-6 flex items-center gap-2 font-inter text-sm text-slate-500">
                     <Sparkles size={16} className="text-pink-500" />
                     <span>
-                        Want deeper details?{" "}
+                        Want deeper details on every letter?{" "}
                         <Link
                             href="/flames-full-form"
                             className="font-medium text-pink-600 underline decoration-pink-200 underline-offset-2 hover:decoration-pink-400"
                         >
-                            Read our complete FLAMES full form guide
+                            Read the complete FLAMES full form guide
                         </Link>.
                     </span>
                 </div>

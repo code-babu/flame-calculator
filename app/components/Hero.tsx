@@ -30,7 +30,7 @@ export const Hero = () => {
                         className="mx-auto inline-flex items-center gap-2 rounded-full border border-pink-200 bg-white/70 px-4 py-1.5 font-inter text-xs font-semibold uppercase tracking-[0.15em] text-pink-600 backdrop-blur lg:mx-0"
                     >
                         <Sparkles size={14} />
-                        Love Calculator FLAMES — 100% Free &amp; Instant
+                        FLAMES Game Online — Free Love Calculator &amp; Generator
                     </motion.span>
 
                     <h1 className="mt-6 font-poppins text-5xl font-semibold leading-[1.02] tracking-tighter text-foreground sm:text-6xl lg:text-7xl">
@@ -59,10 +59,10 @@ export const Hero = () => {
                         transition={{ delay: 0.7, duration: 0.7 }}
                         className="mx-auto mt-6 max-w-xl font-inter text-base leading-relaxed text-slate-600 sm:text-lg lg:mx-0"
                     >
-                        Test your relationship compatibility with our online{" "}
-                        <strong className="font-semibold text-slate-800">love calculator flames</strong>{" "}
-                        game. Enter two names to see an instant, step-by-step breakdown for
-                        Friends, Love, Affection, Marriage, Enemies, or Soulmates.
+                        Discover your relationship destiny with the ultimate{" "}
+                        <strong className="font-semibold text-slate-800">FLAMES calculator love</strong>{" "}
+                        and <strong className="font-semibold text-slate-800">FLAMES game online</strong>. 
+                        Calculate <strong className="font-semibold text-pink-600">love flames by name</strong> using the authentic 90s childhood algorithm with instant step-by-step letter elimination for Friends, Love, Affection, Marriage, Enemies, or Soulmates.
                     </motion.p>
 
                     <motion.div
@@ -72,16 +72,16 @@ export const Hero = () => {
                         className="mt-6 flex flex-wrap items-center justify-center gap-3 font-inter text-sm text-slate-500 lg:justify-start"
                     >
                         <Link
-                            href="/name-compatibility-game"
+                            href="/flames-game-online"
                             className="rounded-full border border-pink-200 bg-white/80 px-4 py-2 font-medium text-pink-600 transition-colors hover:border-pink-300 hover:bg-pink-50"
                         >
-                            Read the paper romance guide
+                            Play FLAMES online match
                         </Link>
                         <Link
-                            href="/#calculator"
+                            href="/how-to-play-flames"
                             className="rounded-full border border-slate-200 bg-white/80 px-4 py-2 font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
                         >
-                            Open the FLAMES calculator
+                            How to do FLAMES on paper
                         </Link>
                     </motion.div>
 
@@ -92,7 +92,7 @@ export const Hero = () => {
                         className="mt-6 flex flex-wrap items-center justify-center gap-3 font-inter text-xs sm:text-sm text-slate-500 lg:justify-start"
                     >
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-pink-50 px-3 py-1 font-medium text-pink-700">❤️ 6 Destiny Outcomes</span>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-50 px-3 py-1 font-medium text-purple-700">⚡ Instant Calculation</span>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-50 px-3 py-1 font-medium text-purple-700">⚡ Instant FLAMES Generator</span>
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 font-medium text-blue-700">🔒 100% Free &amp; Private</span>
                     </motion.div>
                 </div>

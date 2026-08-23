@@ -3,14 +3,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 
-const pageTitle = "Retro Name Compatibility Games on Paper";
+const pageTitle = "Name Compatibility Game on Paper — 90s Nostalgic FLAMES";
 const pageDescription =
-    "Relive the charm of the classic name compatibility game on paper. Discover fun, handwritten methods to test your relationship names and enjoy nostalgic romance predictions.";
+    "Relive the nostalgic charm of the name compatibility game on paper! Explore 90s classroom paper games like FLAMES, HOPE, CAMEL, and handwritten romance predictions.";
 
 export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
     keywords: [
+        "name compatibility game on paper",
+        "flames paper game",
+        "flames childhood game",
+        "flames 90s game",
+        "flames hope camel",
+        "true love game with names",
         "name compatibility game",
         "paper love calculator",
         "true love test on paper",

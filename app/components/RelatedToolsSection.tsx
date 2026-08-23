@@ -9,57 +9,57 @@ export interface InternalLinkItem {
 
 export const DEFAULT_RELATED_ITEMS: InternalLinkItem[] = [
   {
-    title: "FLAMES Full Form & Meanings",
+    title: "FLAMES Full Form & Acronym Guide",
     description:
-      "Understand what every letter in FLAMES stands for, classic vs modern interpretations, and relationship dynamics.",
+      "What is the full form of FLAMES? Understand every letter in F-L-A-M-E-S, classic vs modern interpretations, and relationship outcomes.",
     href: "/flames-full-form",
   },
   {
-    title: "How to Play FLAMES with Names",
+    title: "How to Play FLAMES Game on Paper",
     description:
-      "Step-by-step tutorial on calculating FLAMES on paper, cancelling common letters, and circular counting.",
+      "Learn how to do FLAMES between two names with our step-by-step tutorial on cancelling common letters and circular counting rules.",
     href: "/how-to-play-flames",
   },
   {
-    title: "FLAMES Game Online",
+    title: "Play FLAMES Game Online (Match Generator)",
     description:
-      "Play the classic FLAMES relationship game online with instant calculation and shareable story cards.",
+      "Play the classic FLAMES love game online with instant letter cancellation, percentage breakdown, and shareable story cards.",
     href: "/flames-game-online",
   },
   {
-    title: "FLAMES Calculator Master Guide",
+    title: "FLAMES Calculator Complete Guide",
     description:
-      "A comprehensive breakdown of the FLAMES calculation algorithm, letter cancellations, and full acronym meanings.",
+      "Master the FLAMES love calculator math algorithm, history of 90s school games (FLAMES HOPE CAMEL), and compatibility insights.",
     href: "/flames-calculator-guide",
   },
   {
-    title: "Retro Name Compatibility Games",
+    title: "Name Compatibility Game on Paper",
     description:
-      "Relive nostalgic paper-and-pen romance games including classic FLAMES, MASH, and love-percentage methods.",
+      "Relive nostalgic 90s childhood romance games on paper including classic FLAMES, MASH, and love-percentage calculators.",
     href: "/name-compatibility-game",
   },
   {
-    title: "True Love Test on Paper",
+    title: "True Love Test on Paper & Flame",
     description:
-      "Step-by-step guide to the classic paper-based compatibility test and how it compares to online calculators.",
+      "Discover your relationship potential with our step-by-step true love game with names on paper and online.",
     href: "/true-love-test-on-paper",
   },
   {
     title: "Name Matching for Marriage",
     description:
-      "Discover the art of name matching for marriage compatibility and numerology insights.",
+      "Discover the art of name matching for marriage compatibility, sound vibrations, and relationship harmony.",
     href: "/name-matching-for-marriage",
   },
   {
-    title: "Gun Milan Horoscope Matching",
+    title: "Gun Milan 36 Gunas Horoscope Matching",
     description:
-      "Explore the Vedic Ashtakoota 36 Guna matchmaking system and how horoscopes compare compatibility.",
+      "Explore Vedic Ashtakoota 36 Guna matchmaking and see how astrology compatibility compares with name matching.",
     href: "/gun-milan",
   },
   {
     title: "Friendship Quiz for WhatsApp",
     description:
-      "Fun and engaging friendship quiz templates and questions to challenge your best friends on WhatsApp.",
+      "Create fun and engaging friendship dares and quizzes for WhatsApp to challenge your best friends.",
     href: "/friendship-quiz-for-whatsapp",
   },
 ];

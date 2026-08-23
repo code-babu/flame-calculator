@@ -3,9 +3,9 @@ import Link from "next/link";
 import { ArrowLeft, Clock, Calendar, User, Sparkles, CheckCircle2, Flame, BookOpen } from "lucide-react";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "FLAMES Calculator Guide: Rules & Meaning";
+const pageTitle = "FLAMES Calculator Guide: Rules, Math Algorithm & Meaning";
 const pageDescription =
-    "Explore the origins, step-by-step mathematical algorithm, and full acronym meanings of the classic FLAMES game. Learn how letter cancellation works and test your relationship destiny online.";
+    "Master the FLAMES love game with our definitive guide! Learn the mathematical letter-cancellation formula, percentage conversion, history of 90s school games, and full acronym meanings.";
 const pageUrl = "https://www.flamecalculator.in/flames-calculator-guide";
 
 export const metadata: Metadata = {
@@ -16,7 +16,11 @@ export const metadata: Metadata = {
         "how to play flames game",
         "flames acronym meaning",
         "flames calculation method",
-        "flames relationship test rules",
+        "flames percentage calculator",
+        "how to find flames between two names",
+        "love flames by name",
+        "is flames game true",
+        "flames rules",
         "flames love calculator math",
     ],
     alternates: {

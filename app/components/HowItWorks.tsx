@@ -49,61 +49,62 @@ export const HowItWorks = () => {
                     </div>
 
                     <h2 className="mt-3 font-poppins text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-                        How Does the Love Calculator FLAMES Algorithm Work?
-                    </h2>
+                    How to Do FLAMES: Rules &amp; Calculation Algorithm
+                </h2>
 
-                    <p className="mt-4 font-inter text-base leading-relaxed text-slate-600 sm:text-lg">
-                        The <strong className="font-semibold text-slate-900">love calculator flames</strong> algorithm relies on 4 simple mathematical steps. Here is the exact calculation process behind every result:
-                    </p>
-                </Reveal>
+                <p className="mt-4 font-inter text-base leading-relaxed text-slate-600 sm:text-lg">
+                    Curious about <strong className="font-semibold text-slate-900">how to play FLAMES game</strong> or <strong className="font-semibold text-pink-600">how to find FLAMES between two names</strong>? The game relies on 4 simple mathematical rules. Here is how to check FLAMES step-by-step:
+                </p>
+            </Reveal>
 
-                {/* Visual Formula Callout Box */}
-                <Reveal delay={0.08} className="mt-8">
-                    <div className="rounded-2xl border border-pink-200/80 bg-pink-50/50 p-5 sm:p-6">
-                        <h3 className="font-poppins text-xs font-bold uppercase tracking-wider text-pink-700">
-                            Quick Example in 10 Seconds:
-                        </h3>
-                        <div className="mt-3 flex flex-wrap items-center gap-2 font-inter text-xs sm:text-sm font-medium text-slate-700">
-                            <span className="rounded-lg bg-white px-3 py-1.5 shadow-xs border border-pink-100">1. &quot;Romeo&quot; &amp; &quot;Juliet&quot;</span>
-                            <ArrowRight size={14} className="text-pink-400" />
-                            <span className="rounded-lg bg-white px-3 py-1.5 shadow-xs border border-pink-100">2. Remove &quot;E&quot; (1 pair)</span>
-                            <ArrowRight size={14} className="text-pink-400" />
-                            <span className="rounded-lg bg-white px-3 py-1.5 shadow-xs border border-pink-100">3. 9 Letters Remaining</span>
-                            <ArrowRight size={14} className="text-pink-400" />
-                            <span className="rounded-lg bg-pink-600 text-white px-3 py-1.5 shadow-xs font-semibold">4. Result: L (Love)</span>
-                        </div>
+            {/* Visual Formula Callout Box */}
+            <Reveal delay={0.08} className="mt-8">
+                <div className="rounded-2xl border border-pink-200/80 bg-pink-50/50 p-5 sm:p-6">
+                    <h3 className="font-poppins text-xs font-bold uppercase tracking-wider text-pink-700">
+                        Quick Example in 10 Seconds:
+                    </h3>
+                    <div className="mt-3 flex flex-wrap items-center gap-2 font-inter text-xs sm:text-sm font-medium text-slate-700">
+                        <span className="rounded-lg bg-white px-3 py-1.5 shadow-xs border border-pink-100">1. &quot;Romeo&quot; &amp; &quot;Juliet&quot;</span>
+                        <ArrowRight size={14} className="text-pink-400" />
+                        <span className="rounded-lg bg-white px-3 py-1.5 shadow-xs border border-pink-100">2. Remove &quot;E&quot; (1 pair)</span>
+                        <ArrowRight size={14} className="text-pink-400" />
+                        <span className="rounded-lg bg-white px-3 py-1.5 shadow-xs border border-pink-100">3. 9 Letters Remaining</span>
+                        <ArrowRight size={14} className="text-pink-400" />
+                        <span className="rounded-lg bg-pink-600 text-white px-3 py-1.5 shadow-xs font-semibold">4. Result: L (Love)</span>
                     </div>
-                </Reveal>
+                </div>
+            </Reveal>
 
-                <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-                    <ol className="space-y-4">
-                        {STEPS.map((s, i) => (
-                            <Reveal key={s.n} delay={i * 0.07}>
-                                <li className="relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-xs transition-shadow hover:shadow-md">
-                                    <span className="pointer-events-none absolute -right-2 -top-6 font-poppins text-8xl font-bold text-pink-50/70 select-none">
-                                        {s.n}
-                                    </span>
+            <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+                <ol className="space-y-4">
+                    {STEPS.map((s, i) => (
+                        <Reveal key={s.n} delay={i * 0.07}>
+                            <li className="relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-xs transition-shadow hover:shadow-md">
+                                <span className="pointer-events-none absolute -right-2 -top-6 font-poppins text-8xl font-bold text-pink-50/70 select-none">
+                                    {s.n}
+                                </span>
 
-                                    <div className="relative">
-                                        <div className="flex items-center gap-2">
-                                            <span className="rounded-md bg-pink-50 px-2.5 py-0.5 font-inter text-xs font-semibold text-pink-600">
-                                                {s.pill}
-                                            </span>
-                                        </div>
-
-                                        <h3 className="mt-2 font-poppins text-lg font-semibold text-slate-900 sm:text-xl">
-                                            {s.title}
-                                        </h3>
-
-                                        <p className="mt-1.5 font-inter text-sm leading-relaxed text-slate-600 sm:text-base">
-                                            {s.body}
-                                        </p>
+                                <div className="relative">
+                                    <div className="flex items-center gap-2">
+                                        <span className="rounded-md bg-pink-50 px-2.5 py-0.5 font-inter text-xs font-semibold text-pink-600">
+                                            {s.pill}
+                                        </span>
                                     </div>
-                                </li>
-                            </Reveal>
-                        ))}
-                    </ol>
 
+                                    <h3 className="mt-2 font-poppins text-lg font-semibold text-slate-900 sm:text-xl">
+                                        {s.title}
+                                    </h3>
+
+                                    <p className="mt-1.5 font-inter text-sm leading-relaxed text-slate-600 sm:text-base">
+                                        {s.body}
+                                    </p>
+                                </div>
+                            </li>
+                        </Reveal>
+                    ))}
+                </ol>
+
+                <div className="space-y-6">
                     <Reveal delay={0.15}>
                         <figure className="relative overflow-hidden rounded-[2rem] shadow-xl">
                             <Image
@@ -114,7 +115,7 @@ export const HowItWorks = () => {
                                 loading="lazy"
                                 decoding="async"
                                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 800px"
-                                className="h-full max-h-[540px] w-full object-cover"
+                                className="h-full max-h-[380px] w-full object-cover"
                             />
 
                             <figcaption className="absolute bottom-4 left-4 right-4 rounded-2xl bg-white/80 p-4 backdrop-blur-md">
@@ -127,7 +128,29 @@ export const HowItWorks = () => {
                             </figcaption>
                         </figure>
                     </Reveal>
+
+                    {/* Developer / Math FLAMES Game Code Logic Card */}
+                    <Reveal delay={0.2}>
+                        <div className="rounded-2xl border border-slate-200 bg-slate-900 p-5 text-white shadow-md">
+                            <h4 className="font-poppins text-sm font-semibold text-pink-400">
+                                💻 FLAMES Game Code &amp; Algorithm Logic
+                            </h4>
+                            <p className="mt-1 font-inter text-xs leading-relaxed text-slate-300">
+                                For programmers searching for <strong className="text-white">FLAMES game code</strong>:
+                            </p>
+                            <pre className="mt-2 overflow-x-auto rounded-lg bg-slate-950 p-3 font-mono text-[11px] text-emerald-400">
+{`// Modular elimination index formula:
+let flames = ['F', 'L', 'A', 'M', 'E', 'S'];
+let idx = 0;
+while (flames.length > 1) {
+  idx = (idx + count - 1) % flames.length;
+  flames.splice(idx, 1);
+}`}
+                            </pre>
+                        </div>
+                    </Reveal>
                 </div>
+            </div>
             </div>
         </section>
     );

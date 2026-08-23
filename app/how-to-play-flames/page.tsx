@@ -3,24 +3,27 @@ import Link from "next/link";
 import { ArrowLeft, Clock, Calendar, User, BookOpen, CheckCircle2, Flame, Sparkles } from "lucide-react";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "How to Play FLAMES: Step-by-Step Guide";
+const pageTitle = "How to Play FLAMES Game on Paper & Online — Rules & Steps";
 const pageDescription =
-    "Learn exactly how to play the FLAMES game using two names on paper or online. Step-by-step tutorial on cancelling common letters, circular counting, and finding relationship destiny.";
+    "Learn how to do FLAMES between two names on paper or online! Complete step-by-step tutorial on cancelling shared letters, circular counting rules, and finding your love outcome.";
 const pageUrl = "https://www.flamecalculator.in/how-to-play-flames";
 
 export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
     keywords: [
+        "how to do flames",
+        "how to play flames game",
+        "how to play flames game on paper",
+        "how to find flames between two names",
+        "how to check flames",
+        "how to flames",
+        "how to find flames",
+        "flames rules",
         "how to play flames with names",
-        "how to play flames",
-        "how to calculate flames",
-        "flames game how to play",
-        "flames method",
-        "how to find out flames",
-        "flames calculation method",
         "flames game rules",
-        "love calculator on paper",
+        "flames calculation method",
+        "flames paper game",
     ],
     alternates: {
         canonical: pageUrl,

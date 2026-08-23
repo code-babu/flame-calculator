@@ -2,19 +2,23 @@ import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const pageTitle = "True Love Test on Paper";
+const pageTitle = "True Love Test on Paper — FLAMES Love Calculator";
 const pageDescription =
-    "Discover your relationship potential with our easy true love test on paper. Learn how to calculate compatibility using the classic FLAMES method in seconds.";
+    "Discover your relationship potential with our easy true love test on paper and true love flame game! Calculate name compatibility using the classic FLAMES method.";
 
 export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
     keywords: [
         "true love test on paper",
+        "true love flame",
+        "true love game with names",
+        "flames paper game",
+        "how to play flames game on paper",
+        "love flames by name",
         "love calculator paper version",
         "true love game on paper",
         "how to do love calculator on paper",
-        "how to do a love test on paper",
         "flames calculator",
     ],
     alternates: {

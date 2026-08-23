@@ -13,44 +13,44 @@ interface FAQItem {
 
 const FAQS: FAQItem[] = [
     {
-        q: "What is a love calculator FLAMES game?",
-        a: "A love calculator FLAMES game is an interactive compatibility test that takes two names, removes matching letters, and counts down through the acronym F-L-A-M-E-S to reveal one of 6 relationship outcomes: Friends, Love, Affection, Marriage, Enemies, or Soulmates.",
+        q: "What is the FLAMES game and how does the calculator work?",
+        a: "The FLAMES game is a legendary name compatibility test. It cancels matching letters between two names, counts the leftover total, and cycles through the 6-letter acronym F-L-A-M-E-S to determine whether a pair is destined for Friends, Love, Affection, Marriage, Enemies, or Soulmates.",
     },
     {
-        q: "What is the full form of FLAMES in love calculator?",
-        a: "The full form of FLAMES stands for Friends (F), Love (L), Affection (A), Marriage (M), Enemies (E), and Soulmates (S). In the classic 1990s school notebook edition, S stood for Siblings.",
+        q: "What is the full form of FLAMES?",
+        a: "The full form of FLAMES stands for Friends (F), Love (L), Affection (A), Marriage (M), Enemies (E), and Soulmates (S). In the original 1990s school notebook paper version, S traditionally stood for Siblings.",
     },
     {
-        q: "How accurate is the love calculator FLAMES?",
-        a: "The FLAMES love calculator is designed for fun, curiosity, and nostalgic entertainment. It uses a consistent mathematical letter-elimination formula rather than arbitrary random numbers, ensuring that the same two names always produce the exact same destiny result.",
+        q: "What is 'A' in FLAMES?",
+        a: "'A' in FLAMES stands for Affection — representing gentle emotional safety, tender fondness, and mutual caring that goes beyond standard platonic friendship.",
     },
     {
-        q: "How does the love calculator FLAMES algorithm work?",
-        a: "First, all common letters shared between both names are crossed out in pairs. Second, the total count of remaining letters is calculated. Finally, that number is used to circularly count through F-L-A-M-E-S, eliminating one letter per round until only one destiny letter remains.",
+        q: "Is the FLAMES game true and accurate?",
+        a: "The FLAMES game is a deterministic mathematical game designed for entertainment, nostalgia, and curiosity. While it reliably produces the exact same outcome for the same two names, true relationship success depends on open communication, mutual respect, and shared values.",
     },
     {
-        q: "How to play love calculator FLAMES with names?",
-        a: "Simply enter your name and your crush's or partner's name in the calculator above. The tool automatically removes shared letters, counts the remainder, and walks you through the step-by-step circular elimination to display your result.",
+        q: "How to play the FLAMES game on paper?",
+        a: "Write both names side by side. Cross out all common letters in pairs. Count the remaining uncrossed letters (N). Write the word F-L-A-M-E-S, count up to N circularly, and strike out the letter where the count ends. Repeat until a single letter remains.",
     },
     {
-        q: "What does 'S' stand for in modern love calculator FLAMES?",
-        a: "In modern online versions, 'S' stands for Soulmates — representing a profound cosmic connection. In the original 1990s retro classroom game, 'S' stood for Siblings. You can switch between Classic and Modern modes on our calculator.",
+        q: "Can the FLAMES calculator give a love percentage score?",
+        a: "While traditional FLAMES outputs 6 qualitative relationship destinies, you can convert your result to standard percentage benchmarks: Soulmates (100%), Love (90%), Marriage (85%), Affection (75%), Friends (65%), and Enemies (35%).",
     },
     {
-        q: "What does 'A' mean in the FLAMES test?",
-        a: "'A' stands for Affection — a tender, caring emotional bond characterized by warmth, mutual respect, and gentle fondness that goes beyond standard friendship.",
+        q: "What were the 90s school games FLAMES, HOPE, and CAMEL?",
+        a: "In 1990s school classrooms, FLAMES was part of a popular trio of paper games alongside HOPE (Hate, Order, Passion, Enemy) and CAMEL. FLAMES became the undisputed global favorite due to its 6-letter modular elimination formula.",
     },
     {
-        q: "Does the love calculator FLAMES provide a percentage score?",
-        a: "The traditional FLAMES game reveals one of 6 qualitative relationship destinies rather than a simple 0-100% percentage. However, our interactive calculator shows the exact letter counts, matching pairs, and step-by-step breakdown for maximum transparency.",
+        q: "Why is 'E' in FLAMES sometimes called the 'hate calculator'?",
+        a: "'E' stands for Enemies. In schoolyard banter, the outcome was playfully nicknamed the 'hate calculator' or rival test, though it often humorously hints at fiery tension and magnetic opposites.",
     },
     {
-        q: "Is this love calculator FLAMES 100% free and private?",
-        a: "Yes, this love calculator flames tool is 100% free with unlimited tests. It requires zero sign-ups, no email addresses, and no personal data storage — your calculations stay private in your browser.",
+        q: "What does 'S' stand for in modern vs classic FLAMES?",
+        a: "In modern online calculators, 'S' represents Soulmates (destined cosmic connection). In the classic retro paper game, 'S' stood for Siblings (also known as the sister calculator). Our tool allows you to toggle both modes!",
     },
     {
-        q: "Can I share my love calculator FLAMES result with friends?",
-        a: "Yes! Once your calculation is complete, click 'Share Result' to generate a downloadable story card or copy a shareable link for WhatsApp, Instagram, TikTok, and Snapchat.",
+        q: "Is this FLAMES calculator 100% free and private?",
+        a: "Yes, our FLAMES love calculator is 100% free with unlimited tests. Calculations run directly in your browser without requiring sign-ups, emails, or personal data logging.",
     },
 ];
 
