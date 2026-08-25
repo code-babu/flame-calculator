@@ -86,7 +86,7 @@ export const RelatedToolsSection = ({
     >
       <div className="mx-auto max-w-6xl">
         <div className="max-w-3xl">
-          <p className="font-inter text-xs font-semibold uppercase tracking-[0.2em] text-pink-500">
+          <p className="font-inter text-xs font-semibold text-pink-600">
             {eyebrow}
           </p>
           <h2 className="mt-4 font-poppins text-3xl font-medium tracking-tight text-slate-900 sm:text-4xl">
@@ -103,7 +103,7 @@ export const RelatedToolsSection = ({
               key={item.href}
               href={item.href}
               data-testid={`related-tool-${index}`}
-              className="group rounded-[1.75rem] border border-slate-200/80 bg-white/70 p-6 shadow-[0_20px_45px_-24px_rgba(255,105,180,0.35)] backdrop-blur-xl transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-24px_rgba(255,105,180,0.45)]"
+              className="group rounded-2xl border border-slate-200/80 bg-white/70 p-6 shadow-[0_20px_45px_-24px_rgba(255,105,180,0.35)] backdrop-blur-xl transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-24px_rgba(255,105,180,0.45)]"
             >
               <div className="flex items-start justify-between gap-4">
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-pink-500 to-purple-500 text-white shadow-md">

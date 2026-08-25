@@ -14,7 +14,7 @@ export const CtaSection = (): React.ReactElement => {
 
     return (
         <section className="px-5 py-20">
-            <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-pink-500 via-rose-500 to-purple-600 px-6 py-16 text-center shadow-2xl">
+            <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-gradient-to-br from-pink-500 via-rose-500 to-purple-600 px-6 py-16 text-center shadow-2xl">
                 <FloatingHearts />
 
                 <motion.div

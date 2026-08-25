@@ -88,7 +88,7 @@ export const FlamesExamples = () => {
             <div className="mx-auto max-w-4xl px-5">
                 <div className="flex items-center gap-2">
                     <span className="inline-flex h-2 w-2 rounded-full bg-pink-500" />
-                    <p className="font-inter text-xs font-semibold uppercase tracking-[0.2em] text-pink-500">
+                    <p className="font-inter text-xs font-semibold text-pink-600">
                         Real-World Examples
                     </p>
                 </div>

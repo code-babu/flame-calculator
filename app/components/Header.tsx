@@ -93,9 +93,9 @@ export const Header = () => {
                     <Link
                         href="/#calculator"
                         onClick={(e) => handleAnchorClick(e, "/#calculator")}
-                        className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-purple-500 px-5 py-2 font-poppins text-sm font-semibold text-white shadow-[0_8px_20px_-4px_rgba(255,46,147,0.45)] transition-all hover:scale-[1.03] hover:shadow-[0_12px_24px_-4px_rgba(255,46,147,0.6)]"
+                        className="inline-flex items-center gap-2 rounded-full border border-pink-200 bg-pink-50/60 px-4 py-1.5 font-poppins text-sm font-semibold text-pink-600 transition-all hover:bg-pink-100 hover:border-pink-300"
                     >
-                        <Sparkles size={15} />
+                        <Sparkles size={14} />
                         Calculate Now
                     </Link>
                 </nav>

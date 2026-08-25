@@ -43,7 +43,7 @@ export const HowItWorks = () => {
                 <Reveal className="max-w-2xl">
                     <div className="flex items-center gap-2">
                         <span className="inline-flex h-2 w-2 rounded-full bg-pink-500" />
-                        <p className="font-inter text-xs font-semibold uppercase tracking-[0.2em] text-pink-500">
+                        <p className="font-inter text-xs font-semibold text-pink-600">
                             Calculation Rules
                         </p>
                     </div>
@@ -58,9 +58,9 @@ export const HowItWorks = () => {
             </Reveal>
 
             {/* Visual Formula Callout Box */}
-            <Reveal delay={0.08} className="mt-8">
-                <div className="rounded-2xl border border-pink-200/80 bg-pink-50/50 p-5 sm:p-6">
-                    <h3 className="font-poppins text-xs font-bold uppercase tracking-wider text-pink-700">
+            <Reveal delay={0.08} className="mt-8 max-w-3xl">
+                <div className="rounded-2xl border border-pink-200/80 bg-pink-50/60 p-5 sm:p-6 shadow-xs">
+                    <h3 className="font-poppins text-sm font-semibold text-pink-700">
                         Quick Example in 10 Seconds:
                     </h3>
                     <div className="mt-3 flex flex-wrap items-center gap-2 font-inter text-xs sm:text-sm font-medium text-slate-700">
@@ -80,18 +80,18 @@ export const HowItWorks = () => {
                     {STEPS.map((s, i) => (
                         <Reveal key={s.n} delay={i * 0.07}>
                             <li className="relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-xs transition-shadow hover:shadow-md">
-                                <span className="pointer-events-none absolute -right-2 -top-6 font-poppins text-8xl font-bold text-pink-50/70 select-none">
+                                <span className="pointer-events-none absolute -right-2 -top-6 font-poppins text-7xl font-bold text-pink-50/70 select-none">
                                     {s.n}
                                 </span>
 
                                 <div className="relative">
                                     <div className="flex items-center gap-2">
-                                        <span className="rounded-md bg-pink-50 px-2.5 py-0.5 font-inter text-xs font-semibold text-pink-600">
+                                        <span className="inline-flex items-center rounded-lg bg-pink-100 px-3 py-1 font-inter text-xs font-bold text-pink-700 ring-1 ring-pink-200/60">
                                             {s.pill}
                                         </span>
                                     </div>
 
-                                    <h3 className="mt-2 font-poppins text-lg font-semibold text-slate-900 sm:text-xl">
+                                    <h3 className="mt-2.5 font-poppins text-lg font-semibold text-slate-900 sm:text-xl">
                                         {s.title}
                                     </h3>
 
@@ -106,7 +106,7 @@ export const HowItWorks = () => {
 
                 <div className="space-y-6">
                     <Reveal delay={0.15}>
-                        <figure className="relative overflow-hidden rounded-[2rem] shadow-xl">
+                        <figure className="relative overflow-hidden rounded-3xl shadow-xl">
                             <Image
                                 src="/assets/photo-flame-calculator.webp"
                                 alt="Couple testing love calculator flames compatibility"

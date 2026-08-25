@@ -27,7 +27,7 @@ export const Hero = () => {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
-                        className="mx-auto inline-flex items-center gap-2 rounded-full border border-pink-200 bg-white/70 px-4 py-1.5 font-inter text-xs font-semibold uppercase tracking-[0.15em] text-pink-600 backdrop-blur lg:mx-0"
+                        className="mx-auto inline-flex items-center gap-2 rounded-full border border-pink-200 bg-white/70 px-4 py-1.5 font-inter text-xs font-semibold text-pink-600 backdrop-blur lg:mx-0"
                     >
                         <Sparkles size={14} />
                         FLAMES Game Online — Free Love Calculator &amp; Generator

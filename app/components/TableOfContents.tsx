@@ -22,14 +22,14 @@ export const TableOfContents = () => {
                     📖 On this page
                 </h2>
 
-                <ol className="mt-4 columns-1 gap-x-8 space-y-2 font-inter text-sm sm:columns-2 sm:text-base">
+                <ol className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-3 font-inter text-sm sm:text-base">
                     {TOC_ITEMS.map((item, i) => (
                         <li key={item.id}>
                             <Link
                                 href={`/${item.id}`}
-                                className="group inline-flex items-baseline gap-2 text-slate-600 transition-colors hover:text-pink-600"
+                                className="group flex items-center gap-2.5 rounded-lg px-2 py-1 text-slate-600 transition-colors hover:bg-pink-50/60 hover:text-pink-600"
                             >
-                                <span className="font-poppins text-xs font-bold text-pink-300 group-hover:text-pink-500">
+                                <span className="font-poppins text-xs font-bold text-pink-400 group-hover:text-pink-600">
                                     {String(i + 1).padStart(2, "0")}
                                 </span>
                                 {item.label}

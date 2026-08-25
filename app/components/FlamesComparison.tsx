@@ -7,7 +7,7 @@ export const FlamesComparison = () => {
             <div className="mx-auto max-w-4xl px-5">
                 <div className="flex items-center gap-2">
                     <span className="inline-flex h-2 w-2 rounded-full bg-pink-500" />
-                    <p className="font-inter text-xs font-semibold uppercase tracking-[0.2em] text-pink-500">
+                    <p className="font-inter text-xs font-semibold text-pink-600">
                         Method Comparison
                     </p>
                 </div>
@@ -54,56 +54,56 @@ export const FlamesComparison = () => {
                     <div className="overflow-x-auto">
                         <table className="w-full text-left font-inter text-xs sm:text-sm">
                             <thead>
-                                <tr className="bg-gradient-to-r from-pink-50 to-purple-50">
-                                    <th className="px-4 py-3.5 font-poppins font-semibold text-slate-900 sm:px-5">Feature</th>
-                                    <th className="px-4 py-3.5 font-poppins font-bold text-pink-600 sm:px-5">FLAMES Calculator</th>
-                                    <th className="px-4 py-3.5 font-poppins font-semibold text-slate-800 sm:px-5">Love % Meters</th>
-                                    <th className="px-4 py-3.5 font-poppins font-semibold text-slate-800 sm:px-5">Numerology</th>
-                                    <th className="hidden px-4 py-3.5 font-poppins font-semibold text-slate-800 sm:table-cell sm:px-5">Astrology Kundli</th>
+                                <tr className="border-b border-slate-200 bg-slate-50/80">
+                                    <th className="px-5 py-4 font-poppins font-semibold text-slate-900">Feature</th>
+                                    <th className="bg-pink-50/70 px-5 py-4 font-poppins font-bold text-pink-600">FLAMES Calculator</th>
+                                    <th className="px-5 py-4 font-poppins font-semibold text-slate-800">Love % Meters</th>
+                                    <th className="px-5 py-4 font-poppins font-semibold text-slate-800">Numerology</th>
+                                    <th className="hidden px-5 py-4 font-poppins font-semibold text-slate-800 sm:table-cell">Astrology Kundli</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-100">
-                                <tr className="hover:bg-pink-50/30 transition-colors">
-                                    <td className="px-4 py-3 font-semibold text-slate-800 sm:px-5">Input Needed</td>
-                                    <td className="px-4 py-3 text-pink-600 font-bold sm:px-5">2 Names only</td>
-                                    <td className="px-4 py-3 text-slate-600 sm:px-5">2 Names</td>
-                                    <td className="px-4 py-3 text-slate-600 sm:px-5">Names + DOB</td>
-                                    <td className="hidden px-4 py-3 text-slate-600 sm:table-cell sm:px-5">Birth time &amp; place</td>
+                                <tr className="hover:bg-slate-50/50 transition-colors">
+                                    <td className="px-5 py-3.5 font-semibold text-slate-800">Input Needed</td>
+                                    <td className="bg-pink-50/40 px-5 py-3.5 font-bold text-pink-600">2 Names only</td>
+                                    <td className="px-5 py-3.5 text-slate-600">2 Names</td>
+                                    <td className="px-5 py-3.5 text-slate-600">Names + DOB</td>
+                                    <td className="hidden px-5 py-3.5 text-slate-600 sm:table-cell">Birth time &amp; place</td>
                                 </tr>
-                                <tr className="hover:bg-pink-50/30 transition-colors">
-                                    <td className="px-4 py-3 font-semibold text-slate-800 sm:px-5">Outcome Type</td>
-                                    <td className="px-4 py-3 text-pink-600 font-bold sm:px-5">6 Specific Bonds</td>
-                                    <td className="px-4 py-3 text-slate-600 sm:px-5">0-100% Score</td>
-                                    <td className="px-4 py-3 text-slate-600 sm:px-5">Life path #</td>
-                                    <td className="hidden px-4 py-3 text-slate-600 sm:table-cell sm:px-5">36 Gunas Score</td>
+                                <tr className="hover:bg-slate-50/50 transition-colors">
+                                    <td className="px-5 py-3.5 font-semibold text-slate-800">Outcome Type</td>
+                                    <td className="bg-pink-50/40 px-5 py-3.5 font-bold text-pink-600">6 Specific Bonds</td>
+                                    <td className="px-5 py-3.5 text-slate-600">0-100% Score</td>
+                                    <td className="px-5 py-3.5 text-slate-600">Life path #</td>
+                                    <td className="hidden px-5 py-3.5 text-slate-600 sm:table-cell">36 Gunas Score</td>
                                 </tr>
-                                <tr className="hover:bg-pink-50/30 transition-colors">
-                                    <td className="px-4 py-3 font-semibold text-slate-800 sm:px-5">Speed</td>
-                                    <td className="px-4 py-3 text-pink-600 font-bold sm:px-5">⚡ Instant</td>
-                                    <td className="px-4 py-3 text-slate-600 sm:px-5">⚡ Instant</td>
-                                    <td className="px-4 py-3 text-slate-600 sm:px-5">1-2 mins</td>
-                                    <td className="hidden px-4 py-3 text-slate-600 sm:table-cell sm:px-5">5-10 mins</td>
+                                <tr className="hover:bg-slate-50/50 transition-colors">
+                                    <td className="px-5 py-3.5 font-semibold text-slate-800">Speed</td>
+                                    <td className="bg-pink-50/40 px-5 py-3.5 font-bold text-pink-600">⚡ Instant</td>
+                                    <td className="px-5 py-3.5 text-slate-600">⚡ Instant</td>
+                                    <td className="px-5 py-3.5 text-slate-600">1-2 mins</td>
+                                    <td className="hidden px-5 py-3.5 text-slate-600 sm:table-cell">5-10 mins</td>
                                 </tr>
-                                <tr className="hover:bg-pink-50/30 transition-colors">
-                                    <td className="px-4 py-3 font-semibold text-slate-800 sm:px-5">Calculation Logic</td>
-                                    <td className="px-4 py-3 text-pink-600 font-bold sm:px-5">Letter Elimination</td>
-                                    <td className="px-4 py-3 text-slate-600 sm:px-5">Random / Hash</td>
-                                    <td className="px-4 py-3 text-slate-600 sm:px-5">Digit Reduction</td>
-                                    <td className="hidden px-4 py-3 text-slate-600 sm:table-cell sm:px-5">Planetary Charts</td>
+                                <tr className="hover:bg-slate-50/50 transition-colors">
+                                    <td className="px-5 py-3.5 font-semibold text-slate-800">Calculation Logic</td>
+                                    <td className="bg-pink-50/40 px-5 py-3.5 font-bold text-pink-600">Letter Elimination</td>
+                                    <td className="px-5 py-3.5 text-slate-600">Random / Hash</td>
+                                    <td className="px-5 py-3.5 text-slate-600">Digit Reduction</td>
+                                    <td className="hidden px-5 py-3.5 text-slate-600 sm:table-cell">Planetary Charts</td>
                                 </tr>
-                                <tr className="hover:bg-pink-50/30 transition-colors">
-                                    <td className="px-4 py-3 font-semibold text-slate-800 sm:px-5">Repeatable Consistency</td>
-                                    <td className="px-4 py-3 text-emerald-600 font-bold sm:px-5">✓ 100% Deterministic</td>
-                                    <td className="px-4 py-3 text-red-500 sm:px-5">✗ Often Random</td>
-                                    <td className="px-4 py-3 text-emerald-600 sm:px-5">✓ Consistent</td>
-                                    <td className="hidden px-4 py-3 text-emerald-600 sm:table-cell sm:px-5">✓ Consistent</td>
+                                <tr className="hover:bg-slate-50/50 transition-colors">
+                                    <td className="px-5 py-3.5 font-semibold text-slate-800">Repeatability</td>
+                                    <td className="bg-pink-50/40 px-5 py-3.5 font-bold text-emerald-600">✓ 100% Deterministic</td>
+                                    <td className="px-5 py-3.5 text-rose-600">✗ Often Random</td>
+                                    <td className="px-5 py-3.5 text-emerald-600">✓ Consistent</td>
+                                    <td className="hidden px-5 py-3.5 text-emerald-600 sm:table-cell">✓ Consistent</td>
                                 </tr>
-                                <tr className="hover:bg-pink-50/30 transition-colors">
-                                    <td className="px-4 py-3 font-semibold text-slate-800 sm:px-5">Is It True / Scientific?</td>
-                                    <td className="px-4 py-3 text-slate-700 font-semibold sm:px-5">Mathematical Fun Game</td>
-                                    <td className="px-4 py-3 text-slate-500 sm:px-5">Casual Novelty</td>
-                                    <td className="px-4 py-3 text-slate-600 sm:px-5">Numerology Symbolism</td>
-                                    <td className="hidden px-4 py-3 text-slate-600 sm:table-cell sm:px-5">Astrological System</td>
+                                <tr className="hover:bg-slate-50/50 transition-colors">
+                                    <td className="px-5 py-3.5 font-semibold text-slate-800">Purpose</td>
+                                    <td className="bg-pink-50/40 px-5 py-3.5 font-semibold text-slate-700">Fun Nostalgic Game</td>
+                                    <td className="px-5 py-3.5 text-slate-500">Casual Novelty</td>
+                                    <td className="px-5 py-3.5 text-slate-600">Numerology Symbolism</td>
+                                    <td className="hidden px-5 py-3.5 text-slate-600 sm:table-cell">Astrological System</td>
                                 </tr>
                             </tbody>
                         </table>

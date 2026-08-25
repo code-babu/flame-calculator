@@ -239,7 +239,7 @@ export const Calculator = (): React.ReactElement => {
         <div
             id="calculator"
             data-testid="calculator-card"
-            className="glass relative w-full overflow-hidden rounded-[2.25rem] p-6 shadow-2xl transition-all sm:p-9"
+            className="glass relative w-full overflow-hidden rounded-3xl p-6 shadow-2xl transition-all sm:p-9"
         >
             {/* Top Toolbar (Mode & Sound) */}
             <div className="mb-6 flex items-center justify-between border-b border-pink-100/70 pb-4">
@@ -278,7 +278,8 @@ export const Calculator = (): React.ReactElement => {
                     type="button"
                     onClick={toggleSound}
                     aria-label={soundOn ? "Mute sounds" : "Enable sounds"}
-                    className="grid h-8 w-8 place-items-center rounded-full bg-white/80 text-slate-500 shadow-xs transition hover:text-pink-600"
+                    title={soundOn ? "Mute sounds" : "Enable sounds"}
+                    className="grid h-9 w-9 place-items-center rounded-full border border-slate-200 bg-white/90 text-slate-600 shadow-xs transition hover:border-pink-300 hover:bg-pink-50/50 hover:text-pink-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
                 >
                     {soundOn ? <Volume2 size={16} /> : <VolumeX size={16} />}
                 </button>
@@ -541,7 +542,7 @@ export const Calculator = (): React.ReactElement => {
                                     <BookOpen size={16} className="text-amber-600" />
                                     <span>📓 Interactive School Notebook Simulator</span>
                                 </span>
-                                <span className="rounded-full bg-amber-200/80 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-amber-900">
+                                <span className="rounded-full bg-amber-200/80 px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-wider text-amber-900">
                                     {showNotebook ? "Close Paper" : "Play On Paper"}
                                 </span>
                             </button>
