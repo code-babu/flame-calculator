@@ -3,27 +3,68 @@ import { Resend } from "resend";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+function escapeHtml(str: string): string {
+    return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
 export async function POST(request: NextRequest) {
     try {
-        const { name, email, message } = await request.json();
+        const body = await request.json();
+        const rawName = typeof body.name === "string" ? body.name.trim() : "";
+        const rawEmail = typeof body.email === "string" ? body.email.trim() : "";
+        const rawMessage = typeof body.message === "string" ? body.message.trim() : "";
 
-        if (!name || !email || !message) {
+        if (!rawName || !rawEmail || !rawMessage) {
             return NextResponse.json(
                 { error: "Please complete all fields before sending." },
                 { status: 400 }
             );
         }
 
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(rawEmail) || rawEmail.length > 200) {
+            return NextResponse.json(
+                { error: "Please provide a valid email address." },
+                { status: 400 }
+            );
+        }
+
+        if (rawName.length > 100) {
+            return NextResponse.json(
+                { error: "Name must be under 100 characters." },
+                { status: 400 }
+            );
+        }
+
+        if (rawMessage.length > 3000) {
+            return NextResponse.json(
+                { error: "Message must be under 3000 characters." },
+                { status: 400 }
+            );
+        }
+
+        const safeName = escapeHtml(rawName);
+        const safeEmail = escapeHtml(rawEmail);
+        const safeMessage = escapeHtml(rawMessage).replace(/\n/g, "<br />");
+        const recipientEmail =
+            process.env.CONTACT_RECIPIENT_EMAIL || "danishk9770@gmail.com";
+
         const { data, error } = await resend.emails.send({
             from: "Flames Calculator <no-reply@flamecalculator.in>",
-            to: ["danishk9770@gmail.com"],
-            replyTo: email,
-            subject: `New contact form message from ${name}`,
+            to: [recipientEmail],
+            replyTo: rawEmail,
+            subject: `New contact form message from ${safeName}`,
+            text: `Name: ${rawName}\nEmail: ${rawEmail}\n\nMessage:\n${rawMessage}`,
             html: `
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Name:</strong> ${safeName}</p>
+        <p><strong>Email:</strong> ${safeEmail}</p>
         <p><strong>Message:</strong></p>
-        <p>${message.replace(/\n/g, "<br />")}</p>
+        <p>${safeMessage}</p>
       `,
         });
 
@@ -39,3 +80,4 @@ export async function POST(request: NextRequest) {
         );
     }
 }
+

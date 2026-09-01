@@ -288,19 +288,17 @@ export function calculateFlames(
         const countStep = remainingCount;
 
         // Circular 0-based index calculation: (idx + count - 1) % length
-        idx = (idx + countStep - 1) % currentFlames.length;
-        const [eliminated] = currentFlames.splice(idx, 1);
+        const targetIndex = (idx + countStep - 1) % currentFlames.length;
+        const [eliminated] = currentFlames.splice(targetIndex, 1);
 
-        if (idx >= currentFlames.length) {
-            idx = 0;
-        }
+        idx = targetIndex >= currentFlames.length ? 0 : targetIndex;
 
         eliminationRounds.push({
             round: roundNumber,
             lettersBefore,
             startIndex,
             countStep,
-            eliminatedIndex: idx,
+            eliminatedIndex: targetIndex,
             eliminatedLetter: eliminated,
             lettersAfter: [...currentFlames],
             eliminatedLabel: meaningsDict[eliminated].label,

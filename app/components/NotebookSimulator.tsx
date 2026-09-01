@@ -229,6 +229,32 @@ export function NotebookSimulator({
         };
     }, [isPlaying, speed, steps, playStepSound]);
 
+    // Keyboard controls (Arrow keys for navigation, Space for play/pause)
+    useEffect(() => {
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (
+                document.activeElement &&
+                ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)
+            ) {
+                return;
+            }
+
+            if (e.key === "ArrowLeft") {
+                e.preventDefault();
+                handleStepChange(currentStepIndex - 1);
+            } else if (e.key === "ArrowRight") {
+                e.preventDefault();
+                handleStepChange(currentStepIndex + 1);
+            } else if (e.key === " " || e.key === "Spacebar") {
+                e.preventDefault();
+                setIsPlaying((p) => !p);
+            }
+        };
+
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [currentStepIndex, handleStepChange]);
+
     const resetSimulation = () => {
         if (timerRef.current) clearInterval(timerRef.current);
         setCurrentStepIndex(0);
@@ -525,69 +551,104 @@ export function NotebookSimulator({
             </div>
 
             {/* Compact Playback Control Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white/95 p-2 shadow-xs">
-                <div className="flex items-center gap-1">
-                    <Button
-                        type="button"
-                        size="sm"
-                        onClick={() => setIsPlaying((p) => !p)}
-                        className={`h-7 rounded-lg px-2.5 font-poppins text-xs font-semibold ${
-                            isPlaying
-                                ? "bg-amber-500 text-white hover:bg-amber-600"
-                                : "bg-gradient-to-r from-pink-500 to-rose-600 text-white"
-                        }`}
-                    >
-                        {isPlaying ? <Pause size={12} className="mr-1" /> : <Play size={12} className="mr-1" />}
-                        {isPlaying ? "Pause" : "Play"}
-                    </Button>
-
-                    <button
-                        type="button"
-                        onClick={() => handleStepChange(currentStepIndex - 1)}
-                        disabled={currentStepIndex === 0}
-                        className="grid h-7 w-7 place-items-center rounded-lg border border-slate-200 text-slate-700 transition hover:bg-slate-100 disabled:opacity-30"
-                        title="Previous Step"
-                    >
-                        <SkipBack size={12} />
-                    </button>
-
-                    <button
-                        type="button"
-                        onClick={() => handleStepChange(currentStepIndex + 1)}
-                        disabled={currentStepIndex === steps.length - 1}
-                        className="grid h-7 w-7 place-items-center rounded-lg border border-slate-200 text-slate-700 transition hover:bg-slate-100 disabled:opacity-30"
-                        title="Next Step"
-                    >
-                        <SkipForward size={12} />
-                    </button>
-
-                    <button
-                        type="button"
-                        onClick={resetSimulation}
-                        className="grid h-7 w-7 place-items-center rounded-lg border border-slate-200 text-slate-700 transition hover:bg-slate-100"
-                        title="Replay from Beginning"
-                    >
-                        <RotateCcw size={12} />
-                    </button>
+            <div className="flex flex-col gap-2 rounded-xl border border-slate-200 bg-white/95 p-2.5 shadow-xs">
+                {/* Step Dots Scrubber */}
+                <div className="flex items-center gap-1 overflow-x-auto py-0.5 px-1 scrollbar-none">
+                    {steps.map((s, idx) => {
+                        const isActive = idx === currentStepIndex;
+                        const isPast = idx < currentStepIndex;
+                        return (
+                            <button
+                                key={s.id}
+                                type="button"
+                                onClick={() => handleStepChange(idx)}
+                                aria-label={`Jump to step ${idx + 1}: ${s.title}`}
+                                title={`Step ${idx + 1}: ${s.title}`}
+                                className={`h-2 flex-1 min-w-[12px] rounded-full transition-all ${
+                                    isActive
+                                        ? "bg-rose-600 ring-2 ring-rose-200 scale-y-125"
+                                        : isPast
+                                        ? "bg-amber-400 hover:bg-amber-500"
+                                        : "bg-slate-200 hover:bg-slate-300"
+                                }`}
+                            />
+                        );
+                    })}
                 </div>
 
-                <div className="flex items-center gap-1.5 font-inter text-[11px]">
-                    <button
-                        type="button"
-                        onClick={() => setSpeed((s) => (s === 1 ? 2 : 1))}
-                        className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 font-mono font-bold text-slate-700 transition hover:bg-slate-100"
-                    >
-                        {speed}x
-                    </button>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-1">
+                        <Button
+                            type="button"
+                            size="sm"
+                            onClick={() => setIsPlaying((p) => !p)}
+                            className={`h-7 rounded-lg px-2.5 font-poppins text-xs font-semibold active:scale-95 ${
+                                isPlaying
+                                    ? "bg-amber-500 text-white hover:bg-amber-600"
+                                    : "bg-gradient-to-r from-pink-500 to-rose-600 text-white"
+                            }`}
+                        >
+                            {isPlaying ? <Pause size={12} className="mr-1" /> : <Play size={12} className="mr-1" />}
+                            {isPlaying ? "Pause" : "Play"}
+                        </Button>
 
-                    <button
-                        type="button"
-                        onClick={toggleSound}
-                        className="grid h-7 w-7 place-items-center rounded-lg border border-slate-200 text-slate-700 transition hover:bg-slate-100"
-                        title={soundOn ? "Mute Pen Sounds" : "Unmute Pen Sounds"}
-                    >
-                        {soundOn ? <Volume2 size={13} /> : <VolumeX size={13} />}
-                    </button>
+                        <button
+                            type="button"
+                            onClick={() => handleStepChange(currentStepIndex - 1)}
+                            disabled={currentStepIndex === 0}
+                            aria-label="Previous Step"
+                            className="grid h-7 w-7 place-items-center rounded-lg border border-slate-200 text-slate-700 transition hover:bg-slate-100 disabled:opacity-30 active:scale-95"
+                            title="Previous Step (Left Arrow)"
+                        >
+                            <SkipBack size={12} />
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => handleStepChange(currentStepIndex + 1)}
+                            disabled={currentStepIndex === steps.length - 1}
+                            aria-label="Next Step"
+                            className="grid h-7 w-7 place-items-center rounded-lg border border-slate-200 text-slate-700 transition hover:bg-slate-100 disabled:opacity-30 active:scale-95"
+                            title="Next Step (Right Arrow)"
+                        >
+                            <SkipForward size={12} />
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={resetSimulation}
+                            aria-label="Replay from Beginning"
+                            className="grid h-7 w-7 place-items-center rounded-lg border border-slate-200 text-slate-700 transition hover:bg-slate-100 active:scale-95"
+                            title="Replay from Beginning"
+                        >
+                            <RotateCcw size={12} />
+                        </button>
+                    </div>
+
+                    <div className="flex items-center gap-1.5 font-inter text-[11px]">
+                        <span className="hidden sm:inline font-mono text-[10px] text-slate-400">
+                            (← / → to step)
+                        </span>
+
+                        <button
+                            type="button"
+                            onClick={() => setSpeed((s) => (s === 1 ? 2 : 1))}
+                            aria-label={`Switch playback speed, current speed ${speed}x`}
+                            className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 font-mono font-bold text-slate-700 transition hover:bg-slate-100 active:scale-95"
+                        >
+                            {speed}x
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={toggleSound}
+                            aria-label={soundOn ? "Mute Pen Sounds" : "Unmute Pen Sounds"}
+                            className="grid h-7 w-7 place-items-center rounded-lg border border-slate-200 text-slate-700 transition hover:bg-slate-100 active:scale-95"
+                            title={soundOn ? "Mute Pen Sounds" : "Unmute Pen Sounds"}
+                        >
+                            {soundOn ? <Volume2 size={13} /> : <VolumeX size={13} />}
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>

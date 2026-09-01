@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check, X, Shield, Zap, Sparkles } from "lucide-react";
+import { Shield, Zap, Sparkles } from "lucide-react";
 
 export const FlamesComparison = () => {
     return (

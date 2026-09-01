@@ -272,20 +272,57 @@ export function StoryCardModal({
 
                         {/* Custom Love Tagline / Nickname */}
                         <div>
-                            <label
-                                htmlFor="card-tagline"
-                                className="mb-1 block font-poppins text-[11px] font-bold uppercase tracking-wider text-slate-600"
-                            >
-                                Custom Tagline / Quote (Optional)
-                            </label>
+                            <div className="mb-1 flex items-center justify-between">
+                                <label
+                                    htmlFor="card-tagline"
+                                    className="font-poppins text-[11px] font-bold uppercase tracking-wider text-slate-600"
+                                >
+                                    Custom Tagline / Quote
+                                </label>
+                                {tagline && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setTagline("")}
+                                        className="font-inter text-[10px] text-pink-600 hover:underline"
+                                    >
+                                        Reset to default
+                                    </button>
+                                )}
+                            </div>
                             <Input
                                 id="card-tagline"
                                 placeholder={result.meaning.short || result.meaning.summary}
                                 value={tagline}
                                 onChange={(e) => setTagline(e.target.value)}
                                 maxLength={60}
-                                className="h-9 rounded-xl border-slate-200 font-inter text-xs"
+                                className="h-9 rounded-xl border-slate-200 font-inter text-xs shadow-2xs focus-visible:ring-2 focus-visible:ring-pink-500"
                             />
+
+                            {/* Quick Quote Chips */}
+                            <div className="mt-1.5 flex flex-wrap gap-1">
+                                {[
+                                    "✨ Cosmic match",
+                                    "💕 Written in the stars",
+                                    "🔥 Electric chemistry",
+                                    "📸 90s crush forever",
+                                ].map((quote) => (
+                                    <button
+                                        key={quote}
+                                        type="button"
+                                        onClick={() => {
+                                            soundManager.playPop();
+                                            setTagline(quote);
+                                        }}
+                                        className={`rounded-full border px-2 py-0.5 font-inter text-[10px] font-medium transition active:scale-95 ${
+                                            tagline === quote
+                                                ? "border-pink-400 bg-pink-50 text-pink-700 font-bold"
+                                                : "border-slate-200 bg-slate-50 text-slate-600 hover:border-pink-200 hover:bg-white"
+                                        }`}
+                                    >
+                                        {quote}
+                                    </button>
+                                ))}
+                            </div>
                         </div>
 
                         {/* Action Buttons */}

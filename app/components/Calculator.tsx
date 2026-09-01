@@ -243,20 +243,27 @@ export const Calculator = (): React.ReactElement => {
         >
             {/* Top Toolbar (Mode & Sound) */}
             <div className="mb-6 flex items-center justify-between border-b border-pink-100/70 pb-4">
-                <div className="inline-flex rounded-full bg-slate-100/80 p-1 text-xs font-semibold">
+                <div className="relative inline-flex rounded-full bg-slate-100/90 p-1 text-xs font-semibold shadow-inner">
                     <button
                         type="button"
                         onClick={() => {
                             setMode("modern");
                             if (soundOn) soundManager.playPop();
                         }}
-                        className={`rounded-full px-3 py-1 transition-all ${
+                        className={`relative z-10 rounded-full px-3.5 py-1.5 transition-colors duration-200 ${
                             mode === "modern"
-                                ? "bg-white text-pink-600 shadow-xs font-bold"
+                                ? "text-pink-600 font-bold"
                                 : "text-slate-500 hover:text-slate-800"
                         }`}
                     >
-                        Modern (Soulmates)
+                        {mode === "modern" && (
+                            <motion.span
+                                layoutId="modeIndicator"
+                                transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                                className="absolute inset-0 rounded-full bg-white shadow-xs"
+                            />
+                        )}
+                        <span className="relative z-10">Modern (Soulmates)</span>
                     </button>
                     <button
                         type="button"
@@ -264,13 +271,20 @@ export const Calculator = (): React.ReactElement => {
                             setMode("classic");
                             if (soundOn) soundManager.playPop();
                         }}
-                        className={`rounded-full px-3 py-1 transition-all ${
+                        className={`relative z-10 rounded-full px-3.5 py-1.5 transition-colors duration-200 ${
                             mode === "classic"
-                                ? "bg-white text-pink-600 shadow-xs font-bold"
+                                ? "text-pink-600 font-bold"
                                 : "text-slate-500 hover:text-slate-800"
                         }`}
                     >
-                        Classic 90s (Siblings)
+                        {mode === "classic" && (
+                            <motion.span
+                                layoutId="modeIndicator"
+                                transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                                className="absolute inset-0 rounded-full bg-white shadow-xs"
+                            />
+                        )}
+                        <span className="relative z-10">Classic 90s (Siblings)</span>
                     </button>
                 </div>
 
@@ -279,7 +293,7 @@ export const Calculator = (): React.ReactElement => {
                     onClick={toggleSound}
                     aria-label={soundOn ? "Mute sounds" : "Enable sounds"}
                     title={soundOn ? "Mute sounds" : "Enable sounds"}
-                    className="grid h-9 w-9 place-items-center rounded-full border border-slate-200 bg-white/90 text-slate-600 shadow-xs transition hover:border-pink-300 hover:bg-pink-50/50 hover:text-pink-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
+                    className="grid h-9 w-9 place-items-center rounded-full border border-slate-200 bg-white/90 text-slate-600 shadow-xs transition hover:border-pink-300 hover:bg-pink-50/50 hover:text-pink-600 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
                 >
                     {soundOn ? <Volume2 size={16} /> : <VolumeX size={16} />}
                 </button>
@@ -368,7 +382,7 @@ export const Calculator = (): React.ReactElement => {
                                     key={`${pair.n1}-${pair.n2}`}
                                     type="button"
                                     onClick={() => loadSample(pair.n1, pair.n2)}
-                                    className="rounded-full border border-pink-100 bg-white/70 px-2.5 py-1 text-slate-600 transition hover:border-pink-300 hover:bg-pink-50 hover:text-pink-600"
+                                    className="rounded-full border border-pink-100 bg-white/80 px-3 py-1 text-slate-600 shadow-2xs transition hover:border-pink-300 hover:bg-pink-50 hover:text-pink-600 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400"
                                 >
                                     {pair.n1} &amp; {pair.n2}
                                 </button>
@@ -378,7 +392,7 @@ export const Calculator = (): React.ReactElement => {
                         <Button
                             data-testid="calculate-btn"
                             onClick={handleCalculate}
-                            className="mt-6 h-14 w-full rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 font-poppins text-lg font-bold text-white shadow-[0_10px_28px_-6px_rgba(255,46,147,0.55)] transition-all hover:scale-[1.02] hover:shadow-[0_14px_32px_-6px_rgba(255,46,147,0.7)]"
+                            className="mt-6 h-14 w-full rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 font-poppins text-lg font-bold text-white shadow-[0_10px_28px_-6px_rgba(255,46,147,0.55)] transition-all hover:scale-[1.02] hover:shadow-[0_14px_32px_-6px_rgba(255,46,147,0.7)] active:scale-[0.99]"
                         >
                             <Sparkles className="mr-2" size={20} />
                             Calculate FLAMES Match
@@ -389,7 +403,7 @@ export const Calculator = (): React.ReactElement => {
                                 data-testid="clear-btn"
                                 type="button"
                                 onClick={reset}
-                                className="mx-auto mt-3 block font-inter text-sm text-slate-400 transition hover:text-pink-600"
+                                className="mx-auto mt-3 block font-inter text-sm text-slate-400 transition hover:text-pink-600 active:scale-95"
                             >
                                 Clear fields
                             </button>
@@ -445,18 +459,25 @@ export const Calculator = (): React.ReactElement => {
                         initial={{ opacity: 0, scale: 0.85 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ type: "spring", stiffness: 200, damping: 15 }}
-                        className="flex flex-col items-center py-2 text-center"
+                        className="relative flex flex-col items-center py-2 text-center"
                     >
+                        {/* Ambient Aura Background */}
+                        <div
+                            className="pointer-events-none absolute top-4 h-32 w-32 rounded-full blur-3xl opacity-40 -z-10 transition-colors"
+                            style={{ backgroundColor: result.meaning.color }}
+                        />
+
                         {/* Result Badge */}
                         <motion.div
                             initial={{ scale: 0, rotate: -25 }}
                             animate={{ scale: 1, rotate: 0 }}
                             transition={{ delay: 0.1, type: "spring", stiffness: 220 }}
-                            className="grid h-24 w-24 place-items-center rounded-3xl shadow-xl"
+                            className="grid h-24 w-24 place-items-center rounded-3xl shadow-xl transition-transform hover:scale-105"
                             style={{
                                 backgroundColor: `${result.meaning.color}15`,
                                 color: result.meaning.color,
-                                border: `1.5px solid ${result.meaning.color}30`,
+                                border: `1.5px solid ${result.meaning.color}35`,
+                                boxShadow: `0 12px 30px -8px ${result.meaning.color}40`,
                             }}
                         >
                             <ResultIcon size={46} />
@@ -486,19 +507,19 @@ export const Calculator = (): React.ReactElement => {
                         )}
 
                         {/* Love Score Meter */}
-                        <div className="mt-4 w-full max-w-sm rounded-2xl border border-pink-100 bg-white/70 p-3.5 backdrop-blur-xs">
+                        <div className="mt-4 w-full max-w-sm rounded-2xl border border-pink-100 bg-white/80 p-3.5 shadow-xs backdrop-blur-xs">
                             <div className="flex items-center justify-between font-inter text-xs font-semibold">
                                 <span className="text-slate-600">Compatibility Score</span>
                                 <span className="font-poppins text-sm font-bold text-pink-600">
                                     {result.compatibilityScore}%
                                 </span>
                             </div>
-                            <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+                            <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-slate-100/90 shadow-inner">
                                 <motion.div
                                     initial={{ width: 0 }}
                                     animate={{ width: `${result.compatibilityScore}%` }}
                                     transition={{ duration: 1, ease: "easeOut" }}
-                                    className="h-full rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-purple-500"
+                                    className="h-full rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-purple-500 animate-shimmer-sweep"
                                 />
                             </div>
                         </div>
