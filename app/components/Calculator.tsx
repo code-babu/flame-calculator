@@ -15,7 +15,6 @@ import {
     Smile,
     Copy,
     RotateCcw,
-    Loader2,
     Volume2,
     VolumeX,
     ChevronDown,
@@ -25,6 +24,10 @@ import {
     Flame,
     Camera,
     BookOpen,
+    Download,
+    Share2,
+    X,
+    Zap,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -38,6 +41,7 @@ const NotebookSimulator = dynamic(
     () => import("@/components/NotebookSimulator").then((mod) => mod.NotebookSimulator),
     { ssr: false }
 );
+
 import {
     calculateFlames,
     type FlamesResult,
@@ -45,6 +49,12 @@ import {
     type FlameIcon,
 } from "@/lib/flames";
 import { soundManager } from "@/lib/audio";
+import {
+    renderStoryCardToCanvas,
+    exportCardAsBlob,
+    type CardTheme,
+    type CardOptions,
+} from "@/lib/card-canvas";
 
 const ICONS: Record<FlameIcon, React.ComponentType<{ size?: number; className?: string }>> = {
     Users,
@@ -58,14 +68,6 @@ const ICONS: Record<FlameIcon, React.ComponentType<{ size?: number; className?: 
 
 const MAX_LEN = 30;
 
-const STEPS = [
-    "Aligning both names…",
-    "Cancelling shared common letters…",
-    "Summing the leftover letter count…",
-    "Running circular FLAMES elimination…",
-    "Revealing your relationship destiny…",
-] as const;
-
 const SAMPLE_PAIRS = [
     { n1: "Romeo", n2: "Juliet" },
     { n1: "Jack", n2: "Rose" },
@@ -73,62 +75,59 @@ const SAMPLE_PAIRS = [
     { n1: "Barbie", n2: "Ken" },
 ] as const;
 
-type Phase = "idle" | "calculating" | "result";
+type Phase = "idle" | "simulating" | "result";
+type CalcExperience = "paper" | "instant";
 
 const fireConfetti = async (): Promise<void> => {
     const confetti = (await import("canvas-confetti")).default;
-    const colors = ["#ff2e93", "#b14dff", "#ff5c72", "#ffb0d3", "#f59e0b"];
+    const colors = ["#ff2e93", "#b14dff", "#ff5c72", "#ffb0d3", "#f59e0b", "#10b981"];
 
+    // Central burst
     confetti({
-        particleCount: 100,
+        particleCount: 80,
         spread: 75,
         origin: { y: 0.6 },
         colors,
     });
 
+    // Left cannon
     setTimeout(() => {
         confetti({
-            particleCount: 65,
+            particleCount: 50,
             angle: 60,
-            spread: 60,
-            origin: { x: 0 },
+            spread: 55,
+            origin: { x: 0.05, y: 0.65 },
             colors,
         });
-    }, 200);
+    }, 180);
 
+    // Right cannon
     setTimeout(() => {
         confetti({
-            particleCount: 65,
+            particleCount: 50,
             angle: 120,
-            spread: 60,
-            origin: { x: 1 },
+            spread: 55,
+            origin: { x: 0.95, y: 0.65 },
             colors,
         });
-    }, 350);
+    }, 320);
 };
 
 export const Calculator = (): React.ReactElement => {
     const [name1, setName1] = useState<string>("");
     const [name2, setName2] = useState<string>("");
     const [mode, setMode] = useState<FlameMode>("modern");
+    const [calcExperience, setCalcExperience] = useState<CalcExperience>("paper");
     const [soundOn, setSoundOn] = useState<boolean>(() =>
         typeof window !== "undefined" ? soundManager.isEnabled() : true
     );
     const [phase, setPhase] = useState<Phase>("idle");
-    const [step, setStep] = useState<number>(0);
     const [result, setResult] = useState<FlamesResult | null>(null);
     const [showBreakdown, setShowBreakdown] = useState<boolean>(false);
     const [copied, setCopied] = useState<boolean>(false);
     const [storyModalOpen, setStoryModalOpen] = useState<boolean>(false);
-    const [showNotebook, setShowNotebook] = useState<boolean>(false);
-
-    const calcTimerRef = useRef<NodeJS.Timeout | null>(null);
-
-    useEffect(() => {
-        return () => {
-            if (calcTimerRef.current) clearInterval(calcTimerRef.current);
-        };
-    }, []);
+    const [cardTheme, setCardTheme] = useState<CardTheme>("neon");
+    const [isDownloadingCard, setIsDownloadingCard] = useState<boolean>(false);
 
     const toggleSound = () => {
         const next = soundManager.toggle();
@@ -136,50 +135,47 @@ export const Calculator = (): React.ReactElement => {
         if (next) soundManager.playPop();
     };
 
+    const finishCalculation = (calculated: FlamesResult): void => {
+        setResult(calculated);
+        setPhase("result");
+
+        if (soundOn) {
+            if (["S", "L", "M"].includes(calculated.letter)) {
+                soundManager.playCelebration();
+            } else {
+                soundManager.playRomanticChime();
+            }
+        }
+        fireConfetti();
+    };
+
     const handleCalculate = (): void => {
         const clean1 = name1.trim();
         const clean2 = name2.trim();
 
         if (!clean1 || !clean2) {
-            toast.error("Please enter both names to calculate your FLAMES result.");
+            toast.error("Please enter both names to calculate compatibility.");
             soundManager.playPop();
             return;
         }
 
         if (soundOn) soundManager.playPop();
-        setPhase("calculating");
-        setStep(0);
         setShowBreakdown(false);
         setCopied(false);
 
         const calculated = calculateFlames(clean1, clean2, mode);
+        setResult(calculated);
 
-        let currentStep = 0;
-        calcTimerRef.current = setInterval(() => {
-            currentStep += 1;
-
-            if (currentStep < STEPS.length) {
-                setStep(currentStep);
-                if (soundOn) soundManager.playPop();
-            } else {
-                if (calcTimerRef.current) clearInterval(calcTimerRef.current);
-                setResult(calculated);
-                setPhase("result");
-
-                if (soundOn) {
-                    if (["S", "L", "M"].includes(calculated.letter)) {
-                        soundManager.playCelebration();
-                    } else {
-                        soundManager.playRomanticChime();
-                    }
-                }
-                fireConfetti();
-            }
-        }, 550);
+        if (calcExperience === "paper") {
+            // Enter real-time interactive letter elimination simulation
+            setPhase("simulating");
+        } else {
+            // Instant calculation mode
+            finishCalculation(calculated);
+        }
     };
 
     const reset = (): void => {
-        if (calcTimerRef.current) clearInterval(calcTimerRef.current);
         if (soundOn) soundManager.playPop();
         setPhase("idle");
         setResult(null);
@@ -220,17 +216,54 @@ export const Calculator = (): React.ReactElement => {
     };
 
     const shareTo = (net: "whatsapp" | "facebook" | "x"): void => {
+        if (!shareText) return;
         if (soundOn) soundManager.playPop();
-        const encodedUrl = encodeURIComponent(shareUrl);
+
         const encodedText = encodeURIComponent(shareText);
+        const encodedUrl = encodeURIComponent(shareUrl);
 
         const links = {
-            whatsapp: `https://wa.me/?text=${encodedText}`,
+            whatsapp: `https://api.whatsapp.com/send?text=${encodedText}`,
             facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}&quote=${encodedText}`,
             x: `https://twitter.com/intent/tweet?text=${encodedText}`,
         };
 
         window.open(links[net], "_blank", "noopener,noreferrer");
+    };
+
+    // Instant 1-Click Card Download from Result Screen
+    const handleQuickDownload = async () => {
+        if (!result) return;
+        setIsDownloadingCard(true);
+        if (soundOn) soundManager.playPop();
+
+        try {
+            const offscreenCanvas = document.createElement("canvas");
+            const options: CardOptions = {
+                name1: name1.trim() || "Partner 1",
+                name2: name2.trim() || "Partner 2",
+                result,
+                theme: cardTheme,
+                ratio: "story",
+            };
+            await renderStoryCardToCanvas(offscreenCanvas, options);
+            const blob = await exportCardAsBlob(offscreenCanvas);
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            const filename = `FLAMES_${name1}_and_${name2}_${cardTheme}.png`.replace(/\s+/g, "_");
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            toast.success("HD Story Card downloaded!");
+        } catch (err) {
+            console.error("Canvas export error:", err);
+            toast.error("Failed to download image card.");
+        } finally {
+            setIsDownloadingCard(false);
+        }
     };
 
     const ResultIcon = result ? ICONS[result.meaning.icon] || Heart : Heart;
@@ -239,68 +272,119 @@ export const Calculator = (): React.ReactElement => {
         <div
             id="calculator"
             data-testid="calculator-card"
-            className="glass relative w-full overflow-hidden rounded-3xl p-6 shadow-2xl transition-all sm:p-9"
+            className="glass relative w-full overflow-hidden rounded-3xl p-5 shadow-2xl transition-all sm:p-8"
         >
-            {/* Top Toolbar (Mode & Sound) */}
-            <div className="mb-6 flex items-center justify-between border-b border-pink-100/70 pb-4">
-                <div className="relative inline-flex rounded-full bg-slate-100/90 p-1 text-xs font-semibold shadow-inner">
-                    <button
-                        type="button"
-                        onClick={() => {
-                            setMode("modern");
-                            if (soundOn) soundManager.playPop();
-                        }}
-                        className={`relative z-10 rounded-full px-3.5 py-1.5 transition-colors duration-200 ${
-                            mode === "modern"
-                                ? "text-pink-600 font-bold"
-                                : "text-slate-500 hover:text-slate-800"
-                        }`}
-                    >
-                        {mode === "modern" && (
-                            <motion.span
-                                layoutId="modeIndicator"
-                                transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                                className="absolute inset-0 rounded-full bg-white shadow-xs"
-                            />
-                        )}
-                        <span className="relative z-10">Modern (Soulmates)</span>
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => {
-                            setMode("classic");
-                            if (soundOn) soundManager.playPop();
-                        }}
-                        className={`relative z-10 rounded-full px-3.5 py-1.5 transition-colors duration-200 ${
-                            mode === "classic"
-                                ? "text-pink-600 font-bold"
-                                : "text-slate-500 hover:text-slate-800"
-                        }`}
-                    >
-                        {mode === "classic" && (
-                            <motion.span
-                                layoutId="modeIndicator"
-                                transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                                className="absolute inset-0 rounded-full bg-white shadow-xs"
-                            />
-                        )}
-                        <span className="relative z-10">Classic 90s (Siblings)</span>
-                    </button>
+            {/* Top Toolbar */}
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-pink-100/70 pb-3.5">
+                <div className="flex flex-wrap items-center gap-2">
+                    {/* Modern vs Classic 90s Mode */}
+                    <div className="relative inline-flex rounded-full bg-slate-100/90 p-1 text-xs font-semibold shadow-inner">
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setMode("modern");
+                                if (soundOn) soundManager.playPop();
+                            }}
+                            className={`relative z-10 rounded-full px-3 py-1 text-xs transition-colors duration-200 ${
+                                mode === "modern"
+                                    ? "text-pink-600 font-bold"
+                                    : "text-slate-500 hover:text-slate-800"
+                            }`}
+                        >
+                            {mode === "modern" && (
+                                <motion.span
+                                    layoutId="modeIndicator"
+                                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                                    className="absolute inset-0 rounded-full bg-white shadow-xs"
+                                />
+                            )}
+                            <span className="relative z-10">Soulmates (S)</span>
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setMode("classic");
+                                if (soundOn) soundManager.playPop();
+                            }}
+                            className={`relative z-10 rounded-full px-3 py-1 text-xs transition-colors duration-200 ${
+                                mode === "classic"
+                                    ? "text-pink-600 font-bold"
+                                    : "text-slate-500 hover:text-slate-800"
+                            }`}
+                        >
+                            {mode === "classic" && (
+                                <motion.span
+                                    layoutId="modeIndicator"
+                                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                                    className="absolute inset-0 rounded-full bg-white shadow-xs"
+                                />
+                            )}
+                            <span className="relative z-10">Siblings (S)</span>
+                        </button>
+                    </div>
+
+                    {/* Simulation Experience Mode Toggle */}
+                    {phase === "idle" && (
+                        <div className="hidden sm:inline-flex rounded-full bg-slate-100/90 p-1 text-xs font-semibold shadow-inner">
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setCalcExperience("paper");
+                                    if (soundOn) soundManager.playPop();
+                                }}
+                                className={`rounded-full px-2.5 py-1 text-[11px] transition-all ${
+                                    calcExperience === "paper"
+                                        ? "bg-amber-100 text-amber-900 font-bold shadow-xs"
+                                        : "text-slate-500 hover:text-slate-800"
+                                }`}
+                                title="Watch letter-by-letter paper elimination animation"
+                            >
+                                📓 90s Paper
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setCalcExperience("instant");
+                                    if (soundOn) soundManager.playPop();
+                                }}
+                                className={`rounded-full px-2.5 py-1 text-[11px] transition-all ${
+                                    calcExperience === "instant"
+                                        ? "bg-purple-100 text-purple-900 font-bold shadow-xs"
+                                        : "text-slate-500 hover:text-slate-800"
+                                }`}
+                                title="Instant reveal without animation"
+                            >
+                                ⚡ Fast
+                            </button>
+                        </div>
+                    )}
                 </div>
 
-                <button
-                    type="button"
-                    onClick={toggleSound}
-                    aria-label={soundOn ? "Mute sounds" : "Enable sounds"}
-                    title={soundOn ? "Mute sounds" : "Enable sounds"}
-                    className="grid h-9 w-9 place-items-center rounded-full border border-slate-200 bg-white/90 text-slate-600 shadow-xs transition hover:border-pink-300 hover:bg-pink-50/50 hover:text-pink-600 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
-                >
-                    {soundOn ? <Volume2 size={16} /> : <VolumeX size={16} />}
-                </button>
+                <div className="flex items-center gap-2">
+                    {phase !== "idle" && (
+                        <button
+                            type="button"
+                            onClick={reset}
+                            className="rounded-full border border-slate-200 bg-white/90 px-3 py-1 font-inter text-xs font-medium text-slate-600 shadow-2xs transition hover:border-pink-200 hover:text-pink-600 active:scale-95"
+                        >
+                            ← New Names
+                        </button>
+                    )}
+
+                    <button
+                        type="button"
+                        onClick={toggleSound}
+                        aria-label={soundOn ? "Mute sounds" : "Enable sounds"}
+                        title={soundOn ? "Mute sounds" : "Enable sounds"}
+                        className="grid h-8 w-8 place-items-center rounded-full border border-slate-200 bg-white/90 text-slate-600 shadow-xs transition hover:border-pink-300 hover:bg-pink-50/50 hover:text-pink-600 active:scale-95"
+                    >
+                        {soundOn ? <Volume2 size={15} /> : <VolumeX size={15} />}
+                    </button>
+                </div>
             </div>
 
             <AnimatePresence mode="wait">
-                {/* IDLE / FORM PHASE */}
+                {/* PHASE 1: IDLE / INPUT FORM */}
                 {phase === "idle" && (
                     <motion.div
                         key="form"
@@ -308,17 +392,21 @@ export const Calculator = (): React.ReactElement => {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}
                     >
-                        <div className="mb-6 text-center">
+                        <div className="mb-5 text-center">
                             <span className="inline-flex items-center gap-1.5 font-inter text-xs font-bold uppercase tracking-[0.2em] text-pink-600">
                                 <Flame size={14} className="fill-pink-500 text-pink-500" />
                                 FLAMES Compatibility Test
                             </span>
-                            <h2 className="mt-1 font-poppins text-2xl font-bold tracking-tight text-slate-900">
+                            <h2 className="mt-1 font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
                                 Enter Two Names
                             </h2>
+                            <p className="mt-1 font-inter text-xs text-slate-500">
+                                Powered by authentic 90s letter cancellation math.
+                            </p>
                         </div>
 
                         <div className="space-y-4">
+                            {/* Name 1 */}
                             <div>
                                 <div className="mb-1.5 flex items-center justify-between">
                                     <label
@@ -327,28 +415,41 @@ export const Calculator = (): React.ReactElement => {
                                     >
                                         Your Name
                                     </label>
-                                    <span className="font-inter text-xs text-slate-400">
+                                    <span className="font-mono text-xs text-slate-400">
                                         {name1.length}/{MAX_LEN}
                                     </span>
                                 </div>
-                                <Input
-                                    id="input-name1"
-                                    data-testid="input-name1"
-                                    value={name1}
-                                    maxLength={MAX_LEN}
-                                    onKeyDown={handleKeyDown}
-                                    onChange={(e) => setName1(e.target.value)}
-                                    placeholder="e.g. Romeo"
-                                    className="h-13 rounded-2xl border-slate-200/90 bg-white/90 px-4 text-base font-medium text-slate-900 shadow-xs transition focus-visible:border-pink-500 focus-visible:ring-2 focus-visible:ring-pink-200"
-                                />
+                                <div className="relative">
+                                    <Input
+                                        id="input-name1"
+                                        data-testid="input-name1"
+                                        value={name1}
+                                        maxLength={MAX_LEN}
+                                        onKeyDown={handleKeyDown}
+                                        onChange={(e) => setName1(e.target.value)}
+                                        placeholder="e.g. Romeo"
+                                        className="h-13 rounded-2xl border-slate-200/90 bg-white/95 pr-10 px-4 text-base font-medium text-slate-900 shadow-xs transition focus-visible:border-pink-500 focus-visible:ring-4 focus-visible:ring-pink-500/15"
+                                    />
+                                    {name1 && (
+                                        <button
+                                            type="button"
+                                            onClick={() => setName1("")}
+                                            aria-label="Clear first name"
+                                            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 active:scale-95"
+                                        >
+                                            <X size={16} />
+                                        </button>
+                                    )}
+                                </div>
                             </div>
 
-                            <div className="flex justify-center py-1">
-                                <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-pink-500 via-rose-500 to-purple-500 text-white shadow-md transition-transform hover:scale-110">
-                                    <Heart size={18} fill="white" />
+                            <div className="flex justify-center py-0.5">
+                                <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-pink-500 via-rose-500 to-purple-500 text-white shadow-md transition-transform hover:scale-110">
+                                    <Heart size={16} fill="white" />
                                 </span>
                             </div>
 
+                            {/* Name 2 */}
                             <div>
                                 <div className="mb-1.5 flex items-center justify-between">
                                     <label
@@ -357,45 +458,58 @@ export const Calculator = (): React.ReactElement => {
                                     >
                                         Partner&apos;s Name
                                     </label>
-                                    <span className="font-inter text-xs text-slate-400">
+                                    <span className="font-mono text-xs text-slate-400">
                                         {name2.length}/{MAX_LEN}
                                     </span>
                                 </div>
-                                <Input
-                                    id="input-name2"
-                                    data-testid="input-name2"
-                                    value={name2}
-                                    maxLength={MAX_LEN}
-                                    onKeyDown={handleKeyDown}
-                                    onChange={(e) => setName2(e.target.value)}
-                                    placeholder="e.g. Juliet"
-                                    className="h-13 rounded-2xl border-slate-200/90 bg-white/90 px-4 text-base font-medium text-slate-900 shadow-xs transition focus-visible:border-pink-500 focus-visible:ring-2 focus-visible:ring-pink-200"
-                                />
+                                <div className="relative">
+                                    <Input
+                                        id="input-name2"
+                                        data-testid="input-name2"
+                                        value={name2}
+                                        maxLength={MAX_LEN}
+                                        onKeyDown={handleKeyDown}
+                                        onChange={(e) => setName2(e.target.value)}
+                                        placeholder="e.g. Juliet"
+                                        className="h-13 rounded-2xl border-slate-200/90 bg-white/95 pr-10 px-4 text-base font-medium text-slate-900 shadow-xs transition focus-visible:border-pink-500 focus-visible:ring-4 focus-visible:ring-pink-500/15"
+                                    />
+                                    {name2 && (
+                                        <button
+                                            type="button"
+                                            onClick={() => setName2("")}
+                                            aria-label="Clear partner name"
+                                            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 active:scale-95"
+                                        >
+                                            <X size={16} />
+                                        </button>
+                                    )}
+                                </div>
                             </div>
                         </div>
 
                         {/* Quick Presets */}
                         <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5 font-inter text-xs text-slate-500">
-                            <span className="mr-1 text-slate-400">Try:</span>
+                            <span className="mr-1 text-slate-400 font-medium">Try:</span>
                             {SAMPLE_PAIRS.map((pair) => (
                                 <button
                                     key={`${pair.n1}-${pair.n2}`}
                                     type="button"
                                     onClick={() => loadSample(pair.n1, pair.n2)}
-                                    className="rounded-full border border-pink-100 bg-white/80 px-3 py-1 text-slate-600 shadow-2xs transition hover:border-pink-300 hover:bg-pink-50 hover:text-pink-600 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400"
+                                    className="rounded-full border border-pink-100 bg-white/90 px-3 py-1 text-slate-600 shadow-2xs transition hover:border-pink-300 hover:bg-pink-50 hover:text-pink-600 active:scale-95"
                                 >
                                     {pair.n1} &amp; {pair.n2}
                                 </button>
                             ))}
                         </div>
 
+                        {/* Primary Submit Button */}
                         <Button
                             data-testid="calculate-btn"
                             onClick={handleCalculate}
-                            className="mt-6 h-14 w-full rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 font-poppins text-lg font-bold text-white shadow-[0_10px_28px_-6px_rgba(255,46,147,0.55)] transition-all hover:scale-[1.02] hover:shadow-[0_14px_32px_-6px_rgba(255,46,147,0.7)] active:scale-[0.99]"
+                            className="mt-6 h-14 w-full rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 font-poppins text-base font-bold text-white shadow-[0_10px_28px_-6px_rgba(255,46,147,0.55)] transition-all hover:scale-[1.01] hover:shadow-[0_14px_32px_-6px_rgba(255,46,147,0.7)] active:scale-[0.99]"
                         >
-                            <Sparkles className="mr-2" size={20} />
-                            Calculate FLAMES Match
+                            <Sparkles className="mr-2" size={19} />
+                            {calcExperience === "paper" ? "Play 90s Paper Elimination 📓" : "Calculate FLAMES Match ⚡"}
                         </Button>
 
                         {(name1 || name2) && (
@@ -403,7 +517,7 @@ export const Calculator = (): React.ReactElement => {
                                 data-testid="clear-btn"
                                 type="button"
                                 onClick={reset}
-                                className="mx-auto mt-3 block font-inter text-sm text-slate-400 transition hover:text-pink-600 active:scale-95"
+                                className="mx-auto mt-3 block font-inter text-xs text-slate-400 transition hover:text-pink-600 active:scale-95"
                             >
                                 Clear fields
                             </button>
@@ -411,84 +525,86 @@ export const Calculator = (): React.ReactElement => {
                     </motion.div>
                 )}
 
-                {/* CALCULATING PHASE */}
-                {phase === "calculating" && (
+                {/* PHASE 2: REAL-TIME NOTEBOOK ELIMINATION SIMULATION */}
+                {phase === "simulating" && result && (
                     <motion.div
-                        key="calc"
-                        data-testid="calculating-state"
-                        initial={{ opacity: 0, scale: 0.95 }}
+                        key="simulating"
+                        data-testid="paper-simulation-canvas"
+                        initial={{ opacity: 0, scale: 0.98 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.95 }}
-                        className="flex min-h-[340px] flex-col items-center justify-center gap-6 py-8"
+                        exit={{ opacity: 0, scale: 0.98 }}
+                        className="space-y-4"
                     >
-                        <div className="relative">
-                            <motion.div
-                                animate={{ scale: [1, 1.2, 1], rotate: [0, 5, -5, 0] }}
-                                transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
-                                className="grid h-20 w-20 place-items-center rounded-3xl bg-gradient-to-br from-pink-500 via-rose-500 to-purple-500 text-white shadow-xl"
+                        <div className="flex items-center justify-between px-1">
+                            <div>
+                                <span className="font-inter text-xs font-bold uppercase tracking-wider text-rose-600">
+                                    Live Elimination
+                                </span>
+                                <h3 className="font-poppins text-lg font-bold text-slate-900">
+                                    {name1} &amp; {name2}
+                                </h3>
+                            </div>
+                            <Button
+                                type="button"
+                                size="sm"
+                                onClick={() => finishCalculation(result)}
+                                className="h-8 rounded-full bg-slate-900 px-3 font-poppins text-xs font-bold text-white shadow-xs hover:bg-slate-800 active:scale-95"
                             >
-                                <Heart size={44} fill="white" />
-                            </motion.div>
-                            <Loader2 className="absolute -bottom-2 -right-2 h-7 w-7 animate-spin text-purple-600" />
+                                <Zap size={13} className="mr-1 text-amber-400" />
+                                Skip to Result
+                            </Button>
                         </div>
 
-                        <div className="text-center">
-                            <p className="font-poppins text-lg font-semibold text-slate-800">
-                                Analyzing letters…
-                            </p>
-                            <AnimatePresence mode="wait">
-                                <motion.p
-                                    key={step}
-                                    initial={{ opacity: 0, y: 6 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: -6 }}
-                                    className="mt-1 font-inter text-sm font-medium text-pink-600"
-                                >
-                                    {STEPS[step]}
-                                </motion.p>
-                            </AnimatePresence>
-                        </div>
+                        {/* Interactive Notebook Component */}
+                        <NotebookSimulator
+                            name1={name1}
+                            name2={name2}
+                            result={result}
+                            autoAdvanceOnComplete={true}
+                            onComplete={() => finishCalculation(result)}
+                            onSkip={() => finishCalculation(result)}
+                        />
                     </motion.div>
                 )}
 
-                {/* RESULT PHASE */}
+                {/* PHASE 3: FINAL RESULT SCREEN WITH BRANDED CARD & ACTIONS */}
                 {phase === "result" && result && (
                     <motion.div
                         key="result"
                         data-testid="result-card"
-                        initial={{ opacity: 0, scale: 0.85 }}
+                        initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        transition={{ type: "spring", stiffness: 200, damping: 15 }}
+                        transition={{ type: "spring", stiffness: 220, damping: 18 }}
                         className="relative flex flex-col items-center py-2 text-center"
                     >
                         {/* Ambient Aura Background */}
                         <div
-                            className="pointer-events-none absolute top-4 h-32 w-32 rounded-full blur-3xl opacity-40 -z-10 transition-colors"
+                            className="pointer-events-none absolute top-2 h-36 w-36 rounded-full blur-3xl opacity-40 -z-10 transition-colors"
                             style={{ backgroundColor: result.meaning.color }}
                         />
 
-                        {/* Result Badge */}
+                        {/* Result Outcome Icon Badge */}
                         <motion.div
-                            initial={{ scale: 0, rotate: -25 }}
+                            initial={{ scale: 0, rotate: -20 }}
                             animate={{ scale: 1, rotate: 0 }}
-                            transition={{ delay: 0.1, type: "spring", stiffness: 220 }}
+                            transition={{ delay: 0.1, type: "spring", stiffness: 240 }}
                             className="grid h-24 w-24 place-items-center rounded-3xl shadow-xl transition-transform hover:scale-105"
                             style={{
                                 backgroundColor: `${result.meaning.color}15`,
                                 color: result.meaning.color,
                                 border: `1.5px solid ${result.meaning.color}35`,
-                                boxShadow: `0 12px 30px -8px ${result.meaning.color}40`,
+                                boxShadow: `0 14px 32px -8px ${result.meaning.color}45`,
                             }}
                         >
                             <ResultIcon size={46} />
                         </motion.div>
 
-                        <p className="mt-4 font-inter text-xs font-bold uppercase tracking-[0.2em] text-slate-400">
+                        <p className="mt-3.5 font-inter text-xs font-bold uppercase tracking-[0.2em] text-slate-400">
                             Your FLAMES Result
                         </p>
 
                         <h3
-                            className="mt-1 font-serif-display text-5xl font-bold italic tracking-tight sm:text-6xl"
+                            className="mt-0.5 font-serif-display text-5xl font-bold italic tracking-tight sm:text-6xl"
                             style={{ color: result.meaning.color }}
                         >
                             {result.meaning.label}
@@ -525,14 +641,14 @@ export const Calculator = (): React.ReactElement => {
                         </div>
 
                         {/* Description */}
-                        <p className="mt-4 font-inter text-sm leading-relaxed text-slate-600 sm:text-base">
+                        <p className="mt-3.5 font-inter text-sm leading-relaxed text-slate-600 sm:text-base max-w-md">
                             <span className="font-semibold text-slate-800">{name1}</span> &amp;{" "}
                             <span className="font-semibold text-slate-800">{name2}</span> —{" "}
                             {result.meaning.short}
                         </p>
 
                         {/* Traits Grid */}
-                        <div className="mt-4 flex flex-wrap justify-center gap-1.5">
+                        <div className="mt-3 flex flex-wrap justify-center gap-1.5">
                             {result.meaning.traits.map((trait) => (
                                 <span
                                     key={trait}
@@ -544,54 +660,112 @@ export const Calculator = (): React.ReactElement => {
                             ))}
                         </div>
 
-                        {/* Interactive Notebook Simulator Drawer */}
-                        <div className="mt-5 w-full text-left">
-                            <button
-                                type="button"
-                                data-testid="toggle-notebook-sim"
-                                onClick={() => {
-                                    soundManager.playPop();
-                                    setShowNotebook((v) => !v);
-                                }}
-                                className={`flex w-full items-center justify-between rounded-2xl border p-3.5 font-poppins text-xs font-bold transition-all shadow-xs ${
-                                    showNotebook
-                                        ? "border-amber-400 bg-amber-50/90 text-amber-900 shadow-md"
-                                        : "border-amber-200/80 bg-gradient-to-r from-amber-50/90 via-orange-50/60 to-rose-50/90 text-amber-900 hover:border-amber-300 hover:bg-amber-100/50"
-                                }`}
-                            >
-                                <span className="flex items-center gap-2">
-                                    <BookOpen size={16} className="text-amber-600" />
-                                    <span>📓 Interactive School Notebook Simulator</span>
-                                </span>
-                                <span className="rounded-full bg-amber-200/80 px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-wider text-amber-900">
-                                    {showNotebook ? "Close Paper" : "Play On Paper"}
-                                </span>
-                            </button>
+                        {/* ─── BRANDED STORY CARD PREVIEW & INSTANT 1-CLICK DOWNLOAD ─── */}
+                        <div className="mt-5 w-full rounded-2xl border border-pink-200/80 bg-gradient-to-b from-white/90 via-pink-50/40 to-purple-50/40 p-4 shadow-sm text-left">
+                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-pink-100 pb-2.5">
+                                <div>
+                                    <span className="font-poppins text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                                        <Camera size={15} className="text-pink-600" />
+                                        Branded Story Card
+                                    </span>
+                                    <p className="font-inter text-[11px] text-slate-500">
+                                        Ready for Instagram, WhatsApp &amp; Snapchat
+                                    </p>
+                                </div>
 
-                            {showNotebook && (
-                                <motion.div
-                                    initial={{ opacity: 0, height: 0 }}
-                                    animate={{ opacity: 1, height: "auto" }}
-                                    exit={{ opacity: 0, height: 0 }}
-                                    className="mt-3"
+                                {/* Theme Switcher Pills */}
+                                <div className="flex items-center gap-1">
+                                    {(["neon", "receipt", "polaroid"] as const).map((t) => (
+                                        <button
+                                            key={t}
+                                            type="button"
+                                            onClick={() => {
+                                                setCardTheme(t);
+                                                if (soundOn) soundManager.playPop();
+                                            }}
+                                            className={`rounded-full px-2.5 py-0.5 font-poppins text-[10px] font-bold capitalize transition-all ${
+                                                cardTheme === t
+                                                    ? "bg-pink-600 text-white shadow-xs"
+                                                    : "bg-white/80 text-slate-600 hover:bg-white"
+                                            }`}
+                                        >
+                                            {t === "neon" ? "🌌 Neon" : t === "receipt" ? "🧾 Receipt" : "📸 Polaroid"}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* Live Card Mini-Preview */}
+                            <div className="mt-3 flex items-center justify-between rounded-xl border border-slate-100 bg-white/80 p-3 shadow-2xs">
+                                <div className="flex items-center gap-3">
+                                    <div
+                                        className="grid h-12 w-12 shrink-0 place-items-center rounded-xl shadow-xs"
+                                        style={{
+                                            backgroundColor: `${result.meaning.color}20`,
+                                            color: result.meaning.color,
+                                        }}
+                                    >
+                                        <ResultIcon size={24} />
+                                    </div>
+                                    <div>
+                                        <p className="font-poppins text-xs font-bold text-slate-800">
+                                            {name1} &amp; {name2}
+                                        </p>
+                                        <p className="font-serif-display text-sm italic font-bold text-pink-600">
+                                            {result.meaning.label} &bull; {result.compatibilityScore}% Compatibility
+                                        </p>
+                                        <p className="font-mono text-[10px] text-slate-400">
+                                            Theme: {cardTheme.toUpperCase()} &bull; 1080x1920 HD
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <Button
+                                    type="button"
+                                    size="sm"
+                                    onClick={handleQuickDownload}
+                                    disabled={isDownloadingCard}
+                                    className="h-9 rounded-xl bg-slate-900 px-3.5 font-poppins text-xs font-bold text-white shadow-xs hover:bg-slate-800 active:scale-95"
                                 >
-                                    <NotebookSimulator
-                                        name1={name1}
-                                        name2={name2}
-                                        result={result}
-                                    />
-                                </motion.div>
-                            )}
+                                    <Download size={14} className="mr-1.5" />
+                                    {isDownloadingCard ? "Saving…" : "Save PNG"}
+                                </Button>
+                            </div>
+
+                            {/* Direct Share & Customize Studio Buttons */}
+                            <div className="mt-2.5 grid grid-cols-2 gap-2">
+                                <Button
+                                    type="button"
+                                    onClick={() => shareTo("whatsapp")}
+                                    className="h-10 rounded-xl bg-emerald-600 font-poppins text-xs font-bold text-white shadow-xs hover:bg-emerald-700 active:scale-95"
+                                >
+                                    <Share2 size={13} className="mr-1.5" />
+                                    Share to WhatsApp
+                                </Button>
+
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    onClick={() => {
+                                        if (soundOn) soundManager.playPop();
+                                        setStoryModalOpen(true);
+                                    }}
+                                    className="h-10 rounded-xl border-pink-200 bg-white/90 font-poppins text-xs font-bold text-pink-700 hover:bg-pink-50 active:scale-95"
+                                >
+                                    <Sparkles size={13} className="mr-1.5 text-pink-500" />
+                                    Customize Studio
+                                </Button>
+                            </div>
                         </div>
 
                         {/* Step-by-Step Breakdown Accordion */}
-                        <div className="mt-3 w-full text-left">
+                        <div className="mt-3.5 w-full text-left">
                             <button
                                 type="button"
                                 onClick={() => setShowBreakdown((v) => !v)}
-                                className="flex w-full items-center justify-between rounded-xl border border-pink-100 bg-white/60 px-4 py-2.5 font-inter text-xs font-semibold text-pink-600 transition hover:bg-white"
+                                className="flex w-full items-center justify-between rounded-xl border border-pink-100 bg-white/70 px-4 py-2.5 font-inter text-xs font-semibold text-pink-600 transition hover:bg-white"
                             >
-                                <span>See Step-by-Step Calculation Math</span>
+                                <span>See Step-by-Step Mathematical Trace</span>
                                 {showBreakdown ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                             </button>
 
@@ -599,7 +773,7 @@ export const Calculator = (): React.ReactElement => {
                                 <motion.div
                                     initial={{ opacity: 0, height: 0 }}
                                     animate={{ opacity: 1, height: "auto" }}
-                                    className="mt-2 space-y-3 rounded-2xl border border-slate-100 bg-white/90 p-4 font-inter text-xs text-slate-700 shadow-sm"
+                                    className="mt-2 space-y-3 rounded-2xl border border-slate-100 bg-white/95 p-4 font-inter text-xs text-slate-700 shadow-sm"
                                 >
                                     <div>
                                         <p className="font-semibold text-slate-900">1. Common Letters Removed:</p>
@@ -630,11 +804,11 @@ export const Calculator = (): React.ReactElement => {
 
                                     {result.trace.eliminationRounds.length > 0 && (
                                         <div>
-                                            <p className="font-semibold text-slate-900">3. Elimination Order (Count: {result.trace.remainingCount}):</p>
+                                            <p className="font-semibold text-slate-900">3. Circular Elimination Order (Count: {result.trace.remainingCount}):</p>
                                             <ol className="mt-1 list-decimal space-y-1 pl-4 text-slate-600">
                                                 {result.trace.eliminationRounds.map((r) => (
                                                     <li key={r.round}>
-                                                        Round {r.round}: Eliminated letter <strong className="text-rose-600">&apos;{r.eliminatedLetter}&apos; ({r.eliminatedLabel})</strong> → Remaining: [{r.lettersAfter.join(", ")}]
+                                                        Round {r.round}: Eliminated <strong className="text-rose-600">&apos;{r.eliminatedLetter}&apos; ({r.eliminatedLabel})</strong> → Remaining: [{r.lettersAfter.join(", ")}]
                                                     </li>
                                                 ))}
                                             </ol>
@@ -644,60 +818,36 @@ export const Calculator = (): React.ReactElement => {
                             )}
                         </div>
 
-                        {/* Action Buttons */}
-                        <div className="mt-6 flex w-full flex-col gap-3">
-                            {/* Primary Viral CTA: Story Card */}
+                        {/* Secondary Actions: Replay, Copy & Test Another */}
+                        <div className="mt-4 flex w-full flex-col gap-2.5">
                             <Button
-                                data-testid="create-story-card-btn"
+                                type="button"
+                                variant="outline"
                                 onClick={() => {
-                                    soundManager.playPop();
-                                    setStoryModalOpen(true);
+                                    if (soundOn) soundManager.playPop();
+                                    setPhase("simulating");
                                 }}
-                                className="h-14 w-full rounded-2xl bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 font-poppins text-base font-bold text-white shadow-[0_10px_28px_-6px_rgba(255,46,147,0.55)] transition-all hover:scale-[1.02] hover:shadow-[0_14px_32px_-6px_rgba(255,46,147,0.7)]"
+                                className="h-11 w-full rounded-xl border-amber-200 bg-amber-50/80 font-poppins text-xs font-bold text-amber-900 shadow-2xs transition hover:bg-amber-100 active:scale-95"
                             >
-                                <Camera className="mr-2" size={20} />
-                                Create &amp; Share Story Card (HD PNG)
+                                <BookOpen size={15} className="mr-2 text-amber-600" />
+                                Replay 90s Paper Elimination Animation ↺
                             </Button>
 
-                            <div className="grid grid-cols-3 gap-2 sm:gap-3">
-                                <button
-                                    data-testid="share-whatsapp"
-                                    onClick={() => shareTo("whatsapp")}
-                                    className="flex h-11 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50/80 font-inter text-xs font-semibold text-emerald-700 transition hover:bg-emerald-100"
-                                >
-                                    WhatsApp
-                                </button>
-                                <button
-                                    data-testid="share-facebook"
-                                    onClick={() => shareTo("facebook")}
-                                    className="flex h-11 items-center justify-center rounded-xl border border-blue-200 bg-blue-50/80 font-inter text-xs font-semibold text-blue-700 transition hover:bg-blue-100"
-                                >
-                                    Facebook
-                                </button>
-                                <button
-                                    data-testid="share-x"
-                                    onClick={() => shareTo("x")}
-                                    className="flex h-11 items-center justify-center rounded-xl border border-slate-300 bg-slate-100 font-inter text-xs font-semibold text-slate-800 transition hover:bg-slate-200"
-                                >
-                                    X (Twitter)
-                                </button>
-                            </div>
-
-                            <div className="grid grid-cols-2 gap-3">
+                            <div className="grid grid-cols-2 gap-2.5">
                                 <Button
                                     data-testid="copy-result-btn"
                                     onClick={copyResult}
                                     variant="outline"
-                                    className="h-12 rounded-xl border-pink-200 font-poppins font-semibold text-pink-600 hover:bg-pink-50"
+                                    className="h-11 rounded-xl border-pink-200 bg-white/90 font-poppins text-xs font-semibold text-pink-700 hover:bg-pink-50 active:scale-95"
                                 >
                                     {copied ? (
                                         <>
-                                            <Check size={16} className="mr-2 text-emerald-600" />
+                                            <Check size={14} className="mr-1.5 text-emerald-600" />
                                             Copied!
                                         </>
                                     ) : (
                                         <>
-                                            <Copy size={16} className="mr-2" />
+                                            <Copy size={14} className="mr-1.5" />
                                             Copy Link
                                         </>
                                     )}
@@ -706,9 +856,9 @@ export const Calculator = (): React.ReactElement => {
                                 <Button
                                     data-testid="calculate-again-btn"
                                     onClick={reset}
-                                    className="h-12 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 font-poppins font-semibold text-white shadow-md transition hover:scale-[1.02]"
+                                    className="h-11 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 font-poppins text-xs font-semibold text-white shadow-xs transition hover:scale-[1.01] active:scale-95"
                                 >
-                                    <RotateCcw size={16} className="mr-2" />
+                                    <RotateCcw size={14} className="mr-1.5" />
                                     Test Another
                                 </Button>
                             </div>
@@ -717,7 +867,7 @@ export const Calculator = (): React.ReactElement => {
                 )}
             </AnimatePresence>
 
-            {/* Story Card Modal */}
+            {/* Comprehensive Story Card Modal (Studio Customizer) */}
             <StoryCardModal
                 open={storyModalOpen}
                 onOpenChange={setStoryModalOpen}

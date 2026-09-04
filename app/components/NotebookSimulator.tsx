@@ -20,6 +20,9 @@ interface NotebookSimulatorProps {
     name1: string;
     name2: string;
     result: FlamesResult;
+    onComplete?: () => void;
+    onSkip?: () => void;
+    autoAdvanceOnComplete?: boolean;
 }
 
 interface LetterSlot {
@@ -46,6 +49,9 @@ export function NotebookSimulator({
     name1,
     name2,
     result,
+    onComplete,
+    onSkip,
+    autoAdvanceOnComplete = false,
 }: NotebookSimulatorProps) {
     const [currentStepIndex, setCurrentStepIndex] = useState<number>(0);
     const [isPlaying, setIsPlaying] = useState<boolean>(true);
@@ -198,9 +204,14 @@ export function NotebookSimulator({
 
             if (clamped === steps.length - 1) {
                 setIsPlaying(false);
+                if (autoAdvanceOnComplete && onComplete) {
+                    setTimeout(() => {
+                        onComplete();
+                    }, 1600);
+                }
             }
         },
-        [steps, playStepSound]
+        [steps, playStepSound, autoAdvanceOnComplete, onComplete]
     );
 
     // Auto-play ticker
@@ -216,6 +227,11 @@ export function NotebookSimulator({
             setCurrentStepIndex((prev) => {
                 if (prev >= steps.length - 1) {
                     setIsPlaying(false);
+                    if (autoAdvanceOnComplete && onComplete) {
+                        setTimeout(() => {
+                            onComplete();
+                        }, 1600);
+                    }
                     return prev;
                 }
                 const next = prev + 1;
@@ -227,7 +243,7 @@ export function NotebookSimulator({
         return () => {
             if (timerRef.current) clearInterval(timerRef.current);
         };
-    }, [isPlaying, speed, steps, playStepSound]);
+    }, [isPlaying, speed, steps, playStepSound, autoAdvanceOnComplete, onComplete]);
 
     // Keyboard controls (Arrow keys for navigation, Space for play/pause)
     useEffect(() => {
@@ -293,18 +309,29 @@ export function NotebookSimulator({
             {/* Lined Notebook Sheet (Compact, 1-screen fit) */}
             <div className="relative overflow-hidden rounded-2xl border border-amber-200/90 bg-[#fffdfa] shadow-md">
                 {/* Spiral Ring Binder Header */}
-                <div className="flex h-6 items-center justify-between border-b border-amber-200 bg-amber-100/70 px-4">
-                    <div className="flex gap-2.5">
+                <div className="flex h-7 items-center justify-between border-b border-amber-200 bg-amber-100/70 px-4">
+                    <div className="flex gap-2">
                         {[...Array(10)].map((_, i) => (
                             <span
                                 key={i}
-                                className="h-2.5 w-2.5 rounded-full border border-amber-300 bg-slate-100 shadow-inner"
+                                className="h-2 w-2 rounded-full border border-amber-300 bg-slate-100 shadow-inner"
                             />
                         ))}
                     </div>
-                    <span className="font-mono text-[9px] font-bold tracking-widest text-amber-800/70 uppercase">
-                        Paper Notebook Simulator
-                    </span>
+                    <div className="flex items-center gap-2">
+                        <span className="font-mono text-[9px] font-bold tracking-widest text-amber-800/70 uppercase">
+                            90s Paper Notebook
+                        </span>
+                        {onSkip && (
+                            <button
+                                type="button"
+                                onClick={onSkip}
+                                className="rounded-full bg-rose-600 px-2.5 py-0.5 font-poppins text-[10px] font-bold text-white shadow-xs transition hover:bg-rose-700 active:scale-95"
+                            >
+                                Skip to Result ⚡
+                            </button>
+                        )}
+                    </div>
                 </div>
 
                 {/* Notebook Page Body with Ruled Blue Lines & Red Left Margin */}
@@ -536,13 +563,23 @@ export function NotebookSimulator({
                                 exit={{ opacity: 0 }}
                                 className="mt-3 pl-10 sm:pl-12"
                             >
-                                <div className="rounded-xl border border-rose-200 bg-gradient-to-r from-rose-50 to-pink-50 p-2.5 shadow-2xs">
+                                <div className="rounded-xl border border-rose-200 bg-gradient-to-r from-rose-50 to-pink-50 p-3 shadow-2xs">
                                     <div className="flex items-center gap-1.5 font-poppins text-xs font-bold text-rose-700">
                                         <Sparkles size={14} /> Paper Verdict: {result.meaning.label.toUpperCase()} ({result.compatibilityScore}%)
                                     </div>
                                     <p className="mt-0.5 font-inter text-[11px] text-slate-600 leading-normal">
                                         {result.meaning.summary}
                                     </p>
+                                    {onComplete && (
+                                        <Button
+                                            type="button"
+                                            onClick={onComplete}
+                                            className="mt-2.5 h-8 w-full rounded-lg bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 font-poppins text-[11px] font-bold text-white shadow-xs transition hover:scale-[1.01] active:scale-95"
+                                        >
+                                            <Sparkles size={12} className="mr-1" />
+                                            View Full Result &amp; Share Story Card ➜
+                                        </Button>
+                                    )}
                                 </div>
                             </motion.div>
                         )}
