@@ -19,70 +19,105 @@ import { Analytics } from "@vercel/analytics/next";
 /* ─── Page-level metadata (only works in a Server Component) ─── */
 export const metadata: Metadata = {
   title: {
-    absolute: "FLAMES Calculator Online — Free Love Game by Name",
+    absolute: "FLAMES Calculator: Free Love Test by Name Online",
   },
   description:
-    "Free FLAMES Calculator ❤️ Enter two names to check love compatibility, percentage breakdown, and 6 relationship outcomes. Fast, accurate, and 100% private!",
+    "Free FLAMES Calculator ❤️ Enter 2 names to check love compatibility & percentage match instantly. 100% accurate 90s paper game formula. Fast, fun & private!",
   keywords: [
     "flames",
+    "flames calculator",
+    "flames love calculator",
     "flames game",
+    "flames game online",
     "flames childhood game",
     "flames full form",
     "flames paper game",
     "how to do flames",
+    "flames calculator love",
+    "flames calculator percentage",
     "flame app",
+    "love flames by name",
+    "love test by name",
     "flames online",
     "name compatibility game on paper",
     "flames 90s game",
-    "flames calculator love",
-    "flames calculator percentage",
     "how to play flames game",
-    "flames game full form",
-    "flames hope camel",
-    "love flames by name",
-    "flames calculator online",
-    "flames love game",
-    "jayshree online marriage and friendship",
-    "true love flame",
-    "flames website",
-    "what is flames game",
-    "what is the full form of flames",
-    "flames game online",
-    "how to flames",
-    "is flames game true",
-    "true love game with names",
-    "what is a in flames",
-    "flames full form game",
-    "flames game code",
-    "flames generator",
-    "flames online match",
-    "flames rules",
-    "friendship calculator flames",
-    "how to check flames",
     "play flames game online",
+    "flames rules",
+    "flames game full form",
+    "flames online match",
     "sister calculator",
-    "falmes",
-    "flames name game",
     "hate calculator",
-    "how to find flames",
-    "a in flames",
-    "flames calculator true",
-    "full form of flames game",
-    "love flames by astrology",
-    "what is flames in love",
-    "best flames",
-    "flames abbreviation",
+    "what is the full form of flames",
+    "what is a in flames",
     "flames percentage calculator",
     "how to find flames between two names",
-    "how to play flames game on paper",
-    "love name game",
+    "true love flame",
   ],
   alternates: {
     canonical: "https://www.flamecalculator.in",
   },
+  openGraph: {
+    title: "FLAMES Calculator: Free Love Test by Name Online",
+    description:
+      "Calculate your FLAMES compatibility online for free. Real-time letter elimination simulation, percentage score & 90s retro paper rules. 100% free & private!",
+    url: "https://www.flamecalculator.in",
+    siteName: "FLAMES Calculator",
+    locale: "en_IN",
+    type: "website",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "FLAMES Calculator Preview",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "FLAMES Calculator: Free Love Test by Name Online",
+    description:
+      "Enter 2 names to reveal your FLAMES relationship destiny & percentage match instantly with retro 90s school game animation!",
+    images: ["/og-image.jpg"],
+  },
 };
 
-/* ─── Structured Data: Game (tells Google this is a game) ─── */
+/* ─── Structured Data: WebApplication ─── */
+const webApplicationSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "FLAMES Calculator",
+  alternateName: [
+    "FLAMES Love Calculator",
+    "FLAMES Game Online",
+    "FLAMES Name Match Calculator",
+  ],
+  url: "https://www.flamecalculator.in",
+  applicationCategory: "EntertainmentApplication",
+  operatingSystem: "All (Web Browser, iOS, Android, Desktop)",
+  browserRequirements: "Requires JavaScript. Requires HTML5.",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "INR",
+  },
+  featureList: [
+    "Real-time letter cancellation animation",
+    "Classic 90s notebook paper game simulation",
+    "Instant love compatibility percentage calculation",
+    "Shareable HD relationship result card download",
+    "Modern and retro sibling outcome toggle",
+    "100% private, no registration required",
+  ],
+  author: {
+    "@type": "Organization",
+    name: "FLAMES Calculator",
+    url: "https://www.flamecalculator.in",
+  },
+};
+
+/* ─── Structured Data: Game ─── */
 const gameSchema = {
   "@context": "https://schema.org",
   "@type": "Game",
@@ -94,19 +129,27 @@ const gameSchema = {
     "FLAMES Childhood Game",
     "FLAMES Percentage Calculator",
     "Love Flames by Name",
+    "FLAMES Paper Game",
   ],
   description:
-    "Play the classic FLAMES game online for free. Enter two names to get a quick relationship compatibility result: Friends, Love, Affection, Marriage, Enemies, or Soulmates.",
+    "Play the classic 1990s FLAMES school paper game online for free. Enter two names to calculate relationship destiny: Friends, Love, Affection, Marriage, Enemies, or Soulmates.",
   url: "https://www.flamecalculator.in",
-  genre: ["Casual", "Word Game", "Relationship Game", "Love Compatibility Game"],
-  gamePlatform: ["Web Browser"],
+  genre: [
+    "Love Compatibility Game",
+    "Name Game",
+    "Word Game",
+    "Nostalgic Paper Game",
+    "Casual Game",
+  ],
+  gameItem: ["Pen", "Notebook Paper", "Two Names"],
+  gamePlatform: ["Web Browser", "Mobile Web", "Desktop"],
   numberOfPlayers: {
     "@type": "QuantitativeValue",
     minValue: 1,
     maxValue: 2,
   },
   playMode: "SinglePlayer",
-  inLanguage: "en",
+  inLanguage: "en-IN",
   author: {
     "@type": "Organization",
     name: "FLAMES Calculator",
@@ -119,33 +162,51 @@ const gameSchema = {
 const howToSchema = {
   "@context": "https://schema.org",
   "@type": "HowTo",
-  name: "How to Calculate FLAMES Relationship Compatibility by Name",
+  name: "How to Calculate FLAMES Compatibility by Name",
   description:
-    "Step-by-step guide to calculating your FLAMES result using two names and the classic circular elimination algorithm on paper or online.",
+    "Step-by-step mathematical guide to playing and calculating FLAMES relationship compatibility using two names and circular letter elimination.",
+  totalTime: "PT1M",
+  tool: [
+    {
+      "@type": "HowToTool",
+      name: "FLAMES Online Calculator or Pen & Paper",
+    },
+  ],
   step: [
     {
       "@type": "HowToStep",
       position: 1,
-      name: "Enter Both Names",
-      text: "Type your name and your partner's or crush's name into the input fields.",
+      name: "Write Down Both Names",
+      text: "Write your name and your partner's or crush's name side by side in standard English letters.",
+      url: "https://www.flamecalculator.in/#calculator",
     },
     {
       "@type": "HowToStep",
       position: 2,
-      name: "Cancel Common Shared Letters",
-      text: "Cross out every letter that appears in both names in matching pairs.",
+      name: "Strike Out Common Letters",
+      text: "Cross out every common letter that appears in both names in 1-to-1 matching pairs. If 'A' appears once in name 1 and twice in name 2, cross out one 'A' from each name.",
+      url: "https://www.flamecalculator.in/#calculator",
     },
     {
       "@type": "HowToStep",
       position: 3,
-      name: "Count Remaining Letters",
-      text: "Add up the total number of leftover letters across both names.",
+      name: "Count the Remaining Uncut Letters",
+      text: "Count the total number of remaining letters across both names that were not crossed out. Let this total count be N.",
+      url: "https://www.flamecalculator.in/#calculator",
     },
     {
       "@type": "HowToStep",
       position: 4,
       name: "Cycle Through F-L-A-M-E-S",
-      text: "Count through the acronym letters F-L-A-M-E-S circularly and strike out the letter where the count ends. Repeat until a single letter remains.",
+      text: "Write down F-L-A-M-E-S (representing Friends, Love, Affection, Marriage, Enemies, Soulmates). Count up to N circularly from F, and eliminate the letter where the count lands.",
+      url: "https://www.flamecalculator.in/#calculator",
+    },
+    {
+      "@type": "HowToStep",
+      position: 5,
+      name: "Repeat Until One Letter Remains",
+      text: "Continue counting circularly through the surviving letters starting from the letter immediately following the eliminated one, until only 1 letter remains. That final letter is your FLAMES destiny.",
+      url: "https://www.flamecalculator.in/#calculator",
     },
   ],
 };
@@ -258,6 +319,10 @@ export default function Home() {
     <ClientShell>
       <div className="relative min-h-screen bg-background">
         {/* Structured data rendered on the server — always visible to crawlers */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(webApplicationSchema) }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(gameSchema) }}

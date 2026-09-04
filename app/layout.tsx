@@ -32,16 +32,17 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title: {
-    default: "FLAMES Calculator - Free Love & Relationship Calculator by Name",
+    default: "FLAMES Calculator: Free Love Test by Name Online",
     template: `%s | ${SITE_NAME}`,
   },
 
   description:
-    "Use our free FLAMES Calculator to discover your relationship compatibility by name. Instant love matching, step-by-step mathematical breakdown, and deep relationship insights.",
+    "Free FLAMES Calculator ❤️ Enter 2 names to check love compatibility & percentage match instantly. 100% accurate 90s paper game formula. Fast, fun & private!",
 
   keywords: [
     "flames",
     "flames calculator",
+    "flames love calculator",
     "flames game",
     "flames game online",
     "flames childhood game",
@@ -54,6 +55,7 @@ export const metadata: Metadata = {
     "love flames by name",
     "love calculator flames",
     "flames calculator by name",
+    "love test by name",
     "relationship calculator",
     "love compatibility calculator",
     "name compatibility test",
@@ -95,7 +97,8 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "FLAMES Calculator Online — Free Love & Relationship Test by Name",
+    locale: "en_IN",
+    title: "FLAMES Calculator: Free Love Test by Name Online",
     description:
       "Calculate your FLAMES compatibility online for free. Step-by-step mathematical breakdown, 6 outcomes, no registration required!",
     images: [
@@ -110,7 +113,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "FLAMES Calculator Online — Free Love & Relationship Test by Name",
+    title: "FLAMES Calculator: Free Love Test by Name Online",
     description:
       "Discover your FLAMES relationship destiny online. Free, fast, fun, and step-by-step letter breakdown.",
     images: ["/og-image.jpg"],
@@ -147,31 +150,39 @@ const rootStructuredData = {
       "@id": "https://www.flamecalculator.in/#website",
       "url": "https://www.flamecalculator.in",
       "name": "FLAMES Calculator",
+      "alternateName": [
+        "FLAMES Love Calculator",
+        "FLAMES Game Online",
+        "FLAMES Calculator by Name",
+        "Love Flames",
+      ],
       "description":
         "Free online FLAMES relationship and love compatibility calculator by name.",
       "publisher": {
         "@id": "https://www.flamecalculator.in/#organization",
       },
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://www.flamecalculator.in/?name1={name1}&name2={name2}",
+      "potentialAction": [
+        {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://www.flamecalculator.in/?name1={name1}&name2={name2}",
+          },
+          "query-input": [
+            "required name=name1",
+            "required name=name2",
+          ],
         },
-        "query-input": [
-          {
-            "@type": "PropertyValueSpecification",
-            "valueRequired": true,
-            "valueName": "name1",
+        {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://www.flamecalculator.in/?q={search_term_string}",
           },
-          {
-            "@type": "PropertyValueSpecification",
-            "valueRequired": true,
-            "valueName": "name2",
-          },
-        ],
-      },
-      "inLanguage": "en-US",
+          "query-input": "required name=search_term_string",
+        },
+      ],
+      "inLanguage": "en-IN",
     },
   ],
 };

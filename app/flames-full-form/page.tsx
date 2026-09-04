@@ -5,7 +5,7 @@ import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
 const pageTitle = "FLAMES Full Form: Letter Meanings & Acronym Guide";
 const pageDescription =
-    "What is the full form of FLAMES? FLAMES stands for Friends, Love, Affection, Marriage, Enemies, and Soulmates (or Siblings). Explore the complete acronym guide and meaning of each letter!";
+    "What is FLAMES full form? F=Friends, L=Love, A=Affection, M=Marriage, E=Enemies, S=Soulmates (or Siblings). Complete 90s guide with letter meanings & rules!";
 const pageUrl = "https://www.flamecalculator.in/flames-full-form";
 
 export const metadata: Metadata = {
@@ -128,6 +128,7 @@ interface LetterDetail {
     borderColor: string;
     bgColor: string;
     description: string;
+    citableAnswer: string;
     traits: string[];
 }
 
@@ -136,61 +137,73 @@ const LETTERS: LetterDetail[] = [
         letter: "F",
         label: "Friends",
         color: "text-blue-700",
-        borderColor: "border-blue-100",
+        borderColor: "border-blue-200",
         bgColor: "bg-blue-50/50",
         description:
-            "A warm, loyal bond built on trust, shared humor, and mutual respect. The friendship outcome suggests the two people have a natural, comfortable rapport.",
-        traits: ["Trust & loyalty", "Shared humor", "Emotional support", "Long-lasting bond"],
+            "A warm, loyal bond built on trust, shared humor, and mutual respect.",
+        citableAnswer:
+            "In FLAMES, F stands for Friends, representing a strong platonic relationship grounded in mutual trust, camaraderie, shared humor, and emotional safety. It signifies a long-lasting bond where two individuals understand each other deeply without romantic pressure, making it one of the most stable and supportive outcomes in the compatibility test.",
+        traits: ["Platonic trust", "Shared humor", "Zero judgment", "Lifelong camaraderie"],
     },
     {
         letter: "L",
         label: "Love",
         color: "text-pink-700",
-        borderColor: "border-pink-100",
+        borderColor: "border-pink-200",
         bgColor: "bg-pink-50/50",
         description:
-            "Deep romantic chemistry with butterflies, magnetic attraction, and passionate devotion. This is the outcome most people hope to see.",
-        traits: ["Romantic chemistry", "Butterflies", "Passionate devotion", "Deep connection"],
+            "Deep romantic chemistry with butterflies, magnetic attraction, and passionate devotion.",
+        citableAnswer:
+            "In FLAMES, L stands for Love, signifying profound romantic attraction, emotional vulnerability, passionate chemistry, and deep mutual devotion. This outcome indicates intense magnetic resonance between two partners, characterized by butterflies, romantic compatibility, and a shared desire to build an intimate romantic partnership together.",
+        traits: ["Romantic chemistry", "Magnetic attraction", "Passionate devotion", "Emotional safety"],
     },
     {
         letter: "A",
         label: "Affection",
-        color: "text-orange-700",
-        borderColor: "border-orange-100",
-        bgColor: "bg-orange-50/50",
+        color: "text-amber-700",
+        borderColor: "border-amber-200",
+        bgColor: "bg-amber-50/50",
         description:
-            "A gentle, caring bond characterized by warmth and emotional safety. Affection sits between friendship and love — tender closeness expressed through care.",
-        traits: ["Emotional warmth", "Tender fondness", "Genuine closeness", "Caring nature"],
+            "A gentle, caring bond characterized by warmth, emotional safety, and sweet caring fondness.",
+        citableAnswer:
+            "In FLAMES, A stands for Affection, designating a warm, tender, and caring connection characterized by emotional intimacy, gentle devotion, and genuine fondness. Unlike overwhelming romantic obsession, affection reflects comforting safety, sweet gestures, unconditional kindness, and a peaceful emotional rhythm that often blossoms into lasting love.",
+        traits: ["Tender care", "Emotional safety", "Supportive fondness", "Gentle devotion"],
     },
     {
         letter: "M",
         label: "Marriage",
         color: "text-purple-700",
-        borderColor: "border-purple-100",
+        borderColor: "border-purple-200",
         bgColor: "bg-purple-50/50",
         description:
-            "A harmonious, long-term commitment built on aligned life visions, maturity, and lifelong resilience. The ultimate partnership outcome.",
-        traits: ["Lifelong commitment", "Shared vision", "Maturity", "Deep partnership"],
+            "A harmonious, long-term commitment built on aligned life visions, maturity, and lifelong resilience.",
+        citableAnswer:
+            "In FLAMES, M stands for Marriage, denoting the highest level of long-term compatibility, domestic harmony, and shared life commitment. This outcome indicates aligned values, deep maturity, mutual loyalty, and emotional stability, predicting a successful life partnership capable of weathering challenges and building a resilient family future.",
+        traits: ["Lifelong commitment", "Aligned vision", "Domestic harmony", "Unwavering loyalty"],
     },
     {
         letter: "E",
         label: "Enemies",
-        color: "text-red-700",
-        borderColor: "border-red-100",
-        bgColor: "bg-red-50/50",
+        color: "text-rose-700",
+        borderColor: "border-rose-200",
+        bgColor: "bg-rose-50/50",
         description:
-            "Opposing energies and passionate friction. While the name sounds negative, it often represents strong underlying tension and curiosity.",
-        traits: ["Contrasting energies", "Passionate friction", "Hidden curiosity", "Strong tension"],
+            "Opposing energies and passionate friction, often representing strong underlying fascination.",
+        citableAnswer:
+            "In FLAMES, E stands for Enemies, representing conflicting personalities, strong friction, spirited rivalry, or electric polar tension. While traditionally viewed as unfavorable, relationship psychologists note that the intense friction between enemies in FLAMES often conceals passionate fascination, lively banter, and strong unspoken curiosity between opposites.",
+        traits: ["Electric friction", "Spirited rivalry", "Passionate dynamic", "Opposites attract"],
     },
     {
         letter: "S",
         label: "Soulmates / Siblings",
         color: "text-violet-700",
-        borderColor: "border-violet-100",
+        borderColor: "border-violet-200",
         bgColor: "bg-violet-50/50",
         description:
-            "In modern versions, S stands for Soulmates — an intuitive cosmic connection. In classic 90s school editions, it represented Siblings (familial camaraderie).",
-        traits: ["Cosmic connection", "Intuitive bond", "Once-in-a-lifetime", "Natural harmony"],
+            "In modern versions, S stands for Soulmates. In classic 90s school editions, S represented Siblings.",
+        citableAnswer:
+            "In FLAMES, S stands for Siblings in the classic 1990s paper game, indicating protective familial camaraderie and platonic loyalty. In modern digital calculators, S stands for Soulmates, representing a rare cosmic bond, effortless spiritual harmony, and profound psychological understanding that transcends ordinary romantic relationships.",
+        traits: ["Cosmic soulmates", "Intuitive connection", "Protective kinship", "Effortless harmony"],
     },
 ];
 
@@ -291,28 +304,22 @@ export default function FlamesFullFormPage() {
                         </p>
                     </section>
 
-                    {/* Each letter in detail */}
-                    <section className="space-y-4">
-                        <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                            Meaning of each letter in FLAMES
-                        </h2>
-                        <p>
-                            Each letter carries a distinct emotional meaning. Here is a detailed breakdown of what every FLAMES letter represents:
-                        </p>
-
-                        <div className="space-y-4">
+                    {/* Each letter in detail with question-based H2 headings and 40-60 word quotable passages */}
+                    <section className="space-y-6">
+                        <div className="space-y-6">
                             {LETTERS.map((l) => (
                                 <div
                                     key={l.letter}
-                                    className={`rounded-2xl border ${l.borderColor} ${l.bgColor} p-5 sm:p-6`}
+                                    id={`letter-${l.letter.toLowerCase()}`}
+                                    className={`rounded-2xl border ${l.borderColor} ${l.bgColor} p-5 sm:p-6 shadow-xs`}
                                 >
-                                    <h3 className={`font-poppins text-xl font-bold ${l.color}`}>
-                                        {l.letter} &mdash; {l.label}
-                                    </h3>
-                                    <p className="mt-2 font-inter text-sm text-slate-600 sm:text-base">
-                                        {l.description}
+                                    <h2 className={`font-poppins text-xl sm:text-2xl font-bold ${l.color}`}>
+                                        What Does {l.letter} Stand for in FLAMES? ({l.label})
+                                    </h2>
+                                    <p className="mt-3 font-inter text-sm sm:text-base leading-relaxed text-slate-700 font-medium">
+                                        {l.citableAnswer}
                                     </p>
-                                    <div className="mt-3 flex flex-wrap gap-2">
+                                    <div className="mt-3.5 flex flex-wrap gap-2">
                                         {l.traits.map((t) => (
                                             <span
                                                 key={t}
@@ -324,6 +331,35 @@ export default function FlamesFullFormPage() {
                                     </div>
                                 </div>
                             ))}
+                        </div>
+                    </section>
+
+                    {/* Step-by-Step Mathematical Logic Block (Modulo 6) */}
+                    <section className="space-y-4 rounded-3xl border border-slate-800 bg-slate-950 p-6 sm:p-8 text-white shadow-xl">
+                        <h2 className="font-poppins text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                            FLAMES Mathematical Logic: Count Total Remaining Letters Modulo 6
+                        </h2>
+                        <p className="font-inter text-sm sm:text-base text-slate-300 leading-relaxed">
+                            The calculation algorithm determining which acronym letter survives is a formal Josephus-style circular modular reduction:
+                        </p>
+
+                        <div className="space-y-3 font-mono text-xs sm:text-sm bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-800 text-slate-200 overflow-x-auto">
+                            <p className="text-pink-400 font-bold">{"// Step 1: Normalize & Cancel Shared Letters"}</p>
+                            <p>Leftover_Letters_1 = Name1.strip().subtract(CommonLetters)</p>
+                            <p>Leftover_Letters_2 = Name2.strip().subtract(CommonLetters)</p>
+                            
+                            <p className="text-pink-400 font-bold pt-2">{"// Step 2: Sum of Unmatched Remainder (N)"}</p>
+                            <p className="text-emerald-400 font-bold">N = Length(Leftover_Letters_1) + Length(Leftover_Letters_2)</p>
+                            
+                            <p className="text-pink-400 font-bold pt-2">{"// Step 3: Circular Modular Elimination (Modulo K)"}</p>
+                            <p>Initial Array: L = [&apos;F&apos;, &apos;L&apos;, &apos;A&apos;, &apos;M&apos;, &apos;E&apos;, &apos;S&apos;], Current Pointer: p = 0</p>
+                            <p>Repeat 5 times (for K = 6 down to 2):</p>
+                            <p className="pl-4 text-emerald-400 font-bold">Elimination_Index = (p + N - 1) % K</p>
+                            <p className="pl-4">Remove L[Elimination_Index]</p>
+                            <p className="pl-4">p = Elimination_Index % (K - 1)</p>
+                            
+                            <p className="text-pink-400 font-bold pt-2">{"// Step 4: Surviving Letter"}</p>
+                            <p>The single remaining letter L[0] in [F, L, A, M, E, S] is the final compatibility result.</p>
                         </div>
                     </section>
 

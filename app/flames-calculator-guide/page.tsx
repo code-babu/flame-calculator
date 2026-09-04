@@ -5,7 +5,7 @@ import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
 const pageTitle = "FLAMES Calculator Rules & Math Algorithm Guide";
 const pageDescription =
-    "Master the FLAMES love game with our definitive guide! Learn the mathematical letter-cancellation formula, percentage conversion, history of 90s school games, and full acronym meanings.";
+    "Master the FLAMES love game algorithm! Learn the letter cancellation math formula, modulo 6 counting rules, and 90s school paper history. Step-by-step guide!";
 const pageUrl = "https://www.flamecalculator.in/flames-calculator-guide";
 
 export const metadata: Metadata = {

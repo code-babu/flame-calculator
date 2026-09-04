@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
 import { toast } from "sonner";
@@ -128,6 +128,46 @@ export const Calculator = (): React.ReactElement => {
     const [storyModalOpen, setStoryModalOpen] = useState<boolean>(false);
     const [cardTheme, setCardTheme] = useState<CardTheme>("neon");
     const [isDownloadingCard, setIsDownloadingCard] = useState<boolean>(false);
+
+    // Handle URL search parameters for Google SearchAction snippet integration
+    useEffect(() => {
+        if (typeof window === "undefined") return;
+        const timer = setTimeout(() => {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                let p1 = params.get("name1") || "";
+                let p2 = params.get("name2") || "";
+                const q = params.get("q") || params.get("search_term_string") || "";
+
+                if ((!p1 || !p2) && q) {
+                    // Parse terms like "Rahul and Priya", "Rahul + Priya", "Rahul & Priya", "Rahul Priya"
+                    const parts = q.split(/\s+(?:and|&|with|\+)\s+|\s+/i).filter(Boolean);
+                    if (parts.length >= 2) {
+                        p1 = p1 || parts[0];
+                        p2 = p2 || parts[1];
+                    } else if (parts.length === 1 && !p1) {
+                        p1 = parts[0];
+                    }
+                }
+
+                const clean1 = p1.trim().slice(0, MAX_LEN);
+                const clean2 = p2.trim().slice(0, MAX_LEN);
+
+                if (clean1) setName1(clean1);
+                if (clean2) setName2(clean2);
+
+                if (clean1 && clean2) {
+                    const calculated = calculateFlames(clean1, clean2, mode);
+                    setResult(calculated);
+                    setPhase("result");
+                }
+            } catch {
+                // Silently ignore parameter parsing errors
+            }
+        }, 0);
+
+        return () => clearTimeout(timer);
+    }, [mode]);
 
     const toggleSound = () => {
         const next = soundManager.toggle();
