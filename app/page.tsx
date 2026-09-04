@@ -19,7 +19,7 @@ import { Analytics } from "@vercel/analytics/next";
 /* ─── Page-level metadata (only works in a Server Component) ─── */
 export const metadata: Metadata = {
   title: {
-    absolute: "FLAMES Calculator Online — Free Love Test & Game by Name (2026)",
+    absolute: "FLAMES Calculator Online — Free Love Game by Name",
   },
   description:
     "Free FLAMES Calculator ❤️ Enter two names to check love compatibility, percentage breakdown, and 6 relationship outcomes. Fast, accurate, and 100% private!",
@@ -310,9 +310,9 @@ export default function Home() {
                 href: "/flames-game-online",
               },
               {
-                title: "FLAMES Calculator Complete Guide",
+                title: "FLAMES Rules & Math Algorithm Guide",
                 description:
-                  "A comprehensive guide to understanding the FLAMES calculator, its mathematical origins, rules, and how to use it effectively.",
+                  "A comprehensive guide explaining the letter-cancellation formula, circular modular counting, and 90s retro paper rules.",
                 href: "/flames-calculator-guide",
               },
               {

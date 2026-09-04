@@ -78,7 +78,7 @@ export const Footer = () => {
                             </li>
                             <li>
                                 <Link href="/flames-calculator-guide" className="transition-colors hover:text-pink-600">
-                                    FLAMES Master Guide
+                                    FLAMES Rules &amp; Math Guide
                                 </Link>
                             </li>
                             <li>

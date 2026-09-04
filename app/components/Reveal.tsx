@@ -1,7 +1,4 @@
-"use client";
-
 import * as React from "react";
-import { motion } from "framer-motion";
 
 interface RevealProps {
     children: React.ReactNode;
@@ -9,24 +6,17 @@ interface RevealProps {
     className?: string;
 }
 
+/**
+ * Server-safe content wrapper ensuring 100% visibility on SSR first-byte.
+ * Eliminates opacity: 0 bottlenecks that delay LCP and hide SEO text from search bots.
+ */
 export const Reveal = ({
     children,
-    delay = 0,
     className = "",
 }: RevealProps) => {
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{
-                duration: 0.7,
-                delay,
-                ease: [0.22, 1, 0.36, 1],
-            }}
-            className={className}
-        >
+        <div className={className}>
             {children}
-        </motion.div>
+        </div>
     );
 };

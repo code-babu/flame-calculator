@@ -1,7 +1,3 @@
-"use client";
-
-import Marquee from "react-fast-marquee";
-
 const WORDS: readonly string[] = [
     "Friends",
     "Love",
@@ -11,19 +7,25 @@ const WORDS: readonly string[] = [
     "Soulmates",
 ];
 
+// Quadrupled array for seamless infinite marquee loop with CSS keyframes
+const MARQUEE_ITEMS = [...WORDS, ...WORDS, ...WORDS, ...WORDS];
+
 export const EditorialMarquee = () => {
     return (
-        <div className="border-y border-pink-100 bg-gradient-to-r from-pink-50 via-white to-purple-50 py-6">
-            <Marquee speed={35} gradient={false} autoFill>
-                {WORDS.map((w, i) => (
-                    <span key={i} className="mx-8 flex items-center gap-8">
-                        <span className="font-serif-display text-3xl italic text-slate-700 sm:text-4xl">
+        <div 
+            className="overflow-hidden border-y border-pink-100 bg-gradient-to-r from-pink-50 via-white to-purple-50 py-5"
+            aria-hidden="true"
+        >
+            <div className="animate-marquee select-none">
+                {MARQUEE_ITEMS.map((w, i) => (
+                    <span key={i} className="mx-6 flex items-center gap-6">
+                        <span className="font-serif-display text-2xl italic text-slate-700 sm:text-3xl lg:text-4xl">
                             {w}
                         </span>
-                        <span className="text-pink-400">❤</span>
+                        <span className="text-pink-400 not-italic">❤</span>
                     </span>
                 ))}
-            </Marquee>
+            </div>
         </div>
     );
 };

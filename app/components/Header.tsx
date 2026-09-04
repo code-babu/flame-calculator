@@ -17,7 +17,7 @@ const NAV: NavItem[] = [
     { label: "Full Form", href: "/flames-full-form" },
     { label: "How to Play", href: "/how-to-play-flames" },
     { label: "Game Online", href: "/flames-game-online" },
-    { label: "Guide", href: "/flames-calculator-guide" },
+    { label: "Rules & Math", href: "/flames-calculator-guide" },
     { label: "Contact", href: "/contact" },
 ];
 

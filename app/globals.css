@@ -98,6 +98,22 @@ body::before {
     100% { transform: translateY(0) rotate(0deg); }
 }
 
+@keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 30s linear infinite;
+    will-change: transform;
+}
+
+.animate-marquee:hover {
+    animation-play-state: paused;
+}
+
 @keyframes shimmer-sweep {
     0% { background-position: -200% 0; }
     100% { background-position: 200% 0; }
@@ -112,3 +128,4 @@ body::before {
     html { scroll-behavior: auto; }
     * { animation: none !important; transition: none !important; }
 }
+

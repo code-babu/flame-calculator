@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, Clock, Calendar, User, Sparkles, CheckCircle2, Flame, BookOpen } from "lucide-react";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "FLAMES Calculator Guide: Rules, Math Algorithm & Meaning";
+const pageTitle = "FLAMES Calculator Rules & Math Algorithm Guide";
 const pageDescription =
     "Master the FLAMES love game with our definitive guide! Learn the mathematical letter-cancellation formula, percentage conversion, history of 90s school games, and full acronym meanings.";
 const pageUrl = "https://www.flamecalculator.in/flames-calculator-guide";
@@ -209,7 +209,7 @@ export default function FlamesCalculatorGuidePage() {
                             className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 font-poppins text-sm font-bold text-pink-600 shadow-md transition hover:scale-105"
                         >
                             <Flame size={18} className="fill-pink-600 text-pink-600" />
-                            Calculate FLAMES Now
+                            Calculate FLAMES by Name
                         </Link>
                     </div>
 
@@ -219,7 +219,7 @@ export default function FlamesCalculatorGuidePage() {
                             What Is the FLAMES Game?
                         </h2>
                         <p>
-                            The <Link href="/" className="font-semibold text-pink-600 underline decoration-pink-200 underline-offset-2 hover:decoration-pink-400">FLAMES Calculator</Link> is one of the most beloved paper-and-pen relationship games in modern history. Originating in school classrooms across the globe during the late 20th century, the game provided an exciting, secretive, and lighthearted way for friends and secret admirers to test compatibility using nothing more than two handwritten names.
+                            The <Link href="/" className="font-semibold text-pink-600 underline decoration-pink-200 underline-offset-2 hover:decoration-pink-400">online FLAMES calculator</Link> is one of the most beloved paper-and-pen relationship games in modern history. Originating in school classrooms across the globe during the late 20th century, the game provided an exciting, secretive, and lighthearted way for friends and secret admirers to test compatibility using nothing more than two handwritten names.
                         </p>
                         <p>
                             Despite the advent of advanced matchmaking algorithms and artificial intelligence, the nostalgic charm of FLAMES remains undefeated. Today, you can play the <Link href="/flames-game-online" className="font-medium text-pink-600 underline decoration-pink-200 underline-offset-2 hover:decoration-pink-400">FLAMES game online</Link> with instant calculations, learn <Link href="/how-to-play-flames" className="font-medium text-pink-600 underline decoration-pink-200 underline-offset-2 hover:decoration-pink-400">how to play FLAMES on paper</Link>, or explore the full meaning behind every letter in our <Link href="/flames-full-form" className="font-medium text-pink-600 underline decoration-pink-200 underline-offset-2 hover:decoration-pink-400">FLAMES full form guide</Link>.
