@@ -149,6 +149,11 @@ const rootStructuredData = {
         "width": 180,
         "height": 180,
       },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "url": "https://www.flamecalculator.in/contact"
+      },
     },
     {
       "@type": "WebSite",

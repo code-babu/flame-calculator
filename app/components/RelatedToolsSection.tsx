@@ -62,6 +62,12 @@ export const DEFAULT_RELATED_ITEMS: InternalLinkItem[] = [
       "Create fun and engaging friendship dares and quizzes for WhatsApp to challenge your best friends.",
     href: "/friendship-quiz-for-whatsapp",
   },
+  {
+    title: "FLAMES vs MASH: 90s Paper Games Battle",
+    description:
+      "Compare the two iconic 90s school notebook games: rules, spiral counting, fortune telling, and hybrid gameplay ideas.",
+    href: "/flames-vs-mash",
+  },
 ];
 
 interface RelatedToolsSectionProps {

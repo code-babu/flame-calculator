@@ -45,6 +45,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.9,
         },
         {
+            url: `${BASE_URL}/flames-vs-mash`,
+            lastModified: LAST_CONTENT_UPDATE,
+            changeFrequency: "weekly",
+            priority: 0.9,
+        },
+        {
             url: `${BASE_URL}/true-love-test-on-paper`,
             lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "weekly",
