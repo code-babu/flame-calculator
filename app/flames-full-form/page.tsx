@@ -4,9 +4,9 @@ import { Clock, Calendar, User, BookOpen, CheckCircle2 } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "FLAMES Full Form: Letter Meanings & Acronym Guide";
+const pageTitle = "FLAMES Full Form: Exact Meaning of Each Letter";
 const pageDescription =
-    "What is FLAMES full form? F=Friends, L=Love, A=Affection, M=Marriage, E=Enemies, S=Soulmates (or Siblings). Complete 90s guide with letter meanings & rules!";
+    "What is FLAMES full form? F=Friends, L=Love, A=Affection, M=Marriage, E=Enemies, S=Soulmates (or Siblings). 90s letter meanings & rules explained!";
 const pageUrl = "https://www.flamecalculator.in/flames-full-form";
 
 export const metadata: Metadata = {
@@ -14,16 +14,20 @@ export const metadata: Metadata = {
     description: pageDescription,
     keywords: [
         "flames full form",
-        "flames game full form",
+        "flame full form",
+        "flames ka full form",
         "what is the full form of flames",
+        "what is the full form of flame",
+        "what does flame stand for",
+        "what does flames stand for",
+        "meaning of a in flames",
         "what is a in flames",
         "a in flames",
-        "flames full form game",
+        "flames between two names",
+        "flames game full form",
         "full form of flames game",
         "flames abbreviation",
         "what is flames in love",
-        "flame full form",
-        "what does flames stand for",
         "flames acronym meaning",
         "sister calculator",
         "hate calculator",
@@ -254,15 +258,46 @@ export default function FlamesFullFormPage() {
             {/* Content */}
             <div className="mx-auto max-w-4xl px-5 py-12 sm:px-6">
                 <article className="space-y-10 font-inter text-base leading-relaxed text-slate-700 sm:text-lg">
-                    {/* Key Takeaways */}
+                    {/* Key Takeaways & Direct Answers for AI Crawlers & GSC Intent */}
                     <div className="rounded-3xl border border-pink-200 bg-gradient-to-br from-pink-50/80 via-white to-purple-50/50 p-6 shadow-sm sm:p-8">
                         <div className="flex items-center gap-2 font-poppins text-lg font-bold text-slate-900">
                             <CheckCircle2 className="text-pink-600" size={20} />
-                            Quick Answer
+                            Quick Answer: What is the Full Form of FLAMES (or FLAME)?
                         </div>
-                        <p className="mt-3 font-inter text-sm sm:text-base text-slate-700">
-                            <strong>FLAMES</strong> stands for <strong>F</strong>riends, <strong>L</strong>ove, <strong>A</strong>ffection, <strong>M</strong>arriage, <strong>E</strong>nemies, and <strong>S</strong>oulmates (or <strong>S</strong>iblings in the classic 90s version). Each letter represents one of six possible relationship outcomes in the popular name-based compatibility game.
+                        <p className="mt-3 font-inter text-sm sm:text-base text-slate-700 leading-relaxed">
+                            <strong>FLAMES</strong> (often searched simply as <em>FLAME</em> or in Hindi as <em>FLAMES ka full form</em>) stands for:
                         </p>
+                        <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 font-inter text-sm font-semibold text-slate-800">
+                            <li className="rounded-xl border border-blue-200 bg-blue-50/70 px-3 py-2 text-blue-900"><strong>F</strong> — Friends</li>
+                            <li className="rounded-xl border border-pink-200 bg-pink-50/70 px-3 py-2 text-pink-900"><strong>L</strong> — Love</li>
+                            <li className="rounded-xl border border-amber-200 bg-amber-50/70 px-3 py-2 text-amber-900"><strong>A</strong> — Affection</li>
+                            <li className="rounded-xl border border-purple-200 bg-purple-50/70 px-3 py-2 text-purple-900"><strong>M</strong> — Marriage</li>
+                            <li className="rounded-xl border border-rose-200 bg-rose-50/70 px-3 py-2 text-rose-900"><strong>E</strong> — Enemies</li>
+                            <li className="rounded-xl border border-violet-200 bg-violet-50/70 px-3 py-2 text-violet-900"><strong>S</strong> — Soulmates (or Siblings)</li>
+                        </ul>
+                        <p className="mt-3 text-xs sm:text-sm text-slate-600">
+                            Each letter represents one of six relationship destiny outcomes derived from counting leftover letters between two names.
+                        </p>
+                    </div>
+
+                    {/* Highly-Searched Direct Answer Snippets for AI Overviews & Featured Snippets */}
+                    <div className="grid gap-4 sm:grid-cols-2">
+                        <div className="rounded-2xl border border-amber-200/80 bg-amber-50/40 p-5">
+                            <h2 className="font-poppins text-base sm:text-lg font-bold text-amber-900">
+                                Meaning of &quot;A&quot; in FLAMES
+                            </h2>
+                            <p className="mt-2 font-inter text-xs sm:text-sm leading-relaxed text-slate-700">
+                                In the FLAMES game, <strong>A stands for Affection</strong>. It represents a warm, tender emotional fondness, comfort, and unconditional caring between two people. While distinct from intense romantic passion (&quot;L&quot;), affection signifies a sweet, gentle attraction that often forms the strongest foundation for enduring love.
+                            </p>
+                        </div>
+                        <div className="rounded-2xl border border-violet-200/80 bg-violet-50/40 p-5">
+                            <h2 className="font-poppins text-base sm:text-lg font-bold text-violet-900">
+                                Meaning of &quot;S&quot; in FLAMES: Soulmates or Siblings?
+                            </h2>
+                            <p className="mt-2 font-inter text-xs sm:text-sm leading-relaxed text-slate-700">
+                                In the original 1990s school notebook game, <strong>S stood for Siblings</strong> (or Sister), reflecting schoolyard teasing. In modern digital FLAMES calculators, <strong>S stands for Soulmates</strong> — representing a rare cosmic connection, spiritual harmony, and profound emotional synergy between two partners.
+                            </p>
+                        </div>
                     </div>
 
                     {/* CTA */}

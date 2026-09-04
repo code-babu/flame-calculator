@@ -4,18 +4,20 @@ import { Clock, Calendar, User, BookOpen, CheckCircle2, Flame, Sparkles } from "
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "How to Play FLAMES on Paper: Step-by-Step Rules & Tutorial";
+const pageTitle = "How to Play FLAMES on Paper: Step-by-Step Rules";
 const pageDescription =
-    "Learn how to play the classic FLAMES game on paper between two names! Step-by-step notebook tutorial with letter strike-off rules, circular counting & examples.";
+    "Learn how to play the classic FLAMES game on paper step by step! Notebook tutorial with letter strike-off rules, circular counting & real examples.";
 const pageUrl = "https://www.flamecalculator.in/how-to-play-flames";
 
 export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
     keywords: [
+        "how to play flames step by step",
+        "how to play flames",
+        "how to play flames game on paper",
         "how to do flames",
         "how to play flames game",
-        "how to play flames game on paper",
         "how to find flames between two names",
         "how to check flames",
         "how to flames",
@@ -207,28 +209,31 @@ export default function HowToPlayFlamesPage() {
             {/* Content */}
             <div className="mx-auto max-w-4xl px-5 py-12 sm:px-6">
                 <article className="space-y-10 font-inter text-base leading-relaxed text-slate-700 sm:text-lg">
-                    {/* Quick Summary Card */}
+                    {/* Quick Summary Card / Step by Step Definition */}
                     <div className="rounded-3xl border border-pink-200 bg-gradient-to-br from-pink-50/80 via-white to-purple-50/50 p-6 shadow-sm sm:p-8">
                         <div className="flex items-center gap-2 font-poppins text-lg font-bold text-slate-900">
                             <Sparkles className="text-pink-600" size={20} />
-                            The 4 Core Rules at a Glance
+                            <h2 className="text-lg font-bold text-slate-900">How to Play FLAMES Step by Step (Notebook Rules)</h2>
                         </div>
+                        <p className="mt-2 text-xs sm:text-sm text-slate-600">
+                            Follow these 4 simple steps to calculate the FLAMES relationship score between two names on paper:
+                        </p>
                         <ol className="mt-4 space-y-2.5 font-inter text-sm sm:text-base text-slate-700">
                             <li className="flex items-start gap-2.5">
                                 <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-pink-600" />
-                                <span><strong>Step 1:</strong> Write both names in uppercase or lowercase. Remove spaces and punctuation.</span>
+                                <span><strong>Step 1 (Write Names):</strong> Write your name and your partner&apos;s name side by side. Remove spaces and punctuation marks.</span>
                             </li>
                             <li className="flex items-start gap-2.5">
                                 <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-pink-600" />
-                                <span><strong>Step 2:</strong> Strike out identical letters that appear in both names pair-by-pair.</span>
+                                <span><strong>Step 2 (Strike Common Letters):</strong> Cross out common letters pairwise. One letter in Name 1 strikes out only one matching letter in Name 2.</span>
                             </li>
                             <li className="flex items-start gap-2.5">
                                 <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-pink-600" />
-                                <span><strong>Step 3:</strong> Count the total leftover unmatched letters across both names (Count = N).</span>
+                                <span><strong>Step 3 (Count Leftover Letters):</strong> Count all remaining uncrossed letters across both names together. This total is your count number (N).</span>
                             </li>
                             <li className="flex items-start gap-2.5">
                                 <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-pink-600" />
-                                <span><strong>Step 4:</strong> Count up to N circularly through <strong>FLAMES</strong>, crossing out the terminating letter until 1 letter survives.</span>
+                                <span><strong>Step 4 (Circular Elimination):</strong> Count 1 to N circularly through <strong>F-L-A-M-E-S</strong>. Strike out the letter where N lands. Continue counting from the next letter until only 1 letter remains.</span>
                             </li>
                         </ol>
                     </div>
