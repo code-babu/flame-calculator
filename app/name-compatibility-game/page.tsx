@@ -2,6 +2,7 @@ import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 const pageTitle = "Name Compatibility Game on Paper — 90s Nostalgic FLAMES";
 const pageDescription =
@@ -33,11 +34,13 @@ export const metadata: Metadata = {
         url: "https://www.flamecalculator.in/name-compatibility-game",
         type: "article",
         siteName: "FLAMES Calculator",
+        images: [{ url: "/media/name-compatibility-game/flames-calculator_1.webp", width: 800, height: 450, alt: pageTitle }],
     },
     twitter: {
         card: "summary_large_image",
         title: pageTitle,
         description: pageDescription,
+        images: ["/media/name-compatibility-game/flames-calculator_1.webp"],
     },
 };
 
@@ -47,9 +50,13 @@ const structuredData = {
     headline: pageTitle,
     description: pageDescription,
     url: "https://www.flamecalculator.in/name-compatibility-game",
+    image: "https://www.flamecalculator.in/media/name-compatibility-game/flames-calculator_1.webp",
+    datePublished: "2026-08-01T00:00:00+00:00",
+    dateModified: "2026-09-04T00:00:00+00:00",
     author: {
         "@type": "Organization",
-        name: "FLAMES Calculator",
+        name: "FLAMES Calculator Editorial Team",
+        url: "https://www.flamecalculator.in",
     },
     publisher: {
         "@type": "Organization",
@@ -67,6 +74,8 @@ export default function NameCompatibilityGamePage() {
             />
 
             <article className="mx-auto max-w-5xl px-6 py-16 sm:px-8 lg:px-10 lg:py-24">
+                <Breadcrumbs items={[{ label: "Name Compatibility Game" }]} className="mb-8" />
+
                 <header className="mb-12 rounded-4xl border border-pink-100 bg-white/80 p-8 shadow-[0_24px_80px_-36px_rgba(255,105,180,0.45)] backdrop-blur sm:p-10">
                     <div className="flex flex-wrap items-center gap-3">
                         <span className="rounded-full border border-pink-200 bg-pink-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-pink-600">

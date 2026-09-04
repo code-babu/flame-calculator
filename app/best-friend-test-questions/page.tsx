@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, Clock, Calendar, User, Sparkles, CheckCircle2, Users } from "lucide-react";
+import { Clock, Calendar, User, Sparkles, CheckCircle2, Users } from "lucide-react";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
 const pageTitle = "Best Friend Test Questions & BFF Quiz";
@@ -46,7 +47,7 @@ const articleSchema = {
     url: pageUrl,
     image: "https://www.flamecalculator.in/og-image.jpg",
     datePublished: "2026-08-05T00:00:00+00:00",
-    dateModified: new Date().toISOString(),
+    dateModified: "2026-09-04T00:00:00+00:00",
     author: {
         "@type": "Organization",
         name: "FLAMES Calculator Editorial Team",
@@ -114,26 +115,13 @@ export default function BestFriendTestQuestionsPage() {
             />
             <script
                 type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-            />
-            <script
-                type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
             />
 
             {/* Header Hero */}
             <header className="border-b border-pink-100/60 bg-gradient-to-b from-indigo-50/70 via-white to-transparent px-5 pb-14 pt-32 sm:pt-36">
                 <div className="mx-auto max-w-4xl">
-                    <nav className="mb-6 flex items-center gap-2 text-sm font-medium text-slate-500">
-                        <Link
-                            href="/"
-                            className="inline-flex items-center gap-1 text-pink-600 transition hover:text-pink-700"
-                        >
-                            <ArrowLeft size={16} /> Home
-                        </Link>
-                        <span>/</span>
-                        <span className="text-slate-700">Best Friend Test</span>
-                    </nav>
+                    <Breadcrumbs items={[{ label: "Best Friend Test Questions" }]} className="mb-6" />
 
                     <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white/80 px-3.5 py-1 text-xs font-semibold text-indigo-700 shadow-2xs">
                         <Users size={14} /> Friendship &amp; Bonding

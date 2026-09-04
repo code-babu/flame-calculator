@@ -7,7 +7,7 @@ import { Header } from "@/components/Header";
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 
@@ -20,7 +20,7 @@ const inter = Inter({
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
+  weight: ["600", "700"],
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -91,6 +91,11 @@ export const metadata: Metadata = {
 
   alternates: {
     canonical: "/",
+    languages: {
+      "en-IN": "/",
+      "en": "/",
+      "x-default": "/",
+    },
   },
 
   openGraph: {

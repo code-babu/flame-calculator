@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Clock, Calendar, User, Sparkles, CheckCircle2, Flame, BookOpen } from "lucide-react";
+import { Clock, Calendar, User, Sparkles, CheckCircle2, Flame, BookOpen } from "lucide-react";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
 const pageTitle = "FLAMES Calculator Rules & Math Algorithm Guide";
@@ -50,7 +51,7 @@ const articleSchema = {
     url: pageUrl,
     image: "https://www.flamecalculator.in/og-image.jpg",
     datePublished: "2026-08-01T00:00:00+00:00",
-    dateModified: new Date().toISOString(),
+    dateModified: "2026-09-04T00:00:00+00:00",
     author: {
         "@type": "Organization",
         name: "FLAMES Calculator Editorial Team",
@@ -136,16 +137,7 @@ export default function FlamesCalculatorGuidePage() {
             {/* Header Hero */}
             <header className="border-b border-pink-100/60 bg-gradient-to-b from-pink-50/70 via-white to-transparent px-5 pb-14 pt-32 sm:pt-36">
                 <div className="mx-auto max-w-4xl">
-                    <nav className="mb-6 flex items-center gap-2 text-sm font-medium text-slate-500">
-                        <Link
-                            href="/"
-                            className="inline-flex items-center gap-1 text-pink-600 transition hover:text-pink-700"
-                        >
-                            <ArrowLeft size={16} /> Home
-                        </Link>
-                        <span>/</span>
-                        <span className="text-slate-700">Guide</span>
-                    </nav>
+                    <Breadcrumbs items={[{ label: "Rules & Math Guide" }]} className="mb-6" />
 
                     <div className="inline-flex items-center gap-2 rounded-full border border-pink-200 bg-white/80 px-3.5 py-1 text-xs font-semibold text-pink-600 shadow-2xs">
                         <BookOpen size={14} /> Complete Master Guide
@@ -210,6 +202,20 @@ export default function FlamesCalculatorGuidePage() {
                         >
                             <Flame size={18} className="fill-pink-600 text-pink-600" />
                             Calculate FLAMES by Name
+                        </Link>
+                    </div>
+
+                    {/* Differentiating Cross-Link Card to Paper Tutorial */}
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border border-pink-200 bg-pink-50/60 p-5 shadow-2xs">
+                        <div>
+                            <p className="font-poppins text-sm font-bold text-slate-900">Looking for the pen-and-paper school notebook method?</p>
+                            <p className="font-inter text-xs text-slate-600">See our visual step-by-step paper cancellation tutorial with handwritten examples.</p>
+                        </div>
+                        <Link
+                            href="/how-to-play-flames"
+                            className="inline-flex items-center gap-1.5 shrink-0 rounded-xl bg-white px-4 py-2 text-xs font-semibold text-pink-600 shadow-xs border border-pink-200 hover:bg-pink-100/60 transition"
+                        >
+                            Read Paper Tutorial →
                         </Link>
                     </div>
 

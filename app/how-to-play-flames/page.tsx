@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Clock, Calendar, User, BookOpen, CheckCircle2, Flame, Sparkles } from "lucide-react";
+import { Clock, Calendar, User, BookOpen, CheckCircle2, Flame, Sparkles } from "lucide-react";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "How to Play FLAMES Game: Step-by-Step Paper & Online Rules";
+const pageTitle = "How to Play FLAMES on Paper: Step-by-Step Rules & Tutorial";
 const pageDescription =
-    "Learn how to play FLAMES between 2 names on paper & online! Step-by-step guide to cancelling shared letters, circular counting rules & finding love outcomes.";
+    "Learn how to play the classic FLAMES game on paper between two names! Step-by-step notebook tutorial with letter strike-off rules, circular counting & examples.";
 const pageUrl = "https://www.flamecalculator.in/how-to-play-flames";
 
 export const metadata: Metadata = {
@@ -52,7 +53,7 @@ const articleSchema = {
     url: pageUrl,
     image: "https://www.flamecalculator.in/og-image.jpg",
     datePublished: "2026-08-01T00:00:00+00:00",
-    dateModified: new Date().toISOString(),
+    dateModified: "2026-09-04T00:00:00+00:00",
     author: {
         "@type": "Organization",
         name: "FLAMES Calculator Editorial Team",
@@ -175,16 +176,7 @@ export default function HowToPlayFlamesPage() {
             {/* Header */}
             <header className="border-b border-pink-100/60 bg-gradient-to-b from-pink-50/70 via-white to-transparent px-5 pb-14 pt-32 sm:pt-36">
                 <div className="mx-auto max-w-4xl">
-                    <nav className="mb-6 flex items-center gap-2 text-sm font-medium text-slate-500">
-                        <Link
-                            href="/"
-                            className="inline-flex items-center gap-1 text-pink-600 transition hover:text-pink-700"
-                        >
-                            <ArrowLeft size={16} /> Home
-                        </Link>
-                        <span>/</span>
-                        <span className="text-slate-700">How to Play</span>
-                    </nav>
+                    <Breadcrumbs items={[{ label: "How to Play FLAMES" }]} className="mb-6" />
 
                     <div className="inline-flex items-center gap-2 rounded-full border border-pink-200 bg-white/80 px-3.5 py-1 text-xs font-semibold text-pink-600 shadow-2xs">
                         <BookOpen size={14} /> Step-by-Step Tutorial
@@ -253,6 +245,20 @@ export default function HowToPlayFlamesPage() {
                         >
                             <Flame size={18} className="fill-pink-600 text-pink-600" />
                             Calculate Online Now
+                        </Link>
+                    </div>
+
+                    {/* Differentiating Cross-Link Card to Math Algorithm Guide */}
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border border-pink-200 bg-pink-50/60 p-5 shadow-2xs">
+                        <div>
+                            <p className="font-poppins text-sm font-bold text-slate-900">Looking for the mathematical algorithm & computer formula?</p>
+                            <p className="font-inter text-xs text-slate-600">Explore our full breakdown of modulo-6 counting logic, pseudocode, and 90s game history.</p>
+                        </div>
+                        <Link
+                            href="/flames-calculator-guide"
+                            className="inline-flex items-center gap-1.5 shrink-0 rounded-xl bg-white px-4 py-2 text-xs font-semibold text-pink-600 shadow-xs border border-pink-200 hover:bg-pink-100/60 transition"
+                        >
+                            Read Math Guide →
                         </Link>
                     </div>
 

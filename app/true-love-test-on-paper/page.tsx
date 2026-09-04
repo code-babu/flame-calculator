@@ -1,6 +1,7 @@
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 const pageTitle = "True Love Test on Paper — FLAMES Love Calculator";
 const pageDescription =
@@ -30,11 +31,13 @@ export const metadata: Metadata = {
         url: "https://www.flamecalculator.in/true-love-test-on-paper",
         type: "article",
         siteName: "FLAMES Calculator",
+        images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: pageTitle }],
     },
     twitter: {
         card: "summary_large_image",
         title: pageTitle,
         description: pageDescription,
+        images: ["/og-image.jpg"],
     },
 };
 
@@ -47,12 +50,15 @@ const structuredData = {
             "url": "https://www.flamecalculator.in/true-love-test-on-paper",
             "headline": pageTitle,
             "description": pageDescription,
+            "image": "https://www.flamecalculator.in/og-image.jpg",
+            "datePublished": "2026-08-01T00:00:00+00:00",
+            "dateModified": "2026-09-04T00:00:00+00:00",
             "keywords":
                 "love calculator paper version, true love game on paper, how to do love calculator on paper, how to do a love test on paper, true love test on paper",
             "author": {
-                "@type": "Person",
-                "@id": "https://www.flamecalculator.in/#author",
-                "name": "FLAMES Calculator",
+                "@type": "Organization",
+                "@id": "https://www.flamecalculator.in/#organization",
+                "name": "FLAMES Calculator Editorial Team",
             },
             "publisher": {
                 "@type": "Organization",
@@ -104,6 +110,7 @@ export default function TrueLoveTestPage() {
             />
 
             <article className="mx-auto max-w-4xl px-6 py-16 sm:px-8 lg:px-10 lg:py-24">
+                <Breadcrumbs items={[{ label: "True Love Test on Paper" }]} className="mb-8" />
                 <header className="mb-10">
                     <h1 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
                         True Love Test on Paper: Calculate Your Compatibility in Seconds

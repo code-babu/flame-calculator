@@ -1,21 +1,26 @@
 {
-  "name": "flame calculator",
-  "short_name": "flame calculator",
+  "name": "FLAMES Calculator",
+  "short_name": "FLAMES",
+  "description": "Free FLAMES Calculator: Check love compatibility and percentage match instantly by name using the classic 90s paper game formula.",
+  "start_url": "/",
+  "id": "/",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     },
     {
       "src": "/web-app-manifest-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ],
-  "theme_color": "#ffffff",
+  "theme_color": "#ff2a85",
   "background_color": "#ffffff",
-  "display": "standalone"
+  "display": "standalone",
+  "orientation": "portrait",
+  "categories": ["entertainment", "games", "lifestyle"]
 }

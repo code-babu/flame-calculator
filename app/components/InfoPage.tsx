@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowLeft, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 interface InfoPageSection {
     title: string;
@@ -32,14 +33,7 @@ export function InfoPage({
     return (
         <main className="flex-1 bg-[radial-gradient(circle_at_top,_rgba(244,114,182,0.14),_transparent_45%)] px-5 py-24 sm:px-6 lg:px-8">
             <div className="mx-auto flex max-w-6xl flex-col gap-8">
-                <Link
-                    href="/"
-                    data-testid="back-home-link"
-                    className="inline-flex w-fit items-center gap-2 rounded-full border border-pink-200 bg-white/80 px-3 py-2 text-sm text-pink-600 transition hover:bg-pink-50"
-                >
-                    <ArrowLeft size={16} />
-                    Back to home
-                </Link>
+                <Breadcrumbs items={[{ label: eyebrow }]} className="w-fit" />
 
                 <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
                     <section className="rounded-[2rem] border border-slate-200 bg-white/80 p-8 shadow-[0_20px_80px_-24px_rgba(15,23,42,0.2)] backdrop-blur sm:p-10">

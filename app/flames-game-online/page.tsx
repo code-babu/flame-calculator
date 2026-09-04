@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Gamepad2, Sparkles, CheckCircle2 } from "lucide-react";
+import { Gamepad2, Sparkles, CheckCircle2 } from "lucide-react";
 import { Calculator } from "@/components/Calculator";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import { ClientShell } from "@/components/ClientShell";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 const pageTitle = "Play FLAMES Game Online — Free Love & Match Generator";
 const pageDescription =
@@ -125,26 +126,13 @@ export default function FlamesGameOnlinePage() {
                 />
                 <script
                     type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-                />
-                <script
-                    type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
                 />
 
                 {/* Hero with interactive calculator */}
                 <header className="border-b border-pink-100/60 bg-gradient-to-b from-pink-50/70 via-white to-transparent px-5 pb-16 pt-32 sm:pt-36">
                     <div className="mx-auto max-w-5xl">
-                        <nav className="mb-6 flex items-center gap-2 text-sm font-medium text-slate-500">
-                            <Link
-                                href="/"
-                                className="inline-flex items-center gap-1 text-pink-600 transition hover:text-pink-700"
-                            >
-                                <ArrowLeft size={16} /> Home
-                            </Link>
-                            <span>/</span>
-                            <span className="text-slate-700">FLAMES Game Online</span>
-                        </nav>
+                        <Breadcrumbs items={[{ label: "Play Online" }]} className="mb-6" />
 
                         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
                             <div>

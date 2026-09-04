@@ -16,6 +16,11 @@ export default function robots(): MetadataRoute.Robots {
                 disallow: ["/api/"],
             },
             {
+                userAgent: "Googlebot-Extended",
+                allow: "/",
+                disallow: ["/api/"],
+            },
+            {
                 userAgent: "GPTBot",
                 allow: "/",
                 disallow: ["/api/"],
@@ -32,6 +37,11 @@ export default function robots(): MetadataRoute.Robots {
             },
             {
                 userAgent: "PerplexityBot",
+                allow: "/",
+                disallow: ["/api/"],
+            },
+            {
+                userAgent: "Applebot",
                 allow: "/",
                 disallow: ["/api/"],
             },

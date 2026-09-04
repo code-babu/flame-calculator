@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Clock, Calendar, User, BookOpen, CheckCircle2 } from "lucide-react";
+import { Clock, Calendar, User, BookOpen, CheckCircle2 } from "lucide-react";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
 const pageTitle = "FLAMES Full Form: Letter Meanings & Acronym Guide";
@@ -54,7 +55,7 @@ const articleSchema = {
     url: pageUrl,
     image: "https://www.flamecalculator.in/og-image.jpg",
     datePublished: "2026-08-01T00:00:00+00:00",
-    dateModified: new Date().toISOString(),
+    dateModified: "2026-09-04T00:00:00+00:00",
     author: {
         "@type": "Organization",
         name: "FLAMES Calculator Editorial Team",
@@ -216,26 +217,13 @@ export default function FlamesFullFormPage() {
             />
             <script
                 type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-            />
-            <script
-                type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
             />
 
             {/* Header */}
             <header className="border-b border-pink-100/60 bg-gradient-to-b from-pink-50/70 via-white to-transparent px-5 pb-14 pt-32 sm:pt-36">
                 <div className="mx-auto max-w-4xl">
-                    <nav className="mb-6 flex items-center gap-2 text-sm font-medium text-slate-500">
-                        <Link
-                            href="/"
-                            className="inline-flex items-center gap-1 text-pink-600 transition hover:text-pink-700"
-                        >
-                            <ArrowLeft size={16} /> Home
-                        </Link>
-                        <span>/</span>
-                        <span className="text-slate-700">FLAMES Full Form</span>
-                    </nav>
+                    <Breadcrumbs items={[{ label: "FLAMES Full Form" }]} className="mb-6" />
 
                     <div className="inline-flex items-center gap-2 rounded-full border border-pink-200 bg-white/80 px-3.5 py-1 text-xs font-semibold text-pink-600 shadow-2xs">
                         <BookOpen size={14} /> Complete Reference

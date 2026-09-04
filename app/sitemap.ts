@@ -2,109 +2,111 @@ import type { MetadataRoute } from "next";
 
 const BASE_URL = "https://www.flamecalculator.in";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-    const now = new Date().toISOString();
+// Content update baselines to signal reliable crawl freshness to search engines
+const LAST_CONTENT_UPDATE = "2026-09-04T00:00:00.000Z";
+const LAST_POLICY_UPDATE = "2026-08-15T00:00:00.000Z";
 
+export default function sitemap(): MetadataRoute.Sitemap {
     return [
         {
             url: `${BASE_URL}`,
-            lastModified: now,
+            lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "daily",
             priority: 1.0,
         },
         {
             url: `${BASE_URL}/flames-calculator-guide`,
-            lastModified: now,
+            lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "weekly",
             priority: 0.9,
         },
         {
             url: `${BASE_URL}/flames-full-form`,
-            lastModified: now,
+            lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "weekly",
             priority: 0.9,
         },
         {
             url: `${BASE_URL}/how-to-play-flames`,
-            lastModified: now,
+            lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "weekly",
             priority: 0.9,
         },
         {
             url: `${BASE_URL}/flames-game-online`,
-            lastModified: now,
+            lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "weekly",
             priority: 0.9,
         },
         {
             url: `${BASE_URL}/name-compatibility-game`,
-            lastModified: now,
+            lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "weekly",
             priority: 0.9,
         },
         {
             url: `${BASE_URL}/true-love-test-on-paper`,
-            lastModified: now,
+            lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "weekly",
             priority: 0.9,
         },
         {
             url: `${BASE_URL}/name-matching-for-marriage`,
-            lastModified: now,
+            lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "weekly",
             priority: 0.9,
         },
         {
             url: `${BASE_URL}/gun-milan`,
-            lastModified: now,
+            lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "weekly",
             priority: 0.9,
         },
         {
             url: `${BASE_URL}/friendship-quiz-for-whatsapp`,
-            lastModified: now,
+            lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "weekly",
             priority: 0.9,
         },
         {
             url: `${BASE_URL}/best-friend-test-questions`,
-            lastModified: now,
+            lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "weekly",
             priority: 0.9,
         },
         {
             url: `${BASE_URL}/time-calculator-online`,
-            lastModified: now,
+            lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "weekly",
             priority: 0.8,
         },
         {
             url: `${BASE_URL}/about`,
-            lastModified: now,
+            lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "monthly",
             priority: 0.8,
         },
         {
             url: `${BASE_URL}/contact`,
-            lastModified: now,
+            lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "monthly",
             priority: 0.8,
         },
         {
             url: `${BASE_URL}/privacy-policy`,
-            lastModified: now,
+            lastModified: LAST_POLICY_UPDATE,
             changeFrequency: "yearly",
             priority: 0.7,
         },
         {
             url: `${BASE_URL}/disclaimer`,
-            lastModified: now,
+            lastModified: LAST_POLICY_UPDATE,
             changeFrequency: "yearly",
             priority: 0.7,
         },
         {
             url: `${BASE_URL}/terms-and-conditions`,
-            lastModified: now,
+            lastModified: LAST_POLICY_UPDATE,
             changeFrequency: "yearly",
             priority: 0.7,
         },

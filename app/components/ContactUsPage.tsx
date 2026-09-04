@@ -3,12 +3,12 @@
 import { FormEvent, useState } from "react";
 import Link from "next/link";
 import {
-    ArrowLeft,
     MessageCircle,
     Sparkles,
     Lightbulb,
     ShieldCheck,
 } from "lucide-react";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -79,16 +79,7 @@ export function ContactUsPage() {
             <div className="mx-auto max-w-6xl">
 
                 {/* Breadcrumb */}
-
-                <div className="mb-10 flex items-center">
-                    <Link
-                        href="/"
-                        className="inline-flex items-center gap-2 rounded-full border border-pink-200 bg-white/80 px-4 py-2 text-sm text-pink-600 transition hover:bg-pink-50"
-                    >
-                        <ArrowLeft size={16} />
-                        Back to Home
-                    </Link>
-                </div>
+                <Breadcrumbs items={[{ label: "Contact Us" }]} className="mb-10" />
 
                 <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr]">
 
