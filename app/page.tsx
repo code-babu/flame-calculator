@@ -58,9 +58,9 @@ export const metadata: Metadata = {
     canonical: "https://www.flamecalculator.in",
   },
   openGraph: {
-    title: "FLAMES Calculator: Free Love Test by Name Online",
+    title: "FLAMES Calculator Online - #1 FLAMES Game & Love Generator",
     description:
-      "Calculate your FLAMES compatibility online for free. Real-time letter elimination simulation, percentage score & 90s retro paper rules. 100% free & private!",
+      "Play FLAMES online on the original FLAMES calculator website. Enter 2 names for instant love compatibility, percentage match & 90s retro paper game results!",
     url: "https://www.flamecalculator.in",
     siteName: "FLAMES Calculator",
     locale: "en_IN",
@@ -76,9 +76,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "FLAMES Calculator: Free Love Test by Name Online",
+    title: "FLAMES Calculator Online - #1 FLAMES Game & Love Generator",
     description:
-      "Enter 2 names to reveal your FLAMES relationship destiny & percentage match instantly with retro 90s school game animation!",
+      "Play FLAMES online on the original FLAMES calculator website. Enter 2 names for instant love compatibility, percentage match & 90s retro paper game results!",
     images: ["/og-image.jpg"],
   },
 };
