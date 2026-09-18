@@ -45,16 +45,22 @@ export const Hero = () => {
 
                     <div className="mt-6 flex flex-wrap items-center justify-center gap-3 font-inter text-sm text-slate-500 lg:justify-start">
                         <Link
-                            href="/flames-game-online"
+                            href="/friendship-quiz-for-whatsapp"
                             className="rounded-full border border-pink-200 bg-white/80 px-4 py-2 font-medium text-pink-600 transition-colors hover:border-pink-300 hover:bg-pink-50"
                         >
-                            Play FLAMES online match
+                            Friendship Quiz for WhatsApp
+                        </Link>
+                        <Link
+                            href="/flames-game-online"
+                            className="rounded-full border border-slate-200 bg-white/80 px-4 py-2 font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
+                        >
+                            Play FLAMES Online
                         </Link>
                         <Link
                             href="/flames-calculator-guide"
                             className="rounded-full border border-slate-200 bg-white/80 px-4 py-2 font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
                         >
-                            Rules &amp; Math Guide
+                            Rules &amp; Guide
                         </Link>
                     </div>
 
