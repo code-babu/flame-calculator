@@ -19,11 +19,15 @@ interface AdsterraNativeProps {
 
 type AdsterraAdProps = (AdsterraBannerProps | AdsterraNativeProps) & {
   className?: string;
+  /** Skip lazy-loading — inject ad script immediately on mount.
+   *  Use for highest-value slots (first visible ad, above-fold). */
+  eager?: boolean;
 };
 
 /**
- * Lazy-loaded Adsterra ad component.
- * Only injects scripts when the ad slot scrolls into view (IntersectionObserver).
+ * Adsterra ad component with eager or lazy loading.
+ * Lazy: IntersectionObserver with 600px rootMargin for early prefetch.
+ * Eager: injects scripts on mount — zero scroll dependency.
  * ponytail: no popunders/social-bar/smartlink — banners + native only
  */
 export function AdsterraAd(props: AdsterraAdProps) {
@@ -32,38 +36,45 @@ export function AdsterraAd(props: AdsterraAdProps) {
 
   useEffect(() => {
     const el = containerRef.current;
-    if (!el) return;
+    if (!el || loadedRef.current) return;
+
+    const injectAd = () => {
+      loadedRef.current = true;
+      if (props.format === "banner") {
+        const optionsScript = document.createElement("script");
+        optionsScript.textContent = `atOptions = { 'key': '${props.atKey}', 'format': 'iframe', 'height': ${props.height}, 'width': ${props.width}, 'params': {} };`;
+        el.appendChild(optionsScript);
+
+        const invokeScript = document.createElement("script");
+        invokeScript.src = `https://www.highrevenueformat.com/${props.atKey}/invoke.js`;
+        el.appendChild(invokeScript);
+      } else {
+        const nativeDiv = document.createElement("div");
+        nativeDiv.id = props.containerId;
+        el.appendChild(nativeDiv);
+
+        const invokeScript = document.createElement("script");
+        invokeScript.async = true;
+        invokeScript.setAttribute("data-cfasync", "false");
+        invokeScript.src = props.scriptSrc;
+        el.appendChild(invokeScript);
+      }
+    };
+
+    // ponytail: eager = mount immediately, lazy = 600px rootMargin (was 200px)
+    if (props.eager) {
+      injectAd();
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting && !loadedRef.current) {
-          loadedRef.current = true;
           observer.disconnect();
-
-          if (props.format === "banner") {
-            // Banner format: inject atOptions + invoke.js
-            const optionsScript = document.createElement("script");
-            optionsScript.textContent = `atOptions = { 'key': '${props.atKey}', 'format': 'iframe', 'height': ${props.height}, 'width': ${props.width}, 'params': {} };`;
-            el.appendChild(optionsScript);
-
-            const invokeScript = document.createElement("script");
-            invokeScript.src = `https://www.highrevenueformat.com/${props.atKey}/invoke.js`;
-            el.appendChild(invokeScript);
-          } else {
-            // Native format: inject invoke.js + container div
-            const nativeDiv = document.createElement("div");
-            nativeDiv.id = props.containerId;
-            el.appendChild(nativeDiv);
-
-            const invokeScript = document.createElement("script");
-            invokeScript.async = true;
-            invokeScript.setAttribute("data-cfasync", "false");
-            invokeScript.src = props.scriptSrc;
-            el.appendChild(invokeScript);
-          }
+          injectAd();
         }
       },
-      { rootMargin: "200px" } // Start loading 200px before visible
+      { rootMargin: "600px" } // 600px prefetch window — 3x more runway for Adsterra's fetch chain
     );
 
     observer.observe(el);
@@ -81,3 +92,4 @@ export function AdsterraAd(props: AdsterraAdProps) {
     />
   );
 }
+

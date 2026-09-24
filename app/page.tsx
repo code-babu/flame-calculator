@@ -356,6 +356,7 @@ export default function Home() {
             scriptSrc="https://pl31487454.profitableratecpmnetwork.com/14c1629ec65c194cddddeb2e7a8ded9e/invoke.js"
             containerId="container-14c1629ec65c194cddddeb2e7a8ded9e"
             className="my-8 mx-auto max-w-4xl px-4"
+            eager
           />
 
           <FlamesFullForm />
