@@ -20,15 +20,14 @@ interface AdsterraNativeProps {
 type AdsterraAdProps = (AdsterraBannerProps | AdsterraNativeProps) & {
   className?: string;
   /** Skip lazy-loading — inject ad script immediately on mount.
-   *  Use for highest-value slots (first visible ad, above-fold). */
+   *  Use only for above-the-fold slots. */
   eager?: boolean;
 };
 
 /**
- * Adsterra ad component with eager or lazy loading.
- * Lazy: IntersectionObserver with 600px rootMargin for early prefetch.
- * Eager: injects scripts on mount — zero scroll dependency.
- * ponytail: no popunders/social-bar/smartlink — banners + native only
+ * Adsterra ad component with zero-CLS layout reservation & breakpoint guards.
+ * - Prevents global `atOptions` collisions between desktop & mobile banners.
+ * - Enforces CSS containment and intrinsic dimension reservation so layout never shifts.
  */
 export function AdsterraAd(props: AdsterraAdProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -37,6 +36,15 @@ export function AdsterraAd(props: AdsterraAdProps) {
   useEffect(() => {
     const el = containerRef.current;
     if (!el || loadedRef.current) return;
+
+    // Breakpoint guard: skip script injection if container is hidden on current viewport
+    if (typeof window !== "undefined") {
+      const cls = props.className ?? "";
+      const isHiddenOnMobile = cls.includes("hidden md:") || cls.includes("hidden lg:");
+      const isHiddenOnDesktop = cls.includes("md:hidden") || cls.includes("lg:hidden");
+      if (isHiddenOnMobile && window.innerWidth < 768) return;
+      if (isHiddenOnDesktop && window.innerWidth >= 768) return;
+    }
 
     const injectAd = () => {
       loadedRef.current = true;
@@ -61,7 +69,6 @@ export function AdsterraAd(props: AdsterraAdProps) {
       }
     };
 
-    // ponytail: eager = mount immediately, lazy = 600px rootMargin (was 200px)
     if (props.eager) {
       injectAd();
       return;
@@ -74,20 +81,28 @@ export function AdsterraAd(props: AdsterraAdProps) {
           injectAd();
         }
       },
-      { rootMargin: "600px" } // 600px prefetch window — 3x more runway for Adsterra's fetch chain
+      { rootMargin: "400px" }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
   }, [props]);
 
+  const isBanner = props.format === "banner";
+  const reservedHeight = isBanner ? props.height : 280;
+  const reservedWidth = isBanner ? props.width : undefined;
+
   return (
     <div
       ref={containerRef}
-      className={`adsterra-slot flex justify-center items-center overflow-hidden ${props.className ?? ""}`}
+      className={`adsterra-slot flex justify-center items-center overflow-hidden [content-visibility:auto] ${props.className ?? ""}`}
       style={{
-        minHeight: props.format === "banner" ? props.height : 250,
-        maxWidth: "100%",
+        minHeight: `${reservedHeight}px`,
+        height: isBanner ? `${reservedHeight}px` : "auto",
+        width: reservedWidth ? "100%" : undefined,
+        maxWidth: reservedWidth ? `${reservedWidth}px` : "100%",
+        contain: isBanner ? "strict" : "layout paint",
+        containIntrinsicSize: `${reservedWidth || 320}px ${reservedHeight}px`,
       }}
     />
   );

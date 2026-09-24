@@ -34,12 +34,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title: {
-    default: "FLAMES Calculator Online - #1 FLAMES Game & Love Generator",
+    default: "FLAMES Calculator: Calculate FLAMES Online & Love Test by Name",
     template: `%s | ${SITE_NAME}`,
   },
 
   description:
-    "Play FLAMES online on the original FLAMES calculator website. Enter 2 names for instant love compatibility, percentage match & 90s retro paper game results!",
+    "Calculate FLAMES online with the authentic 90s love calculator. Enter two names for instant love compatibility percentage, letter elimination & relationship match.",
 
   keywords: [
     "flames",
@@ -105,9 +105,9 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: SITE_NAME,
     locale: "en_IN",
-    title: "FLAMES Calculator Online - #1 FLAMES Game & Love Generator",
+    title: "FLAMES Calculator: Calculate FLAMES Online & Love Test by Name",
     description:
-      "Play FLAMES online on the original FLAMES calculator website. Enter 2 names for instant love compatibility, percentage match & 90s retro paper game results!",
+      "Calculate FLAMES online with the authentic 90s love calculator. Enter two names for instant love compatibility percentage, letter elimination & relationship match.",
     images: [
       {
         url: "/og-image.jpg",
@@ -120,9 +120,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "FLAMES Calculator Online - #1 FLAMES Game & Love Generator",
+    title: "FLAMES Calculator: Calculate FLAMES Online & Love Test by Name",
     description:
-      "Play FLAMES online on the original FLAMES calculator website. Enter 2 names for instant love compatibility, percentage match & 90s retro paper game results!",
+      "Calculate FLAMES online with the authentic 90s love calculator. Enter two names for instant love compatibility percentage, letter elimination & relationship match.",
     images: ["/og-image.jpg"],
   },
 

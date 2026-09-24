@@ -20,10 +20,10 @@ import { AdsterraAd } from "@/components/AdsterraAd";
 /* ─── Page-level metadata (only works in a Server Component) ─── */
 export const metadata: Metadata = {
   title: {
-    absolute: "FLAMES Calculator Online - #1 FLAMES Game & Love Generator",
+    absolute: "FLAMES Calculator: Calculate FLAMES Online & Love Test by Name",
   },
   description:
-    "Play FLAMES online on the original FLAMES calculator website. Enter 2 names for instant love compatibility, percentage match & 90s retro paper game results!",
+    "Calculate FLAMES online with the authentic 90s love calculator. Enter two names for instant love compatibility percentage, letter elimination & relationship match.",
   keywords: [
     "flames",
     "flames calculator",
@@ -59,9 +59,9 @@ export const metadata: Metadata = {
     canonical: "https://www.flamecalculator.in",
   },
   openGraph: {
-    title: "FLAMES Calculator Online - #1 FLAMES Game & Love Generator",
+    title: "FLAMES Calculator: Calculate FLAMES Online & Love Test by Name",
     description:
-      "Play FLAMES online on the original FLAMES calculator website. Enter 2 names for instant love compatibility, percentage match & 90s retro paper game results!",
+      "Calculate FLAMES online with the authentic 90s love calculator. Enter two names for instant love compatibility percentage, letter elimination & relationship match.",
     url: "https://www.flamecalculator.in",
     siteName: "FLAMES Calculator",
     locale: "en_IN",
@@ -77,9 +77,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "FLAMES Calculator Online - #1 FLAMES Game & Love Generator",
+    title: "FLAMES Calculator: Calculate FLAMES Online & Love Test by Name",
     description:
-      "Play FLAMES online on the original FLAMES calculator website. Enter 2 names for instant love compatibility, percentage match & 90s retro paper game results!",
+      "Calculate FLAMES online with the authentic 90s love calculator. Enter two names for instant love compatibility percentage, letter elimination & relationship match.",
     images: ["/og-image.jpg"],
   },
 };
@@ -356,7 +356,6 @@ export default function Home() {
             scriptSrc="https://pl31487454.profitableratecpmnetwork.com/14c1629ec65c194cddddeb2e7a8ded9e/invoke.js"
             containerId="container-14c1629ec65c194cddddeb2e7a8ded9e"
             className="my-8 mx-auto max-w-4xl px-4"
-            eager
           />
 
           <FlamesFullForm />

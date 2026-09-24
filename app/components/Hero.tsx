@@ -51,10 +51,16 @@ export const Hero = () => {
                             Friendship Quiz for WhatsApp
                         </Link>
                         <Link
-                            href="/flames-game-online"
+                            href="/how-to-play-flames"
                             className="rounded-full border border-slate-200 bg-white/80 px-4 py-2 font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
                         >
-                            Play FLAMES Online
+                            How to Play on Paper
+                        </Link>
+                        <Link
+                            href="/flames-full-form"
+                            className="rounded-full border border-slate-200 bg-white/80 px-4 py-2 font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
+                        >
+                            FLAMES Full Form
                         </Link>
                         <Link
                             href="/flames-calculator-guide"

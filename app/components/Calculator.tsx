@@ -181,14 +181,19 @@ export const Calculator = (): React.ReactElement => {
         setResult(calculated);
         setPhase("result");
 
+        // Defer audio & confetti slightly to keep the main thread unblocked for immediate INP paint
         if (soundOn) {
-            if (["S", "L", "M"].includes(calculated.letter)) {
-                soundManager.playCelebration();
-            } else {
-                soundManager.playRomanticChime();
-            }
+            setTimeout(() => {
+                if (["S", "L", "M"].includes(calculated.letter)) {
+                    soundManager.playCelebration();
+                } else {
+                    soundManager.playRomanticChime();
+                }
+            }, 30);
         }
-        fireConfetti();
+        setTimeout(() => {
+            fireConfetti();
+        }, 60);
     };
 
     const handleCalculate = (): void => {
@@ -197,11 +202,11 @@ export const Calculator = (): React.ReactElement => {
 
         if (!clean1 || !clean2) {
             toast.error("Please enter both names to calculate compatibility.");
-            soundManager.playPop();
+            if (soundOn) setTimeout(() => soundManager.playPop(), 0);
             return;
         }
 
-        if (soundOn) soundManager.playPop();
+        if (soundOn) setTimeout(() => soundManager.playPop(), 0);
         setShowBreakdown(false);
         setCopied(false);
 
@@ -314,7 +319,7 @@ export const Calculator = (): React.ReactElement => {
         <div
             id="calculator"
             data-testid="calculator-card"
-            className="glass relative w-full overflow-hidden rounded-3xl p-5 shadow-2xl transition-all sm:p-8"
+            className="glass relative w-full min-h-[460px] overflow-hidden rounded-3xl p-5 shadow-2xl transition-all sm:p-8"
         >
             {/* Top Toolbar */}
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-pink-100/70 pb-3.5">
