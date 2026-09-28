@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowUpRight, Sparkles } from "lucide-react";
-import { AdsterraAd } from "@/components/AdsterraAd";
 
 export interface InternalLinkItem {
   title: string;
@@ -104,14 +103,6 @@ export const RelatedToolsSection = ({
           </p>
         </div>
 
-        {/* Mid-content ad — appears on every page with related tools */}
-        <AdsterraAd
-          format="banner"
-          atKey="0705ead32b29b0714bba240f1f1870ef"
-          width={300}
-          height={250}
-          className="my-8 mx-auto"
-        />
 
         <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {items.map((item, index) => (

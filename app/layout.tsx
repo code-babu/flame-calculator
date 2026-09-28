@@ -4,7 +4,6 @@ import { Poppins, Inter, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import { Footer } from "./components/Footer";
 import { Header } from "@/components/Header";
-import { GlobalAds } from "@/components/GlobalAds";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -233,7 +232,6 @@ export default function RootLayout({
         </Script>
         <Header />
         {children}
-        <GlobalAds />
         <Footer />
       </body>
     </html>

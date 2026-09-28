@@ -15,7 +15,6 @@ import { CtaSection } from "@/components/CtaSection";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
-import { AdsterraAd } from "@/components/AdsterraAd";
 
 /* ─── Page-level metadata (only works in a Server Component) ─── */
 export const metadata: Metadata = {
@@ -350,46 +349,12 @@ export default function Home() {
           <TableOfContents />
           <SeoIntro />
 
-          {/* Ad slot 1: Native banner — blends with content flow */}
-          <AdsterraAd
-            format="native"
-            scriptSrc="https://pl31487454.profitableratecpmnetwork.com/14c1629ec65c194cddddeb2e7a8ded9e/invoke.js"
-            containerId="container-14c1629ec65c194cddddeb2e7a8ded9e"
-            className="my-8 mx-auto max-w-4xl px-4"
-          />
-
           <FlamesFullForm />
           <HowItWorks />
-
-          {/* Ad slot 2: 300x250 rectangle — high-performing mid-content */}
-          <AdsterraAd
-            format="banner"
-            atKey="0705ead32b29b0714bba240f1f1870ef"
-            width={300}
-            height={250}
-            className="my-8 mx-auto"
-          />
 
           <Meaning />
           <FlamesExamples />
           <FlamesHistory />
-
-          {/* Ad slot 3: 728x90 leaderboard — desktop mid-content */}
-          <AdsterraAd
-            format="banner"
-            atKey="e7d5eee1f08eed1236b9fd20fc012397"
-            width={728}
-            height={90}
-            className="my-8 mx-auto hidden md:flex"
-          />
-          {/* Ad slot 3 mobile: 320x50 — mobile mid-content */}
-          <AdsterraAd
-            format="banner"
-            atKey="0dea668074edc28414f780d4caf3c305"
-            width={320}
-            height={50}
-            className="my-8 mx-auto md:hidden"
-          />
 
           <FlamesComparison />
           <RelatedToolsSection
@@ -461,15 +426,6 @@ export default function Home() {
                 href: "/time-calculator-online",
               },
             ]}
-          />
-
-          {/* Ad slot 4: 300x250 before FAQ — users reading deep = high intent */}
-          <AdsterraAd
-            format="banner"
-            atKey="0705ead32b29b0714bba240f1f1870ef"
-            width={300}
-            height={250}
-            className="my-8 mx-auto"
           />
 
           <Faq />
