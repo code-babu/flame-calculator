@@ -13,7 +13,7 @@ const MARQUEE_ITEMS = [...WORDS, ...WORDS, ...WORDS, ...WORDS];
 export const EditorialMarquee = () => {
     return (
         <div 
-            className="overflow-hidden border-y border-pink-100 bg-gradient-to-r from-pink-50 via-white to-purple-50 py-5"
+            className="overflow-hidden border-y border-pink-100 bg-gradient-to-r from-pink-50 via-white to-purple-50 py-5 min-h-[74px] sm:min-h-[82px] flex items-center"
             aria-hidden="true"
         >
             <div className="animate-marquee select-none">

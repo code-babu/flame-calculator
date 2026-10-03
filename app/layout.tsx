@@ -33,12 +33,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title: {
-    default: "FLAMES Calculator: Calculate FLAMES Online & Love Test by Name",
+    default: "FLAMES Calculator – Play Authentic FLAMES Game Online by Name",
     template: `%s | ${SITE_NAME}`,
   },
 
   description:
-    "Calculate FLAMES online with the authentic 90s love calculator. Enter two names for instant love compatibility percentage, letter elimination & relationship match.",
+    "Play the authentic FLAMES game online. Calculate love compatibility between two names with instant 90s letter elimination math, percentage & relationship destiny.",
 
   keywords: [
     "flames",

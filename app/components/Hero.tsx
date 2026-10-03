@@ -28,7 +28,7 @@ export const Hero = () => {
                         FLAMES Game Online — Free Love Calculator &amp; Generator
                     </span>
 
-                    <h1 className="mt-6 font-poppins text-5xl font-semibold leading-[1.02] tracking-tighter text-foreground sm:text-6xl lg:text-7xl">
+                    <h1 className="mt-6 font-poppins text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-5xl sm:leading-[1.05] sm:tracking-tighter lg:text-7xl">
                         {LINES.map((line, i) => (
                             <span key={i} className={`block ${i === 2 ? "text-gradient" : ""}`}>
                                 {line}
@@ -77,7 +77,7 @@ export const Hero = () => {
                     </div>
                 </div>
 
-                <div>
+                <div className="w-full min-h-[580px] sm:min-h-[520px]">
                     <Calculator />
                 </div>
             </div>

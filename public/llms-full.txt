@@ -133,13 +133,15 @@ export function calculateFlamesAlgorithm(name1: string, name2: string): {
 
 | URL | Primary Canonical Entity | Target Search Intent |
 |---|---|---|
-| `https://www.flamecalculator.in/` | WebApplication, Interactive Tool | "flames calculator", "flames online", "love test by name" |
-| `https://www.flamecalculator.in/flames-full-form` | Guide, Definitive Reference | "flames full form", "what is a in flames", "meaning of flames" |
+| `https://www.flamecalculator.in/` | WebApplication, Interactive Tool | "flames calculator", "flames game", "flames calculate", "love test by name" |
+| `https://www.flamecalculator.in/flames-full-form` | Guide, Definitive Reference | "flames full form", "what is a in flames", "meaning of flames in love" |
+| `https://www.flamecalculator.in/friendship-quiz-for-whatsapp` | Interactive Quiz Resource | "friendship quiz for whatsapp", "bff quiz questions", "whatsapp status games" |
 | `https://www.flamecalculator.in/flames-calculator-guide` | Comprehensive Handbook | "flames calculator rules", "flames math formula" |
 | `https://www.flamecalculator.in/how-to-play-flames` | Tutorial, Step-by-Step | "how to play flames", "flames paper game tutorial" |
 | `https://www.flamecalculator.in/flames-game-online` | Game Interface | "flames game online", "play flames online match" |
 | `https://www.flamecalculator.in/true-love-test-on-paper` | Nostalgia Game Tutorial | "true love test on paper", "love percentage by name" |
 | `https://www.flamecalculator.in/name-compatibility-game` | Cultural History | "retro name games", "MASH paper game" |
+| `https://www.flamecalculator.in/name-matching-for-marriage` | Relationship Guide | "name matching for marriage", "marriage compatibility by name" |
 
 ---
 

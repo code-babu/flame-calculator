@@ -19,10 +19,10 @@ import { Analytics } from "@vercel/analytics/next";
 /* ─── Page-level metadata (only works in a Server Component) ─── */
 export const metadata: Metadata = {
   title: {
-    absolute: "FLAMES Calculator: Calculate FLAMES Online & Love Test by Name",
+    absolute: "FLAMES Calculator – Play Authentic FLAMES Game Online by Name",
   },
   description:
-    "Calculate FLAMES online with the authentic 90s love calculator. Enter two names for instant love compatibility percentage, letter elimination & relationship match.",
+    "Play the authentic FLAMES game online. Calculate love compatibility between two names with instant 90s letter elimination math, percentage & relationship destiny.",
   keywords: [
     "flames",
     "flames calculator",
@@ -58,9 +58,9 @@ export const metadata: Metadata = {
     canonical: "https://www.flamecalculator.in",
   },
   openGraph: {
-    title: "FLAMES Calculator: Calculate FLAMES Online & Love Test by Name",
+    title: "FLAMES Calculator – Play Authentic FLAMES Game Online by Name",
     description:
-      "Calculate FLAMES online with the authentic 90s love calculator. Enter two names for instant love compatibility percentage, letter elimination & relationship match.",
+      "Play the authentic FLAMES game online. Calculate love compatibility between two names with instant 90s letter elimination math, percentage & relationship destiny.",
     url: "https://www.flamecalculator.in",
     siteName: "FLAMES Calculator",
     locale: "en_IN",
@@ -76,9 +76,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "FLAMES Calculator: Calculate FLAMES Online & Love Test by Name",
+    title: "FLAMES Calculator – Play Authentic FLAMES Game Online by Name",
     description:
-      "Calculate FLAMES online with the authentic 90s love calculator. Enter two names for instant love compatibility percentage, letter elimination & relationship match.",
+      "Play the authentic FLAMES game online. Calculate love compatibility between two names with instant 90s letter elimination math, percentage & relationship destiny.",
     images: ["/og-image.jpg"],
   },
 };
