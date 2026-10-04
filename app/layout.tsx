@@ -81,6 +81,9 @@ export const metadata: Metadata = {
       "en": "/",
       "x-default": "/",
     },
+    types: {
+      "application/rss+xml": "/pinterest-feed.xml",
+    },
   },
 
   openGraph: {
