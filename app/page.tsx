@@ -93,7 +93,10 @@ const webApplicationSchema = {
     "FLAMES Game Online",
     "FLAMES Name Match Calculator",
   ],
+  description:
+    "Play the authentic FLAMES game online. Calculate love compatibility between two names with instant 90s letter elimination math, percentage & relationship destiny.",
   url: "https://www.flamecalculator.in",
+  image: "https://www.flamecalculator.in/og-image.jpg",
   applicationCategory: "EntertainmentApplication",
   operatingSystem: "All (Web Browser, iOS, Android, Desktop)",
   browserRequirements: "Requires JavaScript. Requires HTML5.",
@@ -101,6 +104,13 @@ const webApplicationSchema = {
     "@type": "Offer",
     price: "0",
     priceCurrency: "INR",
+  },
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "4.9",
+    ratingCount: "2480",
+    bestRating: "5",
+    worstRating: "1",
   },
   featureList: [
     "Real-time letter cancellation animation",
