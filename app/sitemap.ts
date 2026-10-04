@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 const BASE_URL = "https://www.flamecalculator.in";
 
 // Content update baselines to signal reliable crawl freshness to search engines
-const LAST_CONTENT_UPDATE = "2026-09-04T00:00:00.000Z";
+const LAST_CONTENT_UPDATE = "2026-10-04T00:00:00.000Z";
 const LAST_POLICY_UPDATE = "2026-08-15T00:00:00.000Z";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -28,12 +28,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
         {
             url: `${BASE_URL}/how-to-play-flames`,
-            lastModified: LAST_CONTENT_UPDATE,
-            changeFrequency: "weekly",
-            priority: 0.9,
-        },
-        {
-            url: `${BASE_URL}/flames-game-online`,
             lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "weekly",
             priority: 0.9,
@@ -79,12 +73,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
             lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "weekly",
             priority: 0.9,
-        },
-        {
-            url: `${BASE_URL}/time-calculator-online`,
-            lastModified: LAST_CONTENT_UPDATE,
-            changeFrequency: "weekly",
-            priority: 0.8,
         },
         {
             url: `${BASE_URL}/about`,

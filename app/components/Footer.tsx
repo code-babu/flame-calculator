@@ -38,7 +38,7 @@ export const Footer = () => {
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/flames-game-online" className="transition-colors hover:text-pink-600">
+                                <Link href="/#calculator" className="transition-colors hover:text-pink-600">
                                     FLAMES Game Online
                                 </Link>
                             </li>
@@ -53,8 +53,8 @@ export const Footer = () => {
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/time-calculator-online" className="transition-colors hover:text-pink-600">
-                                    Time Calculator Online
+                                <Link href="/best-friend-test-questions" className="transition-colors hover:text-pink-600">
+                                    Best Friend Test Questions
                                 </Link>
                             </li>
                             <li>

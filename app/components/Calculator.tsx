@@ -929,13 +929,15 @@ export const Calculator = (): React.ReactElement => {
             </AnimatePresence>
 
             {/* Comprehensive Story Card Modal (Studio Customizer) */}
-            <StoryCardModal
-                open={storyModalOpen}
-                onOpenChange={setStoryModalOpen}
-                name1={name1}
-                name2={name2}
-                result={result}
-            />
+            {storyModalOpen && (
+                <StoryCardModal
+                    open={storyModalOpen}
+                    onOpenChange={setStoryModalOpen}
+                    name1={name1}
+                    name2={name2}
+                    result={result}
+                />
+            )}
 
             {/* Embed Widget Modal for Bloggers & Webmasters */}
             <AnimatePresence>

@@ -24,35 +24,12 @@ export const metadata: Metadata = {
   description:
     "Play the authentic FLAMES game online. Calculate love compatibility between two names with instant 90s letter elimination math, percentage & relationship destiny.",
   keywords: [
-    "flames",
     "flames calculator",
-    "flames love calculator",
-    "flames game",
     "flames game online",
-    "flames childhood game",
-    "flames full form",
-    "flames paper game",
-    "how to do flames",
-    "flames calculator love",
-    "flames calculator percentage",
-    "flame app",
+    "flames love calculator",
     "love flames by name",
-    "love test by name",
-    "flames online",
-    "name compatibility game on paper",
-    "flames 90s game",
-    "how to play flames game",
+    "flames calculator percentage",
     "play flames game online",
-    "flames rules",
-    "flames game full form",
-    "flames online match",
-    "sister calculator",
-    "hate calculator",
-    "what is the full form of flames",
-    "what is a in flames",
-    "flames percentage calculator",
-    "how to find flames between two names",
-    "true love flame",
   ],
   alternates: {
     canonical: "https://www.flamecalculator.in",
@@ -168,60 +145,7 @@ const gameSchema = {
   isAccessibleForFree: true,
 };
 
-/* ─── Structured Data: HowTo ─── */
-const howToSchema = {
-  "@context": "https://schema.org",
-  "@type": "HowTo",
-  name: "How to Calculate FLAMES Compatibility by Name",
-  description:
-    "Step-by-step mathematical guide to playing and calculating FLAMES relationship compatibility using two names and circular letter elimination.",
-  totalTime: "PT1M",
-  tool: [
-    {
-      "@type": "HowToTool",
-      name: "FLAMES Online Calculator or Pen & Paper",
-    },
-  ],
-  step: [
-    {
-      "@type": "HowToStep",
-      position: 1,
-      name: "Write Down Both Names",
-      text: "Write your name and your partner's or crush's name side by side in standard English letters.",
-      url: "https://www.flamecalculator.in/#calculator",
-    },
-    {
-      "@type": "HowToStep",
-      position: 2,
-      name: "Strike Out Common Letters",
-      text: "Cross out every common letter that appears in both names in 1-to-1 matching pairs. If 'A' appears once in name 1 and twice in name 2, cross out one 'A' from each name.",
-      url: "https://www.flamecalculator.in/#calculator",
-    },
-    {
-      "@type": "HowToStep",
-      position: 3,
-      name: "Count the Remaining Uncut Letters",
-      text: "Count the total number of remaining letters across both names that were not crossed out. Let this total count be N.",
-      url: "https://www.flamecalculator.in/#calculator",
-    },
-    {
-      "@type": "HowToStep",
-      position: 4,
-      name: "Cycle Through F-L-A-M-E-S",
-      text: "Write down F-L-A-M-E-S (representing Friends, Love, Affection, Marriage, Enemies, Soulmates). Count up to N circularly from F, and eliminate the letter where the count lands.",
-      url: "https://www.flamecalculator.in/#calculator",
-    },
-    {
-      "@type": "HowToStep",
-      position: 5,
-      name: "Repeat Until One Letter Remains",
-      text: "Continue counting circularly through the surviving letters starting from the letter immediately following the eliminated one, until only 1 letter remains. That final letter is your FLAMES destiny.",
-      url: "https://www.flamecalculator.in/#calculator",
-    },
-  ],
-};
-
-/* ─── Structured Data: FAQPage ─── */
+/* ─── Structured Data: FAQPage (Calculator-focused, non-cannibalizing) ─── */
 const faqPageSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -236,34 +160,10 @@ const faqPageSchema = {
     },
     {
       "@type": "Question",
-      name: "What is the full form of FLAMES?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "The full form of FLAMES stands for Friends (F), Love (L), Affection (A), Marriage (M), Enemies (E), and Soulmates (S). In the original 1990s school notebook paper version, S traditionally stood for Siblings.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What is 'A' in FLAMES?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "'A' in FLAMES stands for Affection — representing gentle emotional safety, tender fondness, and mutual caring that goes beyond standard platonic friendship.",
-      },
-    },
-    {
-      "@type": "Question",
       name: "Is the FLAMES game true and accurate?",
       acceptedAnswer: {
         "@type": "Answer",
         text: "The FLAMES game is a deterministic mathematical game designed for entertainment, nostalgia, and curiosity. While it reliably produces the exact same outcome for the same two names, true relationship success depends on open communication, mutual respect, and shared values.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How to play the FLAMES game on paper?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Write both names side by side. Cross out all common letters in pairs. Count the remaining uncrossed letters (N). Write the word F-L-A-M-E-S, count up to N circularly, and strike out the letter where the count ends. Repeat until a single letter remains.",
       },
     },
     {
@@ -339,10 +239,6 @@ export default function Home() {
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
-        />
-        <script
-          type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageSchema) }}
         />
         <script
@@ -382,10 +278,10 @@ export default function Home() {
                 href: "/how-to-play-flames",
               },
               {
-                title: "FLAMES Game Online (Free Match)",
+                title: "FLAMES vs MASH: 90s Paper Games",
                 description:
-                  "Play the classic FLAMES relationship game online with instant calculation and shareable story cards.",
-                href: "/flames-game-online",
+                  "Compare the iconic 90s childhood games FLAMES and MASH with rules and relationship outcomes.",
+                href: "/flames-vs-mash",
               },
               {
                 title: "FLAMES Rules & Math Algorithm Guide",
@@ -428,12 +324,6 @@ export default function Home() {
                 description:
                   "The ultimate curated list of best friend test questions that spark meaningful conversations and memorable moments.",
                 href: "/best-friend-test-questions",
-              },
-              {
-                title: "Time Calculator Online",
-                description:
-                  "Effortlessly calculate time differences, add or subtract durations, and convert between time formats with our online tool.",
-                href: "/time-calculator-online",
               },
             ]}
           />

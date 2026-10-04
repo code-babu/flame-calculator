@@ -282,7 +282,7 @@ export default function HowToPlayFlamesPage() {
                         </ul>
                         <p>
                             Alternatively, if you are using an online tool like our{" "}
-                            <Link href="/flames-game-online" className="font-medium text-pink-600 underline decoration-pink-200 underline-offset-2 hover:decoration-pink-400">
+                            <Link href="/#calculator" className="font-medium text-pink-600 underline decoration-pink-200 underline-offset-2 hover:decoration-pink-400">
                                 FLAMES game online
                             </Link>
                             , you only need to type both names into the input fields to see every step computed in real-time.

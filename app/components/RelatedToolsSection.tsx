@@ -21,10 +21,10 @@ export const DEFAULT_RELATED_ITEMS: InternalLinkItem[] = [
     href: "/how-to-play-flames",
   },
   {
-    title: "Play FLAMES Game Online (Match Generator)",
+    title: "FLAMES vs MASH: 90s Paper Games",
     description:
-      "Play the classic FLAMES love game online with instant letter cancellation, percentage breakdown, and shareable story cards.",
-    href: "/flames-game-online",
+      "Compare the iconic 90s childhood games FLAMES and MASH. Discover how their rules, mechanics, and relationship predictions differ.",
+    href: "/flames-vs-mash",
   },
   {
     title: "FLAMES Calculator Complete Guide",

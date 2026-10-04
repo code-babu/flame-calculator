@@ -624,9 +624,9 @@ export default function TrueLoveTestPage() {
                         href: "/how-to-play-flames",
                     },
                     {
-                        title: "FLAMES Game Online (Instant Match)",
-                        description: "Play the classic FLAMES relationship game online with instant calculations and shareable story cards.",
-                        href: "/flames-game-online",
+                        title: "FLAMES vs MASH: 90s Paper Games",
+                        description: "Compare classic 90s paper games FLAMES and MASH, rules, and destiny calculations.",
+                        href: "/flames-vs-mash",
                     },
                     {
                         title: "FLAMES Calculator Master Guide",

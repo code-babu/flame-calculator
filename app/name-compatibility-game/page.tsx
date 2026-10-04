@@ -289,9 +289,9 @@ export default function NameCompatibilityGamePage() {
                         href: "/how-to-play-flames",
                     },
                     {
-                        title: "FLAMES Game Online (Free Match)",
-                        description: "Play the classic FLAMES game online with instant calculations and downloadable result cards.",
-                        href: "/flames-game-online",
+                        title: "FLAMES vs MASH: 90s Paper Games",
+                        description: "Compare classic 90s school paper games FLAMES and MASH with rules and destiny prediction differences.",
+                        href: "/flames-vs-mash",
                     },
                     {
                         title: "FLAMES Calculator Master Guide",
