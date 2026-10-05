@@ -319,7 +319,7 @@ export const Calculator = (): React.ReactElement => {
         <div
             id="calculator"
             data-testid="calculator-card"
-            className="glass relative w-full min-h-[580px] sm:min-h-[520px] overflow-hidden rounded-3xl p-5 shadow-2xl transition-all sm:p-8"
+            className="glass relative w-full min-h-[610px] sm:min-h-[530px] overflow-hidden rounded-3xl p-5 shadow-2xl transition-all sm:p-8"
         >
             {/* Top Toolbar */}
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-pink-100/70 pb-3.5">
@@ -449,7 +449,7 @@ export const Calculator = (): React.ReactElement => {
                 {phase === "idle" && (
                     <motion.div
                         key="form"
-                        initial={{ opacity: 0, y: 8 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}
                     >

@@ -4,8 +4,8 @@ import { FloatingHearts } from "@/components/FloatingHearts";
 import { Calculator } from "@/components/Calculator";
 
 const LINES: readonly string[] = [
-    "Discover your",
-    "love compatibility",
+    "Calculate FLAMES",
+    "Love Compatibility",
     "with the FLAMES Calculator",
 ];
 
@@ -78,7 +78,7 @@ export const Hero = () => {
                     </div>
                 </div>
 
-                <div className="w-full min-h-[580px] sm:min-h-[520px]">
+                <div className="w-full min-h-[610px] sm:min-h-[530px]">
                     <Calculator />
                 </div>
             </div>
