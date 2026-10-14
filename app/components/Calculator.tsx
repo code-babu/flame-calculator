@@ -43,6 +43,8 @@ const NotebookSimulator = dynamic(
     { ssr: false }
 );
 
+import { SoulmateSketchBanner } from "@/components/SoulmateSketchBanner";
+
 import {
     calculateFlames,
     type FlamesResult,
@@ -818,6 +820,9 @@ export const Calculator = (): React.ReactElement => {
                                 </Button>
                             </div>
                         </div>
+
+                        {/* ClickBank Soulmate Sketch Affiliate Feature */}
+                        <SoulmateSketchBanner variant="card" className="mt-3.5 w-full" />
 
                         {/* Step-by-Step Breakdown Accordion */}
                         <div className="mt-3.5 w-full text-left">
