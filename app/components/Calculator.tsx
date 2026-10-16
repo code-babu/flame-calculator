@@ -43,8 +43,6 @@ const NotebookSimulator = dynamic(
     { ssr: false }
 );
 
-import { SoulmateSketchBanner } from "@/components/SoulmateSketchBanner";
-
 import {
     calculateFlames,
     type FlamesResult,
@@ -821,8 +819,12 @@ export const Calculator = (): React.ReactElement => {
                             </div>
                         </div>
 
-                        {/* ClickBank Soulmate Sketch Affiliate Feature */}
-                        <SoulmateSketchBanner variant="card" className="mt-3.5 w-full" />
+                        {/* Entertainment Notice */}
+                        <div className="mt-3.5 w-full rounded-xl border border-pink-100/80 bg-pink-50/50 px-3.5 py-2 text-center">
+                            <p className="font-inter text-[11px] leading-tight text-slate-500">
+                                ✨ <strong>Entertainment Notice:</strong> FLAMES is a classic nostalgic game calculated via letter-cancellation math for fun and social sharing. Real relationships grow through mutual care, communication, and respect!
+                            </p>
+                        </div>
 
                         {/* Step-by-Step Breakdown Accordion */}
                         <div className="mt-3.5 w-full text-left">

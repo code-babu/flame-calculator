@@ -7,8 +7,7 @@ import { SeoIntro } from "@/components/SeoIntro";
 import { FlamesFullForm } from "@/components/FlamesFullForm";
 import { HowItWorks } from "@/components/HowItWorks";
 import { Meaning } from "@/components/Meaning";
-import { SoulmateSketchBanner } from "@/components/SoulmateSketchBanner";
-import { InstaDoodleBanner } from "@/components/InstaDoodleBanner";
+
 import { FlamesExamples } from "@/components/FlamesExamples";
 import { FlamesHistory } from "@/components/FlamesHistory";
 import { FlamesComparison } from "@/components/FlamesComparison";
@@ -253,7 +252,6 @@ export default function Home() {
 
         <main>
           <Hero />
-          <SoulmateSketchBanner />
 
           <EditorialMarquee />
           <TableOfContents />
@@ -331,8 +329,6 @@ export default function Home() {
               },
             ]}
           />
-
-          <InstaDoodleBanner />
 
           <Faq />
           <CtaSection />
