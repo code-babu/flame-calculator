@@ -15,6 +15,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 1.0,
         },
         {
+            url: `${BASE_URL}/flames-percentage-calculator`,
+            lastModified: LAST_CONTENT_UPDATE,
+            changeFrequency: "daily",
+            priority: 0.95,
+        },
+        {
             url: `${BASE_URL}/flames-calculator-guide`,
             lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "weekly",

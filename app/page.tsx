@@ -268,6 +268,12 @@ export default function Home() {
           <RelatedToolsSection
             items={[
               {
+                title: "FLAMES Calculator Percentage Meter",
+                description:
+                  "Calculate your numerical love percentage (0% to 100%) alongside the classic letter elimination outcome.",
+                href: "/flames-percentage-calculator",
+              },
+              {
                 title: "FLAMES Full Form & Acronym Guide",
                 description:
                   "Understand what every letter in FLAMES stands for, classic vs modern interpretations, and relationship outcomes.",
