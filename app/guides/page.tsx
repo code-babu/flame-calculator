@@ -82,6 +82,33 @@ interface GuideArticle {
 
 const ALL_GUIDES: GuideArticle[] = [
     {
+        title: "Love Calculator FLAMES: Meaning & Formula",
+        description:
+            "Understand the mathematical steps behind name compatibility, letter elimination, and romantic prediction tiers.",
+        href: "/flames-percentage-calculator/love-calculator-flames",
+        category: "FLAMES Essentials",
+        readTime: "5 min read",
+        badgeColor: "bg-pink-100 text-pink-700",
+    },
+    {
+        title: "Love Percentage by Name: Algorithm Guide",
+        description:
+            "Learn how love percentage by name is calculated using letter frequency, ASCII hashing, and phonetic harmony.",
+        href: "/flames-percentage-calculator/love-percentage-by-name",
+        category: "FLAMES Essentials",
+        readTime: "5 min read",
+        badgeColor: "bg-pink-100 text-pink-700",
+    },
+    {
+        title: "7 Fun Games Like FLAMES to Play on Paper",
+        description:
+            "Discover the top nostalgic school paper games like FLAMES: MASH, Origami Fortune Tellers, and paper love meters.",
+        href: "/flames-percentage-calculator/games-like-flames",
+        category: "90s Paper Games",
+        readTime: "6 min read",
+        badgeColor: "bg-purple-100 text-purple-700",
+    },
+    {
         title: "FLAMES Full Form & Acronym Meaning",
         description:
             "Understand the complete history and psychological meaning of F-L-A-M-E-S, classic 90s sibling rules vs modern soulmate interpretations.",

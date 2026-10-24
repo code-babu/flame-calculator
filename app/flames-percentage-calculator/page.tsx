@@ -395,7 +395,27 @@ export default function FlamesPercentagePage() {
                 {/* Related Tools Hub */}
                 <div className="mt-12">
                     <RelatedToolsSection
+                        title="Supporting Guides & Relationship Articles"
+                        description="Explore in-depth mathematical guides, algorithm breakdowns, and nostalgic paper games related to the FLAMES percentage meter."
                         items={[
+                            {
+                                title: "Love Calculator FLAMES: Meaning & Formula",
+                                description:
+                                    "Learn how the love calculator FLAMES works, step-by-step mathematical examples, and romantic outcome tiers.",
+                                href: "/flames-percentage-calculator/love-calculator-flames",
+                            },
+                            {
+                                title: "Love Percentage by Name: Algorithm Guide",
+                                description:
+                                    "Discover how name love percentage algorithms operate, comparing letter elimination against ASCII hashing.",
+                                href: "/flames-percentage-calculator/love-percentage-by-name",
+                            },
+                            {
+                                title: "7 Fun Games Like FLAMES to Play on Paper",
+                                description:
+                                    "Discover the top nostalgic school paper games like FLAMES: MASH, Fortune Tellers, and paper love tests.",
+                                href: "/flames-percentage-calculator/games-like-flames",
+                            },
                             {
                                 title: "FLAMES Full Form & Acronym Guide",
                                 description:
@@ -403,28 +423,10 @@ export default function FlamesPercentagePage() {
                                 href: "/flames-full-form",
                             },
                             {
-                                title: "How to Play FLAMES on Paper",
+                                title: "How to Play FLAMES with Names on Paper",
                                 description:
-                                    "Step-by-step tutorial on calculating FLAMES with pen and paper, cancelling common letters manually.",
+                                    "Step-by-step tutorial on calculating FLAMES on notebook paper, cancelling common letters manually.",
                                 href: "/how-to-play-flames",
-                            },
-                            {
-                                title: "FLAMES vs MASH: 90s Games Compared",
-                                description:
-                                    "A comprehensive comparison of the two greatest 90s childhood romance prediction games.",
-                                href: "/flames-vs-mash",
-                            },
-                            {
-                                title: "True Love Test on Paper",
-                                description:
-                                    "Explore the classic paper-based percentage compatibility test and letter count algorithms.",
-                                href: "/true-love-test-on-paper",
-                            },
-                            {
-                                title: "Friendship Quiz for WhatsApp",
-                                description:
-                                    "Create interactive friendship tests for WhatsApp to discover who knows you best.",
-                                href: "/friendship-quiz-for-whatsapp",
                             },
                         ]}
                     />
