@@ -43,6 +43,11 @@ export const Footer = () => {
                                 </Link>
                             </li>
                             <li>
+                                <Link href="/lucky-number-calculator" className="font-semibold text-amber-600 transition-colors hover:text-amber-700">
+                                    Lucky Number &amp; Mulank
+                                </Link>
+                            </li>
+                            <li>
                                 <Link href="/#calculator" className="transition-colors hover:text-pink-600">
                                     FLAMES Game Online
                                 </Link>

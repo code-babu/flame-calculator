@@ -21,6 +21,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.95,
         },
         {
+            url: `${BASE_URL}/lucky-number-calculator`,
+            lastModified: LAST_CONTENT_UPDATE,
+            changeFrequency: "daily",
+            priority: 0.95,
+        },
+        {
+            url: `${BASE_URL}/lucky-number-calculator/what-is-my-mulank`,
+            lastModified: LAST_CONTENT_UPDATE,
+            changeFrequency: "weekly",
+            priority: 0.85,
+        },
+        {
+            url: `${BASE_URL}/lucky-number-calculator/bhagyank-calculation-by-dob`,
+            lastModified: LAST_CONTENT_UPDATE,
+            changeFrequency: "weekly",
+            priority: 0.85,
+        },
+        {
+            url: `${BASE_URL}/lucky-number-calculator/how-to-find-lucky-number`,
+            lastModified: LAST_CONTENT_UPDATE,
+            changeFrequency: "weekly",
+            priority: 0.85,
+        },
+        {
             url: `${BASE_URL}/flames-percentage-calculator/love-calculator-flames`,
             lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "weekly",

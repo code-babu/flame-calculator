@@ -68,6 +68,12 @@ export const DEFAULT_RELATED_ITEMS: InternalLinkItem[] = [
       "Calculate your numerical love percentage (0% to 100%) alongside the classic letter elimination outcome.",
     href: "/flames-percentage-calculator",
   },
+  {
+    title: "Lucky Number by Date of Birth (Mulank)",
+    description:
+      "Calculate your Vedic Mulank (psychic number) and Bhagyank (destiny number) from your birth date.",
+    href: "/lucky-number-calculator",
+  },
 ];
 
 interface RelatedToolsSectionProps {

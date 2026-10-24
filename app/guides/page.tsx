@@ -172,6 +172,33 @@ const ALL_GUIDES: GuideArticle[] = [
         badgeColor: "bg-amber-100 text-amber-800",
     },
     {
+        title: "What Is My Mulank? Complete Vedic Guide",
+        description:
+            "Find your root birth number (1 to 9) using the 1–31 lookup table, understand its ruling planet, and decode your core subconscious traits.",
+        href: "/lucky-number-calculator/what-is-my-mulank",
+        category: "Relationship Astrology",
+        readTime: "5 min read",
+        badgeColor: "bg-amber-100 text-amber-800",
+    },
+    {
+        title: "Bhagyank Calculation: Life Path Destiny Number",
+        description:
+            "Master step-by-step arithmetic to calculate your destiny number from your complete birth date and uncover your adult career blueprint.",
+        href: "/lucky-number-calculator/bhagyank-calculation-by-dob",
+        category: "Relationship Astrology",
+        readTime: "5 min read",
+        badgeColor: "bg-amber-100 text-amber-800",
+    },
+    {
+        title: "How to Find My Lucky Number in Astrology",
+        description:
+            "Discover 3 proven methods to find your daily and lifetime lucky numbers using birth date reduction, zodiac signs, and planetary rulers.",
+        href: "/lucky-number-calculator/how-to-find-lucky-number",
+        category: "Relationship Astrology",
+        readTime: "6 min read",
+        badgeColor: "bg-amber-100 text-amber-800",
+    },
+    {
         title: "Gun Milan 36 Gunas Vedic Astrology Matching",
         description:
             "An introduction to Ashtakoota horoscope matching: how the 36 Gunas assess temperament, health, and spiritual harmony between partners.",

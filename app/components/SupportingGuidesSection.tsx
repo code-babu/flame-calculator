@@ -51,6 +51,22 @@ export const SUPPORTING_GUIDES: GuideItem[] = [
         readTime: "5 min read",
     },
     {
+        title: "What Is My Mulank? Meaning & Formula",
+        description:
+            "Find your root psychic number (1 to 9) using the 1–31 lookup table, discover your ruling planet, and decode subconscious instincts.",
+        href: "/lucky-number-calculator/what-is-my-mulank",
+        category: "Vedic Numerology",
+        readTime: "5 min read",
+    },
+    {
+        title: "Bhagyank Calculation: Life Path Destiny Number",
+        description:
+            "Master the step-by-step arithmetic to calculate your destiny number from your complete birth date and uncover your vocational path.",
+        href: "/lucky-number-calculator/bhagyank-calculation-by-dob",
+        category: "Vedic Numerology",
+        readTime: "5 min read",
+    },
+    {
         title: "Best Friend Test Questions Curated List",
         description:
             "The ultimate curated list of 50+ funny, deep, and creative questions to test how well your best friends know your personality.",
