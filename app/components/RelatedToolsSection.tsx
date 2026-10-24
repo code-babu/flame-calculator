@@ -63,10 +63,10 @@ export const DEFAULT_RELATED_ITEMS: InternalLinkItem[] = [
     href: "/friendship-quiz-for-whatsapp",
   },
   {
-    title: "FLAMES vs MASH: 90s Paper Games Battle",
+    title: "FLAMES Calculator Percentage Meter",
     description:
-      "Compare the two iconic 90s school notebook games: rules, spiral counting, fortune telling, and hybrid gameplay ideas.",
-    href: "/flames-vs-mash",
+      "Calculate your numerical love percentage (0% to 100%) alongside the classic letter elimination outcome.",
+    href: "/flames-percentage-calculator",
   },
 ];
 
@@ -107,7 +107,7 @@ export const RelatedToolsSection = ({
         <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {items.map((item, index) => (
             <Link
-              key={item.href}
+              key={`${item.href}-${index}`}
               href={item.href}
               data-testid={`related-tool-${index}`}
               className="group rounded-2xl border border-slate-200/80 bg-white/70 p-6 shadow-[0_20px_45px_-24px_rgba(255,105,180,0.35)] backdrop-blur-xl transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-24px_rgba(255,105,180,0.45)]"

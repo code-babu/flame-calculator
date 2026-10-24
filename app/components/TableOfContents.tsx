@@ -8,6 +8,8 @@ const TOC_ITEMS = [
     { id: "#flames-examples", label: "Famous Couple Examples" },
     { id: "#flames-history", label: "History of the Game" },
     { id: "#flames-vs-others", label: "FLAMES vs Other Love Tests" },
+    { id: "#interactive-tools", label: "Free Tools & Quizzes" },
+    { id: "#supporting-guides", label: "Rules & Relationship Guides" },
     { id: "#faq", label: "Frequently Asked Questions" },
 ] as const;
 

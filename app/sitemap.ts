@@ -21,6 +21,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.95,
         },
         {
+            url: `${BASE_URL}/guides`,
+            lastModified: LAST_CONTENT_UPDATE,
+            changeFrequency: "weekly",
+            priority: 0.9,
+        },
+        {
             url: `${BASE_URL}/flames-calculator-guide`,
             lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "weekly",

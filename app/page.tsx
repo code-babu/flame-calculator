@@ -13,7 +13,8 @@ import { FlamesHistory } from "@/components/FlamesHistory";
 import { FlamesComparison } from "@/components/FlamesComparison";
 import { Faq } from "@/components/Faq";
 import { CtaSection } from "@/components/CtaSection";
-import { RelatedToolsSection } from "@/components/RelatedToolsSection";
+import { ToolsHubSection } from "@/components/ToolsHubSection";
+import { SupportingGuidesSection } from "@/components/SupportingGuidesSection";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -265,76 +266,8 @@ export default function Home() {
           <FlamesHistory />
 
           <FlamesComparison />
-          <RelatedToolsSection
-            items={[
-              {
-                title: "FLAMES Calculator Percentage Meter",
-                description:
-                  "Calculate your numerical love percentage (0% to 100%) alongside the classic letter elimination outcome.",
-                href: "/flames-percentage-calculator",
-              },
-              {
-                title: "FLAMES Full Form & Acronym Guide",
-                description:
-                  "Understand what every letter in FLAMES stands for, classic vs modern interpretations, and relationship outcomes.",
-                href: "/flames-full-form",
-              },
-              {
-                title: "How to Play FLAMES with Names",
-                description:
-                  "Step-by-step tutorial on calculating FLAMES on paper, cancelling common letters, and circular counting.",
-                href: "/how-to-play-flames",
-              },
-              {
-                title: "FLAMES vs MASH: 90s Paper Games",
-                description:
-                  "Compare the iconic 90s childhood games FLAMES and MASH with rules and relationship outcomes.",
-                href: "/flames-vs-mash",
-              },
-              {
-                title: "FLAMES Rules & Math Algorithm Guide",
-                description:
-                  "A comprehensive guide explaining the letter-cancellation formula, circular modular counting, and 90s retro paper rules.",
-                href: "/flames-calculator-guide",
-              },
-              {
-                title: "Retro Name Compatibility Games",
-                description:
-                  "Relive the nostalgic charm of paper-and-pen romance games with classic FLAMES, MASH, and love-percentage methods.",
-                href: "/name-compatibility-game",
-              },
-              {
-                title: "True Love Test on Paper",
-                description:
-                  "A step-by-step guide to the classic paper-based compatibility test and how it compares with modern online calculations.",
-                href: "/true-love-test-on-paper",
-              },
-              {
-                title: "Name Matching for Marriage",
-                description:
-                  "Discover the art of name matching for marriage compatibility and how naming traditions shape romantic relationships.",
-                href: "/name-matching-for-marriage",
-              },
-              {
-                title: "Gun Milan Horoscope Matching for Marriage",
-                description:
-                  "Explore the Ashtakoota 36-guna horoscope matching system in Vedic astrology to assess marital harmony.",
-                href: "/gun-milan",
-              },
-              {
-                title: "Friendship Quiz for WhatsApp",
-                description:
-                  "Create fun and engaging friendship quizzes for WhatsApp to strengthen connections and test your BFF bond.",
-                href: "/friendship-quiz-for-whatsapp",
-              },
-              {
-                title: "Best Friend Test Questions",
-                description:
-                  "The ultimate curated list of best friend test questions that spark meaningful conversations and memorable moments.",
-                href: "/best-friend-test-questions",
-              },
-            ]}
-          />
+          <ToolsHubSection />
+          <SupportingGuidesSection />
 
           <Faq />
           <CtaSection />

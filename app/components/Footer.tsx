@@ -38,6 +38,11 @@ export const Footer = () => {
                                 </Link>
                             </li>
                             <li>
+                                <Link href="/flames-percentage-calculator" className="font-semibold text-pink-600 transition-colors hover:text-pink-700">
+                                    FLAMES Percentage Meter
+                                </Link>
+                            </li>
+                            <li>
                                 <Link href="/#calculator" className="transition-colors hover:text-pink-600">
                                     FLAMES Game Online
                                 </Link>
@@ -71,6 +76,11 @@ export const Footer = () => {
                             <BookOpen size={14} className="text-pink-500" /> Guides &amp; Tutorials
                         </h3>
                         <ul className="mt-4 space-y-2.5 font-inter text-sm text-slate-600">
+                            <li>
+                                <Link href="/guides" className="font-semibold text-purple-600 transition-colors hover:text-purple-700">
+                                    All Guides &amp; Resources Library
+                                </Link>
+                            </li>
                             <li>
                                 <Link href="/flames-full-form" className="transition-colors hover:text-pink-600">
                                     FLAMES Full Form &amp; Meaning
