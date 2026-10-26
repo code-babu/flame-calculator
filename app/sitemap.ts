@@ -27,6 +27,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.95,
         },
         {
+            url: `${BASE_URL}/lucky-name-numerology-calculator`,
+            lastModified: LAST_CONTENT_UPDATE,
+            changeFrequency: "daily",
+            priority: 0.95,
+        },
+        {
+            url: `${BASE_URL}/lucky-name-numerology-calculator/numerology-name-correction`,
+            lastModified: LAST_CONTENT_UPDATE,
+            changeFrequency: "weekly",
+            priority: 0.85,
+        },
+        {
+            url: `${BASE_URL}/lucky-name-numerology-calculator/chaldean-numerology-chart`,
+            lastModified: LAST_CONTENT_UPDATE,
+            changeFrequency: "weekly",
+            priority: 0.85,
+        },
+        {
+            url: `${BASE_URL}/lucky-name-numerology-calculator/numerology-calculator-tamil`,
+            lastModified: LAST_CONTENT_UPDATE,
+            changeFrequency: "weekly",
+            priority: 0.85,
+        },
+        {
             url: `${BASE_URL}/lucky-number-calculator/what-is-my-mulank`,
             lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "weekly",

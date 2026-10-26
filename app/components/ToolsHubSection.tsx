@@ -33,6 +33,16 @@ export const TOOLS_ITEMS: ToolItem[] = [
         highlight: true,
     },
     {
+        title: "Lucky Name Numerology & Name Correction",
+        description:
+            "Decode your name vibration using Chaldean and Pythagorean systems. Discover your compound number and test live spelling corrections.",
+        href: "/lucky-name-numerology-calculator",
+        badge: "Name Vibrations",
+        actionLabel: "Calculate Name Score",
+        icon: "astro",
+        highlight: true,
+    },
+    {
         title: "Friendship Quiz for WhatsApp",
         description:
             "Create interactive BFF dare challenges, customized questions, and shareable WhatsApp quizzes to test how well your friends really know you.",

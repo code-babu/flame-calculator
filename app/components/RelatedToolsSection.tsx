@@ -74,6 +74,12 @@ export const DEFAULT_RELATED_ITEMS: InternalLinkItem[] = [
       "Calculate your Vedic Mulank (psychic number) and Bhagyank (destiny number) from your birth date.",
     href: "/lucky-number-calculator",
   },
+  {
+    title: "Lucky Name Numerology & Name Correction",
+    description:
+      "Evaluate your name compound vibration and test spelling adjustments using Chaldean and Pythagorean numerology.",
+    href: "/lucky-name-numerology-calculator",
+  },
 ];
 
 interface RelatedToolsSectionProps {

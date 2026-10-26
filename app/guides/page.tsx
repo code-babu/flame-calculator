@@ -199,6 +199,33 @@ const ALL_GUIDES: GuideArticle[] = [
         badgeColor: "bg-amber-100 text-amber-800",
     },
     {
+        title: "Numerology Name Correction Online Free Guide",
+        description:
+            "Learn how subtle spelling tweaks eliminate inauspicious vibrations and elevate your compound name number toward fortune and career success.",
+        href: "/lucky-name-numerology-calculator/numerology-name-correction",
+        category: "Relationship Astrology",
+        readTime: "5 min read",
+        badgeColor: "bg-amber-100 text-amber-800",
+    },
+    {
+        title: "Chaldean Chart: Alphabet Numbers & Values",
+        description:
+            "Master the ancient Babylonian Chaldean sound frequency chart (1 to 8), sacred number 9 rule, and compound vibrations.",
+        href: "/lucky-name-numerology-calculator/chaldean-numerology-chart",
+        category: "Relationship Astrology",
+        readTime: "5 min read",
+        badgeColor: "bg-amber-100 text-amber-800",
+    },
+    {
+        title: "Numerology Calculator Tamil (எண் கணிதம்)",
+        description:
+            "Complete guide to Tamil numerology, Pirandha Enn, Vidhi Enn, and Peyar Enn calculations with auspicious baby naming tips.",
+        href: "/lucky-name-numerology-calculator/numerology-calculator-tamil",
+        category: "Relationship Astrology",
+        readTime: "6 min read",
+        badgeColor: "bg-amber-100 text-amber-800",
+    },
+    {
         title: "Gun Milan 36 Gunas Vedic Astrology Matching",
         description:
             "An introduction to Ashtakoota horoscope matching: how the 36 Gunas assess temperament, health, and spiritual harmony between partners.",
