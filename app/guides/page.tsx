@@ -226,6 +226,33 @@ const ALL_GUIDES: GuideArticle[] = [
         badgeColor: "bg-amber-100 text-amber-800",
     },
     {
+        title: "Lucky Mobile Number by Date of Birth Match Guide",
+        description:
+            "Find which 10-digit phone number totals harmonize with your birth Mulank and eliminate communication stress.",
+        href: "/mobile-number-numerology-calculator/lucky-mobile-number-by-date-of-birth",
+        category: "Relationship Astrology",
+        readTime: "5 min read",
+        badgeColor: "bg-amber-100 text-amber-800",
+    },
+    {
+        title: "Business Phone Number Numerology for Sales",
+        description:
+            "Why commercial hotlines totaling 5 (Mercury) and 6 (Venus) attract more leads, accelerate negotiations, and boost cash flow.",
+        href: "/mobile-number-numerology-calculator/business-phone-number-numerology",
+        category: "Relationship Astrology",
+        readTime: "5 min read",
+        badgeColor: "bg-amber-100 text-amber-800",
+    },
+    {
+        title: "Numerology Friendly Numbers Complete 9x9 Chart",
+        description:
+            "Master the complete planetary friendship, neutrality, and enmity matrix for phone lines, names, and relationship harmony.",
+        href: "/mobile-number-numerology-calculator/numerology-friendly-numbers",
+        category: "Relationship Astrology",
+        readTime: "6 min read",
+        badgeColor: "bg-amber-100 text-amber-800",
+    },
+    {
         title: "Gun Milan 36 Gunas Vedic Astrology Matching",
         description:
             "An introduction to Ashtakoota horoscope matching: how the 36 Gunas assess temperament, health, and spiritual harmony between partners.",

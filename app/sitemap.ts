@@ -33,6 +33,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.95,
         },
         {
+            url: `${BASE_URL}/mobile-number-numerology-calculator`,
+            lastModified: LAST_CONTENT_UPDATE,
+            changeFrequency: "daily",
+            priority: 0.95,
+        },
+        {
+            url: `${BASE_URL}/mobile-number-numerology-calculator/lucky-mobile-number-by-date-of-birth`,
+            lastModified: LAST_CONTENT_UPDATE,
+            changeFrequency: "weekly",
+            priority: 0.85,
+        },
+        {
+            url: `${BASE_URL}/mobile-number-numerology-calculator/business-phone-number-numerology`,
+            lastModified: LAST_CONTENT_UPDATE,
+            changeFrequency: "weekly",
+            priority: 0.85,
+        },
+        {
+            url: `${BASE_URL}/mobile-number-numerology-calculator/numerology-friendly-numbers`,
+            lastModified: LAST_CONTENT_UPDATE,
+            changeFrequency: "weekly",
+            priority: 0.85,
+        },
+        {
             url: `${BASE_URL}/lucky-name-numerology-calculator/numerology-name-correction`,
             lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "weekly",

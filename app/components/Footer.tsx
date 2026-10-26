@@ -53,6 +53,11 @@ export const Footer = () => {
                                 </Link>
                             </li>
                             <li>
+                                <Link href="/mobile-number-numerology-calculator" className="font-semibold text-emerald-600 transition-colors hover:text-emerald-700">
+                                    Mobile Numerology
+                                </Link>
+                            </li>
+                            <li>
                                 <Link href="/#calculator" className="transition-colors hover:text-pink-600">
                                     FLAMES Game Online
                                 </Link>

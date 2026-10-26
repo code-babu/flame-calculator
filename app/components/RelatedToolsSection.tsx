@@ -80,6 +80,12 @@ export const DEFAULT_RELATED_ITEMS: InternalLinkItem[] = [
       "Evaluate your name compound vibration and test spelling adjustments using Chaldean and Pythagorean numerology.",
     href: "/lucky-name-numerology-calculator",
   },
+  {
+    title: "Mobile Number Numerology & Lucky SIM",
+    description:
+      "Calculate your 10-digit phone number root frequency and check business suitability.",
+    href: "/mobile-number-numerology-calculator",
+  },
 ];
 
 interface RelatedToolsSectionProps {
