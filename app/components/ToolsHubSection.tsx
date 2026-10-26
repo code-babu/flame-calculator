@@ -53,6 +53,16 @@ export const TOOLS_ITEMS: ToolItem[] = [
         highlight: true,
     },
     {
+        title: "D9 Navamsa Chart & Spouse Prediction",
+        description:
+            "Generate your free Vedic 9th harmonic divisional Kundali to predict spouse appearance, marital destiny, and Vargottama planetary strength.",
+        href: "/d9-navamsa-chart-calculator",
+        badge: "Vedic D9 Kundali",
+        actionLabel: "Calculate D9 Navamsa",
+        icon: "astro",
+        highlight: true,
+    },
+    {
         title: "Friendship Quiz for WhatsApp",
         description:
             "Create interactive BFF dare challenges, customized questions, and shareable WhatsApp quizzes to test how well your friends really know you.",

@@ -58,6 +58,11 @@ export const Footer = () => {
                                 </Link>
                             </li>
                             <li>
+                                <Link href="/d9-navamsa-chart-calculator" className="font-semibold text-purple-600 transition-colors hover:text-purple-700">
+                                    D9 Navamsa Chart
+                                </Link>
+                            </li>
+                            <li>
                                 <Link href="/#calculator" className="transition-colors hover:text-pink-600">
                                     FLAMES Game Online
                                 </Link>

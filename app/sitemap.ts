@@ -39,6 +39,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.95,
         },
         {
+            url: `${BASE_URL}/d9-navamsa-chart-calculator`,
+            lastModified: LAST_CONTENT_UPDATE,
+            changeFrequency: "daily",
+            priority: 0.95,
+        },
+        {
+            url: `${BASE_URL}/d9-navamsa-chart-calculator/navamsa-chart-meaning`,
+            lastModified: LAST_CONTENT_UPDATE,
+            changeFrequency: "weekly",
+            priority: 0.85,
+        },
+        {
+            url: `${BASE_URL}/d9-navamsa-chart-calculator/d9-chart-spouse-prediction`,
+            lastModified: LAST_CONTENT_UPDATE,
+            changeFrequency: "weekly",
+            priority: 0.85,
+        },
+        {
+            url: `${BASE_URL}/d9-navamsa-chart-calculator/d10-chart-calculator`,
+            lastModified: LAST_CONTENT_UPDATE,
+            changeFrequency: "weekly",
+            priority: 0.85,
+        },
+        {
             url: `${BASE_URL}/mobile-number-numerology-calculator/lucky-mobile-number-by-date-of-birth`,
             lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "weekly",

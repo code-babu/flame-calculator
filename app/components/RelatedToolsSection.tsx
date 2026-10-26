@@ -86,6 +86,12 @@ export const DEFAULT_RELATED_ITEMS: InternalLinkItem[] = [
       "Calculate your 10-digit phone number root frequency and check business suitability.",
     href: "/mobile-number-numerology-calculator",
   },
+  {
+    title: "D9 Navamsa Chart & Spouse Prediction",
+    description:
+      "Generate your free Vedic 9th harmonic divisional Kundali to predict spouse appearance, marital destiny, and Vargottama strength.",
+    href: "/d9-navamsa-chart-calculator",
+  },
 ];
 
 interface RelatedToolsSectionProps {

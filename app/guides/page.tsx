@@ -253,6 +253,33 @@ const ALL_GUIDES: GuideArticle[] = [
         badgeColor: "bg-amber-100 text-amber-800",
     },
     {
+        title: "Navamsa Chart Meaning & Beginner's Analysis Guide",
+        description:
+            "Understand what the D9 chart represents in Vedic astrology, why it activates after 28, and how to analyze houses.",
+        href: "/d9-navamsa-chart-calculator/navamsa-chart-meaning",
+        category: "Relationship Astrology",
+        readTime: "6 min read",
+        badgeColor: "bg-purple-100 text-purple-700",
+    },
+    {
+        title: "D9 Chart Spouse Prediction: 7th House Analysis",
+        description:
+            "Decode your future partner's temperament, physical traits, and relational harmony through 7th house Navamsa placements.",
+        href: "/d9-navamsa-chart-calculator/d9-chart-spouse-prediction",
+        category: "Relationship Astrology",
+        readTime: "5 min read",
+        badgeColor: "bg-pink-100 text-pink-700",
+    },
+    {
+        title: "D10 Dashamsha Career Kundali Calculator Guide",
+        description:
+            "Move from marriage (D9) to professional prestige (D10) with the authentic Parashara 10th harmonic divisional chart.",
+        href: "/d9-navamsa-chart-calculator/d10-chart-calculator",
+        category: "Relationship Astrology",
+        readTime: "5 min read",
+        badgeColor: "bg-blue-100 text-blue-700",
+    },
+    {
         title: "Gun Milan 36 Gunas Vedic Astrology Matching",
         description:
             "An introduction to Ashtakoota horoscope matching: how the 36 Gunas assess temperament, health, and spiritual harmony between partners.",
