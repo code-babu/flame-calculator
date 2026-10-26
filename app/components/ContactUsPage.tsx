@@ -1,7 +1,6 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import Link from "next/link";
 import {
     MessageCircle,
     Sparkles,
@@ -130,6 +129,32 @@ export function ContactUsPage() {
                         {/* Contact Highlights */}
 
                         <section className="mt-10 space-y-5">
+
+                            <div className="flex gap-4 rounded-2xl border border-pink-200 bg-gradient-to-r from-pink-50 to-rose-50/50 p-5 shadow-xs">
+                                <MessageCircle
+                                    className="mt-1 text-pink-600 shrink-0"
+                                    size={22}
+                                />
+                                <div>
+                                    <h2 className="font-poppins text-lg font-semibold text-slate-900">
+                                        Direct Editorial &amp; Support Inquiries
+                                    </h2>
+                                    <p className="mt-1 leading-7 text-slate-700 text-sm">
+                                        You can reach our editorial and technical team directly at:
+                                    </p>
+                                    <div className="mt-2 flex flex-wrap gap-4 text-sm font-semibold">
+                                        <a href="mailto:contact@flamecalculator.in" className="inline-flex items-center gap-1.5 text-pink-600 hover:underline">
+                                            ✉️ contact@flamecalculator.in
+                                        </a>
+                                        <a href="mailto:support@flamecalculator.in" className="inline-flex items-center gap-1.5 text-pink-600 hover:underline">
+                                            🛠️ support@flamecalculator.in
+                                        </a>
+                                    </div>
+                                    <p className="mt-2 text-xs text-slate-500">
+                                        Operating Entity: FLAMES Calculator Editorial &amp; Computational Team • Response SLA: 24–48 hours
+                                    </p>
+                                </div>
+                            </div>
 
                             <div className="flex gap-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-5">
 

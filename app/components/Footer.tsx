@@ -160,6 +160,12 @@ export const Footer = () => {
                                     <Mail size={13} /> Contact Support
                                 </Link>
                             </li>
+                            <li className="pt-1 text-xs text-slate-500">
+                                <span>Email: </span>
+                                <a href="mailto:contact@flamecalculator.in" className="text-pink-600 hover:underline">
+                                    contact@flamecalculator.in
+                                </a>
+                            </li>
                         </ul>
                     </div>
                 </div>

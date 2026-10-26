@@ -1,27 +1,77 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Heart, Menu, X, Sparkles } from "lucide-react";
+import { 
+    Heart, 
+    Menu, 
+    X, 
+    Sparkles, 
+    ChevronDown, 
+    Calculator, 
+    Percent, 
+    Hash, 
+    Phone, 
+    Compass, 
+    BookOpen, 
+    Info, 
+    Mail 
+} from "lucide-react";
 
-interface NavItem {
+interface ToolItem {
     label: string;
+    description: string;
     href: string;
-    isAnchor?: boolean;
+    icon: typeof Calculator;
+    badge?: string;
 }
 
-const NAV: NavItem[] = [
-    { label: "Home", href: "/" },
-    { label: "Calculator", href: "/#calculator", isAnchor: true },
-    { label: "Percentage Meter", href: "/flames-percentage-calculator" },
-    { label: "Guides", href: "/guides" },
-    { label: "Contact", href: "/contact" },
+const TOOLS: ToolItem[] = [
+    {
+        label: "FLAMES Calculator",
+        description: "Classic 90s name compatibility game",
+        href: "/",
+        icon: Calculator,
+    },
+    {
+        label: "Percentage Meter",
+        description: "Affinity score & match probability",
+        href: "/flames-percentage-calculator",
+        icon: Percent,
+        badge: "Popular",
+    },
+    {
+        label: "Lucky Number & Mulank",
+        description: "Vedic DOB root & destiny numbers",
+        href: "/lucky-number-calculator",
+        icon: Hash,
+    },
+    {
+        label: "Lucky Name Numerology",
+        description: "Chaldean & Pythagorean name analysis",
+        href: "/lucky-name-numerology-calculator",
+        icon: Sparkles,
+    },
+    {
+        label: "Mobile Numerology",
+        description: "10-digit phone vibration & wealth totals",
+        href: "/mobile-number-numerology-calculator",
+        icon: Phone,
+    },
+    {
+        label: "D9 Navamsa Chart",
+        description: "Vedic marriage & spouse predictions",
+        href: "/d9-navamsa-chart-calculator",
+        icon: Compass,
+    },
 ];
 
 export const Header = () => {
     const [scrolled, setScrolled] = useState<boolean>(false);
     const [open, setOpen] = useState<boolean>(false);
+    const [toolsOpen, setToolsOpen] = useState<boolean>(false);
+    const dropdownRef = useRef<HTMLDivElement>(null);
     const pathname = usePathname();
 
     useEffect(() => {
@@ -33,19 +83,25 @@ export const Header = () => {
         return () => window.removeEventListener("scroll", onScroll);
     }, []);
 
-    const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-        if (href.startsWith("/#") && pathname === "/") {
-            e.preventDefault();
-            setOpen(false);
-            const targetId = href.replace("/#", "");
-            const element = document.getElementById(targetId);
-            if (element) {
-                element.scrollIntoView({ behavior: "smooth" });
+    // Close dropdown on outside click
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+                setToolsOpen(false);
             }
-        } else {
-            setOpen(false);
-        }
-    };
+        };
+
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => document.removeEventListener("mousedown", handleClickOutside);
+    }, []);
+
+    // Close drawer & dropdown on route change
+    const [prevPathname, setPrevPathname] = useState(pathname);
+    if (prevPathname !== pathname) {
+        setPrevPathname(pathname);
+        setOpen(false);
+        setToolsOpen(false);
+    }
 
     return (
         <header
@@ -71,26 +127,109 @@ export const Header = () => {
                 </Link>
 
                 {/* Desktop Navigation */}
-                <nav className="hidden items-center gap-7 lg:flex" aria-label="Main Navigation">
-                    {NAV.map((n) => (
-                        <Link
-                            key={n.href}
-                            href={n.href}
-                            onClick={(e) => handleAnchorClick(e, n.href)}
-                            data-testid={`nav-${n.label.toLowerCase().replace(/\s+/g, "-")}`}
-                            className={`font-inter text-sm font-medium transition-colors ${
-                                pathname === n.href
+                <nav className="hidden items-center gap-6 lg:flex" aria-label="Main Navigation">
+                    <Link
+                        href="/"
+                        className={`font-inter text-sm font-medium transition-colors ${
+                            pathname === "/" ? "font-semibold text-pink-600" : "text-slate-600 hover:text-pink-600"
+                        }`}
+                    >
+                        Home
+                    </Link>
+
+                    {/* Tools Dropdown */}
+                    <div className="relative" ref={dropdownRef}>
+                        <button
+                            type="button"
+                            onClick={() => setToolsOpen((prev) => !prev)}
+                            className={`inline-flex items-center gap-1.5 font-inter text-sm font-medium transition-colors ${
+                                TOOLS.some((t) => t.href !== "/" && pathname.startsWith(t.href))
                                     ? "font-semibold text-pink-600"
                                     : "text-slate-600 hover:text-pink-600"
                             }`}
+                            aria-expanded={toolsOpen}
                         >
-                            {n.label}
-                        </Link>
-                    ))}
+                            <span>Calculators &amp; Tools</span>
+                            <ChevronDown
+                                size={14}
+                                className={`transition-transform duration-200 ${toolsOpen ? "rotate-180 text-pink-600" : ""}`}
+                            />
+                        </button>
+
+                        {toolsOpen && (
+                            <div className="absolute left-0 top-full mt-2 w-80 rounded-2xl border border-pink-100/80 bg-white/95 p-2 shadow-xl backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-150">
+                                <div className="space-y-1">
+                                    {TOOLS.map((t) => {
+                                        const Icon = t.icon;
+                                        const isActive = pathname === t.href;
+                                        return (
+                                            <Link
+                                                key={t.href}
+                                                href={t.href}
+                                                onClick={() => setToolsOpen(false)}
+                                                className={`group flex items-start gap-3 rounded-xl p-2.5 transition-colors ${
+                                                    isActive ? "bg-pink-50/80" : "hover:bg-slate-50"
+                                                }`}
+                                            >
+                                                <div className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg ${
+                                                    isActive ? "bg-pink-500 text-white" : "bg-pink-100 text-pink-600 group-hover:bg-pink-500 group-hover:text-white"
+                                                } transition-colors`}>
+                                                    <Icon size={14} />
+                                                </div>
+                                                <div className="flex-1">
+                                                    <div className="flex items-center justify-between">
+                                                        <span className={`font-poppins text-xs font-semibold ${
+                                                            isActive ? "text-pink-600" : "text-slate-900 group-hover:text-pink-600"
+                                                        }`}>
+                                                            {t.label}
+                                                        </span>
+                                                        {t.badge && (
+                                                            <span className="rounded-full bg-pink-100 px-1.5 py-0.5 text-[10px] font-semibold text-pink-600">
+                                                                {t.badge}
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                    <p className="mt-0.5 font-inter text-[11px] text-slate-500 line-clamp-1">
+                                                        {t.description}
+                                                    </p>
+                                                </div>
+                                            </Link>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        )}
+                    </div>
+
+                    <Link
+                        href="/guides"
+                        className={`font-inter text-sm font-medium transition-colors ${
+                            pathname === "/guides" ? "font-semibold text-pink-600" : "text-slate-600 hover:text-pink-600"
+                        }`}
+                    >
+                        Guides
+                    </Link>
+
+                    <Link
+                        href="/about"
+                        className={`font-inter text-sm font-medium transition-colors ${
+                            pathname === "/about" ? "font-semibold text-pink-600" : "text-slate-600 hover:text-pink-600"
+                        }`}
+                    >
+                        About Us
+                    </Link>
+
+                    <Link
+                        href="/contact"
+                        className={`font-inter text-sm font-medium transition-colors ${
+                            pathname === "/contact" ? "font-semibold text-pink-600" : "text-slate-600 hover:text-pink-600"
+                        }`}
+                    >
+                        Contact
+                    </Link>
 
                     <Link
                         href="/#calculator"
-                        onClick={(e) => handleAnchorClick(e, "/#calculator")}
                         className="inline-flex items-center gap-2 rounded-full border border-pink-200 bg-pink-50/60 px-4 py-1.5 font-poppins text-sm font-semibold text-pink-600 transition-all hover:bg-pink-100 hover:border-pink-300"
                     >
                         <Sparkles size={14} />
@@ -112,26 +251,76 @@ export const Header = () => {
 
             {/* Mobile Dropdown Drawer */}
             {open && (
-                <div className="border-b border-pink-100/60 bg-white/95 px-5 py-5 shadow-xl backdrop-blur-2xl lg:hidden">
-                    <nav className="flex flex-col gap-2">
-                        {NAV.map((n) => (
-                            <Link
-                                key={n.href}
-                                href={n.href}
-                                onClick={(e) => handleAnchorClick(e, n.href)}
-                                data-testid={`mobile-nav-${n.label.toLowerCase().replace(/\s+/g, "-")}`}
-                                className="rounded-xl px-4 py-3 font-inter text-base font-medium text-slate-700 transition-colors hover:bg-pink-50 hover:text-pink-600"
-                            >
-                                {n.label}
-                            </Link>
-                        ))}
+                <div className="max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-pink-100/60 bg-white/95 px-5 py-5 shadow-xl backdrop-blur-2xl lg:hidden">
+                    <nav className="flex flex-col gap-1">
+                        <Link
+                            href="/"
+                            onClick={() => setOpen(false)}
+                            className="rounded-xl px-4 py-2.5 font-inter text-base font-medium text-slate-800 transition-colors hover:bg-pink-50 hover:text-pink-600"
+                        >
+                            Home
+                        </Link>
+
+                        <div className="my-2 border-t border-slate-100 pt-2">
+                            <span className="px-4 text-xs font-bold uppercase tracking-wider text-slate-400">
+                                Calculators &amp; Tools
+                            </span>
+                            <div className="mt-1 space-y-1">
+                                {TOOLS.map((t) => {
+                                    const Icon = t.icon;
+                                    return (
+                                        <Link
+                                            key={t.href}
+                                            href={t.href}
+                                            onClick={() => setOpen(false)}
+                                            className="flex items-center gap-3 rounded-xl px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-pink-50 hover:text-pink-600"
+                                        >
+                                            <Icon size={16} className="text-pink-500" />
+                                            <span>{t.label}</span>
+                                        </Link>
+                                    );
+                                })}
+                            </div>
+                        </div>
+
+                        <div className="my-2 border-t border-slate-100 pt-2">
+                            <span className="px-4 text-xs font-bold uppercase tracking-wider text-slate-400">
+                                Information &amp; Support
+                            </span>
+                            <div className="mt-1 space-y-1">
+                                <Link
+                                    href="/guides"
+                                    onClick={() => setOpen(false)}
+                                    className="flex items-center gap-3 rounded-xl px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-pink-50 hover:text-pink-600"
+                                >
+                                    <BookOpen size={16} className="text-pink-500" />
+                                    <span>Guides &amp; Rules</span>
+                                </Link>
+                                <Link
+                                    href="/about"
+                                    onClick={() => setOpen(false)}
+                                    className="flex items-center gap-3 rounded-xl px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-pink-50 hover:text-pink-600"
+                                >
+                                    <Info size={16} className="text-pink-500" />
+                                    <span>About Us</span>
+                                </Link>
+                                <Link
+                                    href="/contact"
+                                    onClick={() => setOpen(false)}
+                                    className="flex items-center gap-3 rounded-xl px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-pink-50 hover:text-pink-600"
+                                >
+                                    <Mail size={16} className="text-pink-500" />
+                                    <span>Contact Us</span>
+                                </Link>
+                            </div>
+                        </div>
 
                         <Link
                             href="/#calculator"
-                            onClick={(e) => handleAnchorClick(e, "/#calculator")}
-                            className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-purple-500 py-3.5 font-poppins text-base font-semibold text-white shadow-md"
+                            onClick={() => setOpen(false)}
+                            className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-purple-500 py-3 font-poppins text-sm font-semibold text-white shadow-md"
                         >
-                            <Sparkles size={18} />
+                            <Sparkles size={16} />
                             Calculate FLAMES Now
                         </Link>
                     </nav>

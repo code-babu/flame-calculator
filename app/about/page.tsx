@@ -9,7 +9,6 @@ import {
     Award, 
     Flame, 
     CheckCircle2, 
-    BookOpen,
     Lock
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -56,12 +55,6 @@ const aboutSchema = {
         description:
             "The web's most authoritative, privacy-respecting platform for the classic 1990s FLAMES love calculator and relationship compatibility game.",
         foundingDate: "2024",
-        sameAs: [
-            "https://twitter.com/flamecalc",
-            "https://www.instagram.com/flamescalculator",
-            "https://www.pinterest.com/flamescalculator",
-            "https://github.com/flames-calculator",
-        ],
         founder: {
             "@type": "Person",
             name: "Arjun Mehta",
@@ -273,20 +266,34 @@ export default function AboutPage() {
                         </div>
                     </section>
 
-                    {/* Section 5: Editorial Standards & Contact */}
+                    {/* Section 5: Editorial Standards, Ongoing Curation & Contact */}
                     <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
                         <div className="flex items-center gap-2 font-poppins text-xs font-bold uppercase tracking-wider text-pink-600">
                             <Award size={16} />
-                            <span>Editorial Principles</span>
+                            <span>Editorial Principles &amp; Curation Standards</span>
                         </div>
                         <h2 className="mt-2 font-poppins text-2xl font-bold tracking-tight text-slate-900">
-                            Our Editorial Commitment &amp; Correction Policy
+                            Ongoing Curation, Mathematical Verification &amp; Maintenance
                         </h2>
                         <p className="mt-3 text-base text-slate-600">
-                            Every article, guide, and FAQ on our platform is authored or reviewed by subject matter specialists. While FLAMES is inherently designed for lighthearted entertainment and should never substitute for genuine communication or relationship advice, we hold our cultural and algorithmic content to the highest accuracy standards.
+                            Every interactive calculator, analytical model, and reference guide published on FLAMES Calculator undergoes structured review:
                         </p>
-                        <p className="mt-3 text-base text-slate-600">
-                            Found a discrepancy or want to suggest a nostalgic game variation? Contact our team directly via our <Link href="/contact" className="font-semibold text-pink-600 underline hover:text-pink-700">Contact Us</Link> page. We review and update all historical documentation bi-annually.
+                        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                            <div className="rounded-2xl border border-pink-100 bg-pink-50/40 p-4">
+                                <h3 className="font-poppins text-sm font-bold text-slate-900">Deterministic Mathematical Audits</h3>
+                                <p className="mt-1 font-inter text-xs leading-relaxed text-slate-600">
+                                    Our computational algorithms (circular modulo string elimination, Chaldean sound frequencies, Mulank DOB reductions, and Parashara D9 harmonic matrices) are systematically tested against edge cases to prevent calculation drift.
+                                </p>
+                            </div>
+                            <div className="rounded-2xl border border-purple-100 bg-purple-50/40 p-4">
+                                <h3 className="font-poppins text-sm font-bold text-slate-900">Bi-Annual Editorial Curation</h3>
+                                <p className="mt-1 font-inter text-xs leading-relaxed text-slate-600">
+                                    All cultural histories, game rules, and technical guides are reviewed and refreshed bi-annually to ensure accuracy, mobile accessibility, and user-centric clarity.
+                                </p>
+                            </div>
+                        </div>
+                        <p className="mt-4 text-sm text-slate-600">
+                            Found a discrepancy or want to suggest an algorithmic refinement? Contact our editorial team directly at <a href="mailto:contact@flamecalculator.in" className="font-semibold text-pink-600 underline hover:text-pink-700">contact@flamecalculator.in</a> or visit our <Link href="/contact" className="font-semibold text-pink-600 underline hover:text-pink-700">Contact Us</Link> portal. All genuine inquiries receive a response within 24–48 hours.
                         </p>
                     </section>
 

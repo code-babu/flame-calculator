@@ -139,6 +139,7 @@ const rootStructuredData = {
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "customer support",
+        "email": "contact@flamecalculator.in",
         "url": "https://www.flamecalculator.in/contact"
       },
     },

@@ -3,8 +3,8 @@ import type { MetadataRoute } from "next";
 const BASE_URL = "https://www.flamecalculator.in";
 
 // Content update baselines to signal reliable crawl freshness to search engines
-const LAST_CONTENT_UPDATE = "2026-10-04T00:00:00.000Z";
-const LAST_POLICY_UPDATE = "2026-08-15T00:00:00.000Z";
+const LAST_CONTENT_UPDATE = "2026-10-26T00:00:00.000Z";
+const LAST_POLICY_UPDATE = "2026-10-26T00:00:00.000Z";
 
 export default function sitemap(): MetadataRoute.Sitemap {
     return [
