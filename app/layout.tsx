@@ -1,10 +1,10 @@
-/* eslint-disable @next/next/no-sync-scripts */
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Poppins, Inter, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import { Footer } from "./components/Footer";
 import { Header } from "@/components/Header";
+import EzoicRouteHandler from "@/components/EzoicRouteHandler";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -198,25 +198,23 @@ export default function RootLayout({
       className={`${poppins.variable} ${inter.variable} ${cormorant.variable} h-full antialiased`}
     >
       <head>
-        {/* Ezoic Privacy Scripts (Required at the top of head for CMP consent) */}
-        <script
-          data-cfasync="false"
+        {/* Ezoic Privacy Scripts (Next.js beforeInteractive) */}
+        <Script
+          id="ezoic-cmp"
           src="https://cmp.gatekeeperconsent.com/min.js"
-        />
-        <script
+          strategy="beforeInteractive"
           data-cfasync="false"
+        />
+        <Script
+          id="ezoic-cmp-2"
           src="https://the.gatekeeperconsent.com/cmp.min.js"
+          strategy="beforeInteractive"
+          data-cfasync="false"
         />
 
-        {/* Ezoic Header Scripts */}
+        {/* Ezoic Standalone and Analytics Scripts */}
         <script async src="//www.ezojs.com/ezoic/sa.min.js" />
-        <script
-          id="ezoic-standalone-init"
-          dangerouslySetInnerHTML={{
-            __html: `window.ezstandalone = window.ezstandalone || {}; ezstandalone.cmd = ezstandalone.cmd || [];`,
-          }}
-        />
-        <script src="//ezoicanalytics.com/analytics.js" />
+        <script async src="//ezoicanalytics.com/analytics.js" />
 
         <script
           id="root-schema-jsonld"
@@ -225,6 +223,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col font-inter bg-background text-foreground selection:bg-pink-500 selection:text-white">
+        <EzoicRouteHandler />
         {/* Google AdSense */}
         <Script
           id="adsbygoogle-init"
