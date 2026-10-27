@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-sync-scripts */
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Poppins, Inter, Cormorant_Garamond } from "next/font/google";
@@ -197,6 +198,26 @@ export default function RootLayout({
       className={`${poppins.variable} ${inter.variable} ${cormorant.variable} h-full antialiased`}
     >
       <head>
+        {/* Ezoic Privacy Scripts (Required at the top of head for CMP consent) */}
+        <script
+          data-cfasync="false"
+          src="https://cmp.gatekeeperconsent.com/min.js"
+        />
+        <script
+          data-cfasync="false"
+          src="https://the.gatekeeperconsent.com/cmp.min.js"
+        />
+
+        {/* Ezoic Header Scripts */}
+        <script async src="//www.ezojs.com/ezoic/sa.min.js" />
+        <script
+          id="ezoic-standalone-init"
+          dangerouslySetInnerHTML={{
+            __html: `window.ezstandalone = window.ezstandalone || {}; ezstandalone.cmd = ezstandalone.cmd || [];`,
+          }}
+        />
+        <script src="//ezoicanalytics.com/analytics.js" />
+
         <script
           id="root-schema-jsonld"
           type="application/ld+json"
