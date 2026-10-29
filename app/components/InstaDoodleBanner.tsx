@@ -48,9 +48,7 @@ export const InstaDoodleBanner = ({ className = "" }: InstaDoodleBannerProps) =>
                                             </p>
                                         </div>
                                     </div>
-                                    <span className="flex items-center rounded-full bg-amber-50 px-2 py-0.5 font-inter text-[11px] font-semibold text-amber-700">
-                                        ⭐ 4.9/5 (3k+ reviews)
-                                    </span>
+                               
                                 </div>
                             </div>
                         </div>

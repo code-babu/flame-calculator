@@ -37,10 +37,7 @@ export const SoulmateSketchBanner = ({
                                 <Sparkles size={11} className="text-pink-600" />
                                 Soulmate Reading
                             </span>
-                            <span className="flex items-center text-[10px] font-medium text-amber-600">
-                                <Star size={11} className="fill-amber-400 text-amber-400 mr-0.5" />
-                                4.9/5 (43k+ clients)
-                            </span>
+
                         </div>
 
                         <h4 className="mt-1 font-poppins text-xs font-bold leading-snug text-slate-900 sm:text-sm">
@@ -107,9 +104,7 @@ export const SoulmateSketchBanner = ({
                                             </p>
                                         </div>
                                     </div>
-                                    <span className="flex items-center rounded-full bg-amber-50 px-2 py-0.5 font-inter text-[11px] font-semibold text-amber-700">
-                                        ⭐ 4.9/5
-                                    </span>
+
                                 </div>
                             </div>
                         </div>
@@ -127,7 +122,7 @@ export const SoulmateSketchBanner = ({
                         </h2>
 
                         <p className="mt-3 font-inter text-sm leading-relaxed text-slate-600 sm:text-base">
-                            You just discovered your compatibility with the FLAMES game, but have you ever wondered what your real soulmate actually looks like? 
+                            You just discovered your compatibility with the FLAMES game, but have you ever wondered what your real soulmate actually looks like?
                             Renowned psychic artist <strong>Tina Aldea</strong> has helped over <strong>43,000+ people</strong> worldwide discover their destiny with hand-drawn soulmate portrait sketches and deep intuitive readings.
                         </p>
 
