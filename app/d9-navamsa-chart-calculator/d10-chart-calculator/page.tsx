@@ -69,13 +69,6 @@ const webAppSchema = {
         price: "0",
         priceCurrency: "USD",
     },
-    aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.92",
-        ratingCount: "3120",
-        bestRating: "5",
-        worstRating: "1",
-    },
     featureList: [
         "Parashari 10th harmonic Dashamsha division (3°00' per part)",
         "Odd and even sign calculation mechanics according to Brihat Parashara Hora Shastra",

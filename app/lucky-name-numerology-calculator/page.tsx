@@ -53,13 +53,6 @@ const webAppSchema = {
         price: "0",
         priceCurrency: "USD",
     },
-    aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.94",
-        ratingCount: "3240",
-        bestRating: "5",
-        worstRating: "1",
-    },
     featureList: [
         "Instant Chaldean (1 to 8) and Pythagorean (1 to 9) name alphabet calculation",
         "Detailed compound number meanings and auspiciousness ratings",

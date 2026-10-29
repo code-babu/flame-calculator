@@ -53,13 +53,6 @@ const webAppSchema = {
         price: "0",
         priceCurrency: "USD",
     },
-    aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.91",
-        ratingCount: "2840",
-        bestRating: "5",
-        worstRating: "1",
-    },
     featureList: [
         "Instant 10-digit telephone sum reduction and root digit identification (1 to 9)",
         "Commercial and business hotline suitability scoring",

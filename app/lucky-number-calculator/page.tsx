@@ -53,13 +53,6 @@ const webAppSchema = {
         price: "0",
         priceCurrency: "USD",
     },
-    aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.92",
-        ratingCount: "2150",
-        bestRating: "5",
-        worstRating: "1",
-    },
     featureList: [
         "Instant Mulank (Birth Number) single-digit reduction (1 to 9)",
         "Accurate Bhagyank (Destiny Number) full birth date calculation",

@@ -53,13 +53,6 @@ const webAppSchema = {
         price: "0",
         priceCurrency: "USD",
     },
-    aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.9",
-        ratingCount: "1890",
-        bestRating: "5",
-        worstRating: "1",
-    },
     featureList: [
         "Instant FLAMES numerical love score calculation (0% to 100%)",
         "Real-time letter cancellation algorithm trace",

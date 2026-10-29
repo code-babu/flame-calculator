@@ -69,13 +69,6 @@ const webAppSchema = {
         price: "0",
         priceCurrency: "USD",
     },
-    aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.94",
-        ratingCount: "3890",
-        bestRating: "5",
-        worstRating: "1",
-    },
     featureList: [
         "Instant 9th harmonic Parashari Navamsa sign and house calculation",
         "Authentic North Indian diamond Kundali SVG visualization",

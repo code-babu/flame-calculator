@@ -84,13 +84,6 @@ const webApplicationSchema = {
     price: "0",
     priceCurrency: "INR",
   },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.9",
-    ratingCount: "2480",
-    bestRating: "5",
-    worstRating: "1",
-  },
   featureList: [
     "Real-time letter cancellation animation",
     "Classic 90s notebook paper game simulation",

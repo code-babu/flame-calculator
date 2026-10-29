@@ -160,27 +160,6 @@ const rootStructuredData = {
       "publisher": {
         "@id": "https://www.flamecalculator.in/#organization",
       },
-      "potentialAction": [
-        {
-          "@type": "SearchAction",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://www.flamecalculator.in/?name1={name1}&name2={name2}",
-          },
-          "query-input": [
-            "required name=name1",
-            "required name=name2",
-          ],
-        },
-        {
-          "@type": "SearchAction",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://www.flamecalculator.in/?q={search_term_string}",
-          },
-          "query-input": "required name=search_term_string",
-        },
-      ],
       "inLanguage": "en-IN",
     },
   ],
@@ -213,8 +192,8 @@ export default function RootLayout({
         />
 
         {/* Ezoic Standalone and Analytics Scripts */}
-        <script async src="//www.ezojs.com/ezoic/sa.min.js" />
-        <script async src="//ezoicanalytics.com/analytics.js" />
+        <Script id="ezoic-sa" async src="https://www.ezojs.com/ezoic/sa.min.js" strategy="afterInteractive" />
+        <Script id="ezoic-analytics" async src="https://ezoicanalytics.com/analytics.js" strategy="afterInteractive" />
 
         <script
           id="root-schema-jsonld"
