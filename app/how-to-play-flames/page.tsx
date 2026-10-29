@@ -4,9 +4,9 @@ import { Clock, Calendar, User, BookOpen, CheckCircle2, Flame, Sparkles } from "
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "How to Play FLAMES on Paper: Step-by-Step Rules";
+const pageTitle = "How to Play FLAMES with Names on Paper: 90s Step-by-Step Rules";
 const pageDescription =
-    "Learn how to play the classic FLAMES game on paper step by step! Notebook tutorial with letter strike-off rules, circular counting & real examples.";
+    "Learn how to play FLAMES on paper step by step! Master 90s notebook letter cancellation, modular counting rules & worked examples to test name compatibility.";
 const pageUrl = "https://www.flamecalculator.in/how-to-play-flames";
 
 export const metadata: Metadata = {

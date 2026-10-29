@@ -4,9 +4,9 @@ import { Clock, Calendar, User, BookOpen, CheckCircle2 } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "FLAMES Full Form: Exact Meaning of F, L, A, M, E, S in Love Game";
+const pageTitle = "FLAMES Full Form: Exact Meaning of F, L, A, M, E, S (90s Math)";
 const pageDescription =
-    "What is the full form of FLAMES? F=Friends, L=Love, A=Affection, M=Marriage, E=Enemies, S=Soulmates (or Siblings). Learn the exact meaning of every letter!";
+    "Discover the authentic FLAMES full form: F=Friends, L=Love, A=Affection, M=Marriage, E=Enemies, S=Soulmates/Siblings. Learn letter meanings & 90s math rules!";
 const pageUrl = "https://www.flamecalculator.in/flames-full-form";
 
 export const metadata: Metadata = {

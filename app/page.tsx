@@ -5,7 +5,7 @@ import { EditorialMarquee } from "@/components/EditorialMarquee";
 import { TableOfContents } from "@/components/TableOfContents";
 import { SeoIntro } from "@/components/SeoIntro";
 import { FlamesFullForm } from "@/components/FlamesFullForm";
-import { HowItWorks } from "@/components/HowItWorks";
+import { HowItWorks } from "../flamecalculator.in-audit/HowItWorks";
 import { Meaning } from "@/components/Meaning";
 
 import { FlamesExamples } from "@/components/FlamesExamples";
