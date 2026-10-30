@@ -177,6 +177,12 @@ export default function RootLayout({
       className={`${poppins.variable} ${inter.variable} ${cormorant.variable} h-full antialiased`}
     >
       <head>
+        {/* Google AdSense: native <script> inside <head> without data-nscript attribute */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1846137430180625"
+          crossOrigin="anonymous"
+        />
         {/* Ezoic Privacy Scripts (Next.js beforeInteractive) */}
         <Script
           id="ezoic-cmp"
@@ -203,14 +209,6 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col font-inter bg-background text-foreground selection:bg-pink-500 selection:text-white">
         <EzoicRouteHandler />
-        {/* Google AdSense */}
-        <Script
-          id="adsbygoogle-init"
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1846137430180625"
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
         {/* Google tag (gtag.js) */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-XSFTEESF6G"
