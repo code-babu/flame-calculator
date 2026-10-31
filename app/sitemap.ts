@@ -201,6 +201,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.9,
         },
         {
+            url: `${BASE_URL}/author/danish-khan`,
+            lastModified: LAST_CONTENT_UPDATE,
+            changeFrequency: "monthly",
+            priority: 0.85,
+        },
+        {
             url: `${BASE_URL}/about`,
             lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "monthly",

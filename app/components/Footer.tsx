@@ -130,9 +130,14 @@ export const Footer = () => {
                             <ShieldCheck size={14} className="text-pink-500" /> Information &amp; Legal
                         </h3>
                         <ul className="mt-4 space-y-2.5 font-inter text-sm text-slate-600">
-                            <li>
+                                                        <li>
                                 <Link href="/about" className="transition-colors hover:text-pink-600">
                                     About Us
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/author/danish-khan" className="transition-colors hover:text-pink-600">
+                                    Author (Danish Khan)
                                 </Link>
                             </li>
                             <li>

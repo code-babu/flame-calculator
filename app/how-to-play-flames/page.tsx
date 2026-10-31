@@ -1,3 +1,4 @@
+import { AuthorBox } from "@/components/AuthorBox";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Clock, Calendar, User, BookOpen, CheckCircle2, Flame, Sparkles } from "lucide-react";
@@ -57,9 +58,11 @@ const articleSchema = {
     datePublished: "2026-08-01T00:00:00+00:00",
     dateModified: "2026-09-04T00:00:00+00:00",
     author: {
-        "@type": "Organization",
-        name: "FLAMES Calculator Editorial Team",
-        url: "https://www.flamecalculator.in",
+        "@type": "Person",
+        name: "Danish Khan",
+        url: "https://www.flamecalculator.in/author/danish-khan",
+        image: "https://www.flamecalculator.in/authors/danish-khan.jpg",
+        jobTitle: "Founder & Lead Algorithm Developer",
     },
     publisher: {
         "@type": "Organization",
@@ -193,9 +196,9 @@ export default function HowToPlayFlamesPage() {
                     </p>
 
                     <div className="mt-6 flex flex-wrap items-center gap-6 border-t border-slate-200/60 pt-4 font-inter text-xs text-slate-500">
-                        <span className="flex items-center gap-1.5">
-                            <User size={14} className="text-pink-500" /> FLAMES Editorial Team
-                        </span>
+                        <Link href="/author/danish-khan" className="flex items-center gap-1.5 font-medium text-slate-700 hover:text-pink-600 transition">
+                            <User size={14} className="text-pink-500" /> By Danish Khan (Verified Author)
+                        </Link>
                         <span className="flex items-center gap-1.5">
                             <Calendar size={14} className="text-pink-500" /> Updated August 2026
                         </span>
@@ -377,6 +380,7 @@ export default function HowToPlayFlamesPage() {
                             to explore Friends, Love, Affection, Marriage, Enemies, and Soulmates in depth.
                         </p>
                     </section>
+                    <AuthorBox className="mt-12" />
                 </article>
             </div>
 

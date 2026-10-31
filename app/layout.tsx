@@ -4,7 +4,6 @@ import { Poppins, Inter, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import { Footer } from "./components/Footer";
 import { Header } from "@/components/Header";
-import EzoicRouteHandler from "@/components/EzoicRouteHandler";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -51,14 +50,18 @@ export const metadata: Metadata = {
 
   applicationName: SITE_NAME,
 
-  authors: [
+    authors: [
+    {
+      name: "Danish Khan",
+      url: `${SITE_URL}/author/danish-khan`,
+    },
     {
       name: "FLAMES Calculator Editorial Team",
-      url: SITE_URL,
+      url: `${SITE_URL}/about`,
     },
   ],
 
-  creator: "FLAMES Calculator",
+  creator: "Danish Khan",
   publisher: "FLAMES Calculator",
   category: "Entertainment",
 
@@ -183,23 +186,6 @@ export default function RootLayout({
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1846137430180625"
           crossOrigin="anonymous"
         />
-        {/* Ezoic Privacy Scripts (Next.js beforeInteractive) */}
-        <Script
-          id="ezoic-cmp"
-          src="https://cmp.gatekeeperconsent.com/min.js"
-          strategy="beforeInteractive"
-          data-cfasync="false"
-        />
-        <Script
-          id="ezoic-cmp-2"
-          src="https://the.gatekeeperconsent.com/cmp.min.js"
-          strategy="beforeInteractive"
-          data-cfasync="false"
-        />
-
-        {/* Ezoic Standalone and Analytics Scripts */}
-        <Script id="ezoic-sa" async src="https://www.ezojs.com/ezoic/sa.min.js" strategy="afterInteractive" />
-        <Script id="ezoic-analytics" async src="https://ezoicanalytics.com/analytics.js" strategy="afterInteractive" />
 
         <script
           id="root-schema-jsonld"
@@ -208,7 +194,6 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col font-inter bg-background text-foreground selection:bg-pink-500 selection:text-white">
-        <EzoicRouteHandler />
         {/* Google tag (gtag.js) */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-XSFTEESF6G"

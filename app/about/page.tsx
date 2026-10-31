@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { 
@@ -57,9 +58,11 @@ const aboutSchema = {
         foundingDate: "2024",
         founder: {
             "@type": "Person",
-            name: "Arjun Mehta",
+            name: "Danish Khan",
             jobTitle: "Founder & Lead Computational Engineer",
-            description: "Full-stack engineer passionate about nostalgic software, combinatorial mathematics, and delightful user experiences.",
+            image: "https://www.flamecalculator.in/authors/danish-khan.jpg",
+            url: "https://www.flamecalculator.in/author/danish-khan",
+            description: "Software engineer and algorithm designer passionate about nostalgic software, combinatorial mathematics, and delightful privacy-first user experiences.",
         },
         employee: [
             {
@@ -229,15 +232,32 @@ export default function AboutPage() {
 
                         <div className="grid gap-6 sm:grid-cols-3">
                             {/* Team Member 1 */}
-                            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-                                <div className="grid h-12 w-12 place-items-center rounded-xl bg-pink-100 text-pink-600 font-poppins font-bold text-lg">
-                                    AM
+                            <div className="rounded-2xl border border-pink-200/80 bg-white p-5 shadow-xs flex flex-col justify-between">
+                                <div>
+                                    <div className="relative h-14 w-14 overflow-hidden rounded-xl border border-pink-200 shadow-xs">
+                                        <Image
+                                            src="/authors/danish-khan.jpg"
+                                            alt="Danish Khan"
+                                            fill
+                                            sizes="56px"
+                                            className="object-cover"
+                                        />
+                                    </div>
+                                    <h3 className="mt-4 font-poppins text-lg font-bold text-slate-900">
+                                        <Link href="/author/danish-khan" className="hover:text-pink-600 transition">
+                                            Danish Khan
+                                        </Link>
+                                    </h3>
+                                    <p className="font-inter text-xs font-semibold text-pink-600">Founder &amp; Computational Lead</p>
+                                    <p className="mt-3 font-inter text-xs leading-relaxed text-slate-600">
+                                        Software engineer and mathematical algorithm researcher. Designed the platform&apos;s deterministic circular modulo letter elimination engine and privacy-first architecture.
+                                    </p>
                                 </div>
-                                <h3 className="mt-4 font-poppins text-lg font-bold text-slate-900">Arjun Mehta</h3>
-                                <p className="font-inter text-xs font-semibold text-pink-600">Founder &amp; Computational Lead</p>
-                                <p className="mt-3 font-inter text-xs leading-relaxed text-slate-600">
-                                    Full-stack developer with 8+ years experience building web applications. Passionate about discrete mathematics and nostalgic computing.
-                                </p>
+                                <div className="mt-4 pt-3 border-t border-slate-100">
+                                    <Link href="/author/danish-khan" className="font-poppins text-xs font-semibold text-pink-600 hover:text-pink-700 inline-flex items-center gap-1">
+                                        View Full Profile &amp; Bio &rarr;
+                                    </Link>
+                                </div>
                             </div>
 
                             {/* Team Member 2 */}

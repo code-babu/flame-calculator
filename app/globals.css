@@ -130,9 +130,4 @@ body::before {
 }
 
 
-/* Ad container stabilization to eliminate CLS */
-.ezoic-ad-container,
-.ezoic-ad,
-[id^="ezoic-pub-ad-placeholder"] {
-    min-height: 250px;
-}
+
