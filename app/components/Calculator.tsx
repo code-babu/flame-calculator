@@ -28,7 +28,6 @@ import {
     Share2,
     X,
     Zap,
-    Code2,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -127,7 +126,6 @@ export const Calculator = (): React.ReactElement => {
     const [showBreakdown, setShowBreakdown] = useState<boolean>(false);
     const [copied, setCopied] = useState<boolean>(false);
     const [storyModalOpen, setStoryModalOpen] = useState<boolean>(false);
-    const [embedModalOpen, setEmbedModalOpen] = useState<boolean>(false);
     const [cardTheme, setCardTheme] = useState<CardTheme>("neon");
     const [isDownloadingCard, setIsDownloadingCard] = useState<boolean>(false);
 
@@ -418,19 +416,6 @@ export const Calculator = (): React.ReactElement => {
                         </button>
                     )}
 
-                    <button
-                        type="button"
-                        onClick={() => {
-                            if (soundOn) soundManager.playPop();
-                            setEmbedModalOpen(true);
-                        }}
-                        aria-label="Embed Calculator on your site"
-                        title="Embed Calculator on your website or blog"
-                        className="hidden sm:inline-flex items-center gap-1 rounded-full border border-pink-200/80 bg-pink-50/70 px-2.5 py-1 font-poppins text-xs font-semibold text-pink-700 shadow-2xs transition hover:bg-pink-100 active:scale-95"
-                    >
-                        <Code2 size={13} className="text-pink-600" />
-                        <span>Embed Widget</span>
-                    </button>
 
                     <button
                         type="button"
@@ -946,92 +931,6 @@ export const Calculator = (): React.ReactElement => {
                 />
             )}
 
-            {/* Embed Widget Modal for Bloggers & Webmasters */}
-            <AnimatePresence>
-                {embedModalOpen && (
-                    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            onClick={() => setEmbedModalOpen(false)}
-                            className="absolute inset-0 bg-slate-900/60 backdrop-blur-xs"
-                        />
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.95, y: 10 }}
-                            animate={{ opacity: 1, scale: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 0.95, y: 10 }}
-                            className="relative z-10 w-full max-w-lg rounded-3xl border border-pink-200/80 bg-white p-6 shadow-2xl"
-                        >
-                            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                                <div className="flex items-center gap-2">
-                                    <div className="grid h-8 w-8 place-items-center rounded-xl bg-pink-100 text-pink-600">
-                                        <Code2 size={16} />
-                                    </div>
-                                    <div>
-                                        <h3 className="font-poppins text-base font-bold text-slate-900">
-                                            Embed FLAMES on Your Site
-                                        </h3>
-                                        <p className="font-inter text-xs text-slate-500">
-                                            Add the interactive love game to your blog or article
-                                        </p>
-                                    </div>
-                                </div>
-                                <button
-                                    type="button"
-                                    onClick={() => setEmbedModalOpen(false)}
-                                    className="grid h-8 w-8 place-items-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700"
-                                >
-                                    <X size={16} />
-                                </button>
-                            </div>
-
-                            <div className="mt-4 space-y-3">
-                                <p className="font-inter text-xs leading-relaxed text-slate-600">
-                                    Copy and paste this snippet anywhere inside your HTML or WordPress post. It is responsive and includes the real-time letter elimination animation.
-                                </p>
-
-                                <div className="relative rounded-2xl border border-slate-200 bg-slate-900 p-3.5 text-left font-mono text-[11px] text-pink-300">
-                                    <pre className="overflow-x-auto whitespace-pre-wrap select-all">
-{`<iframe
-  src="https://www.flamecalculator.in/embed"
-  width="100%"
-  height="540"
-  frameborder="0"
-  title="FLAMES Love Calculator"
-  style="border-radius: 16px; border: 1px solid #fce7f3; max-width: 520px; width: 100%; display: block; margin: 0 auto;"
-></iframe>
-<p style="text-align: center; font-size: 11px; color: #64748b; margin-top: 6px;">
-  Powered by <a href="https://www.flamecalculator.in" target="_blank" rel="noopener" style="color: #db2777; text-decoration: underline;">FLAMES Calculator</a>
-</p>`}
-                                    </pre>
-                                </div>
-
-                                <div className="flex items-center justify-between pt-1">
-                                    <span className="text-[11px] text-slate-400">
-                                        ✓ 100% Free &bull; Ad-free &bull; Mobile-responsive
-                                    </span>
-                                    <Button
-                                        type="button"
-                                        size="sm"
-                                        onClick={async () => {
-                                            const code = `<iframe\n  src="https://www.flamecalculator.in/embed"\n  width="100%"\n  height="540"\n  frameborder="0"\n  title="FLAMES Love Calculator"\n  style="border-radius: 16px; border: 1px solid #fce7f3; max-width: 520px; width: 100%; display: block; margin: 0 auto;"\n></iframe>\n<p style="text-align: center; font-size: 11px; color: #64748b; margin-top: 6px;">\n  Powered by <a href="https://www.flamecalculator.in" target="_blank" rel="noopener" style="color: #db2777; text-decoration: underline;">FLAMES Calculator</a>\n</p>`;
-                                            await navigator.clipboard.writeText(code);
-                                            toast.success("Embed snippet copied to clipboard!");
-                                            if (soundOn) soundManager.playPop();
-                                            setEmbedModalOpen(false);
-                                        }}
-                                        className="h-9 rounded-xl bg-pink-600 px-4 font-poppins text-xs font-bold text-white shadow-xs hover:bg-pink-700 active:scale-95"
-                                    >
-                                        <Copy size={13} className="mr-1.5" />
-                                        Copy HTML Code
-                                    </Button>
-                                </div>
-                            </div>
-                        </motion.div>
-                    </div>
-                )}
-            </AnimatePresence>
         </div>
     );
 };

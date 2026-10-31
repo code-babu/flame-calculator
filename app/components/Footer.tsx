@@ -82,11 +82,6 @@ export const Footer = () => {
                                     Best Friend Test Questions
                                 </Link>
                             </li>
-                            <li>
-                                <Link href="/embed" className="transition-colors hover:text-pink-600">
-                                    Embed Widget for Websites
-                                </Link>
-                            </li>
                         </ul>
                     </div>
 
