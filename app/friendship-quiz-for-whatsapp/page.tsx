@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { FriendshipQuizClient } from "./FriendshipQuizClient";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -107,7 +109,14 @@ const faqSchema = {
     ],
 };
 
-export default function FriendshipQuizForWhatsAppPage() {
+export default async function FriendshipQuizForWhatsAppPage({
+    searchParams,
+}: {
+    searchParams: Promise<{ by?: string; a?: string }>;
+}) {
+    const params = await searchParams;
+    const initialBy = params?.by ? decodeURIComponent(params.by).trim() : "";
+    const initialA = params?.a ? decodeURIComponent(params.a).trim() : "";
     return (
         <main className="min-h-screen bg-slate-50/50 text-slate-800">
             <script
@@ -156,6 +165,12 @@ export default function FriendshipQuizForWhatsAppPage() {
 
             {/* Article Content */}
             <div className="mx-auto max-w-4xl px-5 py-12 sm:px-6">
+                {/* Interactive Friendship Quiz Calculator */}
+                <div className="mb-12">
+                    <Suspense fallback={<div className="h-48 animate-pulse rounded-3xl bg-slate-100" />}>
+                        <FriendshipQuizClient initialBy={initialBy} initialA={initialA} />
+                    </Suspense>
+                </div>
                 <article className="space-y-10 font-inter text-base leading-relaxed text-slate-700 sm:text-lg">
                     {/* Key Takeaways */}
                     <div className="rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-50/80 via-white to-teal-50/50 p-6 shadow-sm sm:p-8">

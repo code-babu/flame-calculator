@@ -176,24 +176,24 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       data-scroll-behavior="smooth"
       className={`${poppins.variable} ${inter.variable} ${cormorant.variable} h-full antialiased`}
     >
-      <head>
+      <head suppressHydrationWarning>
         {/* Google AdSense: native <script> inside <head> without data-nscript attribute */}
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1846137430180625"
           crossOrigin="anonymous"
         />
-
+      </head>
+      <body className="min-h-full flex flex-col font-inter bg-background text-foreground selection:bg-pink-500 selection:text-white">
         <script
           id="root-schema-jsonld"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(rootStructuredData) }}
         />
-      </head>
-      <body className="min-h-full flex flex-col font-inter bg-background text-foreground selection:bg-pink-500 selection:text-white">
         {/* Google tag (gtag.js) */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-XSFTEESF6G"
