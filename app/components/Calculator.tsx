@@ -804,7 +804,21 @@ export const Calculator = (): React.ReactElement => {
                             </div>
                         </div>
 
-                        {/* Entertainment Notice */}
+                        {/* WhatsApp Dare CTA */}
+                            <div className="mt-3 w-full rounded-2xl border border-pink-200/90 bg-gradient-to-r from-pink-500/10 via-rose-500/10 to-purple-500/10 p-3.5 text-center">
+                                <p className="font-poppins text-xs font-bold text-slate-800">
+                                    Want to see who secretly checks their FLAMES with you? 🙈
+                                </p>
+                                <a
+                                    href={name1 ? `/dare?to=${encodeURIComponent(name1)}` : "/dare"}
+                                    className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-pink-600 px-4 py-2 font-poppins text-xs font-bold text-white shadow-xs transition-all hover:bg-pink-700 active:scale-95"
+                                >
+                                    <Sparkles size={13} />
+                                    Create Your WhatsApp Status Dare Link
+                                </a>
+                            </div>
+
+                            {/* Entertainment Notice */}
                         <div className="mt-3.5 w-full rounded-xl border border-pink-100/80 bg-pink-50/50 px-3.5 py-2 text-center">
                             <p className="font-inter text-[11px] leading-tight text-slate-500">
                                 ✨ <strong>Entertainment Notice:</strong> FLAMES is a classic nostalgic game calculated via letter-cancellation math for fun and social sharing. Real relationships grow through mutual care, communication, and respect!

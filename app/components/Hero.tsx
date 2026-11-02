@@ -45,6 +45,12 @@ export const Hero = () => {
 
                     <div className="mt-6 flex flex-wrap items-center justify-center gap-3 font-inter text-sm text-slate-500 lg:justify-start">
                         <Link
+                            href="/dare"
+                            className="rounded-full border border-pink-300 bg-pink-500 px-4 py-2 font-medium text-white shadow-xs transition-colors hover:bg-pink-600 flex items-center gap-1.5"
+                        >
+                            🔥 WhatsApp Dare
+                        </Link>
+                        <Link
                             href="/friendship-quiz-for-whatsapp"
                             className="rounded-full border border-pink-200 bg-white/80 px-4 py-2 font-medium text-pink-600 transition-colors hover:border-pink-300 hover:bg-pink-50"
                         >

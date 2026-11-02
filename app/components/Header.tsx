@@ -35,6 +35,13 @@ const TOOLS: ToolItem[] = [
         icon: Calculator,
     },
     {
+        label: "WhatsApp FLAMES Dare",
+        description: "Challenge friends on WhatsApp Status",
+        href: "/dare",
+        icon: Sparkles,
+        badge: "Viral 🔥",
+    },
+    {
         label: "Percentage Meter",
         description: "Affinity score & match probability",
         href: "/flames-percentage-calculator",
