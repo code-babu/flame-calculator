@@ -15,6 +15,7 @@ import { Faq } from "@/components/Faq";
 import { CtaSection } from "@/components/CtaSection";
 import { ToolsHubSection } from "@/components/ToolsHubSection";
 import { SupportingGuidesSection } from "@/components/SupportingGuidesSection";
+import { HeartCraftedPeonyDressBanner } from "@/components/HeartCraftedPeonyDressBanner";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -259,6 +260,7 @@ export default function Home() {
           <FlamesHistory />
 
           <FlamesComparison />
+          <HeartCraftedPeonyDressBanner variant="full" />
           <ToolsHubSection />
           <SupportingGuidesSection />
 

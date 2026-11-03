@@ -25,6 +25,7 @@ import {
     type FlameMode,
     type FlameIcon,
 } from "@/lib/flames";
+import { HeartCraftedPeonyDressBanner } from "@/components/HeartCraftedPeonyDressBanner";
 
 const ICONS: Record<FlameIcon, React.ComponentType<{ size?: number; className?: string }>> = {
     Users,
@@ -401,6 +402,10 @@ export function FlamesPercentageTool(): React.ReactElement {
                                     Share Score
                                 </button>
                             </div>
+                        </div>
+                        {/* Sponsored Curated Style Pick */}
+                        <div className="mt-4 pt-2 border-t border-slate-100 text-left">
+                            <HeartCraftedPeonyDressBanner variant="card" />
                         </div>
                     </motion.div>
                 )}
