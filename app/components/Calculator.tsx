@@ -49,7 +49,6 @@ import {
     type FlameIcon,
 } from "@/lib/flames";
 import { soundManager } from "@/lib/audio";
-import { HeartCraftedPeonyDressBanner } from "@/components/HeartCraftedPeonyDressBanner";
 import {
     renderStoryCardToCanvas,
     exportCardAsBlob,
@@ -818,11 +817,6 @@ export const Calculator = (): React.ReactElement => {
                                     Create Your WhatsApp Status Dare Link
                                 </a>
                             </div>
-
-                        {/* Curated Date Night Style Recommendation (AdSense-Compliant Sponsored Card) */}
-                        <div className="mt-3.5 w-full text-left">
-                            <HeartCraftedPeonyDressBanner variant="card" />
-                        </div>
 
                             {/* Entertainment Notice */}
                         <div className="mt-3.5 w-full rounded-xl border border-pink-100/80 bg-pink-50/50 px-3.5 py-2 text-center">
