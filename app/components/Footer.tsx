@@ -54,6 +54,11 @@ export const Footer = () => {
                                 </Link>
                             </li>
                             <li>
+                                <Link href="/manglik-dosha-calculator" className="font-semibold text-red-600 transition-colors hover:text-red-700">
+                                    Manglik Dosha Calculator
+                                </Link>
+                            </li>
+                            <li>
                                 <Link href="/flames-percentage-calculator" className="font-semibold text-pink-600 transition-colors hover:text-pink-700">
                                     FLAMES Percentage Meter
                                 </Link>

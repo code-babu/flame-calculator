@@ -39,6 +39,12 @@ export const DEFAULT_RELATED_ITEMS: InternalLinkItem[] = [
     href: "/kundali-matching",
   },
   {
+    title: "Manglik Dosha Calculator by Date of Birth",
+    description:
+      "Check whether you have Anshik or Purna Kuja Dosha. Calculate your planetary Mars house placement and authentic cancellation factors.",
+    href: "/manglik-dosha-calculator",
+  },
+  {
     title: "FLAMES Full Form & Acronym Guide",
     description:
       "What is the full form of FLAMES? Understand every letter in F-L-A-M-E-S, classic vs modern interpretations, and relationship outcomes.",

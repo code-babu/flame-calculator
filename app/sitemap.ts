@@ -51,6 +51,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.95,
         },
         {
+            url: `${BASE_URL}/manglik-dosha-calculator`,
+            lastModified: new Date().toISOString(),
+            changeFrequency: "daily",
+            priority: 0.95,
+        },
+        {
             url: `${BASE_URL}/flames-percentage-calculator`,
             lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "daily",

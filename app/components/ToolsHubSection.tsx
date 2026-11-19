@@ -23,6 +23,16 @@ export const TOOLS_ITEMS: ToolItem[] = [
         highlight: true,
     },
     {
+        title: "Manglik Dosha Calculator by Date of Birth",
+        description:
+            "Instant Vedic Kuja Dosha check by date of birth. Discover Mars house placement, Anshik vs Purna severity, and cancellation factors.",
+        href: "/manglik-dosha-calculator",
+        badge: "Kuja Dosha 🛡️",
+        actionLabel: "Check Manglik Dosha",
+        icon: "astro",
+        highlight: true,
+    },
+    {
         title: "Nakshatra Calculator by Date of Birth",
         description:
             "Find your Janma Nakshatra (birth star), Rashi, Pada, ruling planetary lord, lucky gemstone, and Vedic personality insights.",

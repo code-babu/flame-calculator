@@ -56,6 +56,13 @@ const TOOLS: ToolItem[] = [
         badge: "New",
     },
     {
+        label: "Manglik Dosha Check",
+        description: "Vedic Kuja Dosha test & remedies",
+        href: "/manglik-dosha-calculator",
+        icon: Compass,
+        badge: "New",
+    },
+    {
         label: "FLAMES Calculator",
         description: "Classic 90s name compatibility game",
         href: "/",
