@@ -349,23 +349,24 @@ Assumptions: India RPM ≈ \$0.30–0.50, US RPM ≈ \$1.50–3.00
 
 | File | Status | Action |
 |------|--------|--------|
-| `app/kundali-matching/page.tsx` | ❌ Missing | Create |
-| `app/kundali-matching/KundaliClient.tsx` | ❌ Missing | Create |
-| `app/lib/kundali.ts` | ❌ Missing | Create |
-| `app/couple-name-combiner/page.tsx` | ❌ Missing | Create |
-| `app/couple-name-combiner/NameCombinerClient.tsx` | ❌ Missing | Create |
-| `app/lib/name-combiner.ts` | ❌ Missing | Create |
-| `app/gun-milan/page.tsx` | ✅ Exists (article) | Edit — add tool at top |
-| `app/gun-milan/GunMilanClient.tsx` | ❌ Missing | Create |
-| `app/nakshatra-calculator/page.tsx` | ❌ Missing | Create |
-| `app/nakshatra-calculator/NakshatraClient.tsx` | ❌ Missing | Create |
-| `app/lib/nakshatra.ts` | ❌ Missing | Create |
-| `app/love-calculator-by-name/page.tsx` | ❌ Missing | Create |
-| `app/love-calculator-by-name/LoveCalcClient.tsx` | ❌ Missing | Create |
-| `app/whatsapp-dare-games/page.tsx` | ❌ Missing | Create |
-| `app/manglik-dosha-calculator/page.tsx` | ❌ Missing | Create |
-| `app/manglik-dosha-calculator/ManglikClient.tsx` | ❌ Missing | Create |
-| `app/lib/manglik.ts` | ❌ Missing | Create |
+| `app/kundali-matching/page.tsx` | ✅ Completed | Production Live |
+| `app/kundali-matching/KundaliClient.tsx` | ✅ Completed | Production Live |
+| `app/lib/kundali.ts` | ✅ Completed | Production Live |
+| `app/couple-name-combiner/page.tsx` | ✅ Completed | Production Live |
+| `app/couple-name-combiner/NameCombinerClient.tsx` | ✅ Completed | Production Live |
+| `app/lib/name-combiner.ts` | ✅ Completed | Production Live |
+| `app/gun-milan/page.tsx` | ✅ Completed | Upgraded with Interactive Tool |
+| `app/gun-milan/GunMilanClient.tsx` | ✅ Completed | Production Live |
+| `app/nakshatra-calculator/page.tsx` | ✅ Completed | Production Live |
+| `app/nakshatra-calculator/NakshatraClient.tsx` | ✅ Completed | Production Live |
+| `app/lib/nakshatra.ts` | ✅ Completed | Production Live |
+| `app/love-calculator-by-name/page.tsx` | ✅ Completed | Production Live |
+| `app/love-calculator-by-name/LoveCalculatorClient.tsx` | ✅ Completed | Production Live |
+| `app/whatsapp-dare-games/page.tsx` | ✅ Completed | Production Live |
+| `app/whatsapp-dare-games/WhatsappDareHubClient.tsx` | ✅ Completed | Production Live |
+| `app/manglik-dosha-calculator/page.tsx` | ✅ Completed | Production Live |
+| `app/manglik-dosha-calculator/ManglikClient.tsx` | ✅ Completed | Production Live |
+| `app/lib/manglik.ts` | ✅ Completed | Production Live |
 
 ---
 
