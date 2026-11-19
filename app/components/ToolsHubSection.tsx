@@ -112,6 +112,15 @@ export const TOOLS_ITEMS: ToolItem[] = [
         icon: "quiz",
     },
     {
+        title: "WhatsApp Dare Games with Answers",
+        description:
+            "Curated collection of romantic crush dares, friendship challenges, and 1-to-5 number dares with instant answers for WhatsApp status.",
+        href: "/whatsapp-dare-games",
+        badge: "Viral Dares 🔥",
+        actionLabel: "Explore WhatsApp Dares",
+        icon: "quiz",
+    },
+    {
         title: "Retro Name Compatibility Game",
         description:
             "Step into our nostalgic 90s notebook simulator to calculate phonetic compatibility, letter harmony, and relationship fate.",

@@ -62,6 +62,13 @@ const TOOLS: ToolItem[] = [
         icon: Calculator,
     },
     {
+        label: "WhatsApp Dare Games",
+        description: "50+ crush & friend dares with answers",
+        href: "/whatsapp-dare-games",
+        icon: Sparkles,
+        badge: "Viral 🔥",
+    },
+    {
         label: "WhatsApp FLAMES Dare",
         description: "Challenge friends on WhatsApp Status",
         href: "/dare",

@@ -9,6 +9,12 @@ export interface InternalLinkItem {
 
 export const DEFAULT_RELATED_ITEMS: InternalLinkItem[] = [
   {
+    title: "WhatsApp Dare Games Link with Answers",
+    description:
+      "Explore 25+ romantic crush dares, friendship challenges, and 1-to-5 number dares with instant answers ready to copy.",
+    href: "/whatsapp-dare-games",
+  },
+  {
     title: "Love Calculator by Name (Love Percentage Meter)",
     description:
       "Calculate real love percentage by name online with animated heart score, compatibility factors, and roast verdict.",

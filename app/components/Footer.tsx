@@ -94,6 +94,11 @@ export const Footer = () => {
                                 </Link>
                             </li>
                             <li>
+                                <Link href="/whatsapp-dare-games" className="font-semibold text-purple-600 transition-colors hover:text-purple-700">
+                                    WhatsApp Dare Games with Answers
+                                </Link>
+                            </li>
+                            <li>
                                 <Link href="/best-friend-test-questions" className="transition-colors hover:text-pink-600">
                                     Best Friend Test Questions
                                 </Link>

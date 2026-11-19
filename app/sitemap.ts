@@ -15,6 +15,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 1.0,
         },
         {
+            url: `${BASE_URL}/whatsapp-dare-games`,
+            lastModified: new Date().toISOString(),
+            changeFrequency: "daily",
+            priority: 0.95,
+        },
+        {
             url: `${BASE_URL}/dare`,
             lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "daily",
