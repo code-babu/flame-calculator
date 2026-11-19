@@ -29,6 +29,13 @@ interface ToolItem {
 
 const TOOLS: ToolItem[] = [
     {
+        label: "Kundali Matching",
+        description: "36 Guna Ashtakoota marriage horoscope",
+        href: "/kundali-matching",
+        icon: Compass,
+        badge: "New",
+    },
+    {
         label: "FLAMES Calculator",
         description: "Classic 90s name compatibility game",
         href: "/",

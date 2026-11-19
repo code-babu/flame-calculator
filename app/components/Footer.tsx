@@ -38,6 +38,11 @@ export const Footer = () => {
                                 </Link>
                             </li>
                             <li>
+                                <Link href="/kundali-matching" className="font-semibold text-rose-600 transition-colors hover:text-rose-700">
+                                    Kundali Matching (36 Gunas)
+                                </Link>
+                            </li>
+                            <li>
                                 <Link href="/flames-percentage-calculator" className="font-semibold text-pink-600 transition-colors hover:text-pink-700">
                                     FLAMES Percentage Meter
                                 </Link>

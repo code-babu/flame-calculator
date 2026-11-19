@@ -9,6 +9,12 @@ export interface InternalLinkItem {
 
 export const DEFAULT_RELATED_ITEMS: InternalLinkItem[] = [
   {
+    title: "Kundali Matching by Name & Date of Birth",
+    description:
+      "Check free 36 Guna Ashtakoota marriage compatibility, inspect Nadi and Bhakoot doshas, and get your horoscope score online.",
+    href: "/kundali-matching",
+  },
+  {
     title: "FLAMES Full Form & Acronym Guide",
     description:
       "What is the full form of FLAMES? Understand every letter in F-L-A-M-E-S, classic vs modern interpretations, and relationship outcomes.",

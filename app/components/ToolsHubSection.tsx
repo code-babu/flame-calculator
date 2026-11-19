@@ -13,6 +13,16 @@ export interface ToolItem {
 
 export const TOOLS_ITEMS: ToolItem[] = [
     {
+        title: "Kundali Matching by Name & Date of Birth",
+        description:
+            "Calculate authentic 36 Guna Ashtakoota marriage compatibility, inspect Nadi and Bhakoot doshas, and view detailed horoscope harmony.",
+        href: "/kundali-matching",
+        badge: "Vedic Milan",
+        actionLabel: "Match Kundali Online",
+        icon: "astro",
+        highlight: true,
+    },
+    {
         title: "FLAMES Calculator Percentage Meter",
         description:
             "Calculate your exact numerical love percentage (0% to 100%) alongside the classic letter outcome with an interactive animated radial meter.",

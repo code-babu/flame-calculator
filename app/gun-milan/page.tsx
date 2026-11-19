@@ -305,6 +305,9 @@ export default function GunMilanPage() {
                             While Kundli matching remains an important cultural tradition for millions of families globally, modern relationship psychologists emphasize that love, emotional maturity, mutual trust, and shared values are the true foundation of long-term partnership.
                         </p>
                         <p>
+                            Looking for an instant calculation? Try our free <Link href="/kundali-matching" className="font-semibold text-rose-600 underline underline-offset-4">Kundali Matching by Name &amp; Date of Birth</Link> tool to check your exact 36 Gunas score and Nadi Dosha live.
+                        </p>
+                        <p>
                             If you want a fun, lighthearted way to explore compatibility with your partner or crush without needing birth times and star charts, try our free online <Link href="/" className="font-semibold text-pink-600 underline underline-offset-4">FLAMES Calculator</Link> for instant results!
                         </p>
                     </section>
