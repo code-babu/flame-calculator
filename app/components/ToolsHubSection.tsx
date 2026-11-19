@@ -23,6 +23,16 @@ export const TOOLS_ITEMS: ToolItem[] = [
         highlight: true,
     },
     {
+        title: "Nakshatra Calculator by Date of Birth",
+        description:
+            "Find your Janma Nakshatra (birth star), Rashi, Pada, ruling planetary lord, lucky gemstone, and Vedic personality insights.",
+        href: "/nakshatra-calculator",
+        badge: "Birth Star",
+        actionLabel: "Find My Nakshatra",
+        icon: "astro",
+        highlight: true,
+    },
+    {
         title: "Couple Name Combiner & Ship Name Maker",
         description:
             "Combine two names into cute couple nicknames, viral relationship ship names, wedding hashtags, and blended baby names.",

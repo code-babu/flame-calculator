@@ -36,6 +36,12 @@ const TOOLS: ToolItem[] = [
         badge: "Trending",
     },
     {
+        label: "Nakshatra Calculator",
+        description: "Find birth star, rashi, and pada",
+        href: "/nakshatra-calculator",
+        icon: Compass,
+    },
+    {
         label: "Kundali Matching",
         description: "36 Guna Ashtakoota marriage horoscope",
         href: "/kundali-matching",

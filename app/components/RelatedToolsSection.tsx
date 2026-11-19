@@ -9,6 +9,12 @@ export interface InternalLinkItem {
 
 export const DEFAULT_RELATED_ITEMS: InternalLinkItem[] = [
   {
+    title: "Nakshatra Calculator by Date of Birth",
+    description:
+      "Find your Janma Nakshatra (birth star), Rashi, Pada, and ruling planet with full Vedic astrological traits.",
+    href: "/nakshatra-calculator",
+  },
+  {
     title: "Couple Name Combiner & Ship Name Maker",
     description:
       "Combine two names to create cute couple nicknames, trending relationship ship names, wedding hashtags, and baby names.",

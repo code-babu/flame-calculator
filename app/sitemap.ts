@@ -27,6 +27,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.95,
         },
         {
+            url: `${BASE_URL}/nakshatra-calculator`,
+            lastModified: new Date().toISOString(),
+            changeFrequency: "daily",
+            priority: 0.95,
+        },
+        {
             url: `${BASE_URL}/kundali-matching`,
             lastModified: new Date().toISOString(),
             changeFrequency: "daily",

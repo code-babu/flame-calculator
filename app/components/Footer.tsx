@@ -39,6 +39,11 @@ export const Footer = () => {
                                 </Link>
                             </li>
                             <li>
+                                <Link href="/nakshatra-calculator" className="font-semibold text-indigo-600 transition-colors hover:text-indigo-700">
+                                    Nakshatra Calculator
+                                </Link>
+                            </li>
+                            <li>
                                 <Link href="/kundali-matching" className="font-semibold text-rose-600 transition-colors hover:text-rose-700">
                                     Kundali Matching (36 Gunas)
                                 </Link>
