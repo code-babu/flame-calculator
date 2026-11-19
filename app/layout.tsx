@@ -194,9 +194,9 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(rootStructuredData) }}
         />
-        {/* Google tag (gtag.js) */}
+        {/* Google Tag Manager (gtm.js) */}
         <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-XSFTEESF6G"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-K27BX5F4"
           strategy="afterInteractive"
         />
         <Script id="google-analytics" strategy="afterInteractive">
@@ -204,8 +204,6 @@ export default function RootLayout({
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-
-            gtag('config', 'G-XSFTEESF6G');
           `}
         </Script>
         <Header />
