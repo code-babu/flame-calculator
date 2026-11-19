@@ -21,6 +21,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.95,
         },
         {
+            url: `${BASE_URL}/love-calculator-by-name`,
+            lastModified: new Date().toISOString(),
+            changeFrequency: "daily",
+            priority: 0.95,
+        },
+        {
             url: `${BASE_URL}/couple-name-combiner`,
             lastModified: new Date().toISOString(),
             changeFrequency: "daily",

@@ -9,6 +9,12 @@ export interface InternalLinkItem {
 
 export const DEFAULT_RELATED_ITEMS: InternalLinkItem[] = [
   {
+    title: "Love Calculator by Name (Love Percentage Meter)",
+    description:
+      "Calculate real love percentage by name online with animated heart score, compatibility factors, and roast verdict.",
+    href: "/love-calculator-by-name",
+  },
+  {
     title: "Nakshatra Calculator by Date of Birth",
     description:
       "Find your Janma Nakshatra (birth star), Rashi, Pada, and ruling planet with full Vedic astrological traits.",

@@ -34,6 +34,11 @@ export const Footer = () => {
                                 </Link>
                             </li>
                             <li>
+                                <Link href="/love-calculator-by-name" className="font-semibold text-rose-600 transition-colors hover:text-rose-700">
+                                    Love Calculator by Name
+                                </Link>
+                            </li>
+                            <li>
                                 <Link href="/couple-name-combiner" className="font-semibold text-pink-600 transition-colors hover:text-pink-700">
                                     Couple Name Combiner
                                 </Link>

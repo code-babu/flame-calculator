@@ -43,6 +43,16 @@ export const TOOLS_ITEMS: ToolItem[] = [
         highlight: true,
     },
     {
+        title: "Love Calculator by Name (Love Meter)",
+        description:
+            "Calculate real love compatibility percentage between two names with full 4-factor relationship breakdown and roast verdict.",
+        href: "/love-calculator-by-name",
+        badge: "49K Viral 🔥",
+        actionLabel: "Calculate Love %",
+        icon: "flame",
+        highlight: true,
+    },
+    {
         title: "FLAMES Calculator Percentage Meter",
         description:
             "Calculate your exact numerical love percentage (0% to 100%) alongside the classic letter outcome with an interactive animated radial meter.",

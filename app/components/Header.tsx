@@ -29,6 +29,13 @@ interface ToolItem {
 
 const TOOLS: ToolItem[] = [
     {
+        label: "Love Calculator by Name",
+        description: "Real love percentage test & compatibility",
+        href: "/love-calculator-by-name",
+        icon: Heart,
+        badge: "Hot 🔥",
+    },
+    {
         label: "Couple Name Combiner",
         description: "Cute ship names and wedding hashtags",
         href: "/couple-name-combiner",
