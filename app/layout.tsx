@@ -4,6 +4,7 @@ import { Poppins, Inter, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import { Footer } from "./components/Footer";
 import { Header } from "@/components/Header";
+import EzoicRouteHandler from "@/components/EzoicRouteHandler";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -187,8 +188,25 @@ export default function RootLayout({
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1846137430180625"
           crossOrigin="anonymous"
         />
+        {/* Ezoic Privacy / CMP */}
+        <Script
+          id="ezoic-cmp"
+          src="https://cmp.gatekeeperconsent.com/min.js"
+          strategy="beforeInteractive"
+          data-cfasync="false"
+        />
+        <Script
+          id="ezoic-cmp-2"
+          src="https://the.gatekeeperconsent.com/cmp.min.js"
+          strategy="beforeInteractive"
+          data-cfasync="false"
+        />
+        {/* Ezoic Standalone & Analytics */}
+        <script async src="//www.ezojs.com/ezoic/sa.min.js" />
+        <script async src="//ezoicanalytics.com/analytics.js" />
       </head>
       <body className="min-h-full flex flex-col font-inter bg-background text-foreground selection:bg-pink-500 selection:text-white">
+        <EzoicRouteHandler />
         <script
           id="root-schema-jsonld"
           type="application/ld+json"
