@@ -5,9 +5,9 @@ import { Clock, Calendar, User, Sparkles, CheckCircle2, HeartHandshake } from "l
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "Name Matching for Marriage & Numerology";
+const pageTitle = "Name Matching for Marriage: Test Compatibility by Date of Birth";
 const pageDescription =
-    "Discover how name matching for marriage uses Chaldean and Pythagorean numerology to analyze compatibility, communication harmony, and long-term marital alignment.";
+    "Check marriage compatibility by name and birthdate! Use ancient Chaldean and Pythagorean numerology to test marital harmony, life destiny, and partnership.";
 const pageUrl = "https://www.flamecalculator.in/name-matching-for-marriage";
 
 export const metadata: Metadata = {

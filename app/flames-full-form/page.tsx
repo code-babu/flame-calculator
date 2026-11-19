@@ -5,9 +5,9 @@ import { Clock, Calendar, User, BookOpen, CheckCircle2 } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "FLAMES Full Form: Exact Meaning of F, L, A, M, E, S (90s Math)";
+const pageTitle = "FLAMES Full Form: Exact Meaning of Each Letter & 90s Rules";
 const pageDescription =
-    "Discover the authentic FLAMES full form: F=Friends, L=Love, A=Affection, M=Marriage, E=Enemies, S=Soulmates/Siblings. Learn letter meanings & 90s math rules!";
+    "What does FLAMES stand for? Discover the authentic 1990s meaning of F, L, A, M, E, S, hidden remainder rules, and how to test two names on paper step-by-step.";
 const pageUrl = "https://www.flamecalculator.in/flames-full-form";
 
 export const metadata: Metadata = {

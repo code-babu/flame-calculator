@@ -26,6 +26,7 @@ import {
     BookOpen,
     Download,
     Share2,
+    MessageCircle,
     X,
     Zap,
 } from "lucide-react";
@@ -244,7 +245,7 @@ export const Calculator = (): React.ReactElement => {
 
     const shareUrl = "https://www.flamecalculator.in/";
     const shareText = result
-        ? `🔥 FLAMES Result for ${name1} & ${name2}: It's ${result.meaning.label.toUpperCase()} (${result.compatibilityScore}% Compatibility Score)! Calculate yours on ${shareUrl}`
+        ? `🔥 We tested our names on FLAMES and got ${result.meaning.label.toUpperCase()} (${result.compatibilityScore}% match)! 🙈\n\n"${result.meaning.roast}"\n\nCheck yours here: ${shareUrl}`
         : "";
 
     const copyResult = async (): Promise<void> => {
@@ -706,6 +707,36 @@ export const Calculator = (): React.ReactElement => {
                             ))}
                         </div>
 
+                        {/* Roast & Hype Verdict */}
+                        {result.meaning.roast && (
+                            <div className="mt-3.5 w-full max-w-md rounded-2xl border border-rose-200/90 bg-gradient-to-r from-rose-50/90 via-pink-50/80 to-amber-50/70 p-3.5 text-left shadow-2xs">
+                                <div className="flex items-start gap-2.5">
+                                    <span className="text-xl leading-none">💬</span>
+                                    <div>
+                                        <p className="font-poppins text-[11px] font-bold uppercase tracking-wider text-rose-600">
+                                            The Verdict:
+                                        </p>
+                                        <p className="mt-0.5 font-inter text-xs sm:text-sm font-medium italic leading-relaxed text-slate-800">
+                                            &ldquo;{result.meaning.roast}&rdquo;
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Primary 1-Tap WhatsApp Share */}
+                        <button
+                            type="button"
+                            onClick={() => shareTo("whatsapp")}
+                            className="mt-3.5 flex w-full max-w-md items-center justify-center gap-2.5 rounded-2xl bg-emerald-500 py-3 px-5 font-poppins text-xs sm:text-sm font-bold text-white shadow-md shadow-emerald-500/25 transition-all hover:bg-emerald-600 hover:shadow-lg hover:shadow-emerald-500/30 active:scale-98"
+                        >
+                            <MessageCircle size={18} className="fill-white" />
+                            <span>Share Verdict to WhatsApp</span>
+                            <span className="rounded-full bg-emerald-600/70 px-2 py-0.5 text-[10px] font-semibold text-emerald-100">
+                                1-Tap
+                            </span>
+                        </button>
+
                         {/* ─── BRANDED STORY CARD PREVIEW & INSTANT 1-CLICK DOWNLOAD ─── */}
                         <div className="mt-5 w-full rounded-2xl border border-pink-200/80 bg-gradient-to-b from-white/90 via-pink-50/40 to-purple-50/40 p-4 shadow-sm text-left">
                             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-pink-100 pb-2.5">
@@ -805,18 +836,24 @@ export const Calculator = (): React.ReactElement => {
                         </div>
 
                         {/* WhatsApp Dare CTA */}
-                            <div className="mt-3 w-full rounded-2xl border border-pink-200/90 bg-gradient-to-r from-pink-500/10 via-rose-500/10 to-purple-500/10 p-3.5 text-center">
-                                <p className="font-poppins text-xs font-bold text-slate-800">
-                                    Want to see who secretly checks their FLAMES with you? 🙈
-                                </p>
-                                <a
-                                    href={name1 ? `/dare?to=${encodeURIComponent(name1)}` : "/dare"}
-                                    className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-pink-600 px-4 py-2 font-poppins text-xs font-bold text-white shadow-xs transition-all hover:bg-pink-700 active:scale-95"
-                                >
-                                    <Sparkles size={13} />
-                                    Create Your WhatsApp Status Dare Link
-                                </a>
-                            </div>
+                        <div className="mt-3.5 w-full rounded-2xl border border-pink-200/90 bg-gradient-to-r from-pink-500/10 via-rose-500/10 to-purple-500/10 p-4 text-center">
+                            <span className="inline-block rounded-full bg-pink-100 px-3 py-0.5 font-poppins text-[10px] font-bold text-pink-700 uppercase tracking-wider">
+                                Multiplayer Dare
+                            </span>
+                            <p className="mt-1 font-poppins text-xs sm:text-sm font-bold text-slate-800">
+                                Want to see who secretly tests their FLAMES with you? 🙈
+                            </p>
+                            <p className="mt-0.5 font-inter text-[11px] text-slate-600 max-w-sm mx-auto">
+                                Put a Dare link on your WhatsApp Status or Story. Friends enter their name to see what they get with you!
+                            </p>
+                            <a
+                                href={name1 ? `/dare?to=${encodeURIComponent(name1)}` : "/dare"}
+                                className="mt-2.5 inline-flex items-center gap-1.5 rounded-xl bg-pink-600 px-5 py-2.5 font-poppins text-xs font-bold text-white shadow-md shadow-pink-500/25 transition-all hover:bg-pink-700 active:scale-95"
+                            >
+                                <Sparkles size={14} />
+                                Create Your WhatsApp Dare Link 👉
+                            </a>
+                        </div>
 
                             {/* Entertainment Notice */}
                         <div className="mt-3.5 w-full rounded-xl border border-pink-100/80 bg-pink-50/50 px-3.5 py-2 text-center">

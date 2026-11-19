@@ -21,10 +21,10 @@ import { Analytics } from "@vercel/analytics/next";
 /* ─── Page-level metadata (only works in a Server Component) ─── */
 export const metadata: Metadata = {
   title: {
-    absolute: "FLAMES Calculator – Play Authentic FLAMES Game Online by Name",
+    absolute: "FLAMES Calculator: Calculate FLAMES Game Online [Love Test]",
   },
   description:
-    "Play the authentic FLAMES game online. Calculate love compatibility between two names with instant 90s letter elimination math, percentage & relationship destiny.",
+    "Calculate FLAMES online for free! Enter two names to test love compatibility with instant 90s letter elimination math, percentage score & relationship destiny.",
   keywords: [
     "flames calculator",
     "flames game online",
@@ -37,9 +37,9 @@ export const metadata: Metadata = {
     canonical: "https://www.flamecalculator.in",
   },
   openGraph: {
-    title: "FLAMES Calculator – Play Authentic FLAMES Game Online by Name",
+    title: "FLAMES Calculator: Calculate FLAMES Game Online [Love Test]",
     description:
-      "Play the authentic FLAMES game online. Calculate love compatibility between two names with instant 90s letter elimination math, percentage & relationship destiny.",
+      "Calculate FLAMES online for free! Enter two names to test love compatibility with instant 90s letter elimination math, percentage score & relationship destiny.",
     url: "https://www.flamecalculator.in",
     siteName: "FLAMES Calculator",
     locale: "en_IN",
@@ -55,9 +55,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "FLAMES Calculator – Play Authentic FLAMES Game Online by Name",
+    title: "FLAMES Calculator: Calculate FLAMES Game Online [Love Test]",
     description:
-      "Play the authentic FLAMES game online. Calculate love compatibility between two names with instant 90s letter elimination math, percentage & relationship destiny.",
+      "Calculate FLAMES online for free! Enter two names to test love compatibility with instant 90s letter elimination math, percentage score & relationship destiny.",
     images: ["/og-image.jpg"],
   },
 };

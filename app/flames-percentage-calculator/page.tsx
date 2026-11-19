@@ -5,9 +5,9 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import { FlamesPercentageTool } from "./FlamesPercentageTool";
 
-const pageTitle = "FLAMES Calculator Percentage: Test Your Real Love Score";
+const pageTitle = "FLAMES Percentage Calculator: Test Love Compatibility Score";
 const pageDescription =
-    "Calculate your FLAMES love percentage instantly with names. Discover your exact relationship compatibility score, letter formula, and meaning for free.";
+    "Calculate your exact FLAMES love percentage online! Enter two names to see compatibility percentage score (0% to 100%), letter elimination math & destiny.";
 const pageUrl = "https://www.flamecalculator.in/flames-percentage-calculator";
 
 export const metadata: Metadata = {

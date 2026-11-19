@@ -93,11 +93,11 @@ export function DareClient({ initialTo = "" }: DareClientProps) {
     };
 
     const whatsappStatusMessage = generatedLink
-        ? `🔥 School nostalgia test! What letter do our names get on FLAMES? Test yours with me here 👉 ${generatedLink}`
+        ? `🔥 FLAMES Challenge! What letter do our names get? Test our compatibility here 👉 ${generatedLink}`
         : "";
 
     const whatsappReplyMessage = result && targetName
-        ? `Hey ${targetName}! 🙈 I just tested our names on your FLAMES Dare link and we got ${result.meaning.label.toUpperCase()} (${result.compatibilityScore}% match)! Check it out: https://www.flamecalculator.in/dare?to=${encodeURIComponent(targetName)}`
+        ? `Hey ${targetName}! 🙈 I just tested our names on your FLAMES Dare link and we got ${result.meaning.label.toUpperCase()} (${result.compatibilityScore}% match)!\n\n"${result.meaning.roast}" 👀\n\nTest yours: https://www.flamecalculator.in/dare?to=${encodeURIComponent(targetName)}`
         : "";
 
     return (
@@ -223,6 +223,13 @@ export function DareClient({ initialTo = "" }: DareClientProps) {
                                 <p className="mt-3 font-inter text-xs leading-relaxed text-slate-600 sm:text-sm">
                                     {result.meaning.short}
                                 </p>
+                                {result.meaning.roast && (
+                                    <div className="mt-3 rounded-xl border border-rose-200 bg-white/80 p-2.5 text-center shadow-2xs">
+                                        <p className="font-inter text-xs italic font-medium text-rose-700">
+                                            &ldquo;{result.meaning.roast}&rdquo;
+                                        </p>
+                                    </div>
+                                )}
                             </div>
 
                             {/* WhatsApp Direct Reply */}

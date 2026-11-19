@@ -4,9 +4,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 
-const pageTitle = "Name Compatibility Game on Paper — 90s Nostalgic FLAMES";
+const pageTitle = "Name Compatibility Game: Play FLAMES, HOPE & CAMEL on Paper";
 const pageDescription =
-    "Relive the nostalgic charm of the name compatibility game on paper! Explore 90s classroom paper games like FLAMES, HOPE, CAMEL, and handwritten romance predictions.";
+    "Play classic 90s name compatibility games on paper! Discover how FLAMES, HOPE, and CAMEL work with step-by-step rules and nostalgic schoolroom paper tests.";
 
 export const metadata: Metadata = {
     title: pageTitle,
