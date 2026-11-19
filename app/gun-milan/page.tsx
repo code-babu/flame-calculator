@@ -4,26 +4,29 @@ import Image from "next/image";
 import { Clock, Calendar, User, Sparkles, CheckCircle2, Compass } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
+import { GunMilanClient } from "./GunMilanClient";
 
-const pageTitle = "Gun Milan: 36 Guna Matching for Marriage";
+const pageTitle = "Gun Milan Calculator: 36 Guna Matching by Name & DOB Online";
 const pageDescription =
-    "Explore the Vedic Ashtakoota 36 Guna matching system in Kundli matchmaking. Learn scoring thresholds, the 8 Gunas, Nadi Dosha, and how online astrology compares with name compatibility.";
+    "Free Gun Milan Calculator for marriage. Calculate 36 Gunas Ashtakoota score online by name and date of birth with full Guna breakdown and Nadi Dosha check.";
 const pageUrl = "https://www.flamecalculator.in/gun-milan";
 
 export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
     keywords: [
+        "gun milan by name",
         "gun milan",
-        "love flames by astrology",
-        "jayshree online marriage and friendship",
-        "gun milan for marriage",
-        "ashtakoota system",
+        "gun milan calculator",
+        "guna milan",
+        "gun milan by name and date of birth",
+        "ashtakoota milan",
+        "gun milan chart",
+        "gun milan calculator by name",
+        "guna milan by name",
         "36 gunas matching",
         "kundli matching astrology",
-        "horoscope compatibility",
         "nadi dosha meaning",
-        "flames calculator true",
     ],
     alternates: {
         canonical: pageUrl,
@@ -52,7 +55,7 @@ const articleSchema = {
     url: pageUrl,
     image: "https://www.flamecalculator.in/og-image.jpg",
     datePublished: "2026-08-04T00:00:00+00:00",
-    dateModified: "2026-09-04T00:00:00+00:00",
+    dateModified: "2026-11-19T00:00:00+00:00",
     author: {
         "@type": "Organization",
         name: "FLAMES Calculator Astrological Research Team",
@@ -82,9 +85,31 @@ const breadcrumbSchema = {
         {
             "@type": "ListItem",
             position: 2,
-            name: "Gun Milan Guide",
+            name: "Gun Milan Calculator",
             item: pageUrl,
         },
+    ],
+};
+
+const softwareAppSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "Gun Milan Calculator: 36 Guna Matching Online",
+    operatingSystem: "All (Web Browser, iOS, Android, Desktop)",
+    applicationCategory: "LifestyleApplication",
+    url: pageUrl,
+    description: pageDescription,
+    offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "INR",
+    },
+    featureList: [
+        "Instant Ashtakoota 36 Gunas calculation by name and birth date",
+        "Vedic phonetic Swar Shastra and Nakshatra matching",
+        "Automated Nadi Dosha and Bhakoot Dosha detection",
+        "Full 8 Gunas breakdown (Varna, Vasya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, Nadi)",
+        "One-click WhatsApp marriage compatibility verdict sharing",
     ],
 };
 
@@ -94,26 +119,34 @@ const faqSchema = {
     mainEntity: [
         {
             "@type": "Question",
-            name: "What is a good Gun Milan score out of 36?",
+            name: "What is Gun Milan in Indian matchmaking?",
             acceptedAnswer: {
                 "@type": "Answer",
-                text: "A score of 18 points or above (out of 36) is considered the minimum acceptable threshold for marriage compatibility in Vedic astrology. Scores between 25 and 32 are considered very good, while 33+ is rare and exceptional.",
+                text: "Gun Milan (also called Ashtakoota Milan) is a traditional Vedic astrology system used to evaluate the compatibility of a prospective bride and groom. It assesses 8 distinct behavioral and biological dimensions (Kootas) totaling 36 points (Gunas) based on the birth Moon placements.",
             },
         },
         {
             "@type": "Question",
-            name: "What are the 8 Gunas in the Ashtakoota system?",
+            name: "How many Gunas are needed for a successful marriage?",
             acceptedAnswer: {
                 "@type": "Answer",
-                text: "The 8 Gunas are Varna (1 pt), Vashya (2 pts), Tara (3 pts), Yoni (4 pts), Graha Maitri (5 pts), Gana (6 pts), Bhakoot (7 pts), and Nadi (8 pts), totaling 36 points.",
+                text: "In Vedic matchmaking, 18 out of 36 Gunas is the minimum threshold for approval. A score of 18-24 is average, 25-32 is very good, and 33-36 is considered an exceptional, auspicious celestial match.",
             },
         },
         {
             "@type": "Question",
-            name: "How does Gun Milan differ from the FLAMES calculator?",
+            name: "Can Gun Milan be calculated by name only?",
             acceptedAnswer: {
                 "@type": "Answer",
-                text: "Gun Milan is an ancient Vedic astrological calculation based on lunar birth charts (Kundli) and planetary positions, whereas FLAMES is a playful recreational letter-cancellation game.",
+                text: "Yes, when birth times are unavailable, traditional Vedic astrology uses Naam Rashi (Name Zodiac) based on Swar Shastra phonetics to evaluate the 36 Gunas between two names.",
+            },
+        },
+        {
+            "@type": "Question",
+            name: "What is Nadi Dosha in Gun Milan?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "Nadi Koota carries 8 points (the highest weight). If both individuals share the same Nadi (Aadi, Madhya, or Antya), it results in Nadi Dosha, which traditionally signifies potential health or progeny challenges unless astrologically cancelled.",
             },
         },
     ],
@@ -143,23 +176,27 @@ export default function GunMilanPage() {
             />
             <script
                 type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppSchema) }}
+            />
+            <script
+                type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
             />
 
             {/* Header Hero */}
-            <header className="border-b border-pink-100/60 bg-gradient-to-b from-purple-50/70 via-white to-transparent px-5 pb-14 pt-32 sm:pt-36">
+            <header className="border-b border-purple-100/60 bg-gradient-to-b from-purple-50/70 via-white to-transparent px-5 pb-10 pt-32 sm:pt-36">
                 <div className="mx-auto max-w-4xl">
-                    <Breadcrumbs items={[{ label: "Gun Milan" }]} className="mb-6" />
+                    <Breadcrumbs items={[{ label: "Gun Milan", href: "/gun-milan" }]} className="mb-6" />
 
                     <div className="inline-flex items-center gap-2 rounded-full border border-purple-200 bg-white/80 px-3.5 py-1 text-xs font-semibold text-purple-700 shadow-2xs">
-                        <Compass size={14} /> Vedic Astrology Guide
+                        <Compass size={14} /> Vedic Horoscope Calculator
                     </div>
 
                     <h1 className="mt-4 font-poppins text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
                         {pageTitle}
                     </h1>
 
-                    <p className="mt-5 font-inter text-lg leading-relaxed text-slate-600">
+                    <p className="mt-4 font-inter text-base sm:text-lg leading-relaxed text-slate-600">
                         {pageDescription}
                     </p>
 
@@ -168,12 +205,15 @@ export default function GunMilanPage() {
                             <User size={14} className="text-purple-500" /> Vedic Editorial Team
                         </span>
                         <span className="flex items-center gap-1.5">
-                            <Calendar size={14} className="text-purple-500" /> Updated August 2026
+                            <Calendar size={14} className="text-purple-500" /> Updated November 2026
                         </span>
                         <span className="flex items-center gap-1.5">
-                            <Clock size={14} className="text-purple-500" /> 7 min read
+                            <Clock size={14} className="text-purple-500" /> Instant Calculator + 7 min guide
                         </span>
                     </div>
+
+                    {/* Interactive Calculator Tool */}
+                    <GunMilanClient />
                 </div>
             </header>
 
@@ -197,106 +237,101 @@ export default function GunMilanPage() {
                             </li>
                             <li className="flex items-start gap-2.5">
                                 <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-purple-600" />
-                                <span>For lighthearted, instant name-based romance testing, you can use the modern <Link href="/" className="font-semibold text-pink-600 underline underline-offset-4">FLAMES Calculator</Link>.</span>
+                                <span>For lighthearted, instant name-based romance testing, you can also use our modern <Link href="/" className="font-semibold text-pink-600 underline underline-offset-4">FLAMES Calculator</Link> or <Link href="/kundali-matching" className="font-semibold text-purple-600 underline underline-offset-4">Kundali Matching Tool</Link>.</span>
                             </li>
                         </ul>
                     </div>
 
-                    <div className="overflow-hidden rounded-3xl border border-slate-200 shadow-sm">
-                        <Image
-                            src="/media/gun-milan/gun-milan-1.webp"
-                            alt="Astrological chart calculation for Gun Milan horoscope matching"
-                            width={850}
-                            height={480}
-                            className="w-full object-cover"
-                        />
-                    </div>
-
-                    {/* Section 1 */}
+                    {/* Section 1: What is Gun Milan */}
                     <section className="space-y-4">
                         <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                            Understanding Gun Milan in Vedic Astrology
+                            What is Gun Milan in Vedic Astrology?
                         </h2>
                         <p>
-                            In traditional Indian culture, marriage is viewed not merely as a union of two individuals, but as the coming together of two families, karmic paths, and emotional destinies. <strong>Gun Milan</strong> (also known as <em>Kundli Milan</em> or <em>Horoscope Matching</em>) is the Vedic astrological process of assessing compatibility between prospective partners using their birth charts.
+                            In classical Indian matchmaking, <strong>Gun Milan</strong> (also referred to as <em>Kundli Milan</em> or <em>Ashtakoota matching</em>) is an ancient analytical method used to predict the longevity, mental compatibility, physical attraction, and financial harmony of an arranged or love marriage.
                         </p>
                         <p>
-                            The core premise rests on the position of the Moon (<em>Chandra</em>) at the exact moment of birth. Because the Moon governs the subconscious mind, emotional temperaments, and psychological inclinations, comparing the couple&apos;s lunar constellations (<em>Nakshatras</em>) provides deep insight into how they will interact over decades of married life.
+                            Unlike Western sun-sign horoscopes, Vedic astrology focuses heavily on the position of the <strong>Moon (Chandra)</strong> at the exact moment of birth. The Moon rules the subconscious mind, emotional instinct, and behavioral reactions. Gun Milan analyzes how the Moon signs (Rashis) and lunar constellations (Nakshatras) of the prospective partners harmonize across eight essential areas of life.
                         </p>
                     </section>
 
-                    {/* Section 2: The 8 Gunas Table */}
+                    {/* Section 2: 8 Gunas Table */}
                     <section className="space-y-4">
                         <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                            The Ashtakoota System: 8 Pillars of Compatibility
+                            The 8 Gunas of Ashtakoota Milan (36 Points Breakdown)
                         </h2>
                         <p>
-                            The Sanskrit term <em>Ashta</em> means &ldquo;eight&rdquo; and <em>Koota</em> means &ldquo;category&rdquo;. Each Koota is assigned a weighted score from 1 to 8, summing to a maximum possible score of <strong>36 Gunas</strong>:
+                            The total compatibility score is calculated out of <strong>36 Gunas</strong>. Each of the eight categories (Kootas) carries an increasing point weight from 1 to 8:
                         </p>
 
-                        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
-                            <table className="w-full border-collapse text-left font-inter text-sm">
-                                <thead>
-                                    <tr className="border-b border-slate-200 bg-slate-50 font-semibold text-slate-900">
-                                        <th className="p-3.5">Koota (Guna)</th>
-                                        <th className="p-3.5">Maximum Points</th>
-                                        <th className="p-3.5">Compatibility Dimension</th>
+                        <div className="overflow-x-auto rounded-2xl border border-slate-200">
+                            <table className="w-full text-left text-sm text-slate-700">
+                                <thead className="bg-slate-100 text-xs uppercase tracking-wider text-slate-700">
+                                    <tr>
+                                        <th className="px-4 py-3">Guna (Koota)</th>
+                                        <th className="px-4 py-3">Max Points</th>
+                                        <th className="px-4 py-3">Core Meaning &amp; Relationship Area</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-100 text-slate-700">
-                                    {GUNAS.map((g) => (
-                                        <tr key={g.name} className="hover:bg-slate-50/50">
-                                            <td className="p-3.5 font-semibold text-slate-900">{g.name}</td>
-                                            <td className="p-3.5 font-mono font-bold text-purple-700">{g.points} pts</td>
-                                            <td className="p-3.5 text-slate-600">{g.focus}</td>
+                                <tbody className="divide-y divide-slate-100">
+                                    {GUNAS.map((guna) => (
+                                        <tr key={guna.name} className="hover:bg-slate-50">
+                                            <td className="px-4 py-3 font-semibold text-slate-900">{guna.name}</td>
+                                            <td className="px-4 py-3 font-bold text-purple-600">{guna.points}</td>
+                                            <td className="px-4 py-3 text-slate-600">{guna.focus}</td>
                                         </tr>
                                     ))}
+                                    <tr className="bg-purple-50/50 font-bold text-slate-900">
+                                        <td className="px-4 py-3">Total Maximum Score</td>
+                                        <td className="px-4 py-3 text-purple-700">36 Points</td>
+                                        <td className="px-4 py-3">100% Comprehensive Ashtakoota System</td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
                     </section>
 
-                    {/* Section 3: Scoring Interpretation */}
+                    {/* Section 3: Scoring Thresholds */}
                     <section className="space-y-4">
                         <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                            How to Interpret Gun Milan Scores
+                            How Many Points Are Good for Marriage?
                         </h2>
                         <p>
-                            Astrologers interpret total Guna scores according to four traditional tiers:
+                            Traditionally, astrologers classify marriage prospects into four scoring bands:
                         </p>
-
                         <div className="grid gap-4 sm:grid-cols-2">
-                            <div className="rounded-2xl border border-rose-200 bg-rose-50/60 p-5">
-                                <h3 className="font-poppins text-lg font-bold text-rose-700">Less than 18 Points &mdash; Inauspicious</h3>
-                                <p className="mt-1.5 font-inter text-sm text-slate-600">
-                                    High probability of frequent disagreements, emotional disconnect, or physiological incompatibility. Marriage is generally not recommended under traditional rules.
+                            <div className="rounded-2xl border border-emerald-100 bg-emerald-50/50 p-5">
+                                <div className="font-poppins font-bold text-emerald-900">28 to 36 Points</div>
+                                <div className="text-xs font-semibold text-emerald-700">Uttam (Excellent Match)</div>
+                                <p className="mt-2 text-sm text-slate-600">
+                                    Extremely rare and highly auspicious. High mutual respect, enduring peace, and mutual prosperity.
                                 </p>
                             </div>
-
-                            <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-5">
-                                <h3 className="font-poppins text-lg font-bold text-amber-700">18 to 24 Points &mdash; Average Match</h3>
-                                <p className="mt-1.5 font-inter text-sm text-slate-600">
-                                    Acceptable for marital alliance. Success depends on mutual patience, compromise, and constructive communication.
+                            <div className="rounded-2xl border border-blue-100 bg-blue-50/50 p-5">
+                                <div className="font-poppins font-bold text-blue-900">21 to 27 Points</div>
+                                <div className="text-xs font-semibold text-blue-700">Madhyam (Very Good Match)</div>
+                                <p className="mt-2 text-sm text-slate-600">
+                                    Strong overall compatibility. Recommended for marriage with minor compromises in daily habits.
                                 </p>
                             </div>
-
-                            <div className="rounded-2xl border border-blue-200 bg-blue-50/60 p-5">
-                                <h3 className="font-poppins text-lg font-bold text-blue-700">25 to 32 Points &mdash; Very Good Match</h3>
-                                <p className="mt-1.5 font-inter text-sm text-slate-600">
-                                    Strong natural harmony, financial alignment, and mutual respect. Highly favorable for enduring happiness.
+                            <div className="rounded-2xl border border-amber-100 bg-amber-50/50 p-5">
+                                <div className="font-poppins font-bold text-amber-900">18 to 20 Points</div>
+                                <div className="text-xs font-semibold text-amber-700">Sadharan (Average Match)</div>
+                                <p className="mt-2 text-sm text-slate-600">
+                                    Acceptable threshold. Marriage is permitted, provided critical doshas (like Nadi or Bhakoot) are absent.
                                 </p>
                             </div>
-
-                            <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5">
-                                <h3 className="font-poppins text-lg font-bold text-emerald-700">33 to 36 Points &mdash; Excellent &amp; Rare</h3>
-                                <p className="mt-1.5 font-inter text-sm text-slate-600">
-                                    An extraordinary match representing near-flawless karmic alignment and effortless companionship.
+                            <div className="rounded-2xl border border-rose-100 bg-rose-50/50 p-5">
+                                <div className="font-poppins font-bold text-rose-900">Below 18 Points</div>
+                                <div className="text-xs font-semibold text-rose-700">Varjya (Not Recommended)</div>
+                                <p className="mt-2 text-sm text-slate-600">
+                                    Traditional Jyotish generally advises caution unless mitigated by strong planetary alignments in Lagna charts.
                                 </p>
                             </div>
                         </div>
                     </section>
 
-                    {/* Section 4: Modern Perspective & FLAMES comparison */}
+                    {/* Section 4: Modern Perspective */}
                     <section className="space-y-4">
                         <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
                             Modern Astrology vs. Playful Name Compatibility
@@ -305,7 +340,7 @@ export default function GunMilanPage() {
                             While Kundli matching remains an important cultural tradition for millions of families globally, modern relationship psychologists emphasize that love, emotional maturity, mutual trust, and shared values are the true foundation of long-term partnership.
                         </p>
                         <p>
-                            Looking for an instant calculation? Try our free <Link href="/kundali-matching" className="font-semibold text-rose-600 underline underline-offset-4">Kundali Matching by Name &amp; Date of Birth</Link> tool to check your exact 36 Gunas score and Nadi Dosha live.
+                            Looking for a comprehensive horoscope analysis? Try our dedicated <Link href="/kundali-matching" className="font-semibold text-purple-600 underline underline-offset-4">Kundali Matching by Name &amp; Date of Birth</Link> tool to check your exact 36 Gunas score and Nadi Dosha live.
                         </p>
                         <p>
                             If you want a fun, lighthearted way to explore compatibility with your partner or crush without needing birth times and star charts, try our free online <Link href="/" className="font-semibold text-pink-600 underline underline-offset-4">FLAMES Calculator</Link> for instant results!
