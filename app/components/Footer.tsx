@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Heart, Mail, Sparkles, BookOpen, ShieldCheck } from "lucide-react";
-
 export const Footer = () => {
     return (
         <footer className="border-t border-slate-100 bg-white px-5 py-14">
@@ -16,16 +15,13 @@ export const Footer = () => {
                                 FLAMES Calculator
                             </span>
                         </Link>
-
                         <p className="font-inter text-sm leading-relaxed text-slate-500">
                             The definitive free FLAMES relationship and love compatibility calculator by name. Relive the classic 90s notebook game with instant, transparent step-by-step calculations.
                         </p>
-
                         <div className="pt-2 text-xs text-slate-400">
                             <p>For entertainment and novelty purposes only.</p>
                         </div>
                     </div>
-
                     {/* Column 1: Games & Calculators */}
                     <div>
                         <h3 className="flex items-center gap-1.5 font-poppins text-sm font-semibold uppercase tracking-wider text-slate-900">
@@ -35,6 +31,11 @@ export const Footer = () => {
                             <li>
                                 <Link href="/" className="transition-colors hover:text-pink-600">
                                     FLAMES Calculator
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/couple-name-combiner" className="font-semibold text-pink-600 transition-colors hover:text-pink-700">
+                                    Couple Name Combiner
                                 </Link>
                             </li>
                             <li>
@@ -89,7 +90,6 @@ export const Footer = () => {
                             </li>
                         </ul>
                     </div>
-
                     {/* Column 2: Guides & Rules */}
                     <div>
                         <h3 className="flex items-center gap-1.5 font-poppins text-sm font-semibold uppercase tracking-wider text-slate-900">
@@ -128,7 +128,6 @@ export const Footer = () => {
                             </li>
                         </ul>
                     </div>
-
                     {/* Column 3: Quizzes & Legal */}
                     <div>
                         <h3 className="flex items-center gap-1.5 font-poppins text-sm font-semibold uppercase tracking-wider text-slate-900">
@@ -174,7 +173,6 @@ export const Footer = () => {
                         </ul>
                     </div>
                 </div>
-
                 <div className="mt-12 border-t border-slate-100 pt-6 text-center">
                     <p className="font-inter text-sm text-slate-400">
                         © {new Date().getFullYear()} <Link href="/" className="hover:text-pink-600">FLAMES Calculator</Link>. Made with{" "}

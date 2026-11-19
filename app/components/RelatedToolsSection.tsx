@@ -9,6 +9,12 @@ export interface InternalLinkItem {
 
 export const DEFAULT_RELATED_ITEMS: InternalLinkItem[] = [
   {
+    title: "Couple Name Combiner & Ship Name Maker",
+    description:
+      "Combine two names to create cute couple nicknames, trending relationship ship names, wedding hashtags, and baby names.",
+    href: "/couple-name-combiner",
+  },
+  {
     title: "Kundali Matching by Name & Date of Birth",
     description:
       "Check free 36 Guna Ashtakoota marriage compatibility, inspect Nadi and Bhakoot doshas, and get your horoscope score online.",

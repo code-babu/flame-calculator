@@ -29,6 +29,13 @@ interface ToolItem {
 
 const TOOLS: ToolItem[] = [
     {
+        label: "Couple Name Combiner",
+        description: "Cute ship names and wedding hashtags",
+        href: "/couple-name-combiner",
+        icon: Heart,
+        badge: "Trending",
+    },
+    {
         label: "Kundali Matching",
         description: "36 Guna Ashtakoota marriage horoscope",
         href: "/kundali-matching",

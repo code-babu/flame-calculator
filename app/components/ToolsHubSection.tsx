@@ -23,6 +23,16 @@ export const TOOLS_ITEMS: ToolItem[] = [
         highlight: true,
     },
     {
+        title: "Couple Name Combiner & Ship Name Maker",
+        description:
+            "Combine two names into cute couple nicknames, viral relationship ship names, wedding hashtags, and blended baby names.",
+        href: "/couple-name-combiner",
+        badge: "Trending 💕",
+        actionLabel: "Combine Names",
+        icon: "flame",
+        highlight: true,
+    },
+    {
         title: "FLAMES Calculator Percentage Meter",
         description:
             "Calculate your exact numerical love percentage (0% to 100%) alongside the classic letter outcome with an interactive animated radial meter.",
