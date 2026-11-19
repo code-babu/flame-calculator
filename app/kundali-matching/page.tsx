@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
+import { AdSenseDisplay } from "@/components/ads";
 import { KundaliClient } from "./KundaliClient";
 
 const pageTitle = "Kundali Matching by Name & Date of Birth [Free Online Kundli Milan]";
@@ -191,6 +192,9 @@ export default function KundaliMatchingPage() {
 
                     {/* Interactive Tool Component */}
                     <KundaliClient />
+
+                    {/* Responsive Display Ad Unit */}
+                    <AdSenseDisplay className="my-10" />
 
                     {/* Comprehensive SEO Content Section */}
                     <article className="mt-14 space-y-10 rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm font-inter text-slate-700 leading-relaxed">

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Clock, Calendar, User, BookOpen, CheckCircle2, Flame, Sparkles } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
+import { AdSenseVertical } from "@/components/ads";
 
 const pageTitle = "How to Play FLAMES Game on Paper: Step-by-Step Rules & Math";
 const pageDescription =
@@ -339,6 +340,9 @@ export default function HowToPlayFlamesPage() {
                             </div>
                         </div>
                     </section>
+
+                    {/* Responsive Vertical Ad Unit (Carefully Contained) */}
+                    <AdSenseVertical className="my-10" />
 
                     {/* Full Worked Example */}
                     <section className="space-y-4">

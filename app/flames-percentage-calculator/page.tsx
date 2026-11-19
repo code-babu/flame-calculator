@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Sparkles, Heart, CheckCircle2, HelpCircle, ArrowRight, ShieldCheck, Award } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
+import { AdSenseDisplay } from "@/components/ads";
 import { FlamesPercentageTool } from "./FlamesPercentageTool";
 
 const pageTitle = "FLAMES Percentage Calculator: Test Love Compatibility Score";
@@ -216,6 +217,9 @@ export default function FlamesPercentagePage() {
                         <ArrowRight size={14} />
                     </Link>
                 </div>
+
+                {/* Responsive Display Ad Unit */}
+                <AdSenseDisplay className="my-8" />
 
                 {/* Educational SEO & Informational Content */}
                 <article className="prose prose-slate max-w-none rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-10">

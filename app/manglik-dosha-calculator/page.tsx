@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
+import { AdSenseDisplay } from "@/components/ads";
 import { ManglikClient } from "./ManglikClient";
 
 const pageTitle = "Manglik Dosha Calculator by Date of Birth [Kuja Dosha Check]";
@@ -184,6 +185,9 @@ export default function ManglikDoshaPage() {
                 <div className="mt-8">
                     <ManglikClient />
                 </div>
+
+                {/* Responsive Display Ad Unit */}
+                <AdSenseDisplay className="my-10" />
 
                 {/* Editorial Content */}
                 <article className="mt-16 space-y-12 text-slate-800">

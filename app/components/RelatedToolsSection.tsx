@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Sparkles } from "lucide-react";
+import { AdSenseMultiplex } from "@/components/ads";
 
 export interface InternalLinkItem {
   title: string;
@@ -136,6 +137,7 @@ interface RelatedToolsSectionProps {
   title?: string;
   description?: string;
   items?: InternalLinkItem[];
+  showMultiplexAd?: boolean;
 }
 
 export const RelatedToolsSection = ({
@@ -144,6 +146,7 @@ export const RelatedToolsSection = ({
   title = "Explore More Relationship & Compatibility Guides",
   description = "Dive into our curated selection of articles to learn more about name compatibility, friendship quizzes, and relationship dynamics.",
   items = DEFAULT_RELATED_ITEMS,
+  showMultiplexAd = true,
 }: RelatedToolsSectionProps) => {
   return (
     <section
@@ -163,6 +166,11 @@ export const RelatedToolsSection = ({
           </p>
         </div>
 
+        {showMultiplexAd && (
+          <div className="mt-8">
+            <AdSenseMultiplex className="my-0 px-0" />
+          </div>
+        )}
 
         <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {items.map((item, index) => (

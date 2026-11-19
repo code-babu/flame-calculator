@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Clock, Calendar, User, Sparkles, CheckCircle2, Compass } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
+import { AdSenseDisplay } from "@/components/ads";
 import { GunMilanClient } from "./GunMilanClient";
 
 const pageTitle = "Gun Milan Calculator: 36 Guna Matching by Name & DOB Online";
@@ -214,6 +215,9 @@ export default function GunMilanPage() {
 
                     {/* Interactive Calculator Tool */}
                     <GunMilanClient />
+
+                    {/* Responsive Display Ad Unit */}
+                    <AdSenseDisplay className="my-8" />
                 </div>
             </header>
 

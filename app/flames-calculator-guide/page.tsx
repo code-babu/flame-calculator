@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Clock, Calendar, User, Sparkles, CheckCircle2, Flame, BookOpen } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
+import { AdSenseVertical } from "@/components/ads";
 
 const pageTitle = "FLAMES Calculator Rules & Math Algorithm Guide";
 const pageDescription =
@@ -285,6 +286,9 @@ export default function FlamesCalculatorGuidePage() {
                             </div>
                         </div>
                     </section>
+
+                    {/* Responsive Vertical Ad Unit (Carefully Contained) */}
+                    <AdSenseVertical className="my-10" />
 
                     {/* Section 3 */}
                     <section className="space-y-4">

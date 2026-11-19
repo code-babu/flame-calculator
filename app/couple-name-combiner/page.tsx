@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
+import { AdSenseDisplay } from "@/components/ads";
 import { NameCombinerClient } from "./NameCombinerClient";
 
 const pageTitle = "Couple Name Combiner: Create Cute Ship & Baby Names Online";
@@ -191,6 +192,9 @@ export default function CoupleNameCombinerPage() {
 
                     {/* Interactive Tool Component */}
                     <NameCombinerClient />
+
+                    {/* Responsive Display Ad Unit */}
+                    <AdSenseDisplay className="my-10" />
 
                     {/* Editorial Content Section */}
                     <article className="mt-14 space-y-10 rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm font-inter text-slate-700 leading-relaxed">

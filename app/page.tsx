@@ -17,6 +17,7 @@ import { ToolsHubSection } from "@/components/ToolsHubSection";
 import { SupportingGuidesSection } from "@/components/SupportingGuidesSection";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
+import { AdSenseDisplay, AdSenseMultiplex } from "@/components/ads";
 
 /* ─── Page-level metadata (only works in a Server Component) ─── */
 export const metadata: Metadata = {
@@ -248,6 +249,10 @@ export default function Home() {
           <Hero />
 
           <EditorialMarquee />
+
+          {/* Responsive Display Ad Unit */}
+          <AdSenseDisplay className="my-8" />
+
           <TableOfContents />
           <SeoIntro />
 
@@ -261,6 +266,9 @@ export default function Home() {
           <FlamesComparison />
           <ToolsHubSection />
           <SupportingGuidesSection />
+
+          {/* Autorelaxed Multiplex Sponsored Content */}
+          <AdSenseMultiplex className="my-12" />
 
           <Faq />
           <CtaSection />
