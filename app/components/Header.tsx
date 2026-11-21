@@ -16,7 +16,8 @@ import {
     Compass, 
     BookOpen, 
     Info, 
-    Mail 
+    Mail,
+    Moon
 } from "lucide-react";
 
 interface ToolItem {
@@ -27,67 +28,76 @@ interface ToolItem {
     badge?: string;
 }
 
-const TOOLS: ToolItem[] = [
+const LOVE_TOOLS: ToolItem[] = [
+    {
+        label: "Twin Flame Calculator",
+        description: "Mirror soul & viral moon phase test",
+        href: "/twin-flame-calculator",
+        icon: Moon,
+        badge: "Viral 🌙",
+    },
     {
         label: "Love Calculator by Name",
-        description: "Real love percentage test & compatibility",
+        description: "Real love percentage test & meter",
         href: "/love-calculator-by-name",
         icon: Heart,
         badge: "Hot 🔥",
-    },
-    {
-        label: "Couple Name Combiner",
-        description: "Cute ship names and wedding hashtags",
-        href: "/couple-name-combiner",
-        icon: Heart,
-        badge: "Trending",
-    },
-    {
-        label: "Nakshatra Calculator",
-        description: "Find birth star, rashi, and pada",
-        href: "/nakshatra-calculator",
-        icon: Compass,
-    },
-    {
-        label: "Kundali Matching",
-        description: "36 Guna Ashtakoota marriage horoscope",
-        href: "/kundali-matching",
-        icon: Compass,
-        badge: "New",
-    },
-    {
-        label: "Manglik Dosha Check",
-        description: "Vedic Kuja Dosha test & remedies",
-        href: "/manglik-dosha-calculator",
-        icon: Compass,
-        badge: "New",
     },
     {
         label: "FLAMES Calculator",
         description: "Classic 90s name compatibility game",
         href: "/",
         icon: Calculator,
+        badge: "Classic",
     },
     {
-        label: "WhatsApp Dare Games",
-        description: "50+ crush & friend dares with answers",
-        href: "/whatsapp-dare-games",
+        label: "Couple Name Combiner",
+        description: "Cute ship names & wedding tags",
+        href: "/couple-name-combiner",
         icon: Sparkles,
-        badge: "Viral 🔥",
-    },
-    {
-        label: "WhatsApp FLAMES Dare",
-        description: "Challenge friends on WhatsApp Status",
-        href: "/dare",
-        icon: Sparkles,
-        badge: "Viral 🔥",
+        badge: "Trending",
     },
     {
         label: "Percentage Meter",
-        description: "Affinity score & match probability",
+        description: "Affinity score & probability test",
         href: "/flames-percentage-calculator",
         icon: Percent,
-        badge: "Popular",
+    },
+    {
+        label: "WhatsApp Dare Games",
+        description: "50+ crush dares with answers",
+        href: "/whatsapp-dare-games",
+        icon: Sparkles,
+        badge: "Viral",
+    },
+    {
+        label: "WhatsApp FLAMES Dare",
+        description: "Challenge friends on status link",
+        href: "/dare",
+        icon: Sparkles,
+    },
+];
+
+const ASTRO_TOOLS: ToolItem[] = [
+    {
+        label: "Kundali Matching",
+        description: "36 Guna Ashtakoota marriage match",
+        href: "/kundali-matching",
+        icon: Compass,
+        badge: "36 Gunas",
+    },
+    {
+        label: "Manglik Dosha Check",
+        description: "Vedic Kuja Dosha test & severity",
+        href: "/manglik-dosha-calculator",
+        icon: Compass,
+        badge: "Shield 🛡️",
+    },
+    {
+        label: "Nakshatra Calculator",
+        description: "Find birth star, rashi, and pada",
+        href: "/nakshatra-calculator",
+        icon: Compass,
     },
     {
         label: "Lucky Number & Mulank",
@@ -97,23 +107,25 @@ const TOOLS: ToolItem[] = [
     },
     {
         label: "Lucky Name Numerology",
-        description: "Chaldean & Pythagorean name analysis",
+        description: "Chaldean & Pythagorean vibrations",
         href: "/lucky-name-numerology-calculator",
         icon: Sparkles,
     },
     {
         label: "Mobile Numerology",
-        description: "10-digit phone vibration & wealth totals",
+        description: "10-digit phone number frequency",
         href: "/mobile-number-numerology-calculator",
         icon: Phone,
     },
     {
         label: "D9 Navamsa Chart",
-        description: "Vedic marriage & spouse predictions",
+        description: "Spouse & marriage destiny chart",
         href: "/d9-navamsa-chart-calculator",
         icon: Compass,
     },
 ];
+
+const ALL_TOOLS: ToolItem[] = [...LOVE_TOOLS, ...ASTRO_TOOLS];
 
 export const Header = () => {
     const [scrolled, setScrolled] = useState<boolean>(false);
@@ -185,13 +197,13 @@ export const Header = () => {
                         Home
                     </Link>
 
-                    {/* Tools Dropdown */}
+                    {/* Tools 2-Column Dropdown */}
                     <div className="relative" ref={dropdownRef}>
                         <button
                             type="button"
                             onClick={() => setToolsOpen((prev) => !prev)}
-                            className={`inline-flex items-center gap-1.5 font-inter text-sm font-medium transition-colors ${
-                                TOOLS.some((t) => t.href !== "/" && pathname.startsWith(t.href))
+                            className={`inline-flex items-center gap-1.5 font-inter text-sm font-medium transition-colors cursor-pointer ${
+                                ALL_TOOLS.some((t) => t.href !== "/" && pathname.startsWith(t.href))
                                     ? "font-semibold text-pink-600"
                                     : "text-slate-600 hover:text-pink-600"
                             }`}
@@ -205,45 +217,101 @@ export const Header = () => {
                         </button>
 
                         {toolsOpen && (
-                            <div className="absolute left-0 top-full mt-2 w-80 rounded-2xl border border-pink-100/80 bg-white/95 p-2 shadow-xl backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-150">
-                                <div className="space-y-1">
-                                    {TOOLS.map((t) => {
-                                        const Icon = t.icon;
-                                        const isActive = pathname === t.href;
-                                        return (
-                                            <Link
-                                                key={t.href}
-                                                href={t.href}
-                                                onClick={() => setToolsOpen(false)}
-                                                className={`group flex items-start gap-3 rounded-xl p-2.5 transition-colors ${
-                                                    isActive ? "bg-pink-50/80" : "hover:bg-slate-50"
-                                                }`}
-                                            >
-                                                <div className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg ${
-                                                    isActive ? "bg-pink-500 text-white" : "bg-pink-100 text-pink-600 group-hover:bg-pink-500 group-hover:text-white"
-                                                } transition-colors`}>
-                                                    <Icon size={14} />
-                                                </div>
-                                                <div className="flex-1">
-                                                    <div className="flex items-center justify-between">
-                                                        <span className={`font-poppins text-xs font-semibold ${
-                                                            isActive ? "text-pink-600" : "text-slate-900 group-hover:text-pink-600"
-                                                        }`}>
-                                                            {t.label}
-                                                        </span>
-                                                        {t.badge && (
-                                                            <span className="rounded-full bg-pink-100 px-1.5 py-0.5 text-[10px] font-semibold text-pink-600">
-                                                                {t.badge}
-                                                            </span>
-                                                        )}
+                            <div className="absolute -left-28 sm:-left-36 top-full mt-2.5 w-[590px] lg:w-[630px] rounded-3xl border border-pink-100/90 bg-white/95 p-4 shadow-2xl backdrop-blur-2xl animate-in fade-in slide-in-from-top-2 duration-150">
+                                <div className="grid grid-cols-2 gap-4 divide-x divide-slate-100">
+                                    {/* Column 1: Love & Viral Tools */}
+                                    <div className="space-y-1">
+                                        <div className="mb-2 flex items-center gap-1.5 px-2">
+                                            <span className="h-2 w-2 rounded-full bg-pink-500" />
+                                            <span className="text-[11px] font-bold uppercase tracking-wider text-pink-600">
+                                                Love &amp; Viral Games
+                                            </span>
+                                        </div>
+                                        {LOVE_TOOLS.map((t) => {
+                                            const Icon = t.icon;
+                                            const isActive = pathname === t.href;
+                                            return (
+                                                <Link
+                                                    key={t.href}
+                                                    href={t.href}
+                                                    onClick={() => setToolsOpen(false)}
+                                                    className={`group flex items-start gap-2.5 rounded-xl p-2 transition-colors ${
+                                                        isActive ? "bg-pink-50/80" : "hover:bg-slate-50"
+                                                    }`}
+                                                >
+                                                    <div className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg ${
+                                                        isActive ? "bg-pink-500 text-white" : "bg-pink-100/70 text-pink-600 group-hover:bg-pink-500 group-hover:text-white"
+                                                    } transition-colors`}>
+                                                        <Icon size={14} />
                                                     </div>
-                                                    <p className="mt-0.5 font-inter text-[11px] text-slate-500 line-clamp-1">
-                                                        {t.description}
-                                                    </p>
-                                                </div>
-                                            </Link>
-                                        );
-                                    })}
+                                                    <div className="min-w-0 flex-1">
+                                                        <div className="flex items-center gap-1.5">
+                                                            <span className={`font-poppins text-xs font-semibold truncate ${
+                                                                isActive ? "text-pink-600" : "text-slate-900 group-hover:text-pink-600"
+                                                            }`}>
+                                                                {t.label}
+                                                            </span>
+                                                            {t.badge && (
+                                                                <span className="shrink-0 rounded-full bg-pink-100 px-1.5 py-0.2 text-[9px] font-semibold text-pink-600">
+                                                                    {t.badge}
+                                                                </span>
+                                                            )}
+                                                        </div>
+                                                        <p className="mt-0.5 font-inter text-[11px] text-slate-500 line-clamp-1">
+                                                            {t.description}
+                                                        </p>
+                                                    </div>
+                                                </Link>
+                                            );
+                                        })}
+                                    </div>
+
+                                    {/* Column 2: Vedic Astrology & Numerology */}
+                                    <div className="space-y-1 pl-4">
+                                        <div className="mb-2 flex items-center gap-1.5 px-2">
+                                            <span className="h-2 w-2 rounded-full bg-purple-600" />
+                                            <span className="text-[11px] font-bold uppercase tracking-wider text-purple-700">
+                                                Astrology &amp; Numerology
+                                            </span>
+                                        </div>
+                                        {ASTRO_TOOLS.map((t) => {
+                                            const Icon = t.icon;
+                                            const isActive = pathname === t.href;
+                                            return (
+                                                <Link
+                                                    key={t.href}
+                                                    href={t.href}
+                                                    onClick={() => setToolsOpen(false)}
+                                                    className={`group flex items-start gap-2.5 rounded-xl p-2 transition-colors ${
+                                                        isActive ? "bg-purple-50/80" : "hover:bg-slate-50"
+                                                    }`}
+                                                >
+                                                    <div className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg ${
+                                                        isActive ? "bg-purple-600 text-white" : "bg-purple-100/70 text-purple-600 group-hover:bg-purple-600 group-hover:text-white"
+                                                    } transition-colors`}>
+                                                        <Icon size={14} />
+                                                    </div>
+                                                    <div className="min-w-0 flex-1">
+                                                        <div className="flex items-center gap-1.5">
+                                                            <span className={`font-poppins text-xs font-semibold truncate ${
+                                                                isActive ? "text-purple-600" : "text-slate-900 group-hover:text-purple-600"
+                                                            }`}>
+                                                                {t.label}
+                                                            </span>
+                                                            {t.badge && (
+                                                                <span className="shrink-0 rounded-full bg-purple-100 px-1.5 py-0.2 text-[9px] font-semibold text-purple-600">
+                                                                    {t.badge}
+                                                                </span>
+                                                            )}
+                                                        </div>
+                                                        <p className="mt-0.5 font-inter text-[11px] text-slate-500 line-clamp-1">
+                                                            {t.description}
+                                                        </p>
+                                                    </div>
+                                                </Link>
+                                            );
+                                        })}
+                                    </div>
                                 </div>
                             </div>
                         )}
@@ -288,7 +356,7 @@ export const Header = () => {
                 {/* Mobile Menu Button */}
                 <button
                     data-testid="mobile-menu-toggle"
-                    className="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white/80 text-slate-700 transition-colors hover:bg-slate-100 lg:hidden"
+                    className="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white/80 text-slate-700 transition-colors hover:bg-slate-100 lg:hidden cursor-pointer"
                     onClick={() => setOpen((v) => !v)}
                     aria-label={open ? "Close menu" : "Open menu"}
                     aria-expanded={open}
@@ -309,22 +377,23 @@ export const Header = () => {
                             Home
                         </Link>
 
+                        {/* Mobile 2-Column Calculators Grid */}
                         <div className="my-2 border-t border-slate-100 pt-2">
-                            <span className="px-4 text-xs font-bold uppercase tracking-wider text-slate-400">
-                                Calculators &amp; Tools
+                            <span className="px-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                                Calculators &amp; Tools (14)
                             </span>
-                            <div className="mt-1 space-y-1">
-                                {TOOLS.map((t) => {
+                            <div className="mt-2 grid grid-cols-2 gap-1.5">
+                                {ALL_TOOLS.map((t) => {
                                     const Icon = t.icon;
                                     return (
                                         <Link
                                             key={t.href}
                                             href={t.href}
                                             onClick={() => setOpen(false)}
-                                            className="flex items-center gap-3 rounded-xl px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-pink-50 hover:text-pink-600"
+                                            className="flex items-center gap-2 rounded-xl border border-slate-100 bg-slate-50/60 p-2 text-xs font-medium text-slate-700 transition-colors hover:bg-pink-50 hover:text-pink-600"
                                         >
-                                            <Icon size={16} className="text-pink-500" />
-                                            <span>{t.label}</span>
+                                            <Icon size={14} className="shrink-0 text-pink-500" />
+                                            <span className="truncate">{t.label}</span>
                                         </Link>
                                     );
                                 })}
@@ -332,7 +401,7 @@ export const Header = () => {
                         </div>
 
                         <div className="my-2 border-t border-slate-100 pt-2">
-                            <span className="px-4 text-xs font-bold uppercase tracking-wider text-slate-400">
+                            <span className="px-2 text-xs font-bold uppercase tracking-wider text-slate-400">
                                 Information &amp; Support
                             </span>
                             <div className="mt-1 space-y-1">
