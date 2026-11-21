@@ -34,11 +34,11 @@ export function AdSenseDisplay({
         <span className="mb-1 block text-[10px] font-medium uppercase tracking-widest text-slate-400">
           Advertisement
         </span>
-        <div className="flex min-h-[100px] sm:min-h-[250px] items-center justify-center overflow-hidden">
+        <div className="w-full flex min-h-[100px] sm:min-h-[250px] items-center justify-center overflow-hidden">
           <ins
             ref={adRef}
-            className="adsbygoogle"
-            style={{ display: "block" }}
+            className="adsbygoogle w-full"
+            style={{ display: "block", width: "100%" }}
             data-ad-client="ca-pub-1846137430180625"
             data-ad-slot={slot}
             data-ad-format="auto"

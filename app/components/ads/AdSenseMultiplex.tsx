@@ -39,11 +39,11 @@ export function AdSenseMultiplex({
             Ads by Google
           </span>
         </div>
-        <div className="flex min-h-[250px] sm:min-h-[320px] items-center justify-center overflow-hidden">
+        <div className="w-full flex min-h-[250px] sm:min-h-[320px] items-center justify-center overflow-hidden">
           <ins
             ref={adRef}
-            className="adsbygoogle"
-            style={{ display: "block" }}
+            className="adsbygoogle w-full"
+            style={{ display: "block", width: "100%" }}
             data-ad-client="ca-pub-1846137430180625"
             data-ad-slot={slot}
             data-ad-format="autorelaxed"
