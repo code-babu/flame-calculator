@@ -85,9 +85,10 @@ const breadcrumbSchema = {
 
 const softwareAppSchema = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": "WebApplication",
     name: "Janma Nakshatra Calculator & Birth Star Finder",
     operatingSystem: "All (Web Browser, iOS, Android, Desktop)",
+    browserRequirements: "Requires JavaScript. Requires HTML5.",
     applicationCategory: "LifestyleApplication",
     url: pageUrl,
     description: pageDescription,

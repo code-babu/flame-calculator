@@ -88,9 +88,10 @@ const breadcrumbSchema = {
 
 const softwareAppSchema = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": "WebApplication",
     name: "Manglik Dosha Calculator Online",
-    operatingSystem: "All",
+    operatingSystem: "All (Web Browser, iOS, Android, Desktop)",
+    browserRequirements: "Requires JavaScript. Requires HTML5.",
     applicationCategory: "LifestyleApplication",
     url: pageUrl,
     description:

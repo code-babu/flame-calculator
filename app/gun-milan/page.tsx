@@ -94,9 +94,10 @@ const breadcrumbSchema = {
 
 const softwareAppSchema = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": "WebApplication",
     name: "Gun Milan Calculator: 36 Guna Matching Online",
     operatingSystem: "All (Web Browser, iOS, Android, Desktop)",
+    browserRequirements: "Requires JavaScript. Requires HTML5.",
     applicationCategory: "LifestyleApplication",
     url: pageUrl,
     description: pageDescription,

@@ -84,9 +84,10 @@ const breadcrumbSchema = {
 
 const softwareAppSchema = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": "WebApplication",
     name: "Love Calculator by Name & Real Love Percentage Meter",
     operatingSystem: "All (Web Browser, iOS, Android, Desktop)",
+    browserRequirements: "Requires JavaScript. Requires HTML5.",
     applicationCategory: "EntertainmentApplication",
     url: pageUrl,
     description: pageDescription,

@@ -83,9 +83,10 @@ const breadcrumbSchema = {
 
 const softwareAppSchema = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": "WebApplication",
     name: "Couple Name Combiner & Ship Name Generator",
     operatingSystem: "All (Web Browser, iOS, Android, Desktop)",
+    browserRequirements: "Requires JavaScript. Requires HTML5.",
     applicationCategory: "EntertainmentApplication",
     url: pageUrl,
     description: pageDescription,

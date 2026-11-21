@@ -92,9 +92,10 @@ const breadcrumbSchema = {
 
 const softwareAppSchema = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": "WebApplication",
     name: "Twin Flame Calculator & Moon Phase Soulmate Test",
     operatingSystem: "All (Web Browser, iOS, Android, Desktop)",
+    browserRequirements: "Requires JavaScript. Requires HTML5.",
     applicationCategory: "EntertainmentApplication",
     url: pageUrl,
     description: pageDescription,
