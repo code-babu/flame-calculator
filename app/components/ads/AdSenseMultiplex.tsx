@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface AdSenseMultiplexProps {
   className?: string;
@@ -12,6 +12,7 @@ export function AdSenseMultiplex({
   slot = "3719658587",
 }: AdSenseMultiplexProps) {
   const adRef = useRef<HTMLModElement>(null);
+  const [unfilled, setUnfilled] = useState(false);
 
   useEffect(() => {
     try {
@@ -20,36 +21,39 @@ export function AdSenseMultiplex({
         if (!isLoaded) {
           (window.adsbygoogle = window.adsbygoogle || []).push({});
         }
+
+        // Listen for AdSense status changes (auto-collapse when unfilled)
+        const observer = new MutationObserver(() => {
+          const status = adRef.current?.getAttribute("data-ad-status");
+          if (status === "unfilled") {
+            setUnfilled(true);
+          }
+        });
+
+        observer.observe(adRef.current, { attributes: true, attributeFilter: ["data-ad-status"] });
+        return () => observer.disconnect();
       }
     } catch (err) {
       console.debug("AdSense multiplex ad notice:", err);
     }
   }, []);
 
+  if (unfilled) {
+    return null;
+  }
+
   return (
     <div
-      className={`adsense-multiplex-container mx-auto my-12 w-full max-w-5xl px-4 text-center ${className}`}
+      className={`adsense-multiplex-container mx-auto my-8 w-full max-w-5xl px-4 text-center overflow-hidden transition-all ${className}`}
     >
-      <div className="mx-auto overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-6">
-        <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-            Recommended Stories &amp; Sponsored Links
-          </span>
-          <span className="text-[10px] uppercase tracking-wider text-slate-400">
-            Ads by Google
-          </span>
-        </div>
-        <div className="w-full flex min-h-[250px] sm:min-h-[320px] items-center justify-center overflow-hidden">
-          <ins
-            ref={adRef}
-            className="adsbygoogle w-full"
-            style={{ display: "block", width: "100%" }}
-            data-ad-client="ca-pub-1846137430180625"
-            data-ad-slot={slot}
-            data-ad-format="autorelaxed"
-          />
-        </div>
-      </div>
+      <ins
+        ref={adRef}
+        className="adsbygoogle"
+        style={{ display: "block", minHeight: "120px" }}
+        data-ad-client="ca-pub-1846137430180625"
+        data-ad-slot={slot}
+        data-ad-format="autorelaxed"
+      />
     </div>
   );
 }

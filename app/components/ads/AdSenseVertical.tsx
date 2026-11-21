@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface AdSenseVerticalProps {
   className?: string;
@@ -12,6 +12,7 @@ export function AdSenseVertical({
   slot = "9654511549",
 }: AdSenseVerticalProps) {
   const adRef = useRef<HTMLModElement>(null);
+  const [unfilled, setUnfilled] = useState(false);
 
   useEffect(() => {
     try {
@@ -20,33 +21,41 @@ export function AdSenseVertical({
         if (!isLoaded) {
           (window.adsbygoogle = window.adsbygoogle || []).push({});
         }
+
+        // Listen for AdSense status changes (auto-collapse when unfilled)
+        const observer = new MutationObserver(() => {
+          const status = adRef.current?.getAttribute("data-ad-status");
+          if (status === "unfilled") {
+            setUnfilled(true);
+          }
+        });
+
+        observer.observe(adRef.current, { attributes: true, attributeFilter: ["data-ad-status"] });
+        return () => observer.disconnect();
       }
     } catch (err) {
       console.debug("AdSense vertical ad notice:", err);
     }
   }, []);
 
+  if (unfilled) {
+    return null;
+  }
+
   return (
     <aside
-      className={`adsense-vertical-container mx-auto my-6 w-full max-w-[336px] overflow-hidden text-center ${className}`}
-      aria-label="Sponsored Advertisement"
+      className={`adsense-vertical-container mx-auto my-6 w-full max-w-[336px] text-center overflow-hidden transition-all ${className}`}
+      aria-label="Advertisement"
     >
-      <div className="overflow-hidden rounded-2xl border border-slate-100 bg-slate-50/60 p-2 sm:p-3">
-        <span className="mb-1 block text-[10px] font-medium uppercase tracking-widest text-slate-400">
-          Advertisement
-        </span>
-        <div className="w-full flex min-h-[250px] sm:min-h-[600px] items-center justify-center overflow-hidden">
-          <ins
-            ref={adRef}
-            className="adsbygoogle w-full"
-            style={{ display: "block", width: "100%" }}
-            data-ad-client="ca-pub-1846137430180625"
-            data-ad-slot={slot}
-            data-ad-format="auto"
-            data-full-width-responsive="true"
-          />
-        </div>
-      </div>
+      <ins
+        ref={adRef}
+        className="adsbygoogle"
+        style={{ display: "block", minHeight: "250px" }}
+        data-ad-client="ca-pub-1846137430180625"
+        data-ad-slot={slot}
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
     </aside>
   );
 }

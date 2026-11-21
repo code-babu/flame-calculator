@@ -41,6 +41,12 @@ body {
     overflow-x: hidden;
 }
 
+/* Auto-collapse unfilled Google AdSense units */
+ins.adsbygoogle[data-ad-status="unfilled"],
+.adsbygoogle[data-ad-status="unfilled"] {
+    display: none !important;
+}
+
 /* Grain / noise overlay for a physical feel */
 body::before {
     content: "";
