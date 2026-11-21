@@ -21,6 +21,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.95,
         },
         {
+            url: `${BASE_URL}/twin-flame-calculator`,
+            lastModified: new Date().toISOString(),
+            changeFrequency: "daily",
+            priority: 0.95,
+        },
+        {
             url: `${BASE_URL}/dare`,
             lastModified: LAST_CONTENT_UPDATE,
             changeFrequency: "daily",

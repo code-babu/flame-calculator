@@ -10,6 +10,12 @@ export interface InternalLinkItem {
 
 export const DEFAULT_RELATED_ITEMS: InternalLinkItem[] = [
   {
+    title: "Twin Flame Calculator by Date of Birth (Moon Phase)",
+    description:
+      "Find if you and your crush share a mirror soul connection, test the viral TikTok moon phase match, and calculate synastry.",
+    href: "/twin-flame-calculator",
+  },
+  {
     title: "WhatsApp Dare Games Link with Answers",
     description:
       "Explore 25+ romantic crush dares, friendship challenges, and 1-to-5 number dares with instant answers ready to copy.",

@@ -13,6 +13,16 @@ export interface ToolItem {
 
 export const TOOLS_ITEMS: ToolItem[] = [
     {
+        title: "Twin Flame Calculator by Date of Birth",
+        description:
+            "Calculate your mirror soul harmony, viral TikTok moon phase soulmate test, Life Path numerology, and elemental synastry.",
+        href: "/twin-flame-calculator",
+        badge: "Viral Trend 🌙",
+        actionLabel: "Calculate Twin Flame",
+        icon: "astro",
+        highlight: true,
+    },
+    {
         title: "Kundali Matching by Name & Date of Birth",
         description:
             "Calculate authentic 36 Guna Ashtakoota marriage compatibility, inspect Nadi and Bhakoot doshas, and view detailed horoscope harmony.",
