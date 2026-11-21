@@ -52,6 +52,10 @@ const FAQS: FAQItem[] = [
         q: "Is this FLAMES calculator 100% free and private?",
         a: "Yes, our FLAMES love calculator is 100% free with unlimited tests. Calculations run directly in your browser without requiring sign-ups, emails, or personal data logging.",
     },
+    {
+        q: "Is the FLAMES game similar to MASH?",
+        a: "Yes! Both FLAMES and MASH (Mansion, Apartment, Shack, House) are iconic 1990s school paper games used to predict future romance and destiny. While MASH determines your future home, car, and spouse through elimination spirals, FLAMES uses letter cancellation math between two names to reveal compatibility.",
+    },
 ];
 
 export const Faq = () => {

@@ -156,6 +156,14 @@ const faqSchema = {
                 text: "You can use either first names or full names (first and last). First names give quick results, while full names increase letter count and add suspense to the elimination rounds.",
             },
         },
+        {
+            "@type": "Question",
+            name: "How is FLAMES played on paper compared to MASH?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "Like MASH, FLAMES is a classic 1990s school notebook paper game. On paper, you write two names, cross out common letters in pairs, and count circularly through F-L-A-M-E-S to eliminate letters until one destiny remains.",
+            },
+        },
     ],
 };
 
@@ -291,6 +299,16 @@ export default function HowToPlayFlamesPage() {
                             </Link>
                             , you only need to type both names into the input fields to see every step computed in real-time.
                         </p>
+
+                        {/* 90s Childhood Paper Games Callout: US Classrooms & MASH Connection */}
+                        <div className="rounded-2xl border border-pink-200 bg-pink-50/70 p-5 shadow-2xs">
+                            <h3 className="font-poppins text-base font-bold text-slate-900">
+                                90s Childhood Paper Games: Why FLAMES Blew Up in Classrooms
+                            </h3>
+                            <p className="mt-2 font-inter text-sm text-slate-600 leading-relaxed">
+                                Much like the American classroom classic <strong>MASH</strong> (Mansion, Apartment, Shack, House) or fortune-teller cootie catchers, the <strong>FLAMES game on paper</strong> became an international sensation during the 1990s. Popularized in school desks, lunchrooms, and notebooks across the globe (and frequently rediscovered by viral trends on TikTok), this classic paper game requires nothing more than a sheet of lined paper, a pen, and two crushes&apos; names to calculate pairwise cancellation destiny.
+                            </p>
+                        </div>
                     </section>
 
                     {/* Section 2: Step by Step */}

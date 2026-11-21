@@ -327,10 +327,10 @@ export default function FlamesFullFormPage() {
                             What is the FLAMES acronym?
                         </h2>
                         <p>
-                            The word <strong>FLAMES</strong> is an acronym where each of the six letters stands for a different type of relationship between two people. The game uses a mathematical letter-cancellation algorithm to determine which of these six outcomes applies to any given pair of names.
+                            The word <strong>FLAMES</strong> (often written with periods as <strong>F.L.A.M.E.S</strong>) is an acronym where each of the six letters stands for a distinct relationship destiny between two people. The game uses a mathematical letter-cancellation algorithm to determine which of these six outcomes applies to any given pair of names.
                         </p>
                         <p>
-                            Originally created as a pen-and-paper game in school classrooms during the 1990s, the FLAMES acronym has become one of the most recognizable relationship games worldwide. It is played across India, the Philippines, Malaysia, and many other countries. Today, online FLAMES calculators automate the process and deliver instant results.
+                            Originally created as a pen-and-paper game in school classrooms during the 1990s, the FLAMES acronym has become one of the most recognizable relationship games worldwide. From school desks in the United States, Canada, and the UK to India, the Philippines, and Malaysia, generations of students have used this letter-elimination test. While traditional retro classroom versions counted &quot;S&quot; as <em>Siblings</em>, modern US and international audiences treat &quot;S&quot; as <em>Soulmates</em>. Today, online FLAMES calculators automate the process and deliver instant results.
                         </p>
                     </section>
 
