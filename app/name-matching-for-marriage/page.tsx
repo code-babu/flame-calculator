@@ -23,8 +23,16 @@ export const metadata: Metadata = {
     ],
     alternates: {
         canonical: pageUrl,
+        languages: {
+            "en-US": pageUrl,
+            "en-IN": pageUrl,
+            "en-GB": pageUrl,
+            "x-default": pageUrl,
+        },
     },
     openGraph: {
+        locale: "en_US",
+        alternateLocale: ["en_IN", "en_GB"],
         title: pageTitle,
         description: pageDescription,
         url: pageUrl,

@@ -19,14 +19,21 @@ export const metadata: Metadata = {
     ],
     alternates: {
         canonical: pageUrl,
+        languages: {
+            "en-US": pageUrl,
+            "en-IN": pageUrl,
+            "en-GB": pageUrl,
+            "x-default": pageUrl,
+        },
     },
     openGraph: {
+        locale: "en_US",
+        alternateLocale: ["en_IN", "en_GB", "ta_IN"],
         title: pageTitle,
         description: pageDescription,
         url: pageUrl,
         type: "article",
         siteName: "FLAMES Calculator",
-        locale: "ta_IN",
         images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: pageTitle }],
     },
     twitter: {

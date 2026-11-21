@@ -7,6 +7,12 @@ export const metadata: Metadata = {
     description: "Understand the entertainment purpose of the FLAMES Calculator and why results are playful algorithmic simulations rather than factual relationship advice.",
     alternates: {
         canonical: "https://www.flamecalculator.in/disclaimer",
+        languages: {
+            "en-US": "https://www.flamecalculator.in/disclaimer",
+            "en-IN": "https://www.flamecalculator.in/disclaimer",
+            "en-GB": "https://www.flamecalculator.in/disclaimer",
+            "x-default": "https://www.flamecalculator.in/disclaimer",
+        },
     },
 };
 

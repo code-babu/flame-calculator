@@ -25,8 +25,16 @@ export const metadata: Metadata = {
     ],
     alternates: {
         canonical: "https://www.flamecalculator.in/true-love-test-on-paper",
+        languages: {
+            "en-US": "https://www.flamecalculator.in/true-love-test-on-paper",
+            "en-IN": "https://www.flamecalculator.in/true-love-test-on-paper",
+            "en-GB": "https://www.flamecalculator.in/true-love-test-on-paper",
+            "x-default": "https://www.flamecalculator.in/true-love-test-on-paper",
+        },
     },
     openGraph: {
+        locale: "en_US",
+        alternateLocale: ["en_IN", "en_GB"],
         title: pageTitle,
         description: pageDescription,
         url: "https://www.flamecalculator.in/true-love-test-on-paper",

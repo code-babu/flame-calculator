@@ -7,6 +7,12 @@ export const metadata: Metadata = {
     description: "Learn how FLAMES Calculator protects your privacy, uses cookies, and complies with Google AdSense and analytics policies.",
     alternates: {
         canonical: "https://www.flamecalculator.in/privacy-policy",
+        languages: {
+            "en-US": "https://www.flamecalculator.in/privacy-policy",
+            "en-IN": "https://www.flamecalculator.in/privacy-policy",
+            "en-GB": "https://www.flamecalculator.in/privacy-policy",
+            "x-default": "https://www.flamecalculator.in/privacy-policy",
+        },
     },
 };
 

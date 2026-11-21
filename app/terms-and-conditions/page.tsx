@@ -7,6 +7,12 @@ export const metadata: Metadata = {
     description: "Read the terms of use, acceptable use policy, and legal agreements for FLAMES Calculator.",
     alternates: {
         canonical: "https://www.flamecalculator.in/terms-and-conditions",
+        languages: {
+            "en-US": "https://www.flamecalculator.in/terms-and-conditions",
+            "en-IN": "https://www.flamecalculator.in/terms-and-conditions",
+            "en-GB": "https://www.flamecalculator.in/terms-and-conditions",
+            "x-default": "https://www.flamecalculator.in/terms-and-conditions",
+        },
     },
 };
 

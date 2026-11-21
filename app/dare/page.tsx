@@ -8,8 +8,16 @@ export const metadata: Metadata = {
         "Create your personal FLAMES dare link for WhatsApp status & Instagram stories. Challenge your friends or secret crush to test their compatibility with you.",
     alternates: {
         canonical: "https://www.flamecalculator.in/dare",
+        languages: {
+            "en-US": "https://www.flamecalculator.in/dare",
+            "en-IN": "https://www.flamecalculator.in/dare",
+            "en-GB": "https://www.flamecalculator.in/dare",
+            "x-default": "https://www.flamecalculator.in/dare",
+        },
     },
     openGraph: {
+        locale: "en_US",
+        alternateLocale: ["en_IN", "en_GB"],
         title: "FLAMES WhatsApp Dare Link Generator – Challenge Friends & Crush Online",
         description:
             "Create your personal FLAMES dare link for WhatsApp status & Instagram stories. Challenge your friends or secret crush to test their compatibility with you.",
