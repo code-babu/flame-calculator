@@ -36,6 +36,12 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: "https://www.flamecalculator.in",
+    languages: {
+      "en-US": "https://www.flamecalculator.in",
+      "en-IN": "https://www.flamecalculator.in",
+      "en-GB": "https://www.flamecalculator.in",
+      "x-default": "https://www.flamecalculator.in",
+    },
   },
   openGraph: {
     title: "FLAMES Calculator: Calculate FLAMES Game Online [Love Test]",
@@ -43,7 +49,8 @@ export const metadata: Metadata = {
       "Calculate FLAMES online for free! Enter two names to test love compatibility with instant 90s letter elimination math, percentage score & relationship destiny.",
     url: "https://www.flamecalculator.in",
     siteName: "FLAMES Calculator",
-    locale: "en_IN",
+    locale: "en_US",
+    alternateLocale: ["en_IN", "en_GB"],
     type: "website",
     images: [
       {

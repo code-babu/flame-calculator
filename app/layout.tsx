@@ -81,7 +81,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
     languages: {
+      "en-US": "/",
       "en-IN": "/",
+      "en-GB": "/",
       "en": "/",
       "x-default": "/",
     },
@@ -94,7 +96,8 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: SITE_NAME,
-    locale: "en_IN",
+    locale: "en_US",
+    alternateLocale: ["en_IN", "en_GB"],
     title: "FLAMES Calculator: Calculate FLAMES Online & Love Test by Name",
     description:
       "Calculate FLAMES online with the authentic 90s love calculator. Enter two names for instant love compatibility percentage, letter elimination & relationship match.",
