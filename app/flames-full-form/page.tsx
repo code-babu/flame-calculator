@@ -158,7 +158,7 @@ const LETTERS: LetterDetail[] = [
         description:
             "A warm, loyal bond built on trust, shared humor, and mutual respect.",
         citableAnswer:
-            "In FLAMES, F stands for Friends, representing a strong platonic relationship grounded in mutual trust, camaraderie, shared humor, and emotional safety. It signifies a long-lasting bond where two individuals understand each other deeply without romantic pressure, making it one of the most stable and supportive outcomes in the compatibility test.",
+            "In FLAMES, F stands for Friends. It means a strong, loyal bond built on trust, fun, and mutual respect. You understand each other deeply without romantic pressure. This makes it one of the most stable outcomes in the game.",
         traits: ["Platonic trust", "Shared humor", "Zero judgment", "Lifelong camaraderie"],
     },
     {
@@ -170,7 +170,7 @@ const LETTERS: LetterDetail[] = [
         description:
             "Deep romantic chemistry with butterflies, magnetic attraction, and passionate devotion.",
         citableAnswer:
-            "In FLAMES, L stands for Love, signifying profound romantic attraction, emotional vulnerability, passionate chemistry, and deep mutual devotion. This outcome indicates intense magnetic resonance between two partners, characterized by butterflies, romantic compatibility, and a shared desire to build an intimate romantic partnership together.",
+            "In FLAMES, L stands for Love. It means deep romantic chemistry and attraction. You feel butterflies and an instant spark. Both partners share a strong desire to build a romantic relationship together.",
         traits: ["Romantic chemistry", "Magnetic attraction", "Passionate devotion", "Emotional safety"],
     },
     {
@@ -182,7 +182,7 @@ const LETTERS: LetterDetail[] = [
         description:
             "A gentle, caring bond characterized by warmth, emotional safety, and sweet caring fondness.",
         citableAnswer:
-            "In FLAMES, A stands for Affection, designating a warm, tender, and caring connection characterized by emotional intimacy, gentle devotion, and genuine fondness. Unlike overwhelming romantic obsession, affection reflects comforting safety, sweet gestures, unconditional kindness, and a peaceful emotional rhythm that often blossoms into lasting love.",
+            "In FLAMES, A stands for Affection. It represents a warm, tender, and caring bond. It brings emotional comfort, gentle devotion, and sweet gestures. It often forms the foundation for lasting love.",
         traits: ["Tender care", "Emotional safety", "Supportive fondness", "Gentle devotion"],
     },
     {
@@ -194,7 +194,7 @@ const LETTERS: LetterDetail[] = [
         description:
             "A harmonious, long-term commitment built on aligned life visions, maturity, and lifelong resilience.",
         citableAnswer:
-            "In FLAMES, M stands for Marriage, denoting the highest level of long-term compatibility, domestic harmony, and shared life commitment. This outcome indicates aligned values, deep maturity, mutual loyalty, and emotional stability, predicting a successful life partnership capable of weathering challenges and building a resilient family future.",
+            "In FLAMES, M stands for Marriage. It signals long-term harmony and a shared life vision. Both partners have aligned goals, mutual loyalty, and emotional maturity for a lasting future.",
         traits: ["Lifelong commitment", "Aligned vision", "Domestic harmony", "Unwavering loyalty"],
     },
     {
@@ -206,7 +206,7 @@ const LETTERS: LetterDetail[] = [
         description:
             "Opposing energies and passionate friction, often representing strong underlying fascination.",
         citableAnswer:
-            "In FLAMES, E stands for Enemies, representing conflicting personalities, strong friction, spirited rivalry, or electric polar tension. While traditionally viewed as unfavorable, relationship psychologists note that the intense friction between enemies in FLAMES often conceals passionate fascination, lively banter, and strong unspoken curiosity between opposites.",
+            "In FLAMES, E stands for Enemies. It hints at spirited rivalry, opposing traits, or fiery tension. In schoolyard fun, it was called the rival test, though opposites often attract.",
         traits: ["Electric friction", "Spirited rivalry", "Passionate dynamic", "Opposites attract"],
     },
     {
@@ -218,7 +218,7 @@ const LETTERS: LetterDetail[] = [
         description:
             "In modern versions, S stands for Soulmates. In classic 90s school editions, S represented Siblings.",
         citableAnswer:
-            "In FLAMES, S stands for Siblings in the classic 1990s paper game, indicating protective familial camaraderie and platonic loyalty. In modern digital calculators, S stands for Soulmates, representing a rare cosmic bond, effortless spiritual harmony, and profound psychological understanding that transcends ordinary romantic relationships.",
+            "In FLAMES, S stands for Soulmates in modern versions, or Siblings in retro 90s editions. Soulmates means an effortless spiritual bond and deep understanding. Siblings reflects protective, platonic care.",
         traits: ["Cosmic soulmates", "Intuitive connection", "Protective kinship", "Effortless harmony"],
     },
 ];

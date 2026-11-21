@@ -27,7 +27,7 @@ export const SeoIntro = () => {
                                 Quick Summary at a Glance
                             </h3>
                             <p className="mt-1 font-inter text-sm leading-relaxed text-slate-600 sm:text-base">
-                                The <strong className="font-semibold text-slate-900">FLAMES game</strong> is a legendary <strong className="text-pink-600">name compatibility game on paper</strong> and online love test. Played as the iconic <strong className="text-slate-900">FLAMES childhood game</strong> of the 1990s, it eliminates common letters between two names and counts the remainder to reveal: <strong className="text-pink-600">Friends, Love, Affection, Marriage, Enemies, or Soulmates</strong>.
+                                The <strong className="font-semibold text-slate-900">FLAMES game</strong> is an iconic 1990s school paper game and love test. It cancels matching letters between two names. Then it counts the remainder to reveal: <strong className="text-pink-600">Friends, Love, Affection, Marriage, Enemies, or Soulmates</strong>.
                             </p>
                         </div>
                     </div>
@@ -40,10 +40,10 @@ export const SeoIntro = () => {
                 className="mt-8 space-y-5 font-inter text-base leading-relaxed text-slate-600 sm:text-lg"
             >
                 <p>
-                    Whether you remember it as the <strong className="font-semibold text-slate-800">FLAMES 90s game</strong> scribbled secretly in school notebooks, the classic <strong className="font-semibold text-slate-800">FLAMES paper game</strong>, or are looking for the <strong className="font-semibold text-pink-600">best FLAMES website</strong> (often searched as <em>falmes</em> or <em>flames name game</em>), our platform provides 100% deterministic mathematical accuracy.
+                    Remember playing FLAMES on notebook paper during school breaks? Or are you looking for the best online FLAMES calculator? Our tool brings you the real 1990s game with simple, accurate math.
                 </p>
                 <p>
-                    Unlike random percentage generators, this authentic <strong className="font-semibold text-slate-800">true love game with names</strong> follows the strict circular modular elimination rules. Whether you are checking compatibility with a high school crush, evaluating a partner, or testing your best friend, you get instant clarity and deep relationship insights.
+                    Unlike random percentage testers, this tool uses the real circular elimination rules. Test your crush, partner, or best friend in seconds. You get clear results and fun insights.
                 </p>
             </Reveal>
 

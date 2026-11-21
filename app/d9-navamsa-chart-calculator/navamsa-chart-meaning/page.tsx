@@ -1,18 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-    Sparkles,
-    ArrowRight,
-    Star,
-    Compass,
-    Heart,
-    Briefcase,
-    HelpCircle,
-    CheckCircle2,
-    BookOpen,
-    Eye,
-    ShieldCheck,
-} from "lucide-react";
+import { Sparkles, ArrowRight, Compass, HelpCircle, BookOpen } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection, DEFAULT_RELATED_ITEMS } from "@/components/RelatedToolsSection";
 
@@ -90,7 +78,7 @@ const faqSchema = {
             name: "What is a Navamsa chart in Vedic astrology?",
             acceptedAnswer: {
                 "@type": "Answer",
-                text: "A Navamsa chart (D9) is the ninth harmonic divisional chart in Vedic astrology. It is created by dividing each 30-degree zodiac sign of the primary Rashi chart into nine equal segments of 3°20'. While the D1 chart portrays your external circumstances and physical body, the Navamsa chart reveals your soul's hidden potential, spiritual dharma, and marital destiny.",
+                text: "A Navamsa chart (D9) is the ninth harmonic divisional chart in Vedic astrology. It is created by dividing each 30-degree zodiac sign of the primary Rashi chart into nine equal segments of 3°20&apos;. While the D1 chart portrays your external circumstances and physical body, the Navamsa chart reveals your soul's hidden potential, spiritual dharma, and marital destiny.",
             },
         },
         {
@@ -228,7 +216,7 @@ export default function NavamsaChartMeaningPage() {
                         Quick Summary &bull; AI Overview Capsule
                     </div>
                     <p className="text-sm sm:text-base text-foreground leading-relaxed">
-                        The Navamsa chart (D9) is the ninth harmonic divisional chart in Vedic astrology, formed by dividing each 30-degree zodiac sign into nine equal segments of 3°20&apos;. In Parashari astrology, the birth chart (D1) represents the seed and outward body, whereas the Navamsa represents the blooming fruit, revealing soul evolution, internal fortitude, and marital compatibility. Navamsa activates predominantly after marriage or past age 28, acting as the ultimate test of planetary strength. A planet dignified in D9 will unfailingly produce positive results despite obstacles in D1. Understanding your D9 chart clarifies spouse appearance, relationship longevity, and life dharma.
+                        The Navamsa chart (D9) is the ninth divisional chart in Vedic astrology. Each 30-degree zodiac sign is split into nine parts of 3°20&apos;. In Vedic tradition, your birth chart is the seed, while Navamsa is the blooming fruit. It shows your soul growth, inner courage, and marriage harmony. It activates strongly after age 28 and after marriage.
                     </p>
                 </div>
             </section>

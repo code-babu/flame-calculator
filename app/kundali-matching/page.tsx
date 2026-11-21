@@ -1,15 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { 
-    Sparkles, 
-    Heart, 
-    ShieldCheck, 
-    Compass, 
-    BookOpen, 
-    CheckCircle2, 
-    AlertCircle, 
-    ArrowRight 
-} from "lucide-react";
+import { Sparkles, ShieldCheck, Compass, BookOpen, AlertCircle } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import { AdSenseDisplay } from "@/components/ads";
@@ -212,16 +202,10 @@ export default function KundaliMatchingPage() {
                                 <Compass className="text-rose-600" size={22} /> Free Online Kundali Milan for Marriage Compatibility
                             </h2>
                             <p>
-                                In Vedic astrology (Jyotish Shastra), marriage is regarded as a sacred spiritual union that binds two souls 
-                                across lifetimes. <strong>Kundali Matching</strong> (also known as <em>Kundli Milan</em> or <em>Horoscope Matchmaking</em>) 
-                                is the classical diagnostic process of comparing the birth charts (Janam Kundli) of prospective bride and groom to determine 
-                                emotional, intellectual, biological, and karmic compatibility.
+                                In Vedic astrology, marriage unites two souls across lifetimes. <strong>Kundali Matching</strong> (or Kundli Milan) compares the birth charts of prospective partners. It helps check emotional, mental, and spiritual compatibility.
                             </p>
                             <p>
-                                While full horoscope analysis evaluates the 7th house of partnerships, Venus, Jupiter, and the Navamsa (D9) chart, 
-                                the foundational prerequisite across Northern, Southern, and Western India is the <strong>Ashtakoota 36 Guna Milan</strong>. 
-                                Our free online calculator implements authentic Vedic algorithms so you can match horoscopes either using 
-                                <strong> names only</strong> (via phonetic <em>Swar Shastra</em>) or enriched with <strong>dates of birth</strong> for enhanced planetary precision.
+                                The foundation of Vedic matchmaking is <strong>Ashtakoota 36 Guna Milan</strong>. Our free calculator lets you check compatibility using either names alone or dates of birth for deeper planetary accuracy.
                             </p>
                         </section>
 

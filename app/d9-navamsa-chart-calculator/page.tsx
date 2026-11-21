@@ -324,7 +324,7 @@ export default function D9NavamsaChartCalculatorPage() {
                     </h2>
                     <div className="mt-4 space-y-4 text-muted-foreground leading-relaxed text-sm sm:text-base">
                         <p>
-                            In classical Vedic Jyotish codified by Maharishi Parashara in the <em>Brihat Parashara Hora Shastra</em>, the Navamsa chart is considered the most vital divisional chart (Shodashvarga). While the Rashi (D1) chart serves as the seed, the Navamsa (D9) chart reveals whether that seed will blossom into sweet fruit.
+                            In Vedic astrology, the Navamsa (D9) chart is the most vital divisional chart. While your birth chart (D1) shows your outer life, the D9 chart reveals your soul purpose, inner strength, and marital harmony.
                         </p>
                         <p>
                             Mathematically, every 30-degree zodiac sign is segmented into nine equal divisions of <strong>3 degrees and 20 minutes (3°20&apos;)</strong>, which exactly mirrors one Nakshatra Pada. The starting sign for each segment is strictly determined by sign modality:

@@ -111,7 +111,7 @@ export default function AboutPage() {
                     </h1>
 
                     <p className="mt-5 font-inter text-lg leading-relaxed text-slate-600">
-                        FLAMES Calculator was created for millions of students and nostalgia lovers who remember secretly scribbling names in the margins of school notebooks. We built the web&apos;s most accurate, transparent, and private platform to bring that timeless classroom ritual into the modern digital era.
+                        FLAMES Calculator brings back 1990s school memories. Millions of students secretly played FLAMES in their notebooks. We built a fast, free, and private website so you can relive this classic love game online.
                     </p>
 
                     {/* Stats Grid */}
@@ -150,13 +150,13 @@ export default function AboutPage() {
                             From Torn Notebook Pages to Modern Web Engineering
                         </h2>
                         <p>
-                            Before smartphones, instant messaging, and algorithmic dating apps existed, youth across the world had a playful, universal language for romance: <strong>the paper FLAMES game</strong>. Written down during lunch breaks, study halls, or whispered late-night sleepovers, two names were compared by meticulously crossing off identical letters with blue and red ballpoint pens.
+                            Before smartphones and dating apps existed, students had a fun way to test romance: <strong>the paper FLAMES game</strong>. Friends played it during lunch breaks and study halls. You wrote two names, crossed out matching letters with a pen, and counted what was left.
                         </p>
                         <p>
-                            As the internet evolved, early online love calculators often replaced this beloved paper game with pseudo-random number generators or spam-laden ad traps. In 2024, our founders noticed that nobody had built a truly premium, mathematically authentic, and ad-respectful home for FLAMES.
+                            Over time, early websites replaced this simple game with random generators or spammy ads. In 2024, our team set out to fix that. We wanted to build a clean, accurate home for FLAMES.
                         </p>
                         <p>
-                            We launched <strong>FLAMES Calculator</strong> with a singular mission: to provide the exact nostalgia, transparency, and charm of the original pencil-and-paper game with the convenience, speed, and responsiveness of modern web technology.
+                            We launched <strong>FLAMES Calculator</strong> with one goal: give you the real nostalgia of the 90s paper game with modern speed and complete privacy.
                         </p>
                     </section>
 
@@ -170,7 +170,7 @@ export default function AboutPage() {
                             Our 100% Deterministic Mathematical Standard
                         </h2>
                         <p>
-                            Unlike generic love calculators that return arbitrary percentages or random outcomes, our engine implements the strict, deterministic <strong>Josephus-variant circular modulo elimination algorithm</strong>:
+                            Generic love testers pick random numbers. Our calculator uses the exact step-by-step rules from 1990s school notebooks:
                         </p>
                         <div className="space-y-3 font-inter text-sm text-slate-700">
                             <div className="flex items-start gap-3 rounded-xl bg-white p-4 shadow-2xs border border-slate-200/60">

@@ -1,17 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-    Sparkles,
-    ArrowRight,
-    Briefcase,
-    Compass,
-    TrendingUp,
-    ShieldCheck,
-    HelpCircle,
-    Star,
-    Award,
-    Heart,
-} from "lucide-react";
+import { ArrowRight, Briefcase, Compass, HelpCircle, Heart } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection, DEFAULT_RELATED_ITEMS } from "@/components/RelatedToolsSection";
 import { D10CareerTool } from "./D10CareerTool";
@@ -230,7 +219,7 @@ export default function D10ChartCalculatorPage() {
                         Quick Summary &bull; AI Overview Capsule
                     </div>
                     <p className="text-sm sm:text-base text-foreground leading-relaxed">
-                        A D10 chart calculator computes the Dashamsha (10th harmonic divisional chart) in Vedic astrology by dividing each 30-degree zodiac sign into ten equal segments of 3 degrees each. While the D1 chart portrays general livelihood and the D9 Navamsa charts soul growth and marital companionship, the D10 Dashamsha serves as the ultimate diagnostic tool for professional achievements, government status, corporate executive power, and public legacy. Planets dignified in Dashamsha grant sustained recognition, promotions, and entrepreneurial success during their planetary dasha periods. Select your birth ascendant above to compute your D10 Dashamsha sign instantly.
+                        The D10 Dashamsha chart is the career chart in Vedic astrology. It divides each 30-degree zodiac sign into ten equal 3-degree parts. While the main chart shows general work, the D10 reveals professional rank, authority, leadership, and public success. Well-placed planets in D10 bring promotions and business growth during their planetary periods.
                     </p>
                 </div>
             </section>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Sparkles, ArrowRight, ShieldCheck, HelpCircle, Compass, Briefcase, Calculator, TrendingUp, DollarSign } from "lucide-react";
+import { ArrowRight, ShieldCheck, HelpCircle, Compass, Briefcase, Calculator } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection, DEFAULT_RELATED_ITEMS } from "@/components/RelatedToolsSection";
 
@@ -185,7 +185,7 @@ export default function BusinessPhoneNumberNumerologyPage() {
 
                 {/* Opening paragraph with primary and secondary keywords */}
                 <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-                    Choosing the <strong className="text-foreground">best numerology number for business name</strong> and hotlines is a secret weapon for modern entrepreneurs. Master <strong className="text-foreground">business mobile number numerology</strong> to attract profitable leads, discover <strong className="text-foreground">lucky phone numbers for sales and business</strong>, and increase deal conversions.
+                    Choosing a lucky phone number is a smart move for modern entrepreneurs. In business numerology, your hotline number carries a specific vibration. The right total attracts leads, builds trust, and speeds up deal closures.
                 </p>
             </header>
 
