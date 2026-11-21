@@ -22,7 +22,6 @@ export function AdSenseMultiplex({
           (window.adsbygoogle = window.adsbygoogle || []).push({});
         }
 
-        // Listen for AdSense status changes (auto-collapse when unfilled)
         const observer = new MutationObserver(() => {
           const status = adRef.current?.getAttribute("data-ad-status");
           if (status === "unfilled") {
@@ -43,13 +42,11 @@ export function AdSenseMultiplex({
   }
 
   return (
-    <div
-      className={`adsense-multiplex-container mx-auto my-8 w-full max-w-5xl px-4 text-center overflow-hidden transition-all ${className}`}
-    >
+    <div className={`adsense-multiplex-container mx-auto my-8 w-full text-center ${className}`}>
       <ins
         ref={adRef}
         className="adsbygoogle"
-        style={{ display: "block", minHeight: "120px" }}
+        style={{ display: "block" }}
         data-ad-client="ca-pub-1846137430180625"
         data-ad-slot={slot}
         data-ad-format="autorelaxed"

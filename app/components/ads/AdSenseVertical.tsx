@@ -22,7 +22,6 @@ export function AdSenseVertical({
           (window.adsbygoogle = window.adsbygoogle || []).push({});
         }
 
-        // Listen for AdSense status changes (auto-collapse when unfilled)
         const observer = new MutationObserver(() => {
           const status = adRef.current?.getAttribute("data-ad-status");
           if (status === "unfilled") {
@@ -43,14 +42,11 @@ export function AdSenseVertical({
   }
 
   return (
-    <aside
-      className={`adsense-vertical-container mx-auto my-6 w-full max-w-[336px] text-center overflow-hidden transition-all ${className}`}
-      aria-label="Advertisement"
-    >
+    <aside className={`adsense-vertical-container mx-auto my-6 w-full text-center ${className}`} aria-label="Advertisement">
       <ins
         ref={adRef}
         className="adsbygoogle"
-        style={{ display: "block", minHeight: "250px" }}
+        style={{ display: "block" }}
         data-ad-client="ca-pub-1846137430180625"
         data-ad-slot={slot}
         data-ad-format="auto"
