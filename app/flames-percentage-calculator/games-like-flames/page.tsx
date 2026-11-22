@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Sparkles, Heart, ArrowRight, CheckCircle2, HelpCircle, Gamepad2, FileText, Bookmark } from "lucide-react";
+import { Sparkles, ArrowRight, HelpCircle, Gamepad2 } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "7 Fun Games Like FLAMES to Play on Paper with Friends";
+const pageTitle = "7 Nostalgic Games Like FLAMES (MASH, Cootie Catcher & Paper Tests)";
 const pageDescription =
-    "Discover the best games like FLAMES to play with pen and paper. From MASH and Fortune Teller to Name Match, revisit the most popular nostalgia games.";
+    "Is there any other game like FLAMES? Discover 7 classic 90s paper games including M.A.S.H., Fortune Tellers, HOPE, and CAMEL to play with pen and paper.";
 const pageUrl = "https://www.flamecalculator.in/flames-percentage-calculator/games-like-flames";
 
 export const metadata: Metadata = {

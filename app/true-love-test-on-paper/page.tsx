@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 
-const pageTitle = "True Love Test on Paper: 90s Calculator Game";
+const pageTitle = "How to Do the Love Test on Paper: 90s Notebook Game Rules";
 const pageDescription =
-    "Calculate name compatibility with our true love test on paper and classic FLAMES game! Step-by-step 90s notebook rules with letter cancellation.";
+    "Wondering how to do the love test on paper? Learn the classic 1990s notebook rules with step-by-step letter cancellation, counting, and FLAMES calculations.";
 
 export const metadata: Metadata = {
     title: pageTitle,

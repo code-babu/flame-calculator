@@ -4,25 +4,27 @@ import Link from "next/link";
 import Image from "next/image";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 
-const pageTitle = "Name Compatibility Game: Play FLAMES, HOPE & CAMEL on Paper";
+const pageTitle = "That 90s Name Game That Predicts Your Future (It's FLAMES & MASH)";
 const pageDescription =
-    "Play classic 90s name compatibility games on paper! Discover how FLAMES, HOPE, and CAMEL work with step-by-step rules and nostalgic schoolroom paper tests.";
+    "Trying to remember that 90s middle school paper game where you crossed out letters in two names to predict marriage? It was FLAMES! Here is how it worked.";
 
 export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
-    keywords: [
+        keywords: [
+        "what the game where you take a persons name and it determines your future with them",
+        "what was it called in the 90s",
+        "is there any other game",
+        "90s paper love test with names",
         "name compatibility game on paper",
         "flames paper game",
         "flames childhood game",
         "flames 90s game",
         "flames hope camel",
-        "true love game with names",
-        "name compatibility game",
+        "mash paper game",
         "paper love calculator",
         "true love test on paper",
         "flames calculator",
-        "paper romance games",
         "retro love games",
     ],
     alternates: {
@@ -54,23 +56,64 @@ export const metadata: Metadata = {
 
 const structuredData = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    headline: pageTitle,
-    description: pageDescription,
-    url: "https://www.flamecalculator.in/name-compatibility-game",
-    image: "https://www.flamecalculator.in/media/name-compatibility-game/flames-calculator_1.webp",
-    datePublished: "2026-08-01T00:00:00+00:00",
-    dateModified: "2026-09-04T00:00:00+00:00",
-    author: {
-        "@type": "Organization",
-        name: "FLAMES Calculator Editorial Team",
-        url: "https://www.flamecalculator.in",
-    },
-    publisher: {
-        "@type": "Organization",
-        name: "FLAMES Calculator",
-        url: "https://www.flamecalculator.in",
-    },
+    "@graph": [
+        {
+            "@type": "Article",
+            "headline": pageTitle,
+            "description": pageDescription,
+            "url": "https://www.flamecalculator.in/name-compatibility-game",
+            "image": "https://www.flamecalculator.in/media/name-compatibility-game/flames-calculator_1.webp",
+            "datePublished": "2026-08-01T00:00:00+00:00",
+            "dateModified": "2026-11-22T00:00:00+00:00",
+            "author": {
+                "@type": "Organization",
+                "name": "FLAMES Calculator Editorial Team",
+                "url": "https://www.flamecalculator.in",
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "FLAMES Calculator",
+                "url": "https://www.flamecalculator.in",
+            },
+        },
+        {
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "What is the game where you take a person's name and it determines your future with them?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "The classic childhood game is called FLAMES (Friends, Lovers, Affection, Marriage, Enemies, Siblings), often played alongside M.A.S.H. in 90s school notebooks. Players write their name and crush's name, cross out common letters, count the remainder, and circularly eliminate letters to predict relationship destiny.",
+                    },
+                },
+                {
+                    "@type": "Question",
+                    "name": "What was the 90s paper love test with names called?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "In the 1990s and 2000s, this nostalgic pencil-and-paper game was called FLAMES, The Name Game, or The Paper Love Test. In American classrooms, it was commonly played in spiral notebooks alongside M.A.S.H. (Mansion, Apartment, Shack, House).",
+                    },
+                },
+                {
+                    "@type": "Question",
+                    "name": "Is there any other game like FLAMES to play on paper?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Yes! The most popular retro paper games played alongside FLAMES are M.A.S.H. (predicting spouse, car, job, and house), origami Fortune Teller / Cootie Catcher, HOPE, CAMEL, and the numerical LOVES percentage reduction method.",
+                    },
+                },
+                {
+                    "@type": "Question",
+                    "name": "How do you play FLAMES on paper?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Write both first names, strike out matching letter pairs, and count total leftover letters. Then write F-L-A-M-E-S and count circularly around the letters, eliminating the letter where your count lands until one final letter remains.",
+                    },
+                },
+            ],
+        },
+    ],
 };
 
 export default function NameCompatibilityGamePage() {
@@ -95,11 +138,24 @@ export default function NameCompatibilityGamePage() {
                     </div>
 
                     <h1 className="mt-6 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-                        Retro Name Compatibility Games: Paper &amp; Pen Romance
+                        That 90s Name Game That Predicts Your Future: FLAMES &amp; MASH
                     </h1>
                     <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-600">
-                        Relive the charm of the classic name compatibility game on paper. Discover fun, handwritten methods to test your relationship names and enjoy nostalgic romance predictions.
+                        Remember sitting in class trying to calculate your future with a crush? Relive the classic 1990s notebook paper games that determined relationship destinies with pen, paper, and letter elimination.
                     </p>
+
+                    {/* AI Overview & Nostalgia Recall Capsule */}
+                    <div className="mt-8 rounded-3xl border-2 border-pink-400/40 bg-pink-50/70 p-6 sm:p-8 backdrop-blur">
+                        <div className="text-xs font-bold uppercase tracking-wider text-pink-700 mb-2">
+                            Memory Refresher &bull; 90s School Notebook Mystery Solved
+                        </div>
+                        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
+                            What was that game where you take a person&apos;s name and it determines your future?
+                        </h2>
+                        <p className="text-base text-slate-700 leading-relaxed">
+                            The game you are remembering from 90s and 2000s middle school notebooks is <strong>FLAMES</strong> (often played right next to <strong>M.A.S.H.</strong>). You wrote your name and your crush&apos;s name side by side, crossed out every matching letter in pairs, counted the leftover uncrossed letters, and counted through <strong>F-L-A-M-E-S</strong> (Friends, Lovers, Affection, Marriage, Enemies, Siblings) to reveal your ultimate destiny!
+                        </p>
+                    </div>
                 </header>
 
                 <div className="space-y-8 text-lg leading-8 text-slate-700">
@@ -247,20 +303,28 @@ export default function NameCompatibilityGamePage() {
 
                     <section>
                         <h2 className="mt-8 text-2xl font-semibold text-slate-900">
-                            Frequently Asked Questions
+                            Frequently Asked Questions About 90s Paper Love Games
                         </h2>
                         <div className="mt-6 space-y-5 rounded-3xl border border-slate-200 bg-white/70 p-6">
                             <div>
-                                <p className="font-semibold text-slate-900">Why try pen-and-paper romance games instead of a phone app?</p>
-                                <p className="mt-2">Paper games feel more personal, social, and nostalgic. Writing names, crossing out letters, and counting together creates eye contact, conversation, and shared laughter.</p>
+                                <p className="font-semibold text-slate-900">What is the game where you take a person&apos;s name and it determines your future with them?</p>
+                                <p className="mt-2">The game is called <strong>FLAMES</strong> (Friends, Lovers, Affection, Marriage, Enemies, Siblings). It was the most viral pencil-and-paper relationship fortune teller of the 1990s and 2000s, played by crossing out shared letters in two names.</p>
+                            </div>
+                            <div>
+                                <p className="font-semibold text-slate-900">What was that paper game called in the 90s?</p>
+                                <p className="mt-2">Depending on where you grew up, students called it <strong>FLAMES</strong>, <em>The Paper Love Test</em>, <em>The Name Game</em>, or paired it with <strong>M.A.S.H.</strong> (Mansion, Apartment, Shack, House) during school lunch and study hall.</p>
+                            </div>
+                            <div>
+                                <p className="font-semibold text-slate-900">Is there any other game like FLAMES to play on paper?</p>
+                                <p className="mt-2">Yes! Other legendary 90s notebook games include <strong>M.A.S.H.</strong> (predicts partner, house, job, and car), origami <strong>Cootie Catchers</strong> (fortune tellers), <strong>HOPE</strong>, <strong>CAMEL</strong>, and the mathematical <em>&quot;LOVES&quot; letter-frequency percentage test</em>.</p>
                             </div>
                             <div>
                                 <p className="font-semibold text-slate-900">How do you play FLAMES, and what do the letters mean?</p>
-                                <p className="mt-2">Write both first names, cross out any shared letters, then add the number of letters left over. Write FLAMES and count around the letters up to your total, crossing out the letter you land on each time until only one remains. The final letter reveals your fate: F = Friends, L = Lovers, A = Affection, M = Marriage, E = Enemies, S = Siblings/Soulmates.</p>
+                                <p className="mt-2">Write both first names, cross out all shared letters, and count the total uncrossed letters left over. Write F-L-A-M-E-S and count circularly, crossing out the letter you land on until only one remains: <strong>F</strong> = Friends, <strong>L</strong> = Lovers, <strong>A</strong> = Affection, <strong>M</strong> = Marriage, <strong>E</strong> = Enemies, <strong>S</strong> = Siblings/Soulmates.</p>
                             </div>
                             <div>
-                                <p className="font-semibold text-slate-900">Do these compatibility tests actually work?</p>
-                                <p className="mt-2">In science, no—letters in a name do not determine relationship outcomes. Socially, yes—they are excellent conversation starters that spark laughter and bonding moments.</p>
+                                <p className="font-semibold text-slate-900">Why try pen-and-paper romance games instead of a phone app?</p>
+                                <p className="mt-2">Paper games feel more personal, social, and nostalgic. Writing names, crossing out letters, and counting together creates eye contact, suspense, and shared laughter without screens.</p>
                             </div>
                         </div>
                     </section>

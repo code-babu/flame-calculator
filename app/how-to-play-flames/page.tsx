@@ -6,28 +6,28 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import { AdSenseVertical } from "@/components/ads";
 
-const pageTitle = "How to Play FLAMES Game on Paper: Step-by-Step Rules & Math";
+const pageTitle = "How to Play FLAMES (or Flame): 90s Paper Rules & Step-by-Step Math";
 const pageDescription =
-    "Learn how to play the classic FLAMES game on paper! Master 90s notebook letter elimination, counting rules, and worked examples to calculate any two names.";
+    "Learn how to play the classic FLAMES game on paper! Step-by-step letter strikeout rules, counting examples, and how to test any two crush names in 2 minutes.";
 const pageUrl = "https://www.flamecalculator.in/how-to-play-flames";
 
 export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
-    keywords: [
-        "how to play flames step by step",
+        keywords: [
+        "how to play flame",
         "how to play flames",
+        "how do you play flame",
         "how to play flames game on paper",
+        "how to do the love test on paper",
         "how to do flames",
-        "how to play flames game",
-        "how to find flames between two names",
-        "how to check flames",
-        "how to flames",
-        "how to find flames",
-        "flames rules",
-        "how to play flames with names",
+        "how to use flames",
+        "how to do flames game",
+        "how to play the flames game",
+        "how to play the game flames",
         "flames game rules",
-        "flames calculation method",
+        "flame rules",
+        "how to find flames between two names",
         "flames paper game",
     ],
     alternates: {
@@ -142,34 +142,34 @@ const faqSchema = {
     mainEntity: [
         {
             "@type": "Question",
-            name: "How do you count circularly in FLAMES?",
-            acceptedAnswer: {
+            "name": "How do you play the FLAMES (or Flame) game on paper?",
+            "acceptedAnswer": {
                 "@type": "Answer",
-                text: "When counting through the letters F-L-A-M-E-S, you wrap back to the start if your count exceeds the remaining letters. When a letter is struck out, you start counting the next round from the immediate next letter.",
+                "text": "Write down two names side by side on notebook paper. Strike out matching letters between both names. Count the total leftover letters (let's say 5). Write F-L-A-M-E-S and count around circularly, eliminating the 5th letter each round until only one letter remains.",
             },
         },
         {
             "@type": "Question",
-            name: "What happens if there are zero remaining letters in FLAMES?",
-            acceptedAnswer: {
+            "name": "What is the difference between playing FLAME vs FLAMES?",
+            "acceptedAnswer": {
                 "@type": "Answer",
-                text: "If all letters cancel out (such as with identical anagrams), the remaining count is 0, which is traditionally treated as a perfect match (Soulmates).",
+                "text": "FLAME uses 5 outcomes (Friends, Love, Affection, Marriage, Enemies). FLAMES adds the 6th letter 'S' for Siblings (classic 90s rule) or Soulmates (modern rule). The elimination counting mechanics are otherwise identical.",
             },
         },
         {
             "@type": "Question",
-            name: "Should I use full names or just first names in FLAMES?",
-            acceptedAnswer: {
+            "name": "How do you count circularly in FLAMES?",
+            "acceptedAnswer": {
                 "@type": "Answer",
-                text: "You can use either first names or full names (first and last). First names give quick results, while full names increase letter count and add suspense to the elimination rounds.",
+                "text": "When counting through the letters F-L-A-M-E-S, you wrap back to the start if your count exceeds the remaining letters. When a letter is struck out, you start counting the next round from the immediate next letter.",
             },
         },
         {
             "@type": "Question",
-            name: "How is FLAMES played on paper compared to MASH?",
-            acceptedAnswer: {
+            "name": "Should I use full names or just first names in FLAMES?",
+            "acceptedAnswer": {
                 "@type": "Answer",
-                text: "Like MASH, FLAMES is a classic 1990s school notebook paper game. On paper, you write two names, cross out common letters in pairs, and count circularly through F-L-A-M-E-S to eliminate letters until one destiny remains.",
+                "text": "You can use either first names (e.g., 'EMMA' and 'LIAM') or full names with surnames. First names give quick results, while full names increase letter count and add suspense to the elimination rounds.",
             },
         },
     ],

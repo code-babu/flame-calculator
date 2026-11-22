@@ -5,33 +5,31 @@ import { Clock, Calendar, User, BookOpen, CheckCircle2 } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "FLAMES Full Form: Exact Meaning of Each Letter & 90s Rules";
+const pageTitle = "FLAMES Full Form: Exact Meaning of Each Letter & Secret Rules";
 const pageDescription =
-    "What does FLAMES stand for? Discover the authentic 1990s meaning of F, L, A, M, E, S, hidden remainder rules, and how to test two names on paper step-by-step.";
+    "What does FLAMES stand for? Discover the exact meaning of F-L-A-M-E-S, what the tricky 'A' & 'S' mean, and the official 90s letter elimination rules.";
 const pageUrl = "https://www.flamecalculator.in/flames-full-form";
 
 export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
-    keywords: [
+        keywords: [
+        "what does flame stand for",
+        "what does flames mean",
+        "what is a in flames game",
+        "what does a stand for in flames",
+        "what does the s in flames stand for",
+        "what does each letter in flames stand for",
+        "what is the full meaning of flames",
+        "what is the full form of flame",
         "flames full form",
         "flame full form",
-        "flames ka full form",
-        "what is the full form of flames",
-        "what is the full form of flame",
-        "what does flame stand for",
-        "what does flames stand for",
         "meaning of a in flames",
         "what is a in flames",
         "a in flames",
-        "flames between two names",
-        "flames game full form",
-        "full form of flames game",
-        "flames abbreviation",
-        "what is flames in love",
         "flames acronym meaning",
-        "sister calculator",
-        "hate calculator",
+        "flames game rules",
+        "flame game",
     ],
     alternates: {
         canonical: pageUrl,
@@ -112,26 +110,42 @@ const faqSchema = {
     mainEntity: [
         {
             "@type": "Question",
-            name: "What is the full form of FLAMES?",
-            acceptedAnswer: {
+            "name": "What does FLAMES stand for?",
+            "acceptedAnswer": {
                 "@type": "Answer",
-                text: "FLAMES stands for Friends, Love, Affection, Marriage, Enemies, and Soulmates. In the classic 90s school version, S stood for Siblings.",
+                "text": "FLAMES stands for Friends, Love, Affection, Marriage, Enemies, and Siblings (or Soulmates in modern versions).",
             },
         },
         {
             "@type": "Question",
-            name: "What does S mean in FLAMES?",
-            acceptedAnswer: {
+            "name": "What does FLAME stand for (without the S)?",
+            "acceptedAnswer": {
                 "@type": "Answer",
-                text: "In modern versions, S stands for Soulmates — a cosmic connection. In the original 1990s school version, S stood for Siblings, representing a familial bond.",
+                "text": "When played as FLAME with five letters, it stands for Friends, Love, Affection, Marriage, and Enemies.",
             },
         },
         {
             "@type": "Question",
-            name: "What does A mean in FLAMES?",
-            acceptedAnswer: {
+            "name": "What is A in FLAMES game?",
+            "acceptedAnswer": {
                 "@type": "Answer",
-                text: "A stands for Affection — a gentle, caring bond characterized by emotional warmth, tender fondness, and genuine closeness.",
+                "text": "In the FLAMES game, 'A' stands for Affection. It represents a warm, caring, and protective fondness for each other that is emotional and sweet, distinct from fiery romantic love ('L').",
+            },
+        },
+        {
+            "@type": "Question",
+            "name": "What does the S in FLAMES stand for?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "In the authentic 1990s school rules, 'S' stands for Siblings (brother/sister platonic bond). In modern dating and romantic editions, 'S' is frequently interpreted as Soulmates.",
+            },
+        },
+        {
+            "@type": "Question",
+            "name": "What does each letter in FLAMES stand for?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "F = Friends (platonic trust), L = Love (romantic chemistry), A = Affection (sweet fondness), M = Marriage (lifelong commitment), E = Enemies (rivalry or friction), S = Siblings or Soulmates.",
             },
         },
     ],
