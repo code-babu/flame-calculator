@@ -52,6 +52,7 @@ const payload = {
 const endpoints = [
     'https://api.indexnow.org/IndexNow',
     'https://www.bing.com/IndexNow',
+    'https://yandex.com/indexnow',
 ];
 
 async function submitIndexNow() {
