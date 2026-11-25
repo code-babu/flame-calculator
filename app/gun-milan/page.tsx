@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { Clock, Calendar, User, Sparkles, CheckCircle2, Compass } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import { AdSenseDisplay } from "@/components/ads";
 import { GunMilanClient } from "./GunMilanClient";
 
-const pageTitle = "Gun Milan Calculator: 36 Guna Matching by Name & DOB Online";
+const pageTitle = "Gun Milan by Name: Free 36 Guna Matching Calculator Online";
 const pageDescription =
-    "Free Gun Milan Calculator for marriage. Calculate 36 Gunas Ashtakoota score online by name and date of birth with full Guna breakdown and Nadi Dosha check.";
+    "Check free Gun Milan by name and date of birth online. Calculate your 36 Guna Ashtakoota score, check Nadi & Bhakoot Dosha, and get marriage compatibility!";
 const pageUrl = "https://www.flamecalculator.in/gun-milan";
 
 export const metadata: Metadata = {
@@ -157,6 +156,22 @@ const faqSchema = {
             acceptedAnswer: {
                 "@type": "Answer",
                 text: "Nadi Koota carries 8 points (the highest weight). If both individuals share the same Nadi (Aadi, Madhya, or Antya), it results in Nadi Dosha, which traditionally signifies potential health or progeny challenges unless astrologically cancelled.",
+            },
+        },
+        {
+            "@type": "Question",
+            name: "What happens if the Gun Milan score is below 18 points?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "A score below 18 is classified as Varjya (not recommended) in traditional Jyotish. However, experienced astrologers look deeper into Lagna Lord friendship, Jupiter's benefic aspect, and Navamsha (D9) charts, which can cancel minor doshas and indicate a healthy marriage.",
+            },
+        },
+        {
+            "@type": "Question",
+            name: "Is Gun Milan by name accurate compared to Janma Kundali?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "Gun Milan by name utilizes Swar Shastra phonetics to infer Naam Rashi and Nakshatra charan. While highly accurate for initial compatibility when birth times are unknown, a full Janma Kundali with exact birth time and place provides the most precise astronomical planetary chart.",
             },
         },
     ],
@@ -344,7 +359,34 @@ export default function GunMilanPage() {
                         </div>
                     </section>
 
-                    {/* Section 4: Modern Perspective */}
+                    {/* Section 4: Gun Milan by Name Only */}
+                    <section className="space-y-4">
+                        <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                            How Gun Milan by Name Only Works (Naam Rashi &amp; Swar Shastra)
+                        </h2>
+                        <p>
+                            Many prospective brides and grooms do not possess their accurate birth time or an official Janma Kundali. In classical Vedic Jyotish, ancient sages developed <strong>Swar Shastra</strong>—the science of acoustic phonetic vibrations—to match couples through their spoken given names (<em>Prachalit Naam</em>).
+                        </p>
+                        <p>
+                            Every Sanskrit and modern Indian vowel or consonant sound corresponds to one of the 27 Nakshatras (lunar mansions) and 12 Zodiac Rashis. When you enter both partners&apos; names in our calculator:
+                        </p>
+                        <div className="grid gap-3 sm:grid-cols-3">
+                            <div className="rounded-xl border border-purple-100 bg-purple-50/60 p-4">
+                                <div className="font-poppins text-xs font-bold uppercase tracking-wider text-purple-700">1. Phonetic Splicing</div>
+                                <p className="mt-1 text-xs text-slate-600">The first syllable of each name is extracted to determine the native&apos;s Swara and ruling sound vibration.</p>
+                            </div>
+                            <div className="rounded-xl border border-purple-100 bg-purple-50/60 p-4">
+                                <div className="font-poppins text-xs font-bold uppercase tracking-wider text-purple-700">2. Naam Rashi Mapping</div>
+                                <p className="mt-1 text-xs text-slate-600">The initial syllable maps directly to an astrological Moon Sign (e.g. &apos;A&apos;, &apos;L&apos;, &apos;E&apos; align with Aries / Mesha).</p>
+                            </div>
+                            <div className="rounded-xl border border-purple-100 bg-purple-50/60 p-4">
+                                <div className="font-poppins text-xs font-bold uppercase tracking-wider text-purple-700">3. Ashtakoota Scoring</div>
+                                <p className="mt-1 text-xs text-slate-600">The 8 Kootas are calculated systematically across both mapped signs to calculate the final 36 Guna total.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Section 5: Modern Perspective */}
                     <section className="space-y-4">
                         <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
                             Modern Astrology vs. Playful Name Compatibility
@@ -358,6 +400,47 @@ export default function GunMilanPage() {
                         <p>
                             If you want a fun, lighthearted way to explore compatibility with your partner or crush without needing birth times and star charts, try our free online <Link href="/" className="font-semibold text-pink-600 underline underline-offset-4">FLAMES Calculator</Link> for instant results!
                         </p>
+                    </section>
+
+                    {/* Section 6: Frequently Asked Questions */}
+                    <section className="space-y-6 pt-4 border-t border-slate-200">
+                        <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                            Frequently Asked Questions About Gun Milan
+                        </h2>
+                        <div className="space-y-4 font-inter text-sm">
+                            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
+                                <h3 className="font-poppins font-bold text-slate-900">
+                                    What is Gun Milan in Indian matchmaking?
+                                </h3>
+                                <p className="mt-2 text-slate-600">
+                                    Gun Milan (also called Ashtakoota Milan) is a traditional Vedic astrology system used to evaluate the compatibility of a prospective bride and groom across 8 behavioral dimensions totaling 36 points.
+                                </p>
+                            </div>
+                            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
+                                <h3 className="font-poppins font-bold text-slate-900">
+                                    How many Gunas are needed for marriage approval?
+                                </h3>
+                                <p className="mt-2 text-slate-600">
+                                    In Vedic matchmaking, 18 out of 36 Gunas is the minimum threshold. 18-24 is average, 25-32 is very good, and 33-36 is considered an exceptional celestial match.
+                                </p>
+                            </div>
+                            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
+                                <h3 className="font-poppins font-bold text-slate-900">
+                                    What happens if Gun Milan score is below 18?
+                                </h3>
+                                <p className="mt-2 text-slate-600">
+                                    A score below 18 is classified as Varjya (not recommended) in traditional Jyotish. However, astrologers inspect Lagna Lord friendships and Jupiter&apos;s benefic aspects which can neutralize technical doshas.
+                                </p>
+                            </div>
+                            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
+                                <h3 className="font-poppins font-bold text-slate-900">
+                                    Can Gun Milan be calculated by name only?
+                                </h3>
+                                <p className="mt-2 text-slate-600">
+                                    Yes! When birth times are unavailable, traditional Vedic astrology uses Naam Rashi (Name Zodiac) based on Swar Shastra phonetics to evaluate the 36 Gunas between two names.
+                                </p>
+                            </div>
+                        </div>
                     </section>
                 </article>
             </div>

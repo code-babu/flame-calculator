@@ -1,23 +1,18 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { 
     Sparkles, 
-    Heart, 
     Users, 
     Hash, 
-    Baby, 
-    BookOpen, 
-    CheckCircle2, 
-    HelpCircle 
+    Baby 
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import { AdSenseDisplay } from "@/components/ads";
 import { NameCombinerClient } from "./NameCombinerClient";
 
-const pageTitle = "Couple Name Combiner: Create Cute Ship & Baby Names Online";
+const pageTitle = "Couple Name Combiner: Free Ship Name & Wedding Hashtag Maker";
 const pageDescription =
-    "Combine two names to generate unique couple nicknames, relationship ship names, hashtag ideas, and baby names instantly. Free cute couple name generator!";
+    "Combine two names to create cute couple nicknames, viral relationship ship names, wedding hashtags, and baby names instantly! Free couple name generator.";
 const pageUrl = "https://www.flamecalculator.in/couple-name-combiner";
 
 export const metadata: Metadata = {

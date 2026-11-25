@@ -9,16 +9,15 @@ import {
     Sparkles, 
     CheckCircle2, 
     ArrowRight, 
-    BookOpen,
     Gamepad2,
     HelpCircle
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "FLAMES vs MASH: The Ultimate 90s Paper Nostalgia Games Guide";
+const pageTitle = "FLAMES vs MASH: Which 90s Paper Game Was Better? (Rules & Differences)";
 const pageDescription =
-    "FLAMES vs MASH: Which retro 90s paper game is best? Compare rules, mathematical formulas, future fortune telling, and how to play both classroom classics.";
+    "FLAMES vs MASH: Compare rules, predictions, and nostalgia! Learn how both 90s paper games work, why FLAMES predicts love and MASH predicts life, and who won.";
 const pageUrl = "https://www.flamecalculator.in/flames-vs-mash";
 
 export const metadata: Metadata = {
@@ -285,6 +284,20 @@ export default function FlamesVsMashPage() {
                         <p>
                             In MASH, players list 4 categories on paper—usually <strong>Spouse</strong>, <strong>Car</strong>, <strong>Job/Salary</strong>, and <strong>Kids</strong>. In each category, they write 4 options (often including 3 dream picks and 1 hilarious joke pick added by a friend). The host then draws a spiral until the player says &quot;STOP!&quot; Counting the rings of the spiral gives the magic number used to eliminate items until only one remains in each category.
                         </p>
+
+                        {/* Step-by-Step How to Play MASH on Paper */}
+                        <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6 space-y-3 font-inter text-sm">
+                            <h3 className="font-poppins font-bold text-slate-900 text-base">
+                                How to Play MASH on Paper (Step-by-Step):
+                            </h3>
+                            <ol className="space-y-2 list-decimal list-inside text-slate-700">
+                                <li><strong>Write M-A-S-H</strong> at the top of a lined notebook page.</li>
+                                <li><strong>Pick 4 or 5 Life Categories:</strong> Classic categories include <em>Spouse</em>, <em>Career</em>, <em>Car/Vehicle</em>, <em>Honeymoon Destination</em>, and <em>Number of Kids</em>.</li>
+                                <li><strong>List 4 Options Per Category:</strong> 2 good choices, 1 dream choice, and 1 terrible prank choice provided by your friend (e.g., Car: Ferrari, Honda, Skateboard, Garbage Truck).</li>
+                                <li><strong>Draw the Magic Spiral:</strong> Close your eyes while your friend draws a swirl. Yell &quot;STOP!&quot; Count how many lines cross through the center (e.g., 5 rings).</li>
+                                <li><strong>Count &amp; Eliminate:</strong> Count through all options by your magic number (5), crossing out each item landed on. When a category has only 1 item remaining, circle it—that is your destiny!</li>
+                            </ol>
+                        </div>
                     </section>
 
                     {/* Section 3: What is FLAMES? */}

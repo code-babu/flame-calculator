@@ -5,20 +5,16 @@ import {
     Sparkles, 
     Flame, 
     Users, 
-    CheckCircle2, 
-    BookOpen, 
-    HelpCircle, 
-    ShieldCheck, 
-    ArrowRight 
+    BookOpen 
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import { AdSenseDisplay } from "@/components/ads";
 import { LoveCalculatorClient } from "./LoveCalculatorClient";
 
-const pageTitle = "Love Calculator by Name: Test Real Love Percentage Online";
+const pageTitle = "Love Calculator by Name: Test Real Love Percentage (0% to 100%)";
 const pageDescription =
-    "Calculate real love percentage by name online! Enter two names to see your true love compatibility score, love meter calculation, and soulmate verdict.";
+    "Calculate your real love percentage by name online! Enter two names to test love compatibility, relationship chemistry, and true soulmate percentage instantly.";
 const pageUrl = "https://www.flamecalculator.in/love-calculator-by-name";
 
 export const metadata: Metadata = {
@@ -222,6 +218,26 @@ export default function LoveCalculatorByNamePage() {
                                 famous <em>L-O-V-E-S</em> count) with modern phonetic weighting. By calculating shared consonant roots, vowel rhythms, 
                                 and name vibration lengths, our algorithm translates two individual identities into a single numerical 
                                 <strong> compatibility score between 0% and 100%</strong>.
+                            </p>
+                        </section>
+
+                        {/* Classic TRUE LOVE Paper Formula */}
+                        <section className="space-y-4 rounded-2xl border border-rose-200 bg-rose-50/40 p-5 sm:p-6">
+                            <h3 className="font-poppins text-lg font-bold text-rose-950 flex items-center gap-2">
+                                <BookOpen className="text-rose-600" size={20} /> The Classic &quot;TRUE LOVE&quot; Paper Reduction Algorithm
+                            </h3>
+                            <p className="text-sm text-slate-700 leading-relaxed">
+                                Before digital calculators existed, 90s school students calculated love percentage on paper using the <strong>TRUE LOVE</strong> reduction method:
+                            </p>
+                            <div className="space-y-2 text-xs sm:text-sm font-mono bg-white rounded-xl p-4 border border-rose-100 text-slate-800">
+                                <div><strong>Step 1:</strong> Write both names together: <span className="text-rose-600">JOHN + EMMA</span></div>
+                                <div><strong>Step 2:</strong> Count occurrences of letters in the word <span className="text-rose-600">T - R - U - E - L - O - V - E</span>:</div>
+                                <div className="pl-4 text-slate-600">T: 0 | R: 0 | U: 0 | E: 1 | L: 0 | O: 1 | V: 0 | E: 1 &rarr; String: <code>0 0 0 1 0 1 0 1</code></div>
+                                <div><strong>Step 3:</strong> Sum outermost pairs (first + last digits) moving inward until a 2-digit number remains:</div>
+                                <div className="pl-4 text-slate-600 font-semibold text-rose-700">&rarr; Result: 82% Compatibility Score!</div>
+                            </div>
+                            <p className="text-xs text-slate-600">
+                                Our online calculator utilizes an advanced phonetic version of this principle, incorporating vowel harmony, root consonants, and emotional synergy.
                             </p>
                         </section>
 
