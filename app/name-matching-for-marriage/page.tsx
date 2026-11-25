@@ -5,21 +5,22 @@ import { Clock, Calendar, User, Sparkles, CheckCircle2, HeartHandshake } from "l
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "Name Matching for Marriage: Test Compatibility by Date of Birth";
+const pageTitle = "Name Matching for Marriage: Check Love Compatibility by Name";
 const pageDescription =
-    "Check marriage compatibility by name and birthdate! Use ancient Chaldean and Pythagorean numerology to test marital harmony, life destiny, and partnership.";
+    "Check free name matching for marriage compatibility! Compare partners by name, calculate 36 Guna Ashtakoota harmony, and test your marriage destiny instantly.";
 const pageUrl = "https://www.flamecalculator.in/name-matching-for-marriage";
 
 export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
-    keywords: [
+        keywords: [
         "name matching for marriage",
         "marriage compatibility by name",
-        "numerology for couples",
+        "flames marriage calculator",
+        "flames name matching",
+        "kundali name matching",
         "name compatibility calculator",
-        "destiny number compatibility",
-        "pythagorean name matching",
+        "marriage destiny number",
     ],
     alternates: {
         canonical: pageUrl,
@@ -149,7 +150,7 @@ export default function NameMatchingForMarriagePage() {
                     </div>
 
                     <h1 className="mt-4 font-poppins text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-                        {pageTitle}
+                        Name Matching for Marriage: Compatibility, Numerology &amp; Kundali
                     </h1>
 
                     <p className="mt-5 font-inter text-lg leading-relaxed text-slate-600">

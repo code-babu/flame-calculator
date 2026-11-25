@@ -5,31 +5,32 @@ import { Clock, Calendar, User, BookOpen, CheckCircle2 } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "FLAMES Full Form: Exact Meaning of Each Letter & Secret Rules";
+const pageTitle = "FLAMES Full Form: Exact Meaning of Each Letter (Official 90s)";
 const pageDescription =
-    "What does FLAMES stand for? Discover the exact meaning of F-L-A-M-E-S, what the tricky 'A' & 'S' mean, and the official 90s letter elimination rules.";
+    "What is the full form of FLAMES? F = Friends, L = Love, A = Affection, M = Marriage, E = Enemies, S = Siblings (or Soulmates). Learn the exact rules & meaning.";
 const pageUrl = "https://www.flamecalculator.in/flames-full-form";
 
 export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
-        keywords: [
-        "what does flame stand for",
-        "what does flames mean",
-        "what is a in flames game",
-        "what does a stand for in flames",
-        "what does the s in flames stand for",
-        "what does each letter in flames stand for",
-        "what is the full meaning of flames",
-        "what is the full form of flame",
+            keywords: [
         "flames full form",
-        "flame full form",
-        "meaning of a in flames",
+        "flames full form game",
+        "flames game full form",
+        "full form of flames",
+        "what is the full form of flames",
         "what is a in flames",
         "a in flames",
-        "flames acronym meaning",
-        "flames game rules",
-        "flame game",
+        "in flames a stands for",
+        "a meaning in flames",
+        "what does flames stand for",
+        "what is s in flames",
+        "flames meaning",
+        "flames ka full form",
+        "flames full form in telugu",
+        "flames calculator tamil love",
+        "what does flame stand for",
+        "flame full form",
     ],
     alternates: {
         canonical: pageUrl,
@@ -287,26 +288,108 @@ export default function FlamesFullFormPage() {
             {/* Content */}
             <div className="mx-auto max-w-4xl px-5 py-12 sm:px-6">
                 <article className="space-y-10 font-inter text-base leading-relaxed text-slate-700 sm:text-lg">
-                    {/* Key Takeaways & Direct Answers for AI Crawlers & GSC Intent */}
-                    <div className="rounded-3xl border border-pink-200 bg-gradient-to-br from-pink-50/80 via-white to-purple-50/50 p-6 shadow-sm sm:p-8">
-                        <div className="flex items-center gap-2 font-poppins text-lg font-bold text-slate-900">
-                            <CheckCircle2 className="text-pink-600" size={20} />
-                            Quick Answer: What is the Full Form of FLAMES (or FLAME)?
+                    {/* Key Takeaways & Featured Snippet Table for Position 0 */}
+                    <div className="rounded-3xl border-2 border-pink-500/30 bg-gradient-to-br from-pink-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
+                        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-pink-700 mb-2">
+                            <CheckCircle2 className="text-pink-600" size={16} />
+                            Quick Answer &bull; Official FLAMES Acronym Definition
                         </div>
-                        <p className="mt-3 font-inter text-sm sm:text-base text-slate-700 leading-relaxed">
-                            <strong>FLAMES</strong> (often searched simply as <em>FLAME</em> or in Hindi as <em>FLAMES ka full form</em>) stands for:
+                        <h2 className="text-xl sm:text-2xl font-bold font-poppins text-slate-900 mb-2">
+                            What is the Full Form of FLAMES?
+                        </h2>
+                        <p className="font-inter text-base sm:text-lg text-slate-800 leading-relaxed">
+                            <strong>FLAMES</strong> is an acronym that stands for <strong>Friends</strong>, <strong>Love</strong> (or Lovers), <strong>Affection</strong>, <strong>Marriage</strong>, <strong>Enemies</strong>, and <strong>Siblings</strong> (or <strong>Soulmates</strong> in modern dating versions).
                         </p>
-                        <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 font-inter text-sm font-semibold text-slate-800">
-                            <li className="rounded-xl border border-blue-200 bg-blue-50/70 px-3 py-2 text-blue-900"><strong>F</strong> — Friends</li>
-                            <li className="rounded-xl border border-pink-200 bg-pink-50/70 px-3 py-2 text-pink-900"><strong>L</strong> — Love</li>
-                            <li className="rounded-xl border border-amber-200 bg-amber-50/70 px-3 py-2 text-amber-900"><strong>A</strong> — Affection</li>
-                            <li className="rounded-xl border border-purple-200 bg-purple-50/70 px-3 py-2 text-purple-900"><strong>M</strong> — Marriage</li>
-                            <li className="rounded-xl border border-rose-200 bg-rose-50/70 px-3 py-2 text-rose-900"><strong>E</strong> — Enemies</li>
-                            <li className="rounded-xl border border-violet-200 bg-violet-50/70 px-3 py-2 text-violet-900"><strong>S</strong> — Soulmates (or Siblings)</li>
-                        </ul>
-                        <p className="mt-3 text-xs sm:text-sm text-slate-600">
-                            Each letter represents one of six relationship destiny outcomes derived from counting leftover letters between two names.
+                        
+                        {/* Direct HTML Table for Google Featured Snippet Parsing */}
+                        <div className="mt-5 overflow-x-auto rounded-2xl border border-pink-200/80 bg-white">
+                            <table className="w-full text-left font-inter text-sm text-slate-700 border-collapse">
+                                <thead>
+                                    <tr className="border-b border-pink-200 bg-pink-50/80">
+                                        <th className="py-3 px-4 font-bold text-slate-900">Letter</th>
+                                        <th className="py-3 px-4 font-bold text-slate-900">Meaning</th>
+                                        <th className="py-3 px-4 font-bold text-slate-900">Relationship Destiny Outcome</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-pink-100">
+                                    <tr className="hover:bg-slate-50/50">
+                                        <td className="py-3 px-4 font-bold text-blue-700 text-base">F</td>
+                                        <td className="py-3 px-4 font-semibold text-slate-900">Friends</td>
+                                        <td className="py-3 px-4">Platonic bond, deep mutual trust, fun, and lifelong companionship.</td>
+                                    </tr>
+                                    <tr className="hover:bg-slate-50/50">
+                                        <td className="py-3 px-4 font-bold text-pink-700 text-base">L</td>
+                                        <td className="py-3 px-4 font-semibold text-slate-900">Love / Lovers</td>
+                                        <td className="py-3 px-4">Romantic chemistry, mutual attraction, and intense emotional sparks.</td>
+                                    </tr>
+                                    <tr className="hover:bg-slate-50/50">
+                                        <td className="py-3 px-4 font-bold text-amber-700 text-base">A</td>
+                                        <td className="py-3 px-4 font-semibold text-slate-900">Affection</td>
+                                        <td className="py-3 px-4">Gentle emotional fondness, tender caring warmth, and unconditional devotion.</td>
+                                    </tr>
+                                    <tr className="hover:bg-slate-50/50">
+                                        <td className="py-3 px-4 font-bold text-purple-700 text-base">M</td>
+                                        <td className="py-3 px-4 font-semibold text-slate-900">Marriage</td>
+                                        <td className="py-3 px-4">Lifelong commitment, domestic harmony, mutual maturity, and soul partnership.</td>
+                                    </tr>
+                                    <tr className="hover:bg-slate-50/50">
+                                        <td className="py-3 px-4 font-bold text-rose-700 text-base">E</td>
+                                        <td className="py-3 px-4 font-semibold text-slate-900">Enemies</td>
+                                        <td className="py-3 px-4">Opposing temperaments, rivalry, and fiery friction (where opposites attract).</td>
+                                    </tr>
+                                    <tr className="hover:bg-slate-50/50">
+                                        <td className="py-3 px-4 font-bold text-violet-700 text-base">S</td>
+                                        <td className="py-3 px-4 font-semibold text-slate-900">Siblings / Soulmates</td>
+                                        <td className="py-3 px-4">Familial care in classic 90s school rules, or cosmic soulmates in modern dating.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    {/* Regional Language Meanings (Hindi, Telugu, Tamil) */}
+                    <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+                        <h2 className="font-poppins text-xl font-bold text-slate-900 mb-3">
+                            FLAMES Full Form in Regional Languages
+                        </h2>
+                        <p className="font-inter text-sm text-slate-600 mb-4">
+                            Millions of students across South Asia and worldwide grew up playing FLAMES in multiple regional languages:
                         </p>
+                        <div className="grid gap-4 sm:grid-cols-3 font-inter text-sm">
+                            <div className="rounded-2xl border border-pink-100 bg-pink-50/40 p-4">
+                                <span className="text-xs font-bold uppercase tracking-wider text-pink-700 block mb-1">Hindi (फ्लेम्स फुल फॉर्म)</span>
+                                <p className="text-slate-800">
+                                    <strong>F</strong> — फ्रेंड्स (दोस्ती)<br/>
+                                    <strong>L</strong> — लव (प्यार)<br/>
+                                    <strong>A</strong> — अफेक्शन (लगाव)<br/>
+                                    <strong>M</strong> — मैरिज (शादी)<br/>
+                                    <strong>E</strong> — एनिमी (दुश्मन)<br/>
+                                    <strong>S</strong> — सिबलिंग्स (भाई-बहन)
+                                </p>
+                            </div>
+                            <div className="rounded-2xl border border-purple-100 bg-purple-50/40 p-4">
+                                <span className="text-xs font-bold uppercase tracking-wider text-purple-700 block mb-1">Telugu (ఫ్లేమ్స్ ఫుల్ ఫామ్)</span>
+                                <p className="text-slate-800">
+                                    <strong>F</strong> — స్నేహం (Friends)<br/>
+                                    <strong>L</strong> — ప్రేమ (Love)<br/>
+                                    <strong>A</strong> — ఆప్యాయత (Affection)<br/>
+                                    <strong>M</strong> — వివాహం (Marriage)<br/>
+                                    <strong>E</strong> — శత్రుత్వం (Enemies)<br/>
+                                    <strong>S</strong> — తోబుట్టువులు (Siblings)
+                                </p>
+                            </div>
+                            <div className="rounded-2xl border border-blue-100 bg-blue-50/40 p-4">
+                                <span className="text-xs font-bold uppercase tracking-wider text-blue-700 block mb-1">Tamil (FLAMES Tamil)</span>
+                                <p className="text-slate-800">
+                                    <strong>F</strong> — நண்பர்கள் (Friends)<br/>
+                                    <strong>L</strong> — காதல் (Love)<br/>
+                                    <strong>A</strong> — பாசம் (Affection)<br/>
+                                    <strong>M</strong> — திருமணம் (Marriage)<br/>
+                                    <strong>E</strong> — எதிரி (Enemies)<br/>
+                                    <strong>S</strong> — உடன்பிறப்புகள் (Siblings)
+                                </p>
+                            </div>
+                        </div>
                     </div>
 
                     {/* Highly-Searched Direct Answer Snippets for AI Overviews & Featured Snippets */}

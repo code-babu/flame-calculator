@@ -6,28 +6,26 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import { AdSenseVertical } from "@/components/ads";
 
-const pageTitle = "How to Play FLAMES (or Flame): 90s Paper Rules & Step-by-Step Math";
+const pageTitle = "How to Do FLAMES (or How to Play Flame): Step-by-Step 90s Rules";
 const pageDescription =
-    "Learn how to play the classic FLAMES game on paper! Step-by-step letter strikeout rules, counting examples, and how to test any two crush names in 2 minutes.";
+    "Learn how to do the FLAMES game on paper! Step-by-step letter strikeout rules, counting examples, and how to put FLAMES between two names in 4 easy steps.";
 const pageUrl = "https://www.flamecalculator.in/how-to-play-flames";
 
 export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
-        keywords: [
-        "how to play flame",
-        "how to play flames",
-        "how do you play flame",
-        "how to play flames game on paper",
-        "how to do the love test on paper",
+            keywords: [
         "how to do flames",
-        "how to use flames",
         "how to do flames game",
-        "how to play the flames game",
-        "how to play the game flames",
-        "flames game rules",
-        "flame rules",
-        "how to find flames between two names",
+        "how to put flames between two names",
+        "how to do flames love calculator",
+        "how to calculate flames",
+        "how to check flames",
+        "how to play flames",
+        "how to play flame",
+        "how to play flames game on paper",
+        "flames calculation method",
+        "how to do the love test on paper",
         "flames paper game",
     ],
     alternates: {
@@ -318,6 +316,44 @@ export default function HowToPlayFlamesPage() {
                             </p>
                         </div>
                     </section>
+
+                    {/* Worked Example: How to Put FLAMES Between Two Names */}
+                    <div className="rounded-3xl border border-purple-200 bg-purple-50/50 p-6 sm:p-8 shadow-sm">
+                        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-purple-700 mb-2">
+                            <CheckCircle2 size={16} className="text-purple-600" />
+                            Complete Worked Example
+                        </div>
+                        <h2 className="font-poppins text-xl font-bold text-slate-900 mb-3">
+                            Worked Example: How to Put FLAMES Between ALEX and EMMA
+                        </h2>
+                        <div className="space-y-3 font-inter text-sm sm:text-base text-slate-700">
+                            <div className="rounded-xl bg-white p-4 border border-purple-100">
+                                <strong>Step 1: Write both names</strong>
+                                <p className="font-mono text-slate-800 mt-1">A L E X &nbsp;&bull;&nbsp; E M M A</p>
+                            </div>
+                            <div className="rounded-xl bg-white p-4 border border-purple-100">
+                                <strong>Step 2: Strike matching letter pairs</strong>
+                                <p className="text-slate-600 mt-1">&bull; &apos;A&apos; in Alex cancels &apos;A&apos; in Emma.</p>
+                                <p className="text-slate-600">&bull; &apos;E&apos; in Alex cancels &apos;E&apos; in Emma.</p>
+                                <p className="font-mono text-pink-700 mt-1">Alex has: L, X (2) | Emma has: M, M (2)</p>
+                            </div>
+                            <div className="rounded-xl bg-white p-4 border border-purple-100">
+                                <strong>Step 3: Count total leftover letters (N)</strong>
+                                <p className="text-slate-800 mt-1">2 + 2 = <strong>4 uncrossed letters</strong> (Count N = 4).</p>
+                            </div>
+                            <div className="rounded-xl bg-white p-4 border border-purple-100">
+                                <strong>Step 4: Circular count on F - L - A - M - E - S by 4</strong>
+                                <ul className="list-disc pl-5 mt-1 space-y-1 text-xs sm:text-sm text-slate-600">
+                                    <li>Round 1: 1=F, 2=L, 3=A, <strong>4=M</strong> &rarr; Eliminate <strong>M</strong> (F, L, A, E, S remain).</li>
+                                    <li>Round 2: 1=E, 2=S, 3=F, <strong>4=L</strong> &rarr; Eliminate <strong>L</strong> (F, A, E, S remain).</li>
+                                    <li>Round 3: 1=A, 2=E, 3=S, <strong>4=F</strong> &rarr; Eliminate <strong>F</strong> (A, E, S remain).</li>
+                                    <li>Round 4: 1=A, 2=E, 3=S, <strong>4=A</strong> &rarr; Eliminate <strong>A</strong> (E, S remain).</li>
+                                    <li>Round 5: 1=E, 2=S, 3=E, <strong>4=S</strong> &rarr; Eliminate <strong>S</strong>.</li>
+                                </ul>
+                                <p className="mt-3 font-semibold text-rose-700">Final Remaining Letter: E &rarr; Enemies (Spicy Chemistry / Opposites Attract!)</p>
+                            </div>
+                        </div>
+                    </div>
 
                     {/* Section 2: Step by Step */}
                     <section className="space-y-6">

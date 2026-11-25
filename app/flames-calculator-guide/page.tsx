@@ -5,25 +5,23 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import { AdSenseVertical } from "@/components/ads";
 
-const pageTitle = "FLAMES Calculator Rules & Math Algorithm Guide";
+const pageTitle = "FLAMES Calculator Guide: Rules, Math Algorithm & Accuracy";
 const pageDescription =
-    "Master the FLAMES love game algorithm! Learn the letter cancellation math formula, modulo 6 counting rules, and 90s school paper history. Step-by-step guide!";
+    "Is the FLAMES calculator real or fake? Discover the authentic 90s modulo math algorithm, letter elimination formula, and full relationship accuracy guide.";
 const pageUrl = "https://www.flamecalculator.in/flames-calculator-guide";
 
 export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
-    keywords: [
+        keywords: [
+        "flames calculator is real or fake",
+        "is flames game true",
+        "flames is real or fake",
+        "is flames true",
         "flames calculator guide",
         "how to play flames game",
-        "flames acronym meaning",
-        "flames calculation method",
-        "flames percentage calculator",
-        "how to find flames between two names",
-        "love flames by name",
-        "is flames game true",
-        "flames rules",
-        "flames love calculator math",
+        "flames algorithm formula",
+        "flames math rules",
     ],
     alternates: {
         canonical: pageUrl,
