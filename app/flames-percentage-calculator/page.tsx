@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Sparkles, Heart, CheckCircle2, HelpCircle, ArrowRight, ShieldCheck, Award } from "lucide-react";
+import { Sparkles, CheckCircle2, HelpCircle, ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import { AdSenseDisplay } from "@/components/ads";
 import { FlamesPercentageTool } from "./FlamesPercentageTool";
 
-const pageTitle = "FLAMES Percentage Calculator: Test Love Compatibility Score";
+const pageTitle = "FLAMES Love Calculator: Percentage Score & Compatibility by Name";
 const pageDescription =
     "Calculate your exact FLAMES love percentage online! Enter two names to see compatibility percentage score (0% to 100%), letter elimination math & destiny.";
 const pageUrl = "https://www.flamecalculator.in/flames-percentage-calculator";
@@ -14,10 +14,17 @@ const pageUrl = "https://www.flamecalculator.in/flames-percentage-calculator";
 export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
-    keywords: [
-        "flames calculator percentage",
+        keywords: [
+        "flames love calculator",
         "love calculator flames",
+        "flames calculator percentage",
+        "flames love calculator percentage",
+        "love calculator - flames game",
         "flames percentage meter",
+        "love flames by astrology",
+        "flames marriage calculator",
+        "love flames by date of birth",
+        "flames calculator by date of birth",
     ],
     alternates: {
         canonical: pageUrl,
@@ -346,7 +353,62 @@ export default function FlamesPercentagePage() {
                         </li>
                     </ul>
 
-                    {/* FAQ Section */}
+                    {/* Crossover Guide: FLAMES by Date of Birth & Astrology */}
+                <section className="rounded-3xl border-2 border-purple-300/60 bg-gradient-to-br from-purple-50/70 via-white to-pink-50/50 p-6 sm:p-8 shadow-sm space-y-4">
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-purple-700">
+                        <Sparkles size={16} className="text-purple-600" />
+                        Astrology &amp; Date of Birth Crossover
+                    </div>
+                    <h2 className="font-poppins text-2xl font-bold text-slate-900">
+                        Can You Calculate FLAMES by Date of Birth or Astrology?
+                    </h2>
+                    <p className="font-inter text-base text-slate-700 leading-relaxed">
+                        Many people ask: <em>&quot;Can I calculate love flames by date of birth or astrological kundali?&quot;</em>
+                    </p>
+                    <p className="font-inter text-sm sm:text-base text-slate-700 leading-relaxed">
+                        The authentic, classic 1990s <strong>FLAMES game is strictly name-based</strong>—it evaluates the mathematical elimination of common characters between two partners&apos; written names.
+                    </p>
+                    <p className="font-inter text-sm sm:text-base text-slate-700 leading-relaxed">
+                        However, if you have both partners&apos; birthdates and times, you can unlock far deeper spiritual and astrological compatibility that goes beyond simple paper name games:
+                    </p>
+                    <div className="grid gap-4 sm:grid-cols-3 pt-2">
+                        <div className="rounded-2xl border border-pink-200 bg-white p-5 shadow-xs">
+                            <h3 className="font-poppins text-base font-bold text-pink-700">
+                                Twin Flame Calculator
+                            </h3>
+                            <p className="mt-1 font-inter text-xs text-slate-600">
+                                Match both dates of birth against exact synodic lunar cycles (moon phases) and Life Path numerology.
+                            </p>
+                            <Link href="/twin-flame-calculator" className="mt-3 inline-block font-inter text-xs font-semibold text-pink-600 underline">
+                                Test Twin Flames &rarr;
+                            </Link>
+                        </div>
+                        <div className="rounded-2xl border border-purple-200 bg-white p-5 shadow-xs">
+                            <h3 className="font-poppins text-base font-bold text-purple-700">
+                                Kundali Matching
+                            </h3>
+                            <p className="mt-1 font-inter text-xs text-slate-600">
+                                Authentic 36 Guna Ashtakoota marriage horoscope matching based on Vedic birth Nakshatras.
+                            </p>
+                            <Link href="/kundali-matching" className="mt-3 inline-block font-inter text-xs font-semibold text-purple-600 underline">
+                                Match Kundali Free &rarr;
+                            </Link>
+                        </div>
+                        <div className="rounded-2xl border border-indigo-200 bg-white p-5 shadow-xs">
+                            <h3 className="font-poppins text-base font-bold text-indigo-700">
+                                Gun Milan (36 Points)
+                            </h3>
+                            <p className="mt-1 font-inter text-xs text-slate-600">
+                                Calculate 8 marital compatibility kootas (Varna, Vashya, Tara, Yoni, Maitri, Gana, Bhakoot, Nadi).
+                            </p>
+                            <Link href="/gun-milan" className="mt-3 inline-block font-inter text-xs font-semibold text-indigo-600 underline">
+                                Calculate Gun Milan &rarr;
+                            </Link>
+                        </div>
+                    </div>
+                </section>
+
+                {/* FAQ Section */}
                     <h2 className="mt-12 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
                         Frequently Asked Questions About FLAMES Percentage
                     </h2>

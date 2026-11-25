@@ -1,21 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Sparkles, ArrowRight, ShieldCheck, HelpCircle, Compass, Star, Calculator, CheckCircle2, AlertTriangle } from "lucide-react";
+import { ArrowRight, ShieldCheck, HelpCircle, Compass, Star, Calculator } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection, DEFAULT_RELATED_ITEMS } from "@/components/RelatedToolsSection";
 
-const pageTitle = "Numerology Friendly Numbers: Complete Compatibility Chart";
+const pageTitle = "Numerology Friendly Numbers Chart: 1 to 9 Friend & Enemy Matrix";
 const pageDescription =
-    "Explore the complete numerology friendly numbers chart. Learn which numbers are friends, enemies, or neutral to each other for phones, names, and partners.";
+    "Explore the complete numerology friendly numbers chart. Learn which numbers are friends, enemies, or neutral (1 to 9) for mobile numbers, names, and marriage.";
 const pageUrl = "https://www.flamecalculator.in/mobile-number-numerology-calculator/numerology-friendly-numbers";
 
 export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
-    keywords: [
+        keywords: [
         "numerology friendly numbers",
+        "friendly numbers in numerology",
+        "numerology friendly number chart",
+        "numerology friend enemy chart",
+        "friendly number in numerology",
         "friendly and enemy numbers in numerology",
         "numerology number harmony chart",
+        "chaldean numerology chart",
+        "mulank friendly numbers",
     ],
     alternates: {
         canonical: pageUrl,

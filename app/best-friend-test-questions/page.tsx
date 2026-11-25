@@ -5,20 +5,21 @@ import { Clock, Calendar, User, Sparkles, CheckCircle2, Users } from "lucide-rea
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
-const pageTitle = "Best Friend Test Questions & BFF Quiz";
+const pageTitle = "Best Friend Test Questions: 100+ Deep, Funny & Dare BFF Quiz Ideas";
 const pageDescription =
-    "Discover the ultimate collection of best friend test questions to strengthen bonds, spark laughter, and test how well your BFF really knows you.";
+    "Discover 100+ best friend test questions! From funny & embarrassing to deep emotional trivia, test how well your BFF really knows you on WhatsApp or in person.";
 const pageUrl = "https://www.flamecalculator.in/best-friend-test-questions";
 
 export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
-    keywords: [
+        keywords: [
         "best friend test questions",
         "bff quiz questions",
-        "friendship compatibility test",
         "how well do you know me questions",
-        "game night questions for friends",
+        "friendship test questions",
+        "best friend quiz",
+        "questions for best friends on whatsapp",
     ],
     alternates: {
         canonical: pageUrl,

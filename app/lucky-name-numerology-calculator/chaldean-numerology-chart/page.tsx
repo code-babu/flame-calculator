@@ -1,21 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Sparkles, ArrowRight, ShieldCheck, HelpCircle, Compass, Layers, Calculator, BookOpen, Star } from "lucide-react";
+import { ArrowRight, ShieldCheck, HelpCircle, Compass, Layers, Calculator, Star } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection, DEFAULT_RELATED_ITEMS } from "@/components/RelatedToolsSection";
 
-const pageTitle = "Chaldean Chart: Alphabet Numbers, Meanings & Values";
+const pageTitle = "Chaldean Numerology Chart: 1 to 8 Letter Values & Alphabet Table";
 const pageDescription =
-    "Explore the ancient Chaldean chart and letter values from 1 to 8. Understand why number 9 is sacred and how Chaldean compound vibrations shape destiny.";
+    "Explore the ancient Chaldean numerology chart. Letter values from 1 to 8, sacred number 9, compound name vibrations, and how to calculate your destiny name.";
 const pageUrl = "https://www.flamecalculator.in/lucky-name-numerology-calculator/chaldean-numerology-chart";
 
 export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
-    keywords: [
+        keywords: [
+        "chaldean numerology chart",
         "chaldean chart",
         "chaldean numerology numbers",
         "chaldean alphabet values table",
+        "chaldean numerology table",
+        "chaldean number values for alphabet",
+        "name numerology chaldean system",
     ],
     alternates: {
         canonical: pageUrl,
