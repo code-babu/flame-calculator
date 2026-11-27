@@ -19,15 +19,16 @@ export const metadata: Metadata = {
 export default function PrivacyPolicyPage() {
     return (
         <InfoPage
+            currentHref="/privacy-policy"
             eyebrow="Privacy Policy"
-            icon={<ShieldCheck size={16} />}
+            icon={<ShieldCheck size={16} strokeWidth={1.5} />}
             title="Transparent Data Practices & Privacy Protection"
             intro="At FLAMES Calculator (www.flamecalculator.in), we respect your privacy. This policy outlines how information is collected, how cookies and third-party advertising services operate, and how you retain complete control over your personal data."
             highlightTitle="Core Privacy Commitments"
-            highlightBody="We prioritize user confidentiality above all else. Calculations occur locally, no personal profiles are created, and we comply with Google Publisher Policies."
+            highlightBody="We prioritize user confidentiality across every calculator. Calculations run locally in your browser, no user profiles are created, and we comply with Google Publisher Policies."
             highlightBullets={[
-                "Names entered for calculations are processed in-browser and NEVER saved or sold",
-                "No account registration or personal profile creation is ever required",
+                "Names entered for calculations are processed in-browser and never saved or sold",
+                "No account registration or personal profile creation is required",
                 "Clear disclosures regarding cookies, Google AdSense, and Google Analytics",
                 "Full opt-out mechanisms available for personalized advertising",
             ]}
@@ -42,8 +43,8 @@ export default function PrivacyPolicyPage() {
                     bullets: [
                         "Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites across the internet.",
                         "Google's use of advertising cookies enables it and its partner network to serve tailored ads based on your visits to our site and other destinations online.",
-                        "Users may opt out of personalized advertising at any time by visiting Google Ads Settings (https://www.google.com/settings/ads).",
-                        "Alternatively, you can opt out of third-party vendors' use of cookies for personalized advertising by visiting the Digital Advertising Alliance at https://www.aboutads.info/choices or the Network Advertising Initiative at https://optout.networkadvertising.org.",
+                        "Users may opt out of personalized advertising at any time by visiting Google Ads Settings (google.com/settings/ads).",
+                        "Alternatively, you can opt out of third-party vendors' use of cookies for personalized advertising by visiting aboutads.info/choices or optout.networkadvertising.org.",
                     ],
                 },
                 {
@@ -52,7 +53,7 @@ export default function PrivacyPolicyPage() {
                 },
                 {
                     title: "4. Cookies & Web Beacons",
-                    body: "Cookies are small text files placed on your browser to record user preferences and session metrics. You have the right to accept or decline cookies through your browser settings. Please note that disabling cookies may affect how certain dynamic features perform.",
+                    body: "Cookies are small text files placed on your browser to record user preferences and session metrics. You have the right to accept or decline cookies through your browser settings. Disabling cookies may affect how certain dynamic features perform.",
                     bullets: [
                         "Essential Cookies: Required for core site layout and functionality.",
                         "Analytics Cookies: Help us measure visitor engagement anonymously.",
@@ -61,7 +62,7 @@ export default function PrivacyPolicyPage() {
                 },
                 {
                     title: "5. Contact Form Submissions",
-                    body: "If you contact our team via our Contact Us form, we receive only the name, email address, and message you provide. This information is used solely to respond to your specific inquiry or feedback and is never shared, rented, or repurposed for marketing lists.",
+                    body: "If you contact our team via our Contact Us form or email biosstyle909@gmail.com, we receive only the name, email address, and message you provide. This information is used solely to respond to your inquiry or feedback and is never shared, rented, or repurposed for marketing lists.",
                 },
                 {
                     title: "6. GDPR & CCPA/CPRA Privacy Rights",
@@ -69,7 +70,7 @@ export default function PrivacyPolicyPage() {
                 },
                 {
                     title: "7. Policy Updates & Contact",
-                    body: "We may update this Privacy Policy periodically to maintain compliance with evolving privacy standards and ad network regulations. Revisions will be indicated with an updated baseline date. If you have questions, reach out through our Contact page.",
+                    body: "We may update this Privacy Policy periodically to maintain compliance with evolving privacy standards and ad network regulations. Revisions will be indicated with an updated date at the top of this page. If you have questions, email biosstyle909@gmail.com or reach out via our Contact page.",
                 },
             ]}
         />

@@ -19,8 +19,9 @@ export const metadata: Metadata = {
 export default function DisclaimerPage() {
     return (
         <InfoPage
+            currentHref="/disclaimer"
             eyebrow="Disclaimer"
-            icon={<AlertTriangle size={16} />}
+            icon={<AlertTriangle size={16} strokeWidth={1.5} />}
             title="Entertainment & Algorithmic Notice"
             intro="FLAMES Calculator provides a playful mathematical recreation of the classic 1990s pen-and-paper game. All compatibility percentages, letter eliminations, and relationship categorizations are produced strictly for casual entertainment, humor, and social sharing."
             highlightTitle="Strictly For Entertainment Purposes"
@@ -34,7 +35,7 @@ export default function DisclaimerPage() {
             sections={[
                 {
                     title: "1. Not Professional or Relationship Counseling",
-                    body: "The content, calculations, and interpretations found on this website are not intended to be a substitute for professional counseling, marriage therapy, psychological advice, or relationship guidance. Users should never make personal relationship decisions or alter personal commitments based on the outcome of an acronym game.",
+                    body: "The content, calculations, and interpretations found on this website are not intended to substitute for professional counseling, marriage therapy, psychological advice, or relationship guidance. Users should never make personal relationship decisions or alter commitments based on the outcome of an acronym game.",
                 },
                 {
                     title: "2. Deterministic Mathematical Simulation",
@@ -44,9 +45,9 @@ export default function DisclaimerPage() {
                     title: "3. User Responsibility & Discretion",
                     body: "By accessing and using FLAMES Calculator, you acknowledge that you do so voluntarily and accept full personal responsibility for how you interpret and share the results. We disclaim any liability for misunderstandings, emotional distress, or decisions made in connection with the output of this game.",
                     bullets: [
-                        "Treat all results as a playful conversation starter among friends",
-                        "Respect personal boundaries when sharing results socially",
-                        "Remember that algorithmic outputs do not reflect the depth of human emotions",
+                        "Treat all results as a playful conversation starter among friends.",
+                        "Respect personal boundaries when sharing results socially.",
+                        "Remember that algorithmic outputs do not reflect the depth of human emotions.",
                     ],
                 },
                 {
@@ -55,7 +56,7 @@ export default function DisclaimerPage() {
                 },
                 {
                     title: "5. Inquiries & Feedback",
-                    body: "If you have questions regarding this disclaimer, our mathematical algorithm, or any editorial content across the site, please reach out directly through our Contact Us page.",
+                    body: "If you have questions regarding this disclaimer, our mathematical algorithm, or any editorial content across the site, please email biosstyle909@gmail.com or reach out through our Contact Us page.",
                 },
             ]}
         />
