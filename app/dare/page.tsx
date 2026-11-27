@@ -41,11 +41,11 @@ export default async function DarePage({
     const initialTo = params?.to ? decodeURIComponent(params.to).trim() : "";
 
     return (
-        <main className="min-h-screen bg-gradient-to-b from-rose-50/60 via-white to-pink-50/40 pt-28 pb-20 px-4 sm:px-6">
+        <main className="min-h-screen bg-[#fff5f6] px-4 pt-28 pb-20 text-[#260917] sm:px-6 sm:pt-32">
             <Suspense
                 fallback={
                     <div className="flex min-h-[450px] items-center justify-center">
-                        <div className="h-8 w-8 animate-spin rounded-full border-4 border-pink-500 border-t-transparent" />
+                        <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#be185d] border-t-transparent" />
                     </div>
                 }
             >
@@ -54,4 +54,3 @@ export default async function DarePage({
         </main>
     );
 }
-

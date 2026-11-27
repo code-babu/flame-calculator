@@ -1,17 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { 
-    Sparkles, 
-    Heart, 
-    Copy, 
-    Check, 
-    MessageCircle, 
-    Share2, 
-    Hash, 
-    Baby, 
+import {
+    Sparkles,
+    Heart,
+    Copy,
+    Check,
+    MessageCircle,
+    Hash,
+    Baby,
     Users,
-    RotateCcw
+    Loader2,
 } from "lucide-react";
 import { generateCombinedNames, CombinerOutput, CombinedNameResult } from "@/lib/name-combiner";
 
@@ -77,77 +76,69 @@ export function NameCombinerClient() {
     return (
         <div className="w-full">
             {/* Input Form Card */}
-            <div className="rounded-3xl border border-pink-100 bg-gradient-to-b from-white via-pink-50/20 to-rose-50/30 p-6 shadow-xl shadow-pink-100/30 sm:p-8">
+            <div className="rounded-2xl border border-[#fecdd3] bg-white p-6 shadow-sm sm:p-8">
                 <form onSubmit={handleGenerate} className="space-y-6">
                     <div className="grid gap-6 sm:grid-cols-2">
                         <div className="space-y-2">
-                            <label className="flex items-center gap-1.5 text-sm font-semibold text-slate-800">
-                                <Heart size={16} className="text-pink-500 fill-pink-500" /> First Name (Partner 1)
+                            <label className="flex items-center gap-1.5 text-sm font-medium text-[#260917]">
+                                <Heart size={15} strokeWidth={1.5} className="text-[#be185d]" /> First name (Partner 1)
                             </label>
                             <input
                                 type="text"
                                 required
                                 value={name1}
                                 onChange={(e) => setName1(e.target.value)}
-                                placeholder="e.g. Rahul, John"
-                                className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-slate-900 placeholder:text-slate-400 focus:border-pink-500 focus:outline-none focus:ring-4 focus:ring-pink-500/10 transition-all text-base"
+                                placeholder="Rahul"
+                                className="h-12 w-full rounded-lg border border-[#fecdd3] bg-[#fffafb] px-4 text-base text-[#260917] placeholder:text-[#883d52]/55 focus:border-[#be185d] focus:outline-none focus:ring-2 focus:ring-[#be185d]/20"
                             />
                         </div>
 
                         <div className="space-y-2">
-                            <label className="flex items-center gap-1.5 text-sm font-semibold text-slate-800">
-                                <Heart size={16} className="text-rose-500 fill-rose-500" /> Second Name (Partner 2)
+                            <label className="flex items-center gap-1.5 text-sm font-medium text-[#260917]">
+                                <Heart size={15} strokeWidth={1.5} className="text-[#be185d]" /> Second name (Partner 2)
                             </label>
                             <input
                                 type="text"
                                 required
                                 value={name2}
                                 onChange={(e) => setName2(e.target.value)}
-                                placeholder="e.g. Priya, Sarah"
-                                className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-slate-900 placeholder:text-slate-400 focus:border-pink-500 focus:outline-none focus:ring-4 focus:ring-pink-500/10 transition-all text-base"
+                                placeholder="Priya"
+                                className="h-12 w-full rounded-lg border border-[#fecdd3] bg-[#fffafb] px-4 text-base text-[#260917] placeholder:text-[#883d52]/55 focus:border-[#be185d] focus:outline-none focus:ring-2 focus:ring-[#be185d]/20"
                             />
                         </div>
                     </div>
 
-                    {/* Quick Example Pills */}
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                        <span className="font-medium text-slate-400">Popular examples:</span>
-                        <button
-                            type="button"
-                            onClick={() => handleExample("Rahul", "Priya")}
-                            className="rounded-full border border-pink-200 bg-pink-50 px-3 py-1 text-pink-700 hover:bg-pink-100 transition-colors cursor-pointer"
-                        >
-                            Rahul + Priya
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => handleExample("Virat", "Anushka")}
-                            className="rounded-full border border-pink-200 bg-pink-50 px-3 py-1 text-pink-700 hover:bg-pink-100 transition-colors cursor-pointer"
-                        >
-                            Virat + Anushka
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => handleExample("Ranveer", "Deepika")}
-                            className="rounded-full border border-pink-200 bg-pink-50 px-3 py-1 text-pink-700 hover:bg-pink-100 transition-colors cursor-pointer"
-                        >
-                            Ranveer + Deepika
-                        </button>
+                    {/* Quick Examples */}
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#883d52]">
+                        <span>Popular examples:</span>
+                        {[
+                            ["Rahul", "Priya"],
+                            ["Virat", "Anushka"],
+                            ["Ranveer", "Deepika"],
+                        ].map(([p1, p2]) => (
+                            <button
+                                key={`${p1}-${p2}`}
+                                type="button"
+                                onClick={() => handleExample(p1, p2)}
+                                className="cursor-pointer rounded-md border border-[#fecdd3] bg-[#fff1f2] px-2.5 py-1 text-xs text-[#881337] transition-colors hover:bg-[#ffe4e6]"
+                            >
+                                {p1} + {p2}
+                            </button>
+                        ))}
                     </div>
 
-                    {/* Submit Button */}
                     <button
                         type="submit"
                         disabled={isGenerating}
-                        className="w-full relative overflow-hidden rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 py-4 px-6 text-center font-poppins text-base font-semibold text-white shadow-lg shadow-pink-500/25 transition-all hover:scale-[1.01] hover:shadow-xl active:scale-[0.99] disabled:opacity-70 cursor-pointer"
+                        className="h-12 w-full cursor-pointer rounded-lg bg-[#be185d] px-6 text-center text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-colors duration-150 hover:bg-[#9f1239] disabled:opacity-70"
                     >
                         {isGenerating ? (
                             <span className="inline-flex items-center gap-2">
-                                <Sparkles className="animate-spin" size={18} /> Combining Names...
+                                <Loader2 className="animate-spin" size={16} strokeWidth={1.5} /> Combining names...
                             </span>
                         ) : (
                             <span className="inline-flex items-center gap-2">
-                                <Sparkles size={18} /> Combine Names (Generate Nicknames &amp; Hashtags)
+                                <Sparkles size={16} strokeWidth={1.5} /> Combine Names &amp; Generate Hashtags
                             </span>
                         )}
                     </button>
@@ -156,79 +147,79 @@ export function NameCombinerClient() {
 
             {/* Results Display */}
             {result && (
-                <div id="combiner-results" className="mt-8 space-y-6 scroll-mt-20">
-                    {/* Header Banner */}
-                    <div className="rounded-3xl border border-pink-200 bg-gradient-to-br from-white via-pink-50/50 to-rose-50 p-6 sm:p-8 shadow-xl text-center">
-                        <div className="inline-flex items-center gap-1.5 rounded-full bg-pink-100 px-3.5 py-1 text-xs font-semibold text-pink-700 mb-2">
-                            <Sparkles size={13} /> {result.partner1} + {result.partner2}
-                        </div>
+                <div id="combiner-results" className="mt-8 space-y-6 scroll-mt-24">
+                    <div className="velvet-surface rounded-2xl border border-rose-200/15 p-6 text-center text-[#fff5f6] sm:p-8">
+                        <span className="inline-flex items-center rounded-md border border-rose-200/20 bg-[#340e21] px-3 py-1 font-mono text-xs text-[#fecdd3]">
+                            {result.partner1} + {result.partner2}
+                        </span>
 
-                        <h3 className="font-poppins text-2xl sm:text-3xl font-extrabold text-slate-900">
-                            Top Ship Name: <span className="text-pink-600 underline decoration-pink-300 decoration-wavy">{result.shipNames[0]?.name || "Match"}</span> 💕
+                        <h3 className="mt-3 font-serif-display text-3xl font-medium text-white sm:text-4xl">
+                            Top ship name:{" "}
+                            <span className="text-[#fb7185]">{result.shipNames[0]?.name || "Match"}</span>
                         </h3>
 
-                        <p className="mt-2 text-sm text-slate-600">
-                            We generated {result.allResults.length} unique phonetic combinations, romantic nicknames, and wedding hashtags for you!
+                        <p className="mt-2 text-sm tabular-nums text-[#fecdd3]/85">
+                            Generated {result.allResults.length} phonetic blends, couple nicknames, and wedding hashtags
                         </p>
 
                         <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
                             <button
                                 onClick={handleWhatsApp}
-                                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-emerald-600/20 hover:bg-emerald-700 transition-all cursor-pointer"
+                                className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg bg-[#16a34a] px-4 text-xs font-medium text-white transition-colors hover:bg-[#15803d] sm:text-sm"
                             >
-                                <MessageCircle size={17} /> Share Ship Name to WhatsApp
+                                <MessageCircle size={16} strokeWidth={1.5} /> Share to WhatsApp
                             </button>
                             <button
                                 onClick={handleCopyAll}
-                                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-all cursor-pointer"
+                                className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-rose-200/20 bg-[#340e21] px-4 text-xs font-medium text-[#fff5f6] transition-colors hover:bg-[#4a1530] sm:text-sm"
                             >
-                                {copiedAll ? <Check size={16} className="text-emerald-600" /> : <Copy size={16} />}
-                                {copiedAll ? "Copied All!" : "Copy Top Names"}
+                                {copiedAll ? <Check size={15} strokeWidth={1.5} className="text-[#34d399]" /> : <Copy size={15} strokeWidth={1.5} />}
+                                {copiedAll ? "Copied all" : "Copy top names"}
                             </button>
                         </div>
                     </div>
 
                     {/* Filter Tabs */}
-                    <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+                    <div className="flex flex-wrap gap-2 border-b border-[#fecdd3] pb-3">
                         <button
                             onClick={() => setActiveTab("all")}
-                            className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                            className={`cursor-pointer rounded-lg px-4 py-2 text-xs font-medium tabular-nums transition-colors sm:text-sm ${
                                 activeTab === "all"
-                                    ? "bg-slate-900 text-white shadow-sm"
-                                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                                    ? "bg-[#260917] text-white"
+                                    : "border border-[#fecdd3] bg-white text-[#6d283d] hover:bg-[#fff1f2]"
                             }`}
                         >
-                            All Combinations ({result.allResults.length})
+                            All ({result.allResults.length})
                         </button>
                         <button
                             onClick={() => setActiveTab("couple")}
-                            className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                            className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-medium tabular-nums transition-colors sm:text-sm ${
                                 activeTab === "couple"
-                                    ? "bg-pink-600 text-white shadow-sm"
-                                    : "bg-pink-50 text-pink-700 hover:bg-pink-100"
+                                    ? "bg-[#be185d] text-white"
+                                    : "border border-[#fecdd3] bg-white text-[#6d283d] hover:bg-[#fff1f2]"
                             }`}
                         >
-                            <Users size={14} /> Couple Ship Names ({result.shipNames.length})
+                            <Users size={14} strokeWidth={1.5} /> Ship Names ({result.shipNames.length})
                         </button>
                         <button
                             onClick={() => setActiveTab("wedding")}
-                            className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                            className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-medium tabular-nums transition-colors sm:text-sm ${
                                 activeTab === "wedding"
-                                    ? "bg-purple-600 text-white shadow-sm"
-                                    : "bg-purple-50 text-purple-700 hover:bg-purple-100"
+                                    ? "bg-[#be185d] text-white"
+                                    : "border border-[#fecdd3] bg-white text-[#6d283d] hover:bg-[#fff1f2]"
                             }`}
                         >
-                            <Hash size={14} /> Wedding Hashtags ({result.weddingHashtags.length})
+                            <Hash size={14} strokeWidth={1.5} /> Wedding Hashtags ({result.weddingHashtags.length})
                         </button>
                         <button
                             onClick={() => setActiveTab("baby")}
-                            className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                            className={`flex cursor-pointer items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-medium tabular-nums transition-colors sm:text-sm ${
                                 activeTab === "baby"
-                                    ? "bg-amber-600 text-white shadow-sm"
-                                    : "bg-amber-50 text-amber-700 hover:bg-amber-100"
+                                    ? "bg-[#be185d] text-white"
+                                    : "border border-[#fecdd3] bg-white text-[#6d283d] hover:bg-[#fff1f2]"
                             }`}
                         >
-                            <Baby size={14} /> Baby Names ({result.babyNames.length})
+                            <Baby size={14} strokeWidth={1.5} /> Baby Names ({result.babyNames.length})
                         </button>
                     </div>
 
@@ -241,44 +232,44 @@ export function NameCombinerClient() {
                             return (
                                 <div
                                     key={cardId}
-                                    className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm hover:border-pink-300 hover:shadow-md transition-all"
+                                    className="flex flex-col justify-between rounded-xl border border-[#fecdd3] bg-white p-4 transition-colors hover:border-[#fb7185]"
                                 >
                                     <div>
-                                        <div className="flex items-center justify-between text-xs mb-1.5">
-                                            <span className="font-semibold text-slate-400 uppercase tracking-wider text-[10px]">
+                                        <div className="mb-1.5 flex items-center justify-between text-xs">
+                                            <span className="font-mono text-[11px] text-[#883d52]">
                                                 {item.category}
                                             </span>
-                                            <span className="text-amber-400">
+                                            <span className="text-[#d97706]" aria-label={`${item.stars} out of 5`}>
                                                 {"★".repeat(item.stars)}
                                             </span>
                                         </div>
-                                        <div className="font-poppins text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+                                        <div className="font-serif-display text-xl font-medium text-[#260917]">
                                             {item.name}
                                         </div>
-                                        <p className="mt-1 text-xs text-slate-500 leading-relaxed">
+                                        <p className="mt-1 text-xs leading-relaxed text-[#6d283d]">
                                             {item.meaningOrVibe}
                                         </p>
                                     </div>
 
-                                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                                    <div className="mt-4 flex items-center justify-between border-t border-[#ffe4e6] pt-3">
                                         <button
                                             onClick={() => handleCopy(item.name, cardId)}
-                                            className="inline-flex items-center gap-1 text-xs font-semibold text-pink-600 hover:text-pink-700 cursor-pointer"
+                                            className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-[#be185d] hover:text-[#9f1239]"
                                         >
-                                            {isCopied ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
-                                            {isCopied ? "Copied!" : "Copy"}
+                                            {isCopied ? <Check size={14} strokeWidth={1.5} className="text-[#16a34a]" /> : <Copy size={14} strokeWidth={1.5} />}
+                                            {isCopied ? "Copied" : "Copy"}
                                         </button>
                                         <button
                                             onClick={() => {
                                                 const shareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(
-                                                    `Check out our combined couple name: ${item.name}! Generated on https://www.flamecalculator.in/couple-name-combiner`
+                                                    `Check out our combined couple name: ${item.name} — generated on https://www.flamecalculator.in/couple-name-combiner`
                                                 )}`;
                                                 window.open(shareUrl, "_blank");
                                             }}
-                                            className="text-slate-400 hover:text-emerald-600 transition-colors cursor-pointer"
+                                            className="cursor-pointer text-[#883d52] transition-colors hover:text-[#16a34a]"
                                             title="Share this combo on WhatsApp"
                                         >
-                                            <MessageCircle size={15} />
+                                            <MessageCircle size={15} strokeWidth={1.5} />
                                         </button>
                                     </div>
                                 </div>

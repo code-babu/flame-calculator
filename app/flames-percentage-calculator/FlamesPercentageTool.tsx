@@ -15,7 +15,7 @@ import {
     Swords,
     Smile,
     Flame,
-    Zap,
+    Loader2,
     TrendingUp,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -26,7 +26,10 @@ import {
     type FlameIcon,
 } from "@/lib/flames";
 
-const ICONS: Record<FlameIcon, React.ComponentType<{ size?: number; className?: string }>> = {
+const ICONS: Record<
+    FlameIcon,
+    React.ComponentType<{ size?: number; strokeWidth?: number; className?: string }>
+> = {
     Users,
     Heart,
     HeartHandshake,
@@ -55,10 +58,10 @@ export function FlamesPercentageTool(): React.ReactElement {
         try {
             const confetti = (await import("canvas-confetti")).default;
             confetti({
-                particleCount: 75,
-                spread: 70,
+                particleCount: 70,
+                spread: 65,
                 origin: { y: 0.6 },
-                colors: ["#ec4899", "#8b5cf6", "#f43f5e", "#fbbf24"],
+                colors: ["#be185d", "#fb7185", "#fbbf24", "#fda4af"],
             });
         } catch {
             // Silently fail if canvas-confetti is not loaded
@@ -83,7 +86,7 @@ export function FlamesPercentageTool(): React.ReactElement {
             if (res.compatibilityScore >= 75) {
                 triggerConfetti();
             }
-        }, 350);
+        }, 320);
     };
 
     const handleReset = () => {
@@ -94,10 +97,10 @@ export function FlamesPercentageTool(): React.ReactElement {
 
     const handleCopy = () => {
         if (!result) return;
-        const text = `🔥 FLAMES Percentage Result for ${name1} & ${name2}:\nOutcome: ${result.meaning.label} (${result.letter})\nLove Score: ${result.compatibilityScore}%\nTest yours at https://www.flamecalculator.in/flames-percentage-calculator`;
+        const text = `FLAMES Percentage Result for ${name1} & ${name2}:\nOutcome: ${result.meaning.label} (${result.letter})\nLove Score: ${result.compatibilityScore}%\nTest yours at https://www.flamecalculator.in/flames-percentage-calculator`;
         navigator.clipboard.writeText(text);
         setCopied(true);
-        toast.success("Result copied to clipboard!");
+        toast.success("Result copied to clipboard.");
         setTimeout(() => setCopied(false), 2000);
     };
 
@@ -121,7 +124,6 @@ export function FlamesPercentageTool(): React.ReactElement {
 
     const IconComponent = result ? ICONS[result.meaning.icon] || Heart : Heart;
 
-    // Circumference calculation for percentage circle
     const radius = 64;
     const circumference = 2 * Math.PI * radius;
     const strokeDashoffset = result
@@ -129,34 +131,31 @@ export function FlamesPercentageTool(): React.ReactElement {
         : circumference;
 
     return (
-        <div className="relative mx-auto w-full max-w-2xl rounded-3xl border border-pink-100 bg-white/95 p-6 shadow-xl backdrop-blur-md transition-all sm:p-8">
-            {/* Ambient background glow */}
-            <div className="pointer-events-none absolute -top-10 left-1/2 -z-10 h-48 w-72 -translate-x-1/2 rounded-full bg-gradient-to-tr from-pink-400/20 via-purple-300/20 to-amber-200/20 blur-3xl" />
-
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                <div className="flex items-center gap-2">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-pink-500 text-white shadow-md shadow-pink-200">
-                        <Flame size={20} />
+        <div className="mx-auto w-full max-w-2xl rounded-2xl border border-[#fecdd3] bg-white p-6 shadow-sm sm:p-8">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#ffe4e6] pb-4">
+                <div className="flex items-center gap-3">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#be185d] text-white">
+                        <Flame size={18} strokeWidth={1.5} />
                     </span>
                     <div>
-                        <h2 className="text-base font-bold text-slate-800">
+                        <h2 className="font-serif-display text-lg font-semibold text-[#260917]">
                             FLAMES Percentage Meter
                         </h2>
-                        <p className="text-xs text-slate-500">
-                            Love affinity score & letter elimination
+                        <p className="text-xs text-[#883d52]">
+                            Love affinity score &amp; letter elimination
                         </p>
                     </div>
                 </div>
 
                 {/* S-outcome Toggle */}
-                <div className="flex items-center rounded-xl bg-slate-100 p-1 text-xs font-semibold">
+                <div className="flex items-center rounded-xl border border-[#fecdd3] bg-[#fff1f2] p-1 text-xs font-medium">
                     <button
                         type="button"
                         onClick={() => setMode("modern")}
-                        className={`rounded-lg px-2.5 py-1 transition-all ${
+                        className={`cursor-pointer rounded-lg px-3 py-1.5 transition-colors duration-200 ${
                             mode === "modern"
-                                ? "bg-white text-pink-600 shadow-xs"
-                                : "text-slate-500 hover:text-slate-800"
+                                ? "bg-white text-[#be185d] shadow-xs"
+                                : "text-[#6d283d] hover:text-[#260917]"
                         }`}
                     >
                         S = Soulmates
@@ -164,10 +163,10 @@ export function FlamesPercentageTool(): React.ReactElement {
                     <button
                         type="button"
                         onClick={() => setMode("classic")}
-                        className={`rounded-lg px-2.5 py-1 transition-all ${
+                        className={`cursor-pointer rounded-lg px-3 py-1.5 transition-colors duration-200 ${
                             mode === "classic"
-                                ? "bg-white text-slate-800 shadow-xs"
-                                : "text-slate-500 hover:text-slate-800"
+                                ? "bg-white text-[#260917] shadow-xs"
+                                : "text-[#6d283d] hover:text-[#260917]"
                         }`}
                     >
                         S = Siblings (90s)
@@ -177,11 +176,11 @@ export function FlamesPercentageTool(): React.ReactElement {
 
             {/* Input Form */}
             <form onSubmit={handleCalculate} className="space-y-4">
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="grid gap-4 sm:grid-cols-2">
                     <div>
                         <label
                             htmlFor="flames-name-1"
-                            className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600"
+                            className="mb-1.5 block text-xs font-medium text-[#6d283d]"
                         >
                             Your Name
                         </label>
@@ -192,14 +191,14 @@ export function FlamesPercentageTool(): React.ReactElement {
                             value={name1}
                             onChange={(e) => setName1(e.target.value)}
                             placeholder="e.g. Jack"
-                            className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-slate-800 font-medium placeholder-slate-400 transition-all focus:border-pink-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-pink-500/10"
+                            className="w-full rounded-xl border border-[#fecdd3] bg-[#fff5f6]/60 px-4 py-3 text-sm font-medium text-[#260917] placeholder-[#883d52]/50 transition-colors duration-200 focus:border-[#be185d] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#be185d]/15"
                             required
                         />
                     </div>
                     <div>
                         <label
                             htmlFor="flames-name-2"
-                            className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600"
+                            className="mb-1.5 block text-xs font-medium text-[#6d283d]"
                         >
                             Partner / Crush Name
                         </label>
@@ -210,15 +209,15 @@ export function FlamesPercentageTool(): React.ReactElement {
                             value={name2}
                             onChange={(e) => setName2(e.target.value)}
                             placeholder="e.g. Rose"
-                            className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-slate-800 font-medium placeholder-slate-400 transition-all focus:border-pink-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-pink-500/10"
+                            className="w-full rounded-xl border border-[#fecdd3] bg-[#fff5f6]/60 px-4 py-3 text-sm font-medium text-[#260917] placeholder-[#883d52]/50 transition-colors duration-200 focus:border-[#be185d] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#be185d]/15"
                             required
                         />
                     </div>
                 </div>
 
                 {/* Sample Pairs */}
-                <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
-                    <span className="font-semibold text-slate-600">Quick Test:</span>
+                <div className="flex flex-wrap items-center gap-2 text-xs text-[#883d52]">
+                    <span className="font-medium text-[#6d283d]">Quick test:</span>
                     {SAMPLE_PAIRS.map((pair, idx) => (
                         <button
                             key={idx}
@@ -227,7 +226,7 @@ export function FlamesPercentageTool(): React.ReactElement {
                                 setName1(pair.n1);
                                 setName2(pair.n2);
                             }}
-                            className="rounded-full bg-slate-100 px-2.5 py-1 transition-colors hover:bg-pink-100 hover:text-pink-700"
+                            className="cursor-pointer rounded-full border border-[#fecdd3] bg-[#fff5f6] px-3 py-1 font-medium text-[#6d283d] transition-colors duration-200 hover:border-[#fb7185] hover:bg-[#ffe4e6] hover:text-[#9f1239]"
                         >
                             {pair.n1} &amp; {pair.n2}
                         </button>
@@ -239,16 +238,16 @@ export function FlamesPercentageTool(): React.ReactElement {
                     <button
                         type="submit"
                         disabled={isCalculating}
-                        className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 px-6 py-3.5 font-bold text-white shadow-lg shadow-pink-500/25 transition-all hover:scale-[1.01] hover:shadow-pink-500/35 active:scale-[0.99] disabled:opacity-75"
+                        className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#be185d] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-[#9f1239] disabled:cursor-not-allowed disabled:opacity-65"
                     >
                         {isCalculating ? (
                             <>
-                                <Zap className="animate-spin" size={18} />
+                                <Loader2 className="animate-spin" size={18} strokeWidth={1.5} />
                                 Calculating Love Percentage...
                             </>
                         ) : (
                             <>
-                                <Sparkles size={18} />
+                                <Sparkles size={18} strokeWidth={1.5} />
                                 Calculate Percentage
                             </>
                         )}
@@ -257,10 +256,11 @@ export function FlamesPercentageTool(): React.ReactElement {
                         <button
                             type="button"
                             onClick={handleReset}
-                            className="flex items-center justify-center rounded-2xl border border-slate-200 bg-white px-4 text-slate-600 transition-all hover:bg-slate-50 hover:text-slate-900"
+                            className="flex cursor-pointer items-center justify-center rounded-xl border border-[#fecdd3] bg-[#fff5f6] px-4 text-[#6d283d] transition-colors duration-200 hover:bg-[#ffe4e6] hover:text-[#260917]"
                             title="Reset"
+                            aria-label="Reset names"
                         >
-                            <RotateCcw size={18} />
+                            <RotateCcw size={18} strokeWidth={1.5} />
                         </button>
                     )}
                 </div>
@@ -270,11 +270,11 @@ export function FlamesPercentageTool(): React.ReactElement {
             <AnimatePresence>
                 {result && (
                     <motion.div
-                        initial={{ opacity: 0, y: 15 }}
+                        initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -10 }}
-                        transition={{ duration: 0.3 }}
-                        className="mt-8 rounded-2xl border border-pink-100 bg-gradient-to-b from-pink-50/50 to-white p-6"
+                        exit={{ opacity: 0, y: -8 }}
+                        transition={{ duration: 0.25 }}
+                        className="velvet-surface mt-8 rounded-2xl border border-rose-200/15 p-6 text-white"
                     >
                         <div className="flex flex-col items-center justify-center gap-6 sm:flex-row sm:items-start sm:justify-between">
                             {/* Radial Gauge */}
@@ -287,8 +287,8 @@ export function FlamesPercentageTool(): React.ReactElement {
                                         cx="80"
                                         cy="80"
                                         r={radius}
-                                        stroke="#f1f5f9"
-                                        strokeWidth="14"
+                                        stroke="#4c1630"
+                                        strokeWidth="12"
                                         fill="transparent"
                                     />
                                     <circle
@@ -296,20 +296,20 @@ export function FlamesPercentageTool(): React.ReactElement {
                                         cy="80"
                                         r={radius}
                                         stroke={result.meaning.color}
-                                        strokeWidth="14"
+                                        strokeWidth="12"
                                         fill="transparent"
                                         strokeDasharray={circumference}
                                         strokeDashoffset={strokeDashoffset}
                                         strokeLinecap="round"
-                                        className="transition-all duration-1000 ease-out"
+                                        className="transition-[stroke-dashoffset] duration-700 ease-out"
                                     />
                                 </svg>
 
                                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                                    <span className="font-poppins text-3xl font-extrabold text-slate-900">
+                                    <span className="font-serif-display tabular-nums text-3xl font-semibold text-white">
                                         {result.compatibilityScore}%
                                     </span>
-                                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                                    <span className="text-xs font-medium text-rose-200/80">
                                         Love Score
                                     </span>
                                 </div>
@@ -317,31 +317,26 @@ export function FlamesPercentageTool(): React.ReactElement {
 
                             {/* Outcome Details */}
                             <div className="flex-1 text-center sm:text-left">
-                                <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider"
-                                     style={{
-                                         backgroundColor: `${result.meaning.color}15`,
-                                         color: result.meaning.color,
-                                     }}
-                                >
-                                    <IconComponent size={14} />
+                                <div className="inline-flex items-center gap-1.5 rounded-full border border-rose-200/20 bg-[#340e21]/90 px-3 py-1 text-xs font-medium text-[#fda4af]">
+                                    <IconComponent size={14} strokeWidth={1.5} />
                                     FLAMES Letter: &ldquo;{result.letter}&rdquo;
                                 </div>
 
-                                <h3 className="mt-2 text-2xl font-black text-slate-900 sm:text-3xl">
+                                <h3 className="font-serif-display mt-2.5 text-2xl font-semibold text-white sm:text-3xl">
                                     {result.meaning.label}
                                 </h3>
 
-                                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                                <p className="mt-2 text-sm leading-relaxed text-rose-100/85">
                                     {result.meaning.short}
                                 </p>
 
-                                <div className="mt-3 flex flex-wrap gap-1.5">
+                                <div className="mt-3 flex flex-wrap justify-center gap-2 sm:justify-start">
                                     {result.meaning.traits.map((trait, i) => (
                                         <span
                                             key={i}
-                                            className="rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-xs font-medium text-slate-700"
+                                            className="rounded-lg border border-rose-200/15 bg-[#340e21]/80 px-2.5 py-1 text-xs font-medium text-rose-100"
                                         >
-                                            ✨ {trait}
+                                            {trait}
                                         </span>
                                     ))}
                                 </div>
@@ -349,29 +344,31 @@ export function FlamesPercentageTool(): React.ReactElement {
                         </div>
 
                         {/* Letter Elimination Breakdown */}
-                        <div className="mt-6 rounded-xl border border-slate-100 bg-white p-4">
-                            <h4 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-700">
-                                <TrendingUp size={14} className="text-pink-600" />
+                        <div className="mt-6 rounded-xl border border-rose-200/15 bg-[#340e21]/90 p-4">
+                            <h4 className="flex items-center gap-2 text-xs font-semibold text-rose-100">
+                                <TrendingUp size={14} strokeWidth={1.5} className="text-[#fb7185]" />
                                 FLAMES Letter Elimination Breakdown
                             </h4>
                             <div className="mt-3 grid gap-3 text-xs sm:grid-cols-3">
-                                <div className="rounded-lg bg-slate-50 p-2.5">
-                                    <span className="block text-slate-500">Matching Common Letters:</span>
-                                    <strong className="text-sm font-bold text-slate-800">
+                                <div className="rounded-lg border border-rose-200/10 bg-[#260917]/75 p-3">
+                                    <span className="block text-rose-200/75">Matching Common Letters</span>
+                                    <strong className="mt-1 block text-sm font-semibold text-white">
                                         {result.trace.commonLetters.length > 0
-                                            ? result.trace.commonLetters.map(c => `${c.letter.toUpperCase()} (${c.count})`).join(", ")
+                                            ? result.trace.commonLetters
+                                                  .map((c) => `${c.letter.toUpperCase()} (${c.count})`)
+                                                  .join(", ")
                                             : "None (Unique Letters)"}
                                     </strong>
                                 </div>
-                                <div className="rounded-lg bg-slate-50 p-2.5">
-                                    <span className="block text-slate-500">Remaining Letter Count:</span>
-                                    <strong className="text-sm font-bold text-pink-600">
+                                <div className="rounded-lg border border-rose-200/10 bg-[#260917]/75 p-3">
+                                    <span className="block text-rose-200/75">Remaining Letter Count</span>
+                                    <strong className="tabular-nums mt-1 block text-sm font-semibold text-[#fb7185]">
                                         {result.count} Characters
                                     </strong>
                                 </div>
-                                <div className="rounded-lg bg-slate-50 p-2.5">
-                                    <span className="block text-slate-500">Couple Ship Name:</span>
-                                    <strong className="text-sm font-bold text-purple-600">
+                                <div className="rounded-lg border border-rose-200/10 bg-[#260917]/75 p-3">
+                                    <span className="block text-rose-200/75">Couple Ship Name</span>
+                                    <strong className="mt-1 block text-sm font-semibold text-[#fbbf24]">
                                         {result.shipName || `${name1.slice(0, 3)}${name2.slice(-3)}`}
                                     </strong>
                                 </div>
@@ -379,25 +376,29 @@ export function FlamesPercentageTool(): React.ReactElement {
                         </div>
 
                         {/* Actions: Copy & Share */}
-                        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-2">
-                            <p className="text-xs text-slate-500">
-                                💡 Tip: Share this result with {name2} to see their reaction!
+                        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-rose-200/15 pt-4">
+                            <p className="text-xs text-rose-200/80">
+                                Share this result with {name2} to see their reaction.
                             </p>
                             <div className="flex gap-2">
                                 <button
                                     type="button"
                                     onClick={handleCopy}
-                                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900"
+                                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-rose-200/20 bg-[#340e21] px-3.5 py-2 text-xs font-semibold text-rose-100 transition-colors duration-200 hover:bg-[#4c1630]"
                                 >
-                                    {copied ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
-                                    {copied ? "Copied!" : "Copy Result"}
+                                    {copied ? (
+                                        <Check size={14} strokeWidth={1.5} className="text-emerald-400" />
+                                    ) : (
+                                        <Copy size={14} strokeWidth={1.5} />
+                                    )}
+                                    {copied ? "Copied" : "Copy Result"}
                                 </button>
                                 <button
                                     type="button"
                                     onClick={handleShare}
-                                    className="inline-flex items-center gap-1.5 rounded-xl bg-pink-600 px-3.5 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-pink-700"
+                                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#be185d] px-4 py-2 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#9f1239]"
                                 >
-                                    <Share2 size={14} />
+                                    <Share2 size={14} strokeWidth={1.5} />
                                     Share Score
                                 </button>
                             </div>

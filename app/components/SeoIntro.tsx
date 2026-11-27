@@ -1,90 +1,75 @@
-import { Reveal } from "@/components/Reveal";
-import { Sparkles, CheckCircle2, HeartHandshake, ShieldCheck } from "lucide-react";
+import { CheckCircle2, HeartHandshake, ShieldCheck } from "lucide-react";
 
 export const SeoIntro = () => {
     return (
-        <section className="mx-auto max-w-4xl px-5 py-20">
-            <Reveal>
-                <div className="flex items-center gap-2">
-                    <span className="inline-flex h-2 w-2 rounded-full bg-pink-500" />
-                    <p className="font-inter text-xs font-semibold text-pink-600">
-                        Overview &amp; Guide
-                    </p>
-                </div>
+        <section className="mx-auto max-w-5xl px-6 py-16">
+            <div className="max-w-3xl">
+                <p className="inline-flex items-center gap-2 text-xs font-medium text-[#be185d]">
+                    <span className="h-3 w-0.5 bg-[#be185d]" aria-hidden="true" />
+                    Overview &amp; guide
+                </p>
 
-                <h2 className="mt-3 font-poppins text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-                    What is the FLAMES Game &amp; Love Calculator?
+                <h2 className="mt-3 font-serif-display text-3xl font-medium tracking-[-0.02em] text-[#260917] sm:text-4xl">
+                    What is the FLAMES game &amp; love calculator?
                 </h2>
-            </Reveal>
+            </div>
 
-            {/* Quick summary callout box for maximum readability */}
-            <Reveal delay={0.08} className="mt-6">
-                <div className="rounded-2xl border border-pink-100 bg-gradient-to-r from-pink-50/80 via-white to-purple-50/80 p-5 sm:p-6 shadow-sm">
-                    <div className="flex items-start gap-3">
-                        <Sparkles className="mt-1 h-5 w-5 shrink-0 text-pink-500" />
-                        <div>
-                            <h3 className="font-poppins text-base font-semibold text-slate-800">
-                                Quick Summary at a Glance
-                            </h3>
-                            <p className="mt-1 font-inter text-sm leading-relaxed text-slate-600 sm:text-base">
-                                The <strong className="font-semibold text-slate-900">FLAMES game</strong> is an iconic 1990s school paper game and love test. It cancels matching letters between two names. Then it counts the remainder to reveal: <strong className="text-pink-600">Friends, Love, Affection, Marriage, Enemies, or Soulmates</strong>.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </Reveal>
+            <div className="mt-6 rounded-r-xl border-l-2 border-[#be185d] bg-white p-5 sm:p-6">
+                <h3 className="text-sm font-medium text-[#be185d]">
+                    Quick summary
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#260917] sm:text-base">
+                    The <strong className="font-medium">FLAMES game</strong> is a 1990s school paper game and love test. It cancels matching letters between two names and counts the remainder to reveal:{" "}
+                    <strong className="font-medium text-[#be185d]">Friends, Love, Affection, Marriage, Enemies, or Soulmates</strong>.
+                </p>
+            </div>
 
-            {/* Core readable explanations */}
-            <Reveal
-                delay={0.12}
-                className="mt-8 space-y-5 font-inter text-base leading-relaxed text-slate-600 sm:text-lg"
-            >
+            <div className="mt-8 max-w-3xl space-y-4 text-base leading-relaxed text-[#6d283d]">
                 <p>
-                    Remember playing FLAMES on notebook paper during school breaks? Or are you looking for the best online FLAMES calculator? Our tool brings you the real 1990s game with simple, accurate math.
+                    Remember playing FLAMES on notebook paper during school breaks? This tool recreates the 1990s game with transparent, deterministic math.
                 </p>
                 <p>
-                    Unlike random percentage testers, this tool uses the real circular elimination rules. Test your crush, partner, or best friend in seconds. You get clear results and fun insights.
+                    Unlike random percentage testers, it follows the circular elimination rules step by step so you can inspect every crossed-out letter.
                 </p>
-            </Reveal>
+            </div>
 
-            {/* 3 Readability Feature Cards */}
-            <Reveal delay={0.16} className="mt-8 grid gap-4 sm:grid-cols-3">
-                <div className="rounded-xl border border-slate-100 bg-white p-5 shadow-sm">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-pink-100 text-pink-600">
-                        <CheckCircle2 size={18} />
+            <div className="mt-8 grid gap-4 sm:grid-cols-3">
+                <div className="rounded-xl border border-[#fecdd3] bg-white p-5">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#ffe4e6] text-[#be185d]">
+                        <CheckCircle2 size={18} strokeWidth={1.5} />
                     </div>
-                    <h4 className="mt-3 font-poppins text-base font-semibold text-slate-800">
-                        Pure Letter Math
+                    <h4 className="mt-4 text-base font-medium text-[#260917]">
+                        Pure letter math
                     </h4>
-                    <p className="mt-1 font-inter text-xs leading-relaxed text-slate-500 sm:text-sm">
-                        Deterministic letter cancellation algorithm based on authentic 90s school rules — no random numbers.
+                    <p className="mt-1 text-sm leading-relaxed text-[#6d283d]">
+                        Deterministic letter cancellation based on classic 90s school rules — no random numbers.
                     </p>
                 </div>
 
-                <div className="rounded-xl border border-slate-100 bg-white p-5 shadow-sm">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-purple-100 text-purple-600">
-                        <HeartHandshake size={18} />
+                <div className="rounded-xl border border-[#fecdd3] bg-white p-5">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#f3e8ff] text-[#7e22ce]">
+                        <HeartHandshake size={18} strokeWidth={1.5} />
                     </div>
-                    <h4 className="mt-3 font-poppins text-base font-semibold text-slate-800">
-                        6 Destiny Outcomes
+                    <h4 className="mt-4 text-base font-medium text-[#260917]">
+                        6 destiny outcomes
                     </h4>
-                    <p className="mt-1 font-inter text-xs leading-relaxed text-slate-500 sm:text-sm">
-                        Get qualitative relationship classifications: Friends, Love, Affection, Marriage, Enemies, or Soulmates.
+                    <p className="mt-1 text-sm leading-relaxed text-[#6d283d]">
+                        Qualitative relationship classifications: Friends, Love, Affection, Marriage, Enemies, or Soulmates.
                     </p>
                 </div>
 
-                <div className="rounded-xl border border-slate-100 bg-white p-5 shadow-sm">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-100 text-emerald-600">
-                        <ShieldCheck size={18} />
+                <div className="rounded-xl border border-[#fecdd3] bg-white p-5">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#d1fae5] text-[#047857]">
+                        <ShieldCheck size={18} strokeWidth={1.5} />
                     </div>
-                    <h4 className="mt-3 font-poppins text-base font-semibold text-slate-800">
-                        Private &amp; Free
+                    <h4 className="mt-4 text-base font-medium text-[#260917]">
+                        Private &amp; free
                     </h4>
-                    <p className="mt-1 font-inter text-xs leading-relaxed text-slate-500 sm:text-sm">
-                        Zero sign-ups or server data logging. Calculations execute securely right in your browser.
+                    <p className="mt-1 text-sm leading-relaxed text-[#6d283d]">
+                        Zero sign-ups or server data logging. Calculations run locally in your browser.
                     </p>
                 </div>
-            </Reveal>
+            </div>
         </section>
     );
 };

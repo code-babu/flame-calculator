@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Sparkles } from "lucide-react";
 
 interface ExamplePair {
     name1: string;
@@ -8,8 +7,8 @@ interface ExamplePair {
     remaining: number;
     result: string;
     resultLabel: string;
-    color: string;
-    badgeBg: string;
+    accent: string;
+    tint: string;
     summary: string;
 }
 
@@ -21,8 +20,8 @@ const EXAMPLES: ExamplePair[] = [
         remaining: 9,
         result: "L",
         resultLabel: "Love",
-        color: "text-pink-600",
-        badgeBg: "bg-pink-50 border-pink-200 text-pink-700",
+        accent: "#be185d",
+        tint: "#ffe4e6",
         summary: "Passionate romance with intense emotional resonance.",
     },
     {
@@ -32,8 +31,8 @@ const EXAMPLES: ExamplePair[] = [
         remaining: 9,
         result: "L",
         resultLabel: "Love",
-        color: "text-pink-600",
-        badgeBg: "bg-pink-50 border-pink-200 text-pink-700",
+        accent: "#be185d",
+        tint: "#ffe4e6",
         summary: "Strong mutual devotion built across years of shared loyalty.",
     },
     {
@@ -43,8 +42,8 @@ const EXAMPLES: ExamplePair[] = [
         remaining: 8,
         result: "A",
         resultLabel: "Affection",
-        color: "text-amber-600",
-        badgeBg: "bg-amber-50 border-amber-200 text-amber-700",
+        accent: "#b45309",
+        tint: "#fef3c7",
         summary: "Deep affection, emotional warmth, and undeniable fondness.",
     },
     {
@@ -54,9 +53,9 @@ const EXAMPLES: ExamplePair[] = [
         remaining: 6,
         result: "S",
         resultLabel: "Soulmates",
-        color: "text-violet-600",
-        badgeBg: "bg-violet-50 border-violet-200 text-violet-700",
-        summary: "Iconic cosmic chemistry and unbreakable destined connection.",
+        accent: "#6d28d9",
+        tint: "#ede9fe",
+        summary: "Cosmic chemistry and an unbreakable destined connection.",
     },
     {
         name1: "Jim",
@@ -65,8 +64,8 @@ const EXAMPLES: ExamplePair[] = [
         remaining: 4,
         result: "M",
         resultLabel: "Marriage",
-        color: "text-purple-600",
-        badgeBg: "bg-purple-50 border-purple-200 text-purple-700",
+        accent: "#7e22ce",
+        tint: "#f3e8ff",
         summary: "Lifelong partnership, harmonious marriage, and best friendship.",
     },
     {
@@ -76,63 +75,69 @@ const EXAMPLES: ExamplePair[] = [
         remaining: 8,
         result: "A",
         resultLabel: "Affection",
-        color: "text-amber-600",
-        badgeBg: "bg-amber-50 border-amber-200 text-amber-700",
+        accent: "#b45309",
+        tint: "#fef3c7",
         summary: "A tender, unforgettable bond of heartfelt care and safety.",
     },
 ];
 
 export const FlamesExamples = () => {
     return (
-        <section id="flames-examples" className="bg-white py-20">
-            <div className="mx-auto max-w-4xl px-5">
-                <div className="flex items-center gap-2">
-                    <span className="inline-flex h-2 w-2 rounded-full bg-pink-500" />
-                    <p className="font-inter text-xs font-semibold text-pink-600">
-                        Real-World Examples
+        <section id="flames-examples" className="border-t border-[#fecdd3] bg-[#fff5f6] py-20">
+            <div className="mx-auto max-w-5xl px-6">
+                <div className="max-w-2xl">
+                    <p className="inline-flex items-center gap-2 text-xs font-medium text-[#be185d]">
+                        <span className="h-3 w-0.5 bg-[#be185d]" aria-hidden="true" />
+                        Worked examples
+                    </p>
+
+                    <h2 className="mt-3 font-serif-display text-3xl font-medium tracking-[-0.02em] text-[#260917] sm:text-4xl">
+                        Famous couple results on FLAMES
+                    </h2>
+
+                    <p className="mt-4 text-base leading-relaxed text-[#6d283d]">
+                        Six well-known pairs decoded through the deterministic letter-cancellation formula:
                     </p>
                 </div>
 
-                <h2 className="mt-3 font-poppins text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-                    Famous Couple Results on the Love Calculator FLAMES
-                </h2>
-
-                <div className="mt-4 space-y-3 font-inter text-base leading-relaxed text-slate-600 sm:text-lg">
-                    <p>
-                        Wondering how the <strong className="font-semibold text-slate-900">love calculator flames</strong> calculates matches for iconic couples? Here are 6 famous pairs decoded through our deterministic letter-cancellation formula:
-                    </p>
-                </div>
-
-                {/* Results grid */}
-                <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {EXAMPLES.map((ex) => (
                         <article
                             key={`${ex.name1}-${ex.name2}`}
-                            className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-all hover:border-pink-200 hover:shadow-md"
+                            className="flex flex-col justify-between rounded-xl border border-[#fecdd3] bg-white p-5"
                         >
                             <div>
-                                <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                                    <div className="font-poppins text-base font-semibold text-slate-900">
+                                <div className="flex items-center justify-between border-b border-[#ffe4e6] pb-3">
+                                    <div className="text-sm font-medium text-[#260917]">
                                         <span>{ex.name1}</span>
-                                        <span className="mx-1.5 text-pink-400">&amp;</span>
+                                        <span className="mx-1.5 text-[#be185d]">&amp;</span>
                                         <span>{ex.name2}</span>
                                     </div>
-                                    <span className={`rounded-md border px-2 py-0.5 font-poppins text-xs font-bold ${ex.badgeBg}`}>
+                                    <span
+                                        className="rounded-md px-2 py-0.5 text-xs font-medium"
+                                        style={{
+                                            backgroundColor: ex.tint,
+                                            color: ex.accent,
+                                        }}
+                                    >
                                         {ex.resultLabel}
                                     </span>
                                 </div>
 
                                 <div className="mt-4 flex items-center gap-3">
-                                    <span className={`font-poppins text-4xl font-extrabold ${ex.color}`}>
+                                    <span
+                                        className="font-serif-display text-3xl font-medium"
+                                        style={{ color: ex.accent }}
+                                    >
                                         {ex.result}
                                     </span>
-                                    <div className="font-inter text-xs text-slate-500">
-                                        <p>Common: <strong className="text-slate-700">{ex.common}</strong></p>
-                                        <p>Remainder: <strong className="text-slate-700">{ex.remaining} letters</strong></p>
+                                    <div className="font-mono text-xs tabular-nums text-[#6d283d]">
+                                        <p>Common: <span className="text-[#260917]">{ex.common}</span></p>
+                                        <p>Remainder: <span className="text-[#260917]">{ex.remaining} letters</span></p>
                                     </div>
                                 </div>
 
-                                <p className="mt-3 font-inter text-xs leading-relaxed text-slate-600">
+                                <p className="mt-3 text-xs leading-relaxed text-[#6d283d]">
                                     {ex.summary}
                                 </p>
                             </div>
@@ -140,18 +145,15 @@ export const FlamesExamples = () => {
                     ))}
                 </div>
 
-                <div className="mt-8 rounded-xl border border-pink-100 bg-pink-50/40 p-4 font-inter text-sm text-slate-600 sm:p-5">
-                    <p className="flex items-center gap-2">
-                        <Sparkles size={16} className="shrink-0 text-pink-500" />
-                        <span>
-                            Ready to test your own names? Enter them in the{" "}
-                            <Link href="/#calculator" className="font-semibold text-pink-600 underline decoration-pink-200 underline-offset-2 hover:decoration-pink-400">
-                                Love Calculator FLAMES above
-                            </Link>{" "}
-                            to see your exact step-by-step result!
-                        </span>
-                    </p>
-                </div>
+                <p className="mt-8 text-sm text-[#6d283d]">
+                    Ready to test your own names?{" "}
+                    <Link
+                        href="/#calculator"
+                        className="font-medium text-[#be185d] underline underline-offset-4 hover:text-[#9f1239]"
+                    >
+                        Enter them in the FLAMES calculator above
+                    </Link>
+                </p>
             </div>
         </section>
     );

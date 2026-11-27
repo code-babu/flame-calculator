@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { Clock, Calendar, User, Sparkles, CheckCircle2, Users } from "lucide-react";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { Clock, Calendar, User, Sparkles, CheckCircle2 } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
 const pageTitle = "Best Friend Test Questions: 100+ Deep, Funny & Dare BFF Quiz Ideas";
@@ -13,7 +13,7 @@ const pageUrl = "https://www.flamecalculator.in/best-friend-test-questions";
 export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
-        keywords: [
+    keywords: [
         "best friend test questions",
         "bff quiz questions",
         "how well do you know me questions",
@@ -117,7 +117,7 @@ const faqSchema = {
 
 export default function BestFriendTestQuestionsPage() {
     return (
-        <main className="min-h-screen bg-slate-50/50 text-slate-800">
+        <main className="min-h-screen bg-[#fff5f6] text-[#260917]">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
@@ -131,63 +131,64 @@ export default function BestFriendTestQuestionsPage() {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
             />
 
-            {/* Header Hero */}
-            <header className="border-b border-pink-100/60 bg-gradient-to-b from-indigo-50/70 via-white to-transparent px-5 pb-14 pt-32 sm:pt-36">
-                <div className="mx-auto max-w-4xl">
-                    <Breadcrumbs items={[{ label: "Best Friend Test Questions" }]} className="mb-6" />
-
-                    <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white/80 px-3.5 py-1 text-xs font-semibold text-indigo-700 shadow-2xs">
-                        <Users size={14} /> Friendship &amp; Bonding
-                    </div>
-
-                    <h1 className="mt-4 font-poppins text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-                        {pageTitle}
-                    </h1>
-
-                    <p className="mt-5 font-inter text-lg leading-relaxed text-slate-600">
-                        {pageDescription}
-                    </p>
-
-                    <div className="mt-6 flex flex-wrap items-center gap-6 border-t border-slate-200/60 pt-4 font-inter text-xs text-slate-500">
-                        <span className="flex items-center gap-1.5">
-                            <User size={14} className="text-indigo-600" /> Editorial Team
-                        </span>
-                        <span className="flex items-center gap-1.5">
-                            <Calendar size={14} className="text-indigo-600" /> Updated August 2026
-                        </span>
-                        <span className="flex items-center gap-1.5">
-                            <Clock size={14} className="text-indigo-600" /> 6 min read
-                        </span>
-                    </div>
+            <PageHero
+                breadcrumbs={[{ label: "Best Friend Test Questions" }]}
+                eyebrow="Friendship & Bonding"
+                title={pageTitle}
+                description={pageDescription}
+                maxWidth="4xl"
+            >
+                <div className="mt-6 flex flex-wrap items-center gap-6 border-t border-rose-200/15 pt-4 text-xs text-rose-200/80">
+                    <span className="flex items-center gap-1.5">
+                        <User size={14} strokeWidth={1.5} className="text-[#fb7185]" />
+                        Editorial Team
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                        <Calendar size={14} strokeWidth={1.5} className="text-[#fb7185]" />
+                        Updated August 2026
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                        <Clock size={14} strokeWidth={1.5} className="text-[#fb7185]" />
+                        6 min read
+                    </span>
                 </div>
-            </header>
+            </PageHero>
 
             {/* Article Body */}
-            <div className="mx-auto max-w-4xl px-5 py-12 sm:px-6">
-                <article className="space-y-10 font-inter text-base leading-relaxed text-slate-700 sm:text-lg">
+            <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+                <article className="space-y-10 text-base leading-relaxed text-[#6d283d] sm:text-lg">
                     {/* Key Takeaways */}
-                    <div className="rounded-3xl border border-indigo-200 bg-gradient-to-br from-indigo-50/80 via-white to-pink-50/50 p-6 shadow-sm sm:p-8">
-                        <div className="flex items-center gap-2 font-poppins text-lg font-bold text-slate-900">
-                            <Sparkles className="text-indigo-600" size={20} />
+                    <div className="rounded-2xl border border-[#fecdd3] border-l-4 border-l-[#be185d] bg-[#fff1f2] p-6 sm:p-8">
+                        <div className="font-serif-display flex items-center gap-2 text-lg font-semibold text-[#260917]">
+                            <Sparkles className="text-[#be185d]" size={18} strokeWidth={1.5} />
                             Key Highlights
                         </div>
-                        <ul className="mt-4 space-y-2.5 font-inter text-sm sm:text-base text-slate-700">
+                        <ul className="mt-4 space-y-2.5 text-sm text-[#6d283d] sm:text-base">
                             <li className="flex items-start gap-2.5">
-                                <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-indigo-600" />
+                                <CheckCircle2 size={18} strokeWidth={1.5} className="mt-0.5 shrink-0 text-emerald-600" />
                                 <span>Structured questions foster deeper platonic vulnerability, shared laughter, and nostalgic appreciation.</span>
                             </li>
                             <li className="flex items-start gap-2.5">
-                                <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-indigo-600" />
+                                <CheckCircle2 size={18} strokeWidth={1.5} className="mt-0.5 shrink-0 text-emerald-600" />
                                 <span>The prompts range from daily trivia and quirky habits to profound emotional aspirations.</span>
                             </li>
                             <li className="flex items-start gap-2.5">
-                                <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-indigo-600" />
-                                <span>Curious about your name dynamic? Test your names on our <Link href="/" className="font-semibold text-pink-600 underline underline-offset-4">FLAMES Calculator</Link>.</span>
+                                <CheckCircle2 size={18} strokeWidth={1.5} className="mt-0.5 shrink-0 text-emerald-600" />
+                                <span>
+                                    Curious about your name dynamic? Test your names on our{" "}
+                                    <Link
+                                        href="/"
+                                        className="font-semibold text-[#be185d] underline underline-offset-4 hover:text-[#9f1239]"
+                                    >
+                                        FLAMES Calculator
+                                    </Link>
+                                    .
+                                </span>
                             </li>
                         </ul>
                     </div>
 
-                    <div className="overflow-hidden rounded-3xl border border-slate-200 shadow-sm">
+                    <div className="overflow-hidden rounded-2xl border border-[#fecdd3] shadow-xs">
                         <Image
                             src="/media/best-friend/best-friend-test-questions-1.webp"
                             alt="Two best friends laughing while taking a friendship quiz on a couch"
@@ -199,7 +200,7 @@ export default function BestFriendTestQuestionsPage() {
 
                     {/* Section 1 */}
                     <section className="space-y-4">
-                        <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                        <h2 className="font-serif-display text-2xl font-semibold tracking-tight text-[#260917] sm:text-3xl">
                             Why Testing Friendship Knowledge Deepens Connection
                         </h2>
                         <p>
@@ -207,7 +208,7 @@ export default function BestFriendTestQuestionsPage() {
                         </p>
                     </section>
 
-                    <div className="overflow-hidden rounded-3xl border border-slate-200 shadow-sm">
+                    <div className="overflow-hidden rounded-2xl border border-[#fecdd3] shadow-xs">
                         <Image
                             src="/media/best-friend/best-friend-test-questions-2.webp"
                             alt="A notebook with handwritten friendship test questions and coffee mugs"
@@ -219,11 +220,11 @@ export default function BestFriendTestQuestionsPage() {
 
                     {/* Section 2: Level 1 Questions */}
                     <section className="space-y-4">
-                        <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                        <h2 className="font-serif-display text-2xl font-semibold tracking-tight text-[#260917] sm:text-3xl">
                             Level 1: Daily Habits &amp; Personal Trivia
                         </h2>
-                        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-                            <ol className="list-decimal space-y-2.5 pl-5 font-inter text-sm sm:text-base text-slate-800">
+                        <div className="rounded-2xl border border-[#fecdd3] bg-white p-6 shadow-xs">
+                            <ol className="tabular-nums list-decimal space-y-2.5 pl-5 text-sm text-[#260917] sm:text-base">
                                 <li>What is my exact birthday and zodiac sign?</li>
                                 <li>How do I take my morning coffee or tea?</li>
                                 <li>What is my ultimate comfort meal when I am feeling down?</li>
@@ -236,7 +237,7 @@ export default function BestFriendTestQuestionsPage() {
                         </div>
                     </section>
 
-                    <div className="overflow-hidden rounded-3xl border border-slate-200 shadow-sm">
+                    <div className="overflow-hidden rounded-2xl border border-[#fecdd3] shadow-xs">
                         <Image
                             src="/media/best-friend/best-friend-test-questions-3.webp"
                             alt="Friends sharing stories around a campfire"
@@ -248,11 +249,11 @@ export default function BestFriendTestQuestionsPage() {
 
                     {/* Section 3: Level 2 Deep Questions */}
                     <section className="space-y-4">
-                        <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                        <h2 className="font-serif-display text-2xl font-semibold tracking-tight text-[#260917] sm:text-3xl">
                             Level 2: Deep Emotions &amp; Shared Memories
                         </h2>
-                        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-                            <ol className="list-decimal space-y-2.5 pl-5 font-inter text-sm sm:text-base text-slate-800">
+                        <div className="rounded-2xl border border-[#fecdd3] bg-white p-6 shadow-xs">
+                            <ol className="tabular-nums list-decimal space-y-2.5 pl-5 text-sm text-[#260917] sm:text-base">
                                 <li>What was your exact first impression when we first met?</li>
                                 <li>What is the funniest memory we have ever shared together?</li>
                                 <li>What is my biggest life dream for the next 5 years?</li>
@@ -263,7 +264,7 @@ export default function BestFriendTestQuestionsPage() {
                         </div>
                     </section>
 
-                    <div className="overflow-hidden rounded-3xl border border-slate-200 shadow-sm">
+                    <div className="overflow-hidden rounded-2xl border border-[#fecdd3] shadow-xs">
                         <Image
                             src="/media/best-friend/best-friend-test-questions-4.webp"
                             alt="Two best friends taking a selfie and smiling outdoors"
@@ -275,11 +276,18 @@ export default function BestFriendTestQuestionsPage() {
 
                     {/* Section 4 */}
                     <section className="space-y-4">
-                        <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                        <h2 className="font-serif-display text-2xl font-semibold tracking-tight text-[#260917] sm:text-3xl">
                             Calculate Your Friendship Destiny
                         </h2>
                         <p>
-                            Want to test your names in the classic relationship game? Use our free <Link href="/" className="font-semibold text-pink-600 underline underline-offset-4">FLAMES Calculator</Link> to check your compatibility score right now!
+                            Want to test your names in the classic relationship game? Use our free{" "}
+                            <Link
+                                href="/"
+                                className="font-semibold text-[#be185d] underline underline-offset-4 hover:text-[#9f1239]"
+                            >
+                                FLAMES Calculator
+                            </Link>{" "}
+                            to check your compatibility score right now!
                         </p>
                     </section>
                 </article>

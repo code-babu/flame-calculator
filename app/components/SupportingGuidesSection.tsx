@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, Clock, FileText, CheckCircle2, Compass } from "lucide-react";
+import { ArrowRight, BookOpen, Clock } from "lucide-react";
 
 export interface GuideItem {
     title: string;
@@ -13,7 +13,7 @@ export const SUPPORTING_GUIDES: GuideItem[] = [
     {
         title: "FLAMES Full Form & Acronym Guide",
         description:
-            "Understand what every letter in F-L-A-M-E-S represents, the psychological meaning behind each outcome, and classic vs modern interpretations.",
+            "Understand what every letter in F-L-A-M-E-S represents and classic vs modern interpretations.",
         href: "/flames-full-form",
         category: "Meaning & Acronym",
         readTime: "4 min read",
@@ -21,23 +21,23 @@ export const SUPPORTING_GUIDES: GuideItem[] = [
     {
         title: "How to Play FLAMES with Names on Paper",
         description:
-            "A complete step-by-step tutorial on cancelling common letters, counting remainder steps on paper, and circular elimination rules.",
+            "Step-by-step tutorial on cancelling common letters, counting remainder steps, and circular elimination.",
         href: "/how-to-play-flames",
-        category: "Step-by-Step Tutorial",
+        category: "Tutorial",
         readTime: "5 min read",
     },
     {
-        title: "FLAMES vs MASH: 90s Paper Games Battle",
+        title: "FLAMES vs MASH: 90s Paper Games",
         description:
-            "Compare the two iconic 1990s school notebook games: spiral fortune-telling mechanics, rule differences, and relationship prediction accuracy.",
+            "Compare the two 1990s school notebook games: spiral elimination mechanics and rule differences.",
         href: "/flames-vs-mash",
-        category: "Game Comparison",
+        category: "Comparison",
         readTime: "6 min read",
     },
     {
         title: "FLAMES Rules & Math Algorithm Guide",
         description:
-            "Dive into the mathematical logic behind FLAMES: modular arithmetic, circular array index elimination, and edge-case calculation proofs.",
+            "Dive into modular arithmetic, circular array index elimination, and edge-case proofs.",
         href: "/flames-calculator-guide",
         category: "Math & Logic",
         readTime: "7 min read",
@@ -45,33 +45,33 @@ export const SUPPORTING_GUIDES: GuideItem[] = [
     {
         title: "Name Matching for Marriage Compatibility",
         description:
-            "Explore how name phonetics, sound vibrations, and cultural naming traditions shape romantic relationships and marital harmony.",
+            "Explore how name phonetics, sound vibrations, and cultural naming traditions shape compatibility.",
         href: "/name-matching-for-marriage",
-        category: "Relationship Astrology",
+        category: "Astrology",
         readTime: "5 min read",
     },
     {
         title: "What Is My Mulank? Meaning & Formula",
         description:
-            "Find your root psychic number (1 to 9) using the 1–31 lookup table, discover your ruling planet, and decode subconscious instincts.",
+            "Find your root psychic number (1 to 9) using the 1–31 lookup table and ruling planet.",
         href: "/lucky-number-calculator/what-is-my-mulank",
         category: "Vedic Numerology",
         readTime: "5 min read",
     },
     {
-        title: "Bhagyank Calculation: Life Path Destiny Number",
+        title: "Bhagyank Calculation: Life Path Number",
         description:
-            "Master the step-by-step arithmetic to calculate your destiny number from your complete birth date and uncover your vocational path.",
+            "Step-by-step arithmetic to calculate your destiny number from your birth date.",
         href: "/lucky-number-calculator/bhagyank-calculation-by-dob",
         category: "Vedic Numerology",
         readTime: "5 min read",
     },
     {
-        title: "Best Friend Test Questions Curated List",
+        title: "Best Friend Test Questions List",
         description:
-            "The ultimate curated list of 50+ funny, deep, and creative questions to test how well your best friends know your personality.",
+            "Curated list of 50+ funny, deep, and creative questions to test how well friends know you.",
         href: "/best-friend-test-questions",
-        category: "Curated Questions",
+        category: "Questions",
         readTime: "4 min read",
     },
 ];
@@ -81,62 +81,61 @@ export const SupportingGuidesSection = () => {
         <section
             id="supporting-guides"
             aria-labelledby="supporting-guides-title"
-            className="border-t border-slate-100 bg-slate-50/60 px-5 py-24 sm:py-28"
+            className="border-t border-[#fecdd3] bg-white px-6 py-20"
         >
             <div className="mx-auto max-w-6xl">
                 <div className="max-w-3xl">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-purple-50/80 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-purple-700">
-                        <Compass size={14} />
-                        Editorial Library
-                    </span>
+                    <p className="inline-flex items-center gap-2 text-xs font-medium text-[#be185d]">
+                        <span className="h-3 w-0.5 bg-[#be185d]" aria-hidden="true" />
+                        Editorial library
+                    </p>
                     <h2
                         id="supporting-guides-title"
-                        className="mt-4 font-poppins text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl"
+                        className="mt-3 font-serif-display text-3xl font-medium tracking-[-0.02em] text-[#260917] sm:text-4xl"
                     >
-                        FLAMES Rules, Math &amp; Relationship Guides
+                        FLAMES rules, math &amp; relationship guides
                     </h2>
-                    <p className="mt-4 font-inter text-base leading-relaxed text-slate-600 sm:text-lg">
-                        Dive into our comprehensive guides to master the circular elimination algorithm, explore acronym definitions,
-                        and rediscover nostalgic 90s classroom paper games.
+                    <p className="mt-4 text-base leading-relaxed text-[#6d283d]">
+                        Read step-by-step walkthroughs on the circular elimination algorithm, acronym definitions, and 90s classroom paper games.
                     </p>
                 </div>
 
-                <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {SUPPORTING_GUIDES.map((guide) => (
                         <article
                             key={guide.href}
-                            className="group flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-7 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-purple-200 hover:shadow-lg hover:shadow-purple-500/5"
+                            className="flex flex-col justify-between rounded-xl border border-[#fecdd3] bg-[#fff5f6] p-6 transition-colors duration-150 hover:border-[#fb7185]"
                         >
                             <div>
-                                <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
-                                    <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-slate-700">
-                                        <BookOpen size={12} className="text-purple-600" />
+                                <div className="flex items-center justify-between text-xs text-[#883d52]">
+                                    <span className="inline-flex items-center gap-1.5 font-medium text-[#be185d]">
+                                        <BookOpen size={14} strokeWidth={1.5} />
                                         {guide.category}
                                     </span>
-                                    <span className="flex items-center gap-1 text-slate-400">
-                                        <Clock size={12} />
+                                    <span className="inline-flex items-center gap-1 font-mono tabular-nums">
+                                        <Clock size={13} strokeWidth={1.5} />
                                         {guide.readTime}
                                     </span>
                                 </div>
 
-                                <h3 className="mt-5 font-poppins text-xl font-bold text-slate-900 transition-colors group-hover:text-purple-600">
-                                    <Link href={guide.href}>
+                                <h3 className="mt-4 text-base font-medium text-[#260917]">
+                                    <Link href={guide.href} className="hover:text-[#be185d]">
                                         {guide.title}
                                     </Link>
                                 </h3>
 
-                                <p className="mt-3 font-inter text-sm leading-relaxed text-slate-600">
+                                <p className="mt-2 text-sm leading-relaxed text-[#6d283d]">
                                     {guide.description}
                                 </p>
                             </div>
 
-                            <div className="mt-6 pt-4 border-t border-slate-100">
+                            <div className="mt-6 border-t border-[#ffe4e6] pt-4">
                                 <Link
                                     href={guide.href}
-                                    className="inline-flex items-center gap-1.5 text-xs font-bold text-purple-700 transition-all hover:text-purple-900 group-hover:translate-x-1"
+                                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#be185d] transition-colors hover:text-[#9f1239]"
                                 >
-                                    <span>Read Full Guide</span>
-                                    <ArrowRight size={14} />
+                                    <span>Read guide</span>
+                                    <ArrowRight size={14} strokeWidth={1.5} />
                                 </Link>
                             </div>
                         </article>

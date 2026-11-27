@@ -1,13 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { 
-    Heart, 
-    Sparkles, 
-    Flame, 
-    Users, 
-    BookOpen 
-} from "lucide-react";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { Heart, Flame, Users, BookOpen } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import { AdSenseDisplay } from "@/components/ads";
 import { LoveCalculatorClient } from "./LoveCalculatorClient";
@@ -153,6 +147,37 @@ const faqSchema = {
     ],
 };
 
+const SCORE_BANDS = [
+    {
+        range: "90% – 100%: Destined Soulmates",
+        desc: "Rare connection built on effortless emotional trust, mutual respect, and strong chemistry.",
+        bg: "#fff1f2",
+        border: "#fecdd3",
+        title: "#be185d",
+    },
+    {
+        range: "78% – 89%: Passionate True Love",
+        desc: "Warm, energetic bond filled with shared humor, loyalty, and strong romantic spark.",
+        bg: "#faf5ff",
+        border: "#e9d5ff",
+        title: "#7e22ce",
+    },
+    {
+        range: "62% – 77%: Sweet Chemistry & Affection",
+        desc: "Steady foundation for companionship where shared interests and honesty deepen affection.",
+        bg: "#fffbeb",
+        border: "#fde68a",
+        title: "#b45309",
+    },
+    {
+        range: "Below 60%: Opposites Attract",
+        desc: "Contrasting personalities that spark curiosity and grow stronger through patience.",
+        bg: "#eff6ff",
+        border: "#bfdbfe",
+        title: "#1d4ed8",
+    },
+] as const;
+
 export default function LoveCalculatorByNamePage() {
     return (
         <>
@@ -169,169 +194,109 @@ export default function LoveCalculatorByNamePage() {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
             />
 
-            <main className="min-h-screen bg-slate-50/50 py-10 px-4 sm:px-6">
-                <div className="mx-auto max-w-4xl">
-                    <Breadcrumbs
-                        items={[
-                            { label: "Home", href: "/" },
-                            { label: "Love Calculator by Name", href: "/love-calculator-by-name" },
-                        ]}
-                    />
+            <main className="min-h-screen bg-[#fff5f6] text-[#260917]">
+                <PageHero
+                    breadcrumbs={[{ label: "Love Calculator by Name" }]}
+                    eyebrow="True love meter & compatibility test"
+                    title="Love calculator by name: test real love percentage"
+                    description="Calculate your love percentage by name online. Test romantic chemistry with your crush or partner and get a 4-factor compatibility breakdown."
+                    align="center"
+                />
 
-                    {/* Hero Header */}
-                    <div className="mt-6 mb-8 text-center space-y-3">
-                        <div className="inline-flex items-center gap-2 rounded-full border border-rose-200 bg-rose-50 px-3.5 py-1 text-xs font-semibold text-rose-700">
-                            <Heart size={14} className="fill-rose-500" /> True Love Meter &amp; Compatibility Test
-                        </div>
-
-                        <h1 className="font-poppins text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
-                            Love Calculator by Name: Test Real Love Percentage Online
-                        </h1>
-
-                        <p className="mx-auto max-w-2xl font-inter text-sm sm:text-base text-slate-600 leading-relaxed">
-                            Calculate your exact <strong>love percentage by name</strong> online! Test your romantic chemistry 
-                            with your crush, boyfriend, girlfriend, or partner and receive an instant love score, witty verdict, 
-                            and compatibility breakdown.
-                        </p>
-                    </div>
-
-                    {/* Interactive Tool Component */}
+                <div className="mx-auto max-w-4xl px-6 py-10">
                     <LoveCalculatorClient />
 
-                    {/* Responsive Display Ad Unit */}
                     <AdSenseDisplay className="my-10" />
 
-                    {/* Editorial Content Section */}
-                    <article className="mt-14 space-y-10 rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm font-inter text-slate-700 leading-relaxed">
-                        {/* Section 1 */}
+                    {/* Editorial Content */}
+                    <article className="mt-10 space-y-10 rounded-2xl border border-[#fecdd3] bg-white p-6 leading-relaxed text-[#6d283d] sm:p-10">
                         <section className="space-y-4">
-                            <h2 className="font-poppins text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                                <Sparkles className="text-rose-600" size={22} /> How to Calculate Love Percentage by Name
+                            <h2 className="flex items-center gap-2 font-serif-display text-2xl font-medium text-[#260917]">
+                                <Heart className="text-[#be185d]" size={20} strokeWidth={1.5} />
+                                How to calculate love percentage by name
                             </h2>
                             <p>
-                                The fascination with measuring romantic chemistry through names dates back centuries. In ancient numerology 
-                                and folklore, names are not merely arbitrary labels—they are acoustic vibrations that reflect personality, 
-                                temperament, and natural affinities.
+                                Measuring romantic chemistry through names dates back centuries. In numerology and classroom folklore, names carry acoustic rhythms that reflect personality and natural affinities.
                             </p>
                             <p>
-                                A modern <strong>love calculator by name</strong> combines traditional letter matching formulas (such as the 
-                                famous <em>L-O-V-E-S</em> count) with modern phonetic weighting. By calculating shared consonant roots, vowel rhythms, 
-                                and name vibration lengths, our algorithm translates two individual identities into a single numerical 
-                                <strong> compatibility score between 0% and 100%</strong>.
+                                This <strong className="font-medium text-[#260917]">love calculator by name</strong> combines traditional letter-matching formulas (such as the classic <span className="font-mono text-sm text-[#be185d]">L-O-V-E-S</span> count) with phonetic weighting to output a deterministic{" "}
+                                <strong className="font-medium text-[#260917]">compatibility score from 0% to 100%</strong>.
                             </p>
                         </section>
 
-                        {/* Classic TRUE LOVE Paper Formula */}
-                        <section className="space-y-4 rounded-2xl border border-rose-200 bg-rose-50/40 p-5 sm:p-6">
-                            <h3 className="font-poppins text-lg font-bold text-rose-950 flex items-center gap-2">
-                                <BookOpen className="text-rose-600" size={20} /> The Classic &quot;TRUE LOVE&quot; Paper Reduction Algorithm
+                        <section className="space-y-4 rounded-xl border border-[#fecdd3] bg-[#fff5f6] p-5 sm:p-6">
+                            <h3 className="flex items-center gap-2 text-lg font-medium text-[#260917]">
+                                <BookOpen className="text-[#be185d]" size={18} strokeWidth={1.5} />
+                                The classic &ldquo;TRUE LOVE&rdquo; paper reduction algorithm
                             </h3>
-                            <p className="text-sm text-slate-700 leading-relaxed">
-                                Before digital calculators existed, 90s school students calculated love percentage on paper using the <strong>TRUE LOVE</strong> reduction method:
+                            <p className="text-sm text-[#6d283d]">
+                                Before digital calculators existed, 90s students computed love percentages on paper using the <strong className="font-medium text-[#260917]">TRUE LOVE</strong> reduction method:
                             </p>
-                            <div className="space-y-2 text-xs sm:text-sm font-mono bg-white rounded-xl p-4 border border-rose-100 text-slate-800">
-                                <div><strong>Step 1:</strong> Write both names together: <span className="text-rose-600">JOHN + EMMA</span></div>
-                                <div><strong>Step 2:</strong> Count occurrences of letters in the word <span className="text-rose-600">T - R - U - E - L - O - V - E</span>:</div>
-                                <div className="pl-4 text-slate-600">T: 0 | R: 0 | U: 0 | E: 1 | L: 0 | O: 1 | V: 0 | E: 1 &rarr; String: <code>0 0 0 1 0 1 0 1</code></div>
-                                <div><strong>Step 3:</strong> Sum outermost pairs (first + last digits) moving inward until a 2-digit number remains:</div>
-                                <div className="pl-4 text-slate-600 font-semibold text-rose-700">&rarr; Result: 82% Compatibility Score!</div>
-                            </div>
-                            <p className="text-xs text-slate-600">
-                                Our online calculator utilizes an advanced phonetic version of this principle, incorporating vowel harmony, root consonants, and emotional synergy.
-                            </p>
-                        </section>
-
-                        {/* Section 2: Score Breakdown */}
-                        <section className="space-y-4">
-                            <h2 className="font-poppins text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                                <Heart className="text-pink-600 fill-pink-500" size={22} /> Understanding Your Love Meter Score: 0% to 100% Breakdown
-                            </h2>
-                            <p>
-                                Wondering what your percentage really means? Here is how to interpret your love test results:
-                            </p>
-
-                            <div className="grid gap-3 sm:grid-cols-2 mt-2">
-                                <div className="rounded-2xl border border-rose-200 bg-rose-50/50 p-4">
-                                    <div className="font-poppins font-bold text-rose-950 text-sm mb-1">
-                                        💖 90% – 100%: Destined Soulmates
-                                    </div>
-                                    <p className="text-xs text-slate-600 leading-relaxed">
-                                        Rare and extraordinary connection. You share an effortless emotional bond, deep mutual respect, 
-                                        and electric chemistry that stands the test of time.
-                                    </p>
-                                </div>
-
-                                <div className="rounded-2xl border border-pink-200 bg-pink-50/50 p-4">
-                                    <div className="font-poppins font-bold text-pink-950 text-sm mb-1">
-                                        🔥 78% – 89%: Passionate True Love
-                                    </div>
-                                    <p className="text-xs text-slate-600 leading-relaxed">
-                                        High-voltage relationship filled with laughter, strong loyalty, and exciting romantic spark. 
-                                        You bring out the absolute best in each other.
-                                    </p>
-                                </div>
-
-                                <div className="rounded-2xl border border-purple-200 bg-purple-50/50 p-4">
-                                    <div className="font-poppins font-bold text-purple-950 text-sm mb-1">
-                                        ✨ 62% – 77%: Sweet Chemistry &amp; Affection
-                                    </div>
-                                    <p className="text-xs text-slate-600 leading-relaxed">
-                                        A wonderful foundation for long-term companionship. Honest communication and shared hobbies will turn 
-                                        this sweet bond into an enduring romance.
-                                    </p>
-                                </div>
-
-                                <div className="rounded-2xl border border-amber-200 bg-amber-50/50 p-4">
-                                    <div className="font-poppins font-bold text-amber-950 text-sm mb-1">
-                                        ⚡ Below 60%: Opposites Attract
-                                    </div>
-                                    <p className="text-xs text-slate-600 leading-relaxed">
-                                        Distinct personalities that create curiosity and excitement. Patience, emotional maturity, and mutual 
-                                        understanding are key to unlocking harmony.
-                                    </p>
-                                </div>
+                            <div className="space-y-2 rounded-lg border border-[#fecdd3] bg-white p-4 font-mono text-xs text-[#260917] sm:text-sm">
+                                <div><strong className="font-medium">Step 1:</strong> Write both names together: <span className="text-[#be185d]">JOHN + EMMA</span></div>
+                                <div><strong className="font-medium">Step 2:</strong> Count letter occurrences in <span className="text-[#be185d]">T - R - U - E - L - O - V - E</span>:</div>
+                                <div className="pl-4 text-[#6d283d]">T: 0 | R: 0 | U: 0 | E: 1 | L: 0 | O: 1 | V: 0 | E: 1 → <code>0 0 0 1 0 1 0 1</code></div>
+                                <div><strong className="font-medium">Step 3:</strong> Sum outer digit pairs inward until a 2-digit percentage remains:</div>
+                                <div className="pl-4 font-medium tabular-nums text-[#be185d]">→ Result: 82% compatibility score</div>
                             </div>
                         </section>
 
-                        {/* Section 3: Comparison with FLAMES */}
                         <section className="space-y-4">
-                            <h2 className="font-poppins text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                                <Flame className="text-amber-500" size={22} /> Real Love Calculator vs. Classic FLAMES Game: What&apos;s the Difference?
+                            <h2 className="flex items-center gap-2 font-serif-display text-2xl font-medium text-[#260917]">
+                                <Flame className="text-[#be185d]" size={20} strokeWidth={1.5} />
+                                Understanding your score: 0% to 100% breakdown
                             </h2>
-                            <p>
-                                While both tools explore romantic affinity using names, they serve different relationship curiosity styles:
-                            </p>
-                            <div className="overflow-x-auto rounded-2xl border border-slate-200 mt-2">
-                                <table className="w-full text-left text-xs sm:text-sm border-collapse">
-                                    <thead className="bg-slate-100 text-slate-900 font-semibold">
-                                        <tr className="border-b border-slate-200">
-                                            <th className="py-2.5 px-3">Feature</th>
-                                            <th className="py-2.5 px-3">Love Calculator by Name</th>
-                                            <th className="py-2.5 px-3">Classic FLAMES Game</th>
+                            <div className="grid gap-3 sm:grid-cols-2">
+                                {SCORE_BANDS.map((band) => (
+                                    <div
+                                        key={band.range}
+                                        className="rounded-xl border p-4"
+                                        style={{ backgroundColor: band.bg, borderColor: band.border }}
+                                    >
+                                        <div className="text-sm font-medium tabular-nums" style={{ color: band.title }}>
+                                            {band.range}
+                                        </div>
+                                        <p className="mt-1 text-xs leading-relaxed text-[#6d283d]">{band.desc}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </section>
+
+                        <section className="space-y-4">
+                            <h2 className="font-serif-display text-2xl font-medium text-[#260917]">
+                                Love calculator vs classic FLAMES game
+                            </h2>
+                            <div className="overflow-x-auto rounded-xl border border-[#fecdd3]">
+                                <table className="w-full border-collapse text-left text-xs sm:text-sm">
+                                    <thead className="bg-[#fff1f2] font-medium text-[#260917]">
+                                        <tr className="border-b border-[#fecdd3]">
+                                            <th className="px-4 py-3">Feature</th>
+                                            <th className="px-4 py-3 text-[#be185d]">Love Calculator by Name</th>
+                                            <th className="px-4 py-3">Classic FLAMES Game</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-slate-100">
+                                    <tbody className="divide-y divide-[#ffe4e6] tabular-nums">
                                         <tr>
-                                            <td className="py-2.5 px-3 font-semibold text-slate-900">Output Style</td>
-                                            <td className="py-2.5 px-3 text-rose-600 font-bold">Numerical Score (0% to 100%)</td>
-                                            <td className="py-2.5 px-3 text-slate-700">Categorical Letters (F-L-A-M-E-S)</td>
+                                            <td className="px-4 py-3 font-medium text-[#260917]">Output style</td>
+                                            <td className="px-4 py-3 font-medium text-[#be185d]">Numerical score (0%–100%)</td>
+                                            <td className="px-4 py-3">6 categories (F-L-A-M-E-S)</td>
                                         </tr>
                                         <tr>
-                                            <td className="py-2.5 px-3 font-semibold text-slate-900">Algorithm</td>
-                                            <td className="py-2.5 px-3 text-slate-600">Phonetic character harmony &amp; letter affinity</td>
-                                            <td className="py-2.5 px-3 text-slate-600">Cross-cancellation &amp; circular count elimination</td>
+                                            <td className="px-4 py-3 font-medium text-[#260917]">Algorithm</td>
+                                            <td className="px-4 py-3">Phonetic harmony &amp; letter affinity</td>
+                                            <td className="px-4 py-3">Cross-cancellation &amp; circular count</td>
                                         </tr>
                                         <tr>
-                                            <td className="py-2.5 px-3 font-semibold text-slate-900">Detail Level</td>
-                                            <td className="py-2.5 px-3 text-slate-600">4 factor breakdown (loyalty, romance, etc.)</td>
-                                            <td className="py-2.5 px-3 text-slate-600">Single destiny outcome letter</td>
+                                            <td className="px-4 py-3 font-medium text-[#260917]">Breakdown</td>
+                                            <td className="px-4 py-3">4 sub-scores (Emotional, Romance, Comm, Loyalty)</td>
+                                            <td className="px-4 py-3">Single destiny letter</td>
                                         </tr>
                                         <tr>
-                                            <td className="py-2.5 px-3 font-semibold text-slate-900">Experience It</td>
-                                            <td className="py-2.5 px-3 text-slate-600">This Page</td>
-                                            <td className="py-2.5 px-3">
-                                                <Link href="/" className="text-pink-600 font-semibold underline">
-                                                    Play FLAMES Online &rarr;
+                                            <td className="px-4 py-3 font-medium text-[#260917]">Try it</td>
+                                            <td className="px-4 py-3">This page</td>
+                                            <td className="px-4 py-3">
+                                                <Link href="/" className="font-medium text-[#be185d] underline underline-offset-4">
+                                                    Play FLAMES Online →
                                                 </Link>
                                             </td>
                                         </tr>
@@ -340,102 +305,69 @@ export default function LoveCalculatorByNamePage() {
                             </div>
                         </section>
 
-                        {/* Section 4: Tips for couples */}
                         <section className="space-y-4">
-                            <h2 className="font-poppins text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                                <Users className="text-purple-600" size={22} /> Fun Ways to Strengthen Your Love Compatibility
+                            <h2 className="flex items-center gap-2 font-serif-display text-2xl font-medium text-[#260917]">
+                                <Users className="text-[#be185d]" size={20} strokeWidth={1.5} />
+                                More ways to test compatibility
                             </h2>
-                            <p>
-                                Online calculators are fantastic for sparking laughter and checking playful compatibility, but real romance 
-                                flourishes through everyday connection. Here are three fun ways couples stay close:
-                            </p>
-                            <ul className="list-disc list-inside space-y-2 pl-2">
-                                <li><strong>Play Friendly WhatsApp Dares:</strong> Keep conversations playful by sending our interactive <Link href="/dare" className="font-semibold text-purple-600 underline">WhatsApp Dare Games</Link> to your partner.</li>
-                                <li><strong>Create a Custom Couple Nickname:</strong> Use our <Link href="/couple-name-combiner" className="font-semibold text-pink-600 underline">Couple Name Combiner</Link> to blend your names into cute ship nicknames and Instagram hashtags.</li>
-                                <li><strong>Check Vedic Astrological Alignment:</strong> For serious long-term couples, explore our <Link href="/kundali-matching" className="font-semibold text-rose-600 underline">Kundali Matching tool</Link> to evaluate 36 Guna Ashtakoota harmony.</li>
+                            <ul className="list-disc space-y-2 pl-5 text-sm sm:text-base">
+                                <li>
+                                    <strong className="font-medium text-[#260917]">Play WhatsApp Dares:</strong>{" "}
+                                    Send interactive <Link href="/dare" className="font-medium text-[#be185d] underline underline-offset-4">WhatsApp Dare links</Link> to friends or your crush.
+                                </li>
+                                <li>
+                                    <strong className="font-medium text-[#260917]">Create a Ship Name:</strong>{" "}
+                                    Use the <Link href="/couple-name-combiner" className="font-medium text-[#be185d] underline underline-offset-4">Couple Name Combiner</Link> to blend two names into nicknames and wedding hashtags.
+                                </li>
+                                <li>
+                                    <strong className="font-medium text-[#260917]">Check Vedic Alignment:</strong>{" "}
+                                    Try <Link href="/kundali-matching" className="font-medium text-[#be185d] underline underline-offset-4">Kundali Matching</Link> to evaluate 36 Guna Ashtakoota harmony.
+                                </li>
                             </ul>
                         </section>
 
-                        {/* Section 5: FAQ */}
-                        <section className="space-y-6 pt-4 border-t border-slate-100">
-                            <h2 className="font-poppins text-xl sm:text-2xl font-bold text-slate-900">
-                                Frequently Asked Questions (FAQ)
+                        <section className="space-y-4 border-t border-[#ffe4e6] pt-6">
+                            <h2 className="font-serif-display text-2xl font-medium text-[#260917]">
+                                Frequently asked questions
                             </h2>
-
-                            <div className="space-y-4 text-sm">
-                                <div className="rounded-xl border border-slate-200/80 p-4">
-                                    <h3 className="font-poppins font-semibold text-slate-900 mb-1">
-                                        How does the love calculator by name work?
-                                    </h3>
-                                    <p className="text-slate-600">
-                                        The calculator computes letter frequency, vowel counts, common character overlap, and phonetic resonance 
-                                        between both names to produce an authentic 0% to 100% numerical score.
-                                    </p>
-                                </div>
-
-                                <div className="rounded-xl border border-slate-200/80 p-4">
-                                    <h3 className="font-poppins font-semibold text-slate-900 mb-1">
-                                        Does entering full names or nicknames change the love percentage score?
-                                    </h3>
-                                    <p className="text-slate-600">
-                                        Yes. Because the algorithm analyzes the exact characters entered, using pet names, middle names, or full names 
-                                        will produce slightly varying romantic compatibility scores.
-                                    </p>
-                                </div>
-
-                                <div className="rounded-xl border border-slate-200/80 p-4">
-                                    <h3 className="font-poppins font-semibold text-slate-900 mb-1">
-                                        What is considered a high love percentage score?
-                                    </h3>
-                                    <p className="text-slate-600">
-                                        Scores above 75% demonstrate high chemistry and romantic compatibility. Scores of 90% or above represent 
-                                        exceptional soulmate harmony.
-                                    </p>
-                                </div>
-
-                                <div className="rounded-xl border border-slate-200/80 p-4">
-                                    <h3 className="font-poppins font-semibold text-slate-900 mb-1">
-                                        Is this love calculator completely free and confidential?
-                                    </h3>
-                                    <p className="text-slate-600">
-                                        Yes! The tool is 100% free with unlimited tests. All calculations run client-side in your browser and are never 
-                                        stored or shared without your action.
-                                    </p>
-                                </div>
+                            <div className="space-y-3 text-sm">
+                                {faqSchema.mainEntity.map((faq) => (
+                                    <div key={faq.name} className="rounded-xl border border-[#fecdd3] bg-[#fff5f6] p-4">
+                                        <h3 className="font-medium text-[#260917]">{faq.name}</h3>
+                                        <p className="mt-1 text-[#6d283d]">{faq.acceptedAnswer.text}</p>
+                                    </div>
+                                ))}
                             </div>
                         </section>
                     </article>
-
-                    {/* Related Tools Navigation */}
-                    <div className="mt-12">
-                        <RelatedToolsSection
-                            title="Explore Related Love Games &amp; Compatibility Calculators"
-                            description="Deepen your relationship testing with our complete suite of 90s retro games, Vedic matchmakers, and couple tools."
-                            items={[
-                                {
-                                    title: "Classic FLAMES Calculator Online",
-                                    description: "Play the original 90s paper love calculator game to discover your relationship fate (Friend, Love, Marriage, etc.).",
-                                    href: "/",
-                                },
-                                {
-                                    title: "Couple Name Combiner & Ship Name Maker",
-                                    description: "Combine two names to create cute couple nicknames, trending relationship ship names, wedding hashtags, and baby names.",
-                                    href: "/couple-name-combiner",
-                                },
-                                {
-                                    title: "FLAMES Percentage Calculator Meter",
-                                    description: "Calculate your numerical love percentage (0% to 100%) alongside classic FLAMES letters with our animated radial meter.",
-                                    href: "/flames-percentage-calculator",
-                                },
-                                {
-                                    title: "Kundali Matching by Name & Date of Birth",
-                                    description: "Check authentic 36 Guna Ashtakoota marriage compatibility, inspect Nadi and Bhakoot doshas, and view detailed horoscope harmony.",
-                                    href: "/kundali-matching",
-                                },
-                            ]}
-                        />
-                    </div>
                 </div>
+
+                <RelatedToolsSection
+                    title="Explore related love games & compatibility calculators"
+                    description="Test your relationship dynamics with our suite of 90s retro games, Vedic matchmakers, and couple tools."
+                    items={[
+                        {
+                            title: "Classic FLAMES Calculator Online",
+                            description: "Play the original 90s paper love calculator game to discover your relationship fate.",
+                            href: "/",
+                        },
+                        {
+                            title: "Couple Name Combiner & Ship Name Maker",
+                            description: "Combine two names to create couple nicknames, ship names, and wedding hashtags.",
+                            href: "/couple-name-combiner",
+                        },
+                        {
+                            title: "FLAMES Calculator Percentage Meter",
+                            description: "Calculate your numerical love percentage alongside classic FLAMES letters.",
+                            href: "/flames-percentage-calculator",
+                        },
+                        {
+                            title: "Kundali Matching by Name & Date of Birth",
+                            description: "Check 36 Guna Ashtakoota marriage compatibility and horoscope harmony.",
+                            href: "/kundali-matching",
+                        },
+                    ]}
+                />
             </main>
         </>
     );

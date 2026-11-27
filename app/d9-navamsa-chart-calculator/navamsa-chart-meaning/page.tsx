@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Sparkles, ArrowRight, Compass, HelpCircle, BookOpen } from "lucide-react";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { Sparkles, ArrowRight, Compass, HelpCircle } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection, DEFAULT_RELATED_ITEMS } from "@/components/RelatedToolsSection";
 
 const pageTitle = "Navamsa Chart Meaning: What Is Navamsa Chart in Astrology?";
@@ -78,7 +78,7 @@ const faqSchema = {
             name: "What is a Navamsa chart in Vedic astrology?",
             acceptedAnswer: {
                 "@type": "Answer",
-                text: "A Navamsa chart (D9) is the ninth harmonic divisional chart in Vedic astrology. It is created by dividing each 30-degree zodiac sign of the primary Rashi chart into nine equal segments of 3°20&apos;. While the D1 chart portrays your external circumstances and physical body, the Navamsa chart reveals your soul's hidden potential, spiritual dharma, and marital destiny.",
+                text: "A Navamsa chart (D9) is the ninth harmonic divisional chart in Vedic astrology. It is created by dividing each 30-degree zodiac sign of the primary Rashi chart into nine equal segments of 3°20'. While the D1 chart portrays your external circumstances and physical body, the Navamsa chart reveals your soul's hidden potential, spiritual dharma, and marital destiny.",
             },
         },
         {
@@ -150,8 +150,7 @@ const D9_HOUSES_GUIDE = [
 
 export default function NavamsaChartMeaningPage() {
     return (
-        <main className="min-h-screen bg-background text-foreground antialiased selection:bg-purple-500/20">
-            {/* Structured Data Schemas */}
+        <main className="min-h-screen bg-[#fff5f6] text-[#260917]">
             <script
                 id="article-schema-navamsa-meaning"
                 type="application/ld+json"
@@ -168,116 +167,98 @@ export default function NavamsaChartMeaningPage() {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
             />
 
-            {/* Breadcrumb Navigation */}
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-6">
-                <Breadcrumbs
-                    items={[
-                        { label: "Home", href: "/" },
-                        { label: "D9 Navamsa Chart Calculator", href: "/d9-navamsa-chart-calculator" },
-                        { label: "Navamsa Chart Meaning", href: "/d9-navamsa-chart-calculator/navamsa-chart-meaning" },
-                    ]}
-                />
-            </div>
-
-            {/* Header / Hero */}
-            <header className="max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-6 text-center">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/25 text-purple-700 dark:text-purple-300 text-xs sm:text-sm font-semibold mb-4">
-                    <BookOpen className="w-4 h-4 text-purple-500" />
-                    <span>Vedic Astrological Guide</span>
-                </div>
-
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground font-serif">
-                    Navamsa Chart Meaning in Vedic Astrology: The Complete Beginner&apos;s Guide
-                </h1>
-
-                {/* First 80 Words targeting primary and secondary keywords */}
-                <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-                    Exploring the profound <strong className="text-foreground">navamsa chart meaning</strong> is vital for anyone seeking authentic astrological clarity. If you are asking <strong className="text-foreground">what is navamsa chart</strong> and why classical scholars deem it second only to the birth chart, rigorous <strong className="text-foreground">navamsa chart analysis</strong> unlocks your marital destiny, spiritual strengths, and hidden soul potentials.
-                </p>
-
-                {/* Primary CTA to parent tool */}
-                <div className="mt-6 flex justify-center">
+            <PageHero
+                breadcrumbs={[
+                    { label: "D9 Navamsa Chart Calculator", href: "/d9-navamsa-chart-calculator" },
+                    { label: "Navamsa Chart Meaning" },
+                ]}
+                eyebrow="Vedic Astrological Guide"
+                title="Navamsa Chart Meaning in Vedic Astrology: The Complete Beginner's Guide"
+                description="Exploring the profound navamsa chart meaning is vital for anyone seeking astrological clarity. If you are asking what is navamsa chart and why classical scholars deem it second only to the birth chart, navamsa chart analysis unlocks marital destiny, spiritual strengths, and soul potential."
+                maxWidth="4xl"
+            >
+                <div className="mt-6">
                     <Link
                         href="/d9-navamsa-chart-calculator"
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-sm sm:text-base shadow-lg shadow-purple-500/20 transition-all hover:scale-[1.02]"
+                        className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[#260917] transition-colors duration-200 hover:bg-[#ffe4e6]"
                     >
-                        <Sparkles className="w-4 h-4" />
+                        <Sparkles className="h-4 w-4 text-[#be185d]" strokeWidth={1.5} />
                         Calculate your personal D9 chart for free
-                        <ArrowRight className="w-4 h-4" />
+                        <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
                     </Link>
                 </div>
-            </header>
+            </PageHero>
 
             {/* GEO / AI Overview Answer Capsule */}
-            <section className="max-w-4xl mx-auto px-4 sm:px-6 mt-4">
-                <div className="bg-gradient-to-br from-purple-500/10 via-card to-pink-500/10 border-2 border-purple-500/30 rounded-3xl p-6 sm:p-8 shadow-md">
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-purple-700 dark:text-purple-300 mb-2">
-                        <Compass className="w-4 h-4 text-purple-500" />
+            <section className="mx-auto mt-10 max-w-4xl px-4 sm:px-6">
+                <div className="rounded-2xl border border-[#fecdd3] border-l-4 border-l-[#be185d] bg-[#fff1f2] p-6 sm:p-8">
+                    <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-[#9f1239]">
+                        <Compass className="h-4 w-4 text-[#be185d]" strokeWidth={1.5} />
                         Quick Summary &bull; AI Overview Capsule
                     </div>
-                    <p className="text-sm sm:text-base text-foreground leading-relaxed">
+                    <p className="text-sm leading-relaxed text-[#6d283d] sm:text-base">
                         The Navamsa chart (D9) is the ninth divisional chart in Vedic astrology. Each 30-degree zodiac sign is split into nine parts of 3°20&apos;. In Vedic tradition, your birth chart is the seed, while Navamsa is the blooming fruit. It shows your soul growth, inner courage, and marriage harmony. It activates strongly after age 28 and after marriage.
                     </p>
                 </div>
             </section>
 
             {/* Article Content */}
-            <article className="max-w-4xl mx-auto px-4 sm:px-6 mt-12 space-y-12">
-                {/* Section 1: What is Navamsa Chart */}
-                <section className="bg-card border border-border rounded-3xl p-6 sm:p-8 space-y-4">
-                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif">
+            <article className="mx-auto mt-12 max-w-4xl space-y-12 px-4 pb-14 sm:px-6">
+                {/* Section 1 */}
+                <section className="space-y-4 rounded-2xl border border-[#fecdd3] bg-white p-6 shadow-xs sm:p-8">
+                    <h2 className="font-serif-display text-2xl font-semibold text-[#260917] sm:text-3xl">
                         What Is Navamsa Chart and How Is It Derived?
                     </h2>
-                    <p className="text-muted-foreground leading-relaxed text-sm sm:text-base">
+                    <p className="text-sm leading-relaxed text-[#6d283d] sm:text-base">
                         In Sanskrit, <em>Nava</em> means nine and <em>Amsa</em> means portion or division. Therefore, Navamsa translates directly to the &quot;ninth division.&quot; In the Vedic framework of 16 divisional charts (Shodashvarga), the D9 holds supreme authority.
                     </p>
-                    <p className="text-muted-foreground leading-relaxed text-sm sm:text-base">
-                        Every zodiac sign encompasses 30 degrees of the ecliptic. When divided by 9, each Navamsa segment equals exactly <strong>3 degrees and 20 minutes (3°20&apos;)</strong>. This mathematical duration corresponds identically to the span of one single <em>Nakshatra Pada</em> (quarter of a lunar mansion). With 27 Nakshatras each having 4 padas, there are precisely 108 padas in the entire zodiac—matching the sacred 108 beads of the Japa Mala.
+                    <p className="text-sm leading-relaxed text-[#6d283d] sm:text-base">
+                        Every zodiac sign encompasses 30 degrees of the ecliptic. When divided by 9, each Navamsa segment equals exactly <strong className="tabular-nums text-[#260917]">3 degrees and 20 minutes (3°20&apos;)</strong>. This mathematical duration corresponds identically to the span of one single <em>Nakshatra Pada</em> (quarter of a lunar mansion). With 27 Nakshatras each having 4 padas, there are precisely 108 padas in the entire zodiac—matching the sacred 108 beads of the Japa Mala.
                     </p>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-                        <div className="p-4 rounded-xl border border-border bg-secondary/30">
-                            <span className="font-bold text-foreground text-sm block">1 Sign = 30°</span>
-                            <span className="text-xs text-muted-foreground">Contains 9 equal segments of 3°20&apos;</span>
+                    <div className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-3">
+                        <div className="rounded-xl border border-[#fecdd3] bg-[#fff5f6] p-4">
+                            <span className="tabular-nums block text-sm font-semibold text-[#260917]">1 Sign = 30°</span>
+                            <span className="text-xs text-[#6d283d]">Contains 9 equal segments of 3°20&apos;</span>
                         </div>
-                        <div className="p-4 rounded-xl border border-border bg-secondary/30">
-                            <span className="font-bold text-foreground text-sm block">108 Navamsas</span>
-                            <span className="text-xs text-muted-foreground">Matches 108 Nakshatra Padas in the cosmos</span>
+                        <div className="rounded-xl border border-[#fecdd3] bg-[#fff5f6] p-4">
+                            <span className="tabular-nums block text-sm font-semibold text-[#260917]">108 Navamsas</span>
+                            <span className="text-xs text-[#6d283d]">Matches 108 Nakshatra Padas in the cosmos</span>
                         </div>
-                        <div className="p-4 rounded-xl border border-border bg-secondary/30">
-                            <span className="font-bold text-foreground text-sm block">9th Harmonic</span>
-                            <span className="text-xs text-muted-foreground">Governs Dharma, fortune, and marital longevity</span>
+                        <div className="rounded-xl border border-[#fecdd3] bg-[#fff5f6] p-4">
+                            <span className="tabular-nums block text-sm font-semibold text-[#260917]">9th Harmonic</span>
+                            <span className="text-xs text-[#6d283d]">Governs Dharma, fortune, and marital longevity</span>
                         </div>
                     </div>
                 </section>
 
-                {/* Section 2: Why it activates after marriage / 28 */}
-                <section className="bg-card border border-border rounded-3xl p-6 sm:p-8 space-y-4">
-                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif">
+                {/* Section 2 */}
+                <section className="space-y-4 rounded-2xl border border-[#fecdd3] bg-white p-6 shadow-xs sm:p-8">
+                    <h2 className="font-serif-display text-2xl font-semibold text-[#260917] sm:text-3xl">
                         Why the Navamsa Chart Activates After Age 28 &amp; Marriage
                     </h2>
-                    <p className="text-muted-foreground leading-relaxed text-sm sm:text-base">
+                    <p className="text-sm leading-relaxed text-[#6d283d] sm:text-base">
                         A recurring question in Vedic astrology is why the Navamsa chart is considered the &quot;second half of life&quot; chart. There are two primary cosmological reasons:
                     </p>
                     <div className="space-y-4 pt-2">
                         <div className="flex items-start gap-3">
-                            <div className="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0 font-bold text-sm">
+                            <div className="tabular-nums flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#f5f3ff] text-sm font-semibold text-[#6d28d9]">
                                 1
                             </div>
                             <div>
-                                <h3 className="font-bold text-foreground text-base">Planetary Maturation (Ages 28–32)</h3>
-                                <p className="text-xs sm:text-sm text-muted-foreground mt-1 leading-relaxed">
+                                <h3 className="text-base font-semibold text-[#260917]">Planetary Maturation (Ages 28–32)</h3>
+                                <p className="mt-1 text-xs leading-relaxed text-[#6d283d] sm:text-sm">
                                     During early adulthood, individuals operate predominantly on instincts and external conditioning represented by the D1 chart. Around age 28 to 30, Saturn completes its first full transit (Saturn return) and Rahu/Ketu complete their nodal cycle. This crystallizes true maturity, shifting mental focus toward long-term destiny and spiritual purpose governed by D9.
                                 </p>
                             </div>
                         </div>
 
                         <div className="flex items-start gap-3">
-                            <div className="w-8 h-8 rounded-lg bg-pink-500/10 text-pink-600 dark:text-pink-400 flex items-center justify-center shrink-0 font-bold text-sm">
+                            <div className="tabular-nums flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#ffe4e6] text-sm font-semibold text-[#be185d]">
                                 2
                             </div>
                             <div>
-                                <h3 className="font-bold text-foreground text-base">The Alchemical Blend of Marriage</h3>
-                                <p className="text-xs sm:text-sm text-muted-foreground mt-1 leading-relaxed">
+                                <h3 className="text-base font-semibold text-[#260917]">The Alchemical Blend of Marriage</h3>
+                                <p className="mt-1 text-xs leading-relaxed text-[#6d283d] sm:text-sm">
                                     Marriage in Vedic thought is not merely a social ceremony; it is an energetic merger of karmic destinies. Your spouse becomes your primary life partner and mirror. The 7th house and its planetary vibrations in the Navamsa chart awaken directly through intimate cohabitation and shared life responsibilities.
                                 </p>
                             </div>
@@ -285,27 +266,27 @@ export default function NavamsaChartMeaningPage() {
                     </div>
                 </section>
 
-                {/* Section 3: House-by-House Guide */}
+                {/* Section 3 */}
                 <section className="space-y-6">
                     <div>
-                        <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif">
+                        <h2 className="font-serif-display text-2xl font-semibold text-[#260917] sm:text-3xl">
                             Significance of All 12 Houses in Navamsa Chart Analysis
                         </h2>
-                        <p className="mt-2 text-muted-foreground text-sm sm:text-base">
+                        <p className="mt-2 text-sm text-[#6d283d] sm:text-base">
                             Each house in the D9 chart provides subtle spiritual and relationship nuances distinct from the primary birth chart:
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                         {D9_HOUSES_GUIDE.map((item) => (
                             <div
                                 key={item.house}
-                                className="bg-card border border-border rounded-2xl p-4 hover:border-purple-500/30 transition-colors shadow-sm"
+                                className="rounded-2xl border border-[#fecdd3] bg-white p-4 shadow-xs transition-colors duration-200 hover:border-[#fb7185]"
                             >
-                                <span className="font-bold text-foreground text-sm text-purple-600 dark:text-purple-400 block mb-1">
+                                <span className="mb-1 block text-sm font-semibold text-[#be185d]">
                                     {item.house}
                                 </span>
-                                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                                <p className="text-xs leading-relaxed text-[#6d283d] sm:text-sm">
                                     {item.significance}
                                 </p>
                             </div>
@@ -313,97 +294,97 @@ export default function NavamsaChartMeaningPage() {
                     </div>
                 </section>
 
-                {/* Section 4: D1 vs D9 Comparison Table */}
-                <section className="bg-card border border-border rounded-3xl p-6 sm:p-8 space-y-4">
-                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif">
+                {/* Section 4 */}
+                <section className="space-y-4 rounded-2xl border border-[#fecdd3] bg-white p-6 shadow-xs sm:p-8">
+                    <h2 className="font-serif-display text-2xl font-semibold text-[#260917] sm:text-3xl">
                         D1 Rashi Chart vs D9 Navamsa Chart: Core Differences
                     </h2>
-                    <div className="overflow-x-auto mt-4">
+                    <div className="mt-4 overflow-x-auto">
                         <table className="w-full text-left text-xs sm:text-sm">
-                            <thead className="bg-secondary/40 text-muted-foreground border-b border-border">
+                            <thead className="border-b border-[#fecdd3] bg-[#fff1f2] text-[#260917]">
                                 <tr>
-                                    <th className="py-3 px-4 font-semibold">Attribute</th>
-                                    <th className="py-3 px-4 font-semibold">D1 Rashi (Birth Chart)</th>
-                                    <th className="py-3 px-4 font-semibold">D9 Navamsa Chart</th>
+                                    <th className="px-4 py-3 font-semibold">Attribute</th>
+                                    <th className="px-4 py-3 font-semibold">D1 Rashi (Birth Chart)</th>
+                                    <th className="px-4 py-3 font-semibold">D9 Navamsa Chart</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-border">
+                            <tbody className="divide-y divide-[#ffe4e6]">
                                 <tr>
-                                    <td className="py-3 px-4 font-bold text-foreground">Metaphor</td>
-                                    <td className="py-3 px-4 text-muted-foreground">The tree and the seed</td>
-                                    <td className="py-3 px-4 text-muted-foreground">The fruit and the blossom</td>
+                                    <td className="px-4 py-3 font-semibold text-[#260917]">Metaphor</td>
+                                    <td className="px-4 py-3 text-[#6d283d]">The tree and the seed</td>
+                                    <td className="px-4 py-3 text-[#6d283d]">The fruit and the blossom</td>
+                                </tr>
+                                <tr className="bg-[#fff5f6]/50">
+                                    <td className="px-4 py-3 font-semibold text-[#260917]">Primary Domain</td>
+                                    <td className="px-4 py-3 text-[#6d283d]">Physical body, external events, career start</td>
+                                    <td className="px-4 py-3 text-[#6d283d]">Subconscious soul, marriage, spiritual dharma</td>
                                 </tr>
                                 <tr>
-                                    <td className="py-3 px-4 font-bold text-foreground">Primary Domain</td>
-                                    <td className="py-3 px-4 text-muted-foreground">Physical body, external events, career start</td>
-                                    <td className="py-3 px-4 text-muted-foreground">Subconscious soul, marriage, spiritual dharma</td>
+                                    <td className="px-4 py-3 font-semibold text-[#260917]">Activation Period</td>
+                                    <td className="px-4 py-3 text-[#6d283d]">Active from birth and youth</td>
+                                    <td className="px-4 py-3 text-[#6d283d]">Peaks after age 28 or solemnization of marriage</td>
+                                </tr>
+                                <tr className="bg-[#fff5f6]/50">
+                                    <td className="px-4 py-3 font-semibold text-[#260917]">Marriage Indicator</td>
+                                    <td className="px-4 py-3 text-[#6d283d]">Shows whether marriage occurs &amp; timing</td>
+                                    <td className="px-4 py-3 text-[#6d283d]">Reveals partner&apos;s true nature &amp; relationship durability</td>
                                 </tr>
                                 <tr>
-                                    <td className="py-3 px-4 font-bold text-foreground">Activation Period</td>
-                                    <td className="py-3 px-4 text-muted-foreground">Active from birth and youth</td>
-                                    <td className="py-3 px-4 text-muted-foreground">Peaks after age 28 or solemnization of marriage</td>
-                                </tr>
-                                <tr>
-                                    <td className="py-3 px-4 font-bold text-foreground">Marriage Indicator</td>
-                                    <td className="py-3 px-4 text-muted-foreground">Shows whether marriage occurs &amp; timing</td>
-                                    <td className="py-3 px-4 text-muted-foreground">Reveals partner&apos;s true nature &amp; relationship durability</td>
-                                </tr>
-                                <tr>
-                                    <td className="py-3 px-4 font-bold text-foreground">Planetary Strength</td>
-                                    <td className="py-3 px-4 text-muted-foreground">Visible dignity and external status</td>
-                                    <td className="py-3 px-4 text-muted-foreground">Internal stamina and unshakeable resilience</td>
+                                    <td className="px-4 py-3 font-semibold text-[#260917]">Planetary Strength</td>
+                                    <td className="px-4 py-3 text-[#6d283d]">Visible dignity and external status</td>
+                                    <td className="px-4 py-3 text-[#6d283d]">Internal stamina and unshakeable resilience</td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
                 </section>
 
-                {/* Section 5: Next Steps / Internal Links */}
-                <section className="bg-gradient-to-br from-purple-500/10 via-card to-pink-500/10 border border-purple-500/30 rounded-3xl p-6 sm:p-8 text-center space-y-4">
-                    <h2 className="text-xl sm:text-2xl font-bold text-foreground font-serif">
+                {/* Section 5: CTA */}
+                <section className="velvet-surface space-y-4 rounded-2xl border border-rose-200/15 p-6 text-center text-white sm:p-8">
+                    <h2 className="font-serif-display text-xl font-semibold text-white sm:text-2xl">
                         Ready to Explore Your Navamsa Chart?
                     </h2>
-                    <p className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto">
+                    <p className="mx-auto max-w-xl text-sm text-rose-100/85 sm:text-base">
                         Generate your comprehensive Navamsa chart with our free online calculator, or explore our dedicated spouse prediction guide.
                     </p>
                     <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                         <Link
                             href="/d9-navamsa-chart-calculator"
-                            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-semibold transition-colors"
+                            className="inline-flex items-center gap-1.5 rounded-xl bg-white px-5 py-2.5 text-xs font-semibold text-[#260917] transition-colors duration-200 hover:bg-[#ffe4e6] sm:text-sm"
                         >
-                            Open D9 Chart Calculator <ArrowRight className="w-4 h-4" />
+                            Open D9 Chart Calculator <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
                         </Link>
                         <Link
                             href="/d9-navamsa-chart-calculator/d9-chart-spouse-prediction"
-                            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-card border border-border text-foreground text-xs sm:text-sm font-semibold hover:bg-secondary transition-colors"
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200/25 bg-[#340e21] px-5 py-2.5 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#4c1630] sm:text-sm"
                         >
-                            Read Spouse Prediction Guide <ArrowRight className="w-4 h-4" />
+                            Read Spouse Prediction Guide <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
                         </Link>
                     </div>
                 </section>
 
                 {/* Section 6: FAQs */}
                 <section>
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-700 dark:text-blue-300 text-xs font-bold uppercase tracking-wider mb-3">
-                        <HelpCircle className="w-3.5 h-3.5" />
+                    <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#fecdd3] bg-[#fff1f2] px-3 py-1 text-xs font-semibold text-[#9f1239]">
+                        <HelpCircle className="h-3.5 w-3.5 text-[#be185d]" strokeWidth={1.5} />
                         Common Questions
                     </div>
-                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif">
+                    <h2 className="font-serif-display text-2xl font-semibold text-[#260917] sm:text-3xl">
                         Frequently Asked Questions on Navamsa Chart Meaning
                     </h2>
                     <div className="mt-6 space-y-4">
                         {faqSchema.mainEntity.map((faq, idx) => (
                             <details
                                 key={idx}
-                                className="group bg-card border border-border rounded-2xl p-5 open:bg-secondary/20 transition-colors"
+                                className="group rounded-2xl border border-[#fecdd3] bg-white p-5 transition-colors duration-200 open:bg-[#fff1f2]/60"
                             >
-                                <summary className="font-bold text-foreground text-base sm:text-lg cursor-pointer flex items-center justify-between list-none">
+                                <summary className="flex cursor-pointer list-none items-center justify-between text-base font-semibold text-[#260917] sm:text-lg">
                                     <span>{faq.name}</span>
-                                    <span className="text-muted-foreground group-open:rotate-180 transition-transform text-xl">
+                                    <span className="text-xl text-[#883d52] transition-transform group-open:rotate-180">
                                         &darr;
                                     </span>
                                 </summary>
-                                <p className="mt-3 text-muted-foreground text-sm sm:text-base leading-relaxed">
+                                <p className="mt-3 text-sm leading-relaxed text-[#6d283d] sm:text-base">
                                     {faq.acceptedAnswer.text}
                                 </p>
                             </details>
@@ -412,15 +393,12 @@ export default function NavamsaChartMeaningPage() {
                 </section>
             </article>
 
-            {/* Related Tools Cross-Linking */}
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 mt-16 mb-16">
-                <RelatedToolsSection
-                    eyebrow="Explore Astrology &amp; Relationship Tools"
-                    title="Complementary Compatibility Calculators"
-                    description="Deepen your relationship insights with our suite of authentic Vedic astrology and numerology calculators."
-                    items={DEFAULT_RELATED_ITEMS.filter((item) => item.href !== "/d9-navamsa-chart-calculator")}
-                />
-            </div>
+            <RelatedToolsSection
+                eyebrow="Explore Astrology & Relationship Tools"
+                title="Complementary Compatibility Calculators"
+                description="Deepen your relationship insights with our suite of authentic Vedic astrology and numerology calculators."
+                items={DEFAULT_RELATED_ITEMS.filter((item) => item.href !== "/d9-navamsa-chart-calculator")}
+            />
         </main>
     );
 }

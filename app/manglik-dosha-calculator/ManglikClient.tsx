@@ -18,7 +18,8 @@ import {
     ArrowRight,
     Compass,
     CheckCircle2,
-    AlertCircle
+    AlertCircle,
+    Loader2,
 } from "lucide-react";
 import { calculateManglikDosha, ManglikResult } from "@/lib/manglik";
 
@@ -68,66 +69,69 @@ export function ManglikClient() {
     return (
         <div className="w-full">
             {/* Input Form Card */}
-            <div className="rounded-3xl border border-rose-100 bg-gradient-to-b from-white via-rose-50/20 to-orange-50/20 p-6 shadow-xl shadow-rose-100/30 sm:p-8">
+            <div className="rounded-2xl border border-[#fecdd3] bg-white p-6 shadow-sm sm:p-8">
                 <form onSubmit={handleCalculate} className="space-y-5">
                     <div className="grid gap-5 sm:grid-cols-3">
                         {/* Date of Birth Field */}
                         <div className="space-y-1.5 sm:col-span-1">
-                            <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-800 uppercase tracking-wider">
-                                <Calendar size={14} className="text-rose-600" /> Date of Birth *
+                            <label className="flex items-center gap-1.5 text-xs font-semibold text-[#6d283d]">
+                                <Calendar size={14} strokeWidth={1.5} className="text-[#be185d]" />
+                                Date of Birth *
                             </label>
                             <input
                                 type="date"
                                 required
                                 value={dob}
                                 onChange={(e) => setDob(e.target.value)}
-                                className="w-full rounded-2xl border border-slate-200 bg-white px-3.5 py-3 text-slate-900 focus:border-rose-500 focus:outline-none focus:ring-4 focus:ring-rose-500/10 text-sm"
+                                className="w-full rounded-xl border border-[#fecdd3] bg-[#fff5f6]/60 px-3.5 py-3 text-sm text-[#260917] transition-colors duration-200 focus:border-[#be185d] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#be185d]/15"
                             />
                         </div>
 
                         {/* Birth Time Field */}
                         <div className="space-y-1.5 sm:col-span-1">
-                            <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-800 uppercase tracking-wider">
-                                <Clock size={14} className="text-rose-600" /> Birth Time (Optional)
+                            <label className="flex items-center gap-1.5 text-xs font-semibold text-[#6d283d]">
+                                <Clock size={14} strokeWidth={1.5} className="text-[#be185d]" />
+                                Birth Time (Optional)
                             </label>
                             <input
                                 type="time"
                                 value={birthTime}
                                 onChange={(e) => setBirthTime(e.target.value)}
-                                className="w-full rounded-2xl border border-slate-200 bg-white px-3.5 py-3 text-slate-900 focus:border-rose-500 focus:outline-none focus:ring-4 focus:ring-rose-500/10 text-sm"
+                                className="w-full rounded-xl border border-[#fecdd3] bg-[#fff5f6]/60 px-3.5 py-3 text-sm text-[#260917] transition-colors duration-200 focus:border-[#be185d] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#be185d]/15"
                             />
-                            <p className="text-[11px] text-slate-500">Helps refine Ascendant / Lagna calculation</p>
+                            <p className="text-[11px] text-[#883d52]">Helps refine Ascendant / Lagna calculation</p>
                         </div>
 
                         {/* Name Field */}
                         <div className="space-y-1.5 sm:col-span-1">
-                            <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-800 uppercase tracking-wider">
-                                <User size={14} className="text-rose-600" /> Name (Optional)
+                            <label className="flex items-center gap-1.5 text-xs font-semibold text-[#6d283d]">
+                                <User size={14} strokeWidth={1.5} className="text-[#be185d]" />
+                                Name (Optional)
                             </label>
                             <input
                                 type="text"
                                 placeholder="Your Name"
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
-                                className="w-full rounded-2xl border border-slate-200 bg-white px-3.5 py-3 text-slate-900 placeholder:text-slate-400 focus:border-rose-500 focus:outline-none focus:ring-4 focus:ring-rose-500/10 text-sm"
+                                className="w-full rounded-xl border border-[#fecdd3] bg-[#fff5f6]/60 px-3.5 py-3 text-sm text-[#260917] placeholder:text-[#883d52]/50 transition-colors duration-200 focus:border-[#be185d] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#be185d]/15"
                             />
                         </div>
                     </div>
 
-                    <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
+                    <div className="flex flex-col items-center gap-3 pt-2 sm:flex-row">
                         <button
                             type="submit"
                             disabled={isCalculating || !dob}
-                            className="w-full sm:flex-1 rounded-2xl bg-gradient-to-r from-rose-600 via-red-600 to-orange-600 py-3.5 px-6 font-semibold text-white shadow-lg shadow-rose-500/25 transition-all hover:opacity-95 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer text-sm"
+                            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#be185d] px-6 py-3.5 text-sm font-semibold text-white shadow-xs transition-colors duration-200 hover:bg-[#9f1239] disabled:cursor-not-allowed disabled:opacity-55 sm:flex-1"
                         >
                             {isCalculating ? (
                                 <>
-                                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                                    <Loader2 size={16} strokeWidth={1.5} className="animate-spin" />
                                     <span>Calculating Planetary Mars Placement...</span>
                                 </>
                             ) : (
                                 <>
-                                    <Flame size={17} className="animate-pulse" />
+                                    <Flame size={17} strokeWidth={1.5} />
                                     <span>Check Manglik Dosha Now</span>
                                 </>
                             )}
@@ -137,9 +141,10 @@ export function ManglikClient() {
                             <button
                                 type="button"
                                 onClick={handleReset}
-                                className="w-full sm:w-auto rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                                className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#fecdd3] bg-[#fff5f6] px-4 py-3.5 text-xs font-semibold text-[#6d283d] transition-colors duration-200 hover:bg-[#ffe4e6] hover:text-[#260917] sm:w-auto"
                             >
-                                <RotateCcw size={14} /> Reset
+                                <RotateCcw size={14} strokeWidth={1.5} />
+                                Reset
                             </button>
                         )}
                     </div>
@@ -150,54 +155,55 @@ export function ManglikClient() {
             {result && (
                 <div
                     id="manglik-result"
-                    className="mt-8 rounded-3xl border border-rose-200/80 bg-white p-6 shadow-2xl shadow-rose-100/60 sm:p-8 animate-in fade-in slide-in-from-bottom-4 duration-500"
+                    className="mt-8 scroll-mt-24 rounded-2xl border border-[#fecdd3] bg-white p-6 shadow-sm sm:p-8"
                 >
                     {/* Header Badge */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-6">
+                    <div className="flex flex-col justify-between gap-4 border-b border-[#ffe4e6] pb-6 sm:flex-row sm:items-center">
                         <div>
-                            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-rose-600">
-                                <Sparkles size={14} /> Vedic Kuja Dosha Kundali Analysis
+                            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#be185d]">
+                                <Sparkles size={14} strokeWidth={1.5} />
+                                Vedic Kuja Dosha Kundali Analysis
                             </span>
-                            <h2 className="text-2xl font-bold text-slate-900 mt-1">
+                            <h2 className="font-serif-display mt-1 text-2xl font-semibold text-[#260917]">
                                 {result.name}&apos;s Manglik Status
                             </h2>
-                            <p className="text-xs text-slate-500 mt-0.5">
-                                Date of Birth: <span className="font-medium text-slate-700">{result.dob}</span>
+                            <p className="tabular-nums mt-0.5 text-xs text-[#883d52]">
+                                Date of Birth: <span className="font-medium text-[#260917]">{result.dob}</span>
                             </p>
                         </div>
 
                         {/* Status Badge */}
                         <div className="flex items-center">
                             {result.status === "Non-Manglik" ? (
-                                <div className="inline-flex items-center gap-2 rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-2.5 text-emerald-800">
-                                    <ShieldCheck size={20} className="text-emerald-600" />
+                                <div className="inline-flex items-center gap-2.5 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-emerald-800">
+                                    <ShieldCheck size={20} strokeWidth={1.5} className="text-emerald-600" />
                                     <div>
-                                        <div className="text-xs uppercase tracking-wider font-semibold text-emerald-600">Result</div>
-                                        <div className="text-sm font-bold">Non-Manglik (Safe)</div>
+                                        <div className="text-[11px] font-semibold text-emerald-600">Result</div>
+                                        <div className="text-sm font-semibold">Non-Manglik (Safe)</div>
                                     </div>
                                 </div>
                             ) : result.isCancelled ? (
-                                <div className="inline-flex items-center gap-2 rounded-2xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-amber-800">
-                                    <CheckCircle2 size={20} className="text-amber-600" />
+                                <div className="inline-flex items-center gap-2.5 rounded-2xl border border-[#fde68a] bg-[#fffbeb] px-4 py-2.5 text-[#92400e]">
+                                    <CheckCircle2 size={20} strokeWidth={1.5} className="text-[#b45309]" />
                                     <div>
-                                        <div className="text-xs uppercase tracking-wider font-semibold text-amber-600">Result</div>
-                                        <div className="text-sm font-bold">Cancelled Manglik (Neutralized)</div>
+                                        <div className="text-[11px] font-semibold text-[#b45309]">Result</div>
+                                        <div className="text-sm font-semibold">Cancelled Manglik (Neutralized)</div>
                                     </div>
                                 </div>
                             ) : result.status === "Anshik (Mild) Manglik" ? (
-                                <div className="inline-flex items-center gap-2 rounded-2xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-amber-800">
-                                    <AlertCircle size={20} className="text-amber-600" />
+                                <div className="inline-flex items-center gap-2.5 rounded-2xl border border-[#fde68a] bg-[#fffbeb] px-4 py-2.5 text-[#92400e]">
+                                    <AlertCircle size={20} strokeWidth={1.5} className="text-[#b45309]" />
                                     <div>
-                                        <div className="text-xs uppercase tracking-wider font-semibold text-amber-600">Result</div>
-                                        <div className="text-sm font-bold">Anshik (Mild) Manglik</div>
+                                        <div className="text-[11px] font-semibold text-[#b45309]">Result</div>
+                                        <div className="text-sm font-semibold">Anshik (Mild) Manglik</div>
                                     </div>
                                 </div>
                             ) : (
-                                <div className="inline-flex items-center gap-2 rounded-2xl bg-rose-50 border border-rose-200 px-4 py-2.5 text-rose-800">
-                                    <ShieldAlert size={20} className="text-rose-600" />
+                                <div className="inline-flex items-center gap-2.5 rounded-2xl border border-[#fecdd3] bg-[#fff1f2] px-4 py-2.5 text-[#9f1239]">
+                                    <ShieldAlert size={20} strokeWidth={1.5} className="text-[#dc2626]" />
                                     <div>
-                                        <div className="text-xs uppercase tracking-wider font-semibold text-rose-600">Result</div>
-                                        <div className="text-sm font-bold">Purna (High) Manglik</div>
+                                        <div className="text-[11px] font-semibold text-[#dc2626]">Result</div>
+                                        <div className="text-sm font-semibold">Purna (High) Manglik</div>
                                     </div>
                                 </div>
                             )}
@@ -206,14 +212,14 @@ export function ManglikClient() {
 
                     {/* Cancellation Alert Callout if active */}
                     {result.isCancelled && result.cancellationReason && (
-                        <div className="mt-6 rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 p-4">
+                        <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4">
                             <div className="flex items-start gap-3">
-                                <ShieldCheck className="h-5 w-5 text-emerald-600 flex-shrink-0 mt-0.5" />
+                                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" strokeWidth={1.5} />
                                 <div>
-                                    <h4 className="text-sm font-bold text-emerald-950">
+                                    <h4 className="text-sm font-semibold text-emerald-950">
                                         Vedic Cancellation (Apavada) Factor Active
                                     </h4>
-                                    <p className="text-xs text-emerald-800 mt-0.5 leading-relaxed">
+                                    <p className="mt-0.5 text-xs leading-relaxed text-emerald-800">
                                         {result.cancellationReason}
                                     </p>
                                 </div>
@@ -222,39 +228,52 @@ export function ManglikClient() {
                     )}
 
                     {/* 3 Key Stats Grid */}
-                    <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                        <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
-                            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 uppercase">
-                                <Compass size={14} className="text-rose-500" /> Mars Placement
+                    <div className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+                        <div className="rounded-2xl border border-[#fecdd3] bg-[#fff5f6]/70 p-4">
+                            <div className="flex items-center gap-2 text-xs font-semibold text-[#883d52]">
+                                <Compass size={14} strokeWidth={1.5} className="text-[#be185d]" />
+                                Mars Placement
                             </div>
-                            <div className="mt-1.5 text-lg font-bold text-slate-900">
+                            <div className="font-serif-display tabular-nums mt-1.5 text-lg font-semibold text-[#260917]">
                                 House {result.marsHouse}
                             </div>
-                            <p className="text-[11px] text-slate-500 mt-0.5">
-                                {result.marsHouse === 7 ? "Partnership / Kalatra Bhava" : result.marsHouse === 8 ? "Longevity / Mangalya Bhava" : result.marsHouse === 1 ? "Self & Personality / Lagna" : `Astrological Bhava ${result.marsHouse}`}
+                            <p className="mt-0.5 text-[11px] text-[#6d283d]">
+                                {result.marsHouse === 7
+                                    ? "Partnership / Kalatra Bhava"
+                                    : result.marsHouse === 8
+                                    ? "Longevity / Mangalya Bhava"
+                                    : result.marsHouse === 1
+                                    ? "Self & Personality / Lagna"
+                                    : `Astrological Bhava ${result.marsHouse}`}
                             </p>
                         </div>
 
-                        <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
-                            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 uppercase">
-                                <Flame size={14} className="text-rose-500" /> Dosha Severity
+                        <div className="rounded-2xl border border-[#fecdd3] bg-[#fff5f6]/70 p-4">
+                            <div className="flex items-center gap-2 text-xs font-semibold text-[#883d52]">
+                                <Flame size={14} strokeWidth={1.5} className="text-[#be185d]" />
+                                Dosha Severity
                             </div>
-                            <div className="mt-1.5 text-lg font-bold text-slate-900">
+                            <div className="font-serif-display mt-1.5 text-lg font-semibold text-[#260917]">
                                 {result.severity}
                             </div>
-                            <p className="text-[11px] text-slate-500 mt-0.5">
-                                {result.severity === "High" ? "Needs mutual matching or remedies" : result.severity === "Low" ? "Mild planetary influence" : "Zero negative Martian affliction"}
+                            <p className="mt-0.5 text-[11px] text-[#6d283d]">
+                                {result.severity === "High"
+                                    ? "Needs mutual matching or remedies"
+                                    : result.severity === "Low"
+                                    ? "Mild planetary influence"
+                                    : "Zero negative Martian affliction"}
                             </p>
                         </div>
 
-                        <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
-                            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 uppercase">
-                                <ShieldCheck size={14} className="text-rose-500" /> Cancellation Active
+                        <div className="rounded-2xl border border-[#fecdd3] bg-[#fff5f6]/70 p-4">
+                            <div className="flex items-center gap-2 text-xs font-semibold text-[#883d52]">
+                                <ShieldCheck size={14} strokeWidth={1.5} className="text-[#be185d]" />
+                                Cancellation Active
                             </div>
-                            <div className="mt-1.5 text-lg font-bold text-slate-900">
+                            <div className="font-serif-display mt-1.5 text-lg font-semibold text-[#260917]">
                                 {result.isCancelled ? "Yes (Neutralized)" : "Standard Placement"}
                             </div>
-                            <p className="text-[11px] text-slate-500 mt-0.5">
+                            <p className="mt-0.5 text-[11px] text-[#6d283d]">
                                 {result.isCancelled ? "Apavada yogas active" : "Normal Vedic rules apply"}
                             </p>
                         </div>
@@ -262,35 +281,35 @@ export function ManglikClient() {
 
                     {/* Summary & Relationship Impact */}
                     <div className="mt-6 space-y-4">
-                        <div className="rounded-2xl border border-rose-100 bg-rose-50/30 p-4.5">
-                            <h3 className="text-xs font-bold uppercase tracking-wider text-rose-800">
-                                Planetary Analysis & Interpretation
+                        <div className="rounded-2xl border border-[#fecdd3] bg-[#fff1f2]/70 p-4.5">
+                            <h3 className="text-xs font-semibold text-[#9f1239]">
+                                Planetary Analysis &amp; Interpretation
                             </h3>
-                            <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
+                            <p className="mt-1.5 text-sm leading-relaxed text-[#6d283d]">
                                 {result.summary}
                             </p>
                         </div>
 
-                        <div className="rounded-2xl border border-indigo-100 bg-indigo-50/30 p-4.5">
-                            <h3 className="text-xs font-bold uppercase tracking-wider text-indigo-900">
-                                Marriage & Relationship Dynamics
+                        <div className="rounded-2xl border border-[#ddd6fe] bg-[#f5f3ff]/70 p-4.5">
+                            <h3 className="text-xs font-semibold text-[#5b21b6]">
+                                Marriage &amp; Relationship Dynamics
                             </h3>
-                            <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
+                            <p className="mt-1.5 text-sm leading-relaxed text-[#6d283d]">
                                 {result.maritalImpact}
                             </p>
                         </div>
                     </div>
 
                     {/* Authentic Vedic Remedies */}
-                    <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-5">
-                        <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                            <Sparkles size={16} className="text-rose-600" />
-                            Authentic Vedic Remedies & Harmonization Practices
+                    <div className="mt-6 rounded-2xl border border-[#fecdd3] bg-[#fff5f6]/50 p-5">
+                        <h3 className="flex items-center gap-2 text-sm font-semibold text-[#260917]">
+                            <Sparkles size={16} strokeWidth={1.5} className="text-[#be185d]" />
+                            Authentic Vedic Remedies &amp; Harmonization Practices
                         </h3>
                         <ul className="mt-3 space-y-2.5">
                             {result.remedies.map((remedy, idx) => (
-                                <li key={idx} className="flex items-start gap-2.5 text-xs text-slate-700 leading-relaxed">
-                                    <Check size={15} className="text-emerald-600 flex-shrink-0 mt-0.5" />
+                                <li key={idx} className="flex items-start gap-2.5 text-xs leading-relaxed text-[#6d283d]">
+                                    <Check size={15} strokeWidth={1.5} className="mt-0.5 shrink-0 text-emerald-600" />
                                     <span>{remedy}</span>
                                 </li>
                             ))}
@@ -298,32 +317,36 @@ export function ManglikClient() {
                     </div>
 
                     {/* Action Buttons */}
-                    <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-6">
+                    <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#ffe4e6] pt-6">
                         <button
                             type="button"
                             onClick={handleWhatsApp}
-                            className="inline-flex items-center gap-2 rounded-2xl bg-emerald-600 px-4.5 py-2.5 text-xs font-semibold text-white shadow-md shadow-emerald-500/20 hover:bg-emerald-700 transition-colors cursor-pointer"
+                            className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#15803d] px-4.5 py-2.5 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#166534]"
                         >
-                            <MessageCircle size={15} />
+                            <MessageCircle size={15} strokeWidth={1.5} />
                             Share on WhatsApp
                         </button>
 
                         <button
                             type="button"
                             onClick={handleCopy}
-                            className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+                            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#fecdd3] bg-white px-4 py-2.5 text-xs font-semibold text-[#260917] transition-colors duration-200 hover:bg-[#fff5f6]"
                         >
-                            {copied ? <Check size={14} className="text-emerald-600" /> : <Share2 size={14} />}
-                            {copied ? "Result Copied!" : "Copy Result"}
+                            {copied ? (
+                                <Check size={14} strokeWidth={1.5} className="text-emerald-600" />
+                            ) : (
+                                <Share2 size={14} strokeWidth={1.5} />
+                            )}
+                            {copied ? "Copied" : "Copy Result"}
                         </button>
 
                         <Link
                             href="/kundali-matching"
-                            className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-rose-600 to-indigo-600 px-4.5 py-2.5 text-xs font-semibold text-white shadow-md shadow-rose-500/20 hover:opacity-95 transition-all ml-auto"
+                            className="ml-auto inline-flex items-center gap-2 rounded-xl bg-[#be185d] px-4.5 py-2.5 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#9f1239]"
                         >
-                            <Heart size={14} />
+                            <Heart size={14} strokeWidth={1.5} />
                             <span>Match 36 Gunas with Partner</span>
-                            <ArrowRight size={14} />
+                            <ArrowRight size={14} strokeWidth={1.5} />
                         </Link>
                     </div>
                 </div>

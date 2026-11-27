@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Sparkles, Sun, Moon, ArrowRight, HelpCircle, Compass, Calculator, BookOpen, ShieldCheck } from "lucide-react";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ArrowRight, HelpCircle, Compass, Calculator, ShieldCheck } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection, DEFAULT_RELATED_ITEMS } from "@/components/RelatedToolsSection";
 
 const pageTitle = "What Is My Mulank? How to Find Your Mulank Number Fast";
@@ -133,7 +133,6 @@ const breadcrumbSchema = {
     ],
 };
 
-// 1 to 31 Birthdate to Mulank Lookup Table
 const MULANK_LOOKUP_TABLE = [
     { day: "1st, 10th, 19th, 28th", mulank: 1, planet: "Sun (Surya)", element: "Fire", keyTrait: "Leadership, Ambition & Executive Will" },
     { day: "2nd, 11th, 20th, 29th", mulank: 2, planet: "Moon (Chandra)", element: "Water", keyTrait: "Intuition, Diplomacy & Compassion" },
@@ -146,9 +145,21 @@ const MULANK_LOOKUP_TABLE = [
     { day: "9th, 18th, 27th", mulank: 9, planet: "Mars (Mangal)", element: "Fire", keyTrait: "Courage, Passion & Humanitarian Leadership" },
 ];
 
+const MULANK_CARDS = [
+    { label: "Mulank 1 · Sun", title: "The Born Leader", body: "Independent, bold, and ambitious. Mulank 1 individuals demand autonomy and excel when leading organizations and initiating pioneering projects." },
+    { label: "Mulank 2 · Moon", title: "The Diplomat", body: "Emotionally intuitive, peaceful, and empathetic. They excel in partnerships, mediation, arts, and resolving complex emotional disputes." },
+    { label: "Mulank 3 · Jupiter", title: "The Wise Counselor", body: "Expressive, optimistic, and knowledge-oriented. Born under Guru's blessing, they are natural teachers, advisors, speakers, and authors." },
+    { label: "Mulank 4 · Rahu", title: "The Rebel Strategist", body: "Unconventional, analytical, and relentless. They question dogma, engineer breakthrough technologies, and thrive where structure meets disruption." },
+    { label: "Mulank 5 · Mercury", title: "The Master Trader", body: "Fast, witty, adaptable, and commercially brilliant. They crave freedom, travel, and excel in marketing, business, and quick networking." },
+    { label: "Mulank 6 · Venus", title: "The Aesthetic Charmer", body: "Magnetic, loving, and fond of luxury and harmony. They uplift aesthetics in fashion, design, hospitality, relationships, and the home." },
+    { label: "Mulank 7 · Ketu", title: "The Mystic Researcher", body: "Deeply introspective, spiritual, and analytical. They possess psychic intuition and excel in philosophy, occult sciences, and research." },
+    { label: "Mulank 8 · Saturn", title: "The Karmic Titan", body: "Stoic, disciplined, and hardworking. Governed by Lord Shani, their early struggles yield monumental authority and long-term executive success." },
+    { label: "Mulank 9 · Mars", title: "The Fearless Warrior", body: "Energetic, courageous, and protective. Ruled by Mangal, they fight fiercely for justice, protect the vulnerable, and achieve heroic triumphs." },
+];
+
 export default function WhatIsMyMulankPage() {
     return (
-        <main className="min-h-screen bg-background text-foreground antialiased selection:bg-amber-500/20">
+        <main className="min-h-screen bg-[#fff5f6] text-[#260917] antialiased">
             {/* Schema Scripts */}
             <script
                 id="article-schema-mulank"
@@ -166,69 +177,53 @@ export default function WhatIsMyMulankPage() {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
             />
 
-            {/* Breadcrumb Navigation */}
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-6">
-                <Breadcrumbs
-                    items={[
-                        { label: "Home", href: "/" },
-                        { label: "Lucky Number Calculator", href: "/lucky-number-calculator" },
-                        { label: "What Is My Mulank?", href: "/lucky-number-calculator/what-is-my-mulank" },
-                    ]}
-                />
-            </div>
-
-            {/* Header / Hero */}
-            <header className="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-6 text-center">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-300 text-xs sm:text-sm font-semibold mb-4">
-                    <Sun className="w-4 h-4 text-amber-500" />
-                    <span>Complete Vedic Numerology Reference</span>
-                </div>
-
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground font-serif">
-                    What Is My Mulank? Meaning, Formula &amp; Calculation Guide
-                </h1>
-
-                {/* Opening 30 Words explicitly addressing user query */}
-                <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-                    Wondering <strong className="text-foreground">what is my Mulank</strong> and <strong className="text-foreground">how to find mulank number</strong> coordinates? In Vedic numerology, your Mulank reflects the fundamental <strong className="text-foreground">mulank in numerology meaning</strong>—governing your inner psychology, personality traits, and ruling planet.
-                </p>
-            </header>
+            <PageHero
+                breadcrumbs={[
+                    { label: "Home", href: "/" },
+                    { label: "Lucky Number Calculator", href: "/lucky-number-calculator" },
+                    { label: "What Is My Mulank?", href: "/lucky-number-calculator/what-is-my-mulank" },
+                ]}
+                eyebrow="Complete Vedic Numerology Reference"
+                title="What Is My Mulank? Meaning, Formula & Calculation Guide"
+                description="Learn how to find your Mulank number coordinates in Vedic numerology, governing your inner psychology, personality traits, and ruling planet."
+                align="center"
+            />
 
             {/* High-Converting Parent CTA Banner */}
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4">
-                <div className="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-4">
+                <div className="velvet-surface border border-rose-200/15 rounded-3xl p-6 sm:p-8 text-white shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
                     <div className="text-center md:text-left space-y-2">
-                        <span className="text-xs font-bold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full">
+                        <span className="inline-block text-xs font-semibold text-[#fda4af] bg-white/10 border border-white/15 px-3 py-1 rounded-full">
                             Interactive Calculator
                         </span>
-                        <h2 className="text-xl sm:text-2xl font-bold">
+                        <h2 className="text-xl sm:text-2xl font-bold font-serif">
                             Calculate Your Mulank &amp; Lucky Numbers Automatically
                         </h2>
-                        <p className="text-sm text-white/90 max-w-md">
+                        <p className="text-sm text-rose-100/80 max-w-md">
                             Skip manual additions. Enter your birth day, month, and year to unlock your complete planetary profile, lucky days, and friendly numbers in seconds.
                         </p>
                     </div>
 
                     <Link
                         href="/lucky-number-calculator"
-                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white text-slate-900 font-bold text-sm shadow-md hover:bg-slate-50 hover:scale-105 active:scale-95 transition-all shrink-0 cursor-pointer"
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-[#260917] font-semibold text-sm shadow-sm hover:bg-[#ffe4e6] transition-colors shrink-0 cursor-pointer"
                     >
-                        <Calculator className="w-4 h-4 text-amber-600" />
+                        <Calculator className="w-4 h-4 text-[#be185d]" strokeWidth={1.5} />
                         <span>Open Lucky Number Calculator</span>
-                        <ArrowRight className="w-4 h-4 text-slate-700" />
+                        <ArrowRight className="w-4 h-4 text-[#be185d]" strokeWidth={1.5} />
                     </Link>
                 </div>
             </div>
 
             {/* GEO / AI Overview Citable Answer Capsule */}
             <section className="max-w-4xl mx-auto px-4 sm:px-6 mt-6">
-                <div className="bg-secondary/40 border border-border rounded-2xl p-6 shadow-sm">
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-2">
-                        <Compass className="w-4 h-4" />
+                <div className="bg-[#fff1f2] border border-[#fecdd3] border-l-4 border-l-[#be185d] rounded-2xl p-6 shadow-xs">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#be185d] mb-2">
+                        <Compass className="w-4 h-4" strokeWidth={1.5} />
                         Definition &bull; AI Overview Summary
                     </div>
-                    <p className="text-sm sm:text-base text-foreground leading-relaxed">
-                        In Vedic numerology (Ank Jyotish), your <strong>Mulank</strong> (also known as Root Number or Psychic Number) is a single-digit integer from 1 to 9 derived strictly from the day of the month on which you were born. If born between the 1st and 9th, your Mulank equals your date directly. If born on a double-digit date (10th to 31st), the two digits are summed until reduced to a single digit (e.g., 28th = 2 + 8 = 10 ➔ 1 + 0 = 1). Your Mulank dictates your subconscious personality, instinctual behavior, natural creative strengths, and ruling planetary energy.
+                    <p className="text-sm sm:text-base text-[#4c1026] leading-relaxed">
+                        In Vedic numerology (Ank Jyotish), your <strong>Mulank</strong> (also known as Root Number or Psychic Number) is a single-digit integer from 1 to 9 derived strictly from the day of the month on which you were born. If born between the 1st and 9th, your Mulank equals your date directly. If born on a double-digit date (10th to 31st), the two digits are summed until reduced to a single digit (e.g., 28th = 2 + 8 = 10 &rarr; 1 + 0 = 1). Your Mulank dictates your subconscious personality, instinctual behavior, natural creative strengths, and ruling planetary energy.
                     </p>
                 </div>
             </section>
@@ -237,41 +232,41 @@ export default function WhatIsMyMulankPage() {
             <article className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-12">
                 {/* Section 1: The Exact Mathematical Formula */}
                 <section className="space-y-4">
-                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-[#260917] font-serif">
                         How to Find Mulank Number: The Exact Step-by-Step Formula
                     </h2>
-                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#6d283d] leading-relaxed">
                         Finding your Mulank requires no astrological birth chart or complex software. The mathematical rule is straightforward: only the calendar date of your birth is used, completely ignoring the birth month and year.
                     </p>
 
-                    <div className="bg-card border border-border rounded-2xl p-6 space-y-4 shadow-sm">
-                        <h3 className="text-base font-bold text-foreground">
+                    <div className="bg-white border border-[#fecdd3] rounded-2xl p-6 space-y-4 shadow-xs">
+                        <h3 className="text-base font-bold text-[#260917]">
                             The 2-Step Reduction Formula:
                         </h3>
-                        <ol className="list-decimal list-inside space-y-2 text-sm text-muted-foreground">
+                        <ol className="list-decimal list-inside space-y-2 text-sm text-[#6d283d]">
                             <li>
-                                <strong className="text-foreground">Identify your birth date:</strong> Note the calendar day (1 to 31) when you were born.
+                                <strong className="text-[#260917]">Identify your birth date:</strong> Note the calendar day (1 to 31) when you were born.
                             </li>
                             <li>
-                                <strong className="text-foreground">Reduce to a single digit:</strong> If your date is already 1 through 9, that is your Mulank. If it is 10 or greater, add the two digits together. If the sum is still double digits (such as 29), repeat the process once more until you reach a number between 1 and 9.
+                                <strong className="text-[#260917]">Reduce to a single digit:</strong> If your date is already 1 through 9, that is your Mulank. If it is 10 or greater, add the two digits together. If the sum is still double digits (such as 29), repeat the process once more until you reach a number between 1 and 9.
                             </li>
                         </ol>
 
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                            <div className="bg-secondary/60 rounded-xl p-3 text-xs">
-                                <span className="font-bold text-amber-600 dark:text-amber-400 block mb-1">Single Digit Born:</span>
+                            <div className="bg-[#fff1f2] border border-[#fecdd3] rounded-xl p-3 text-xs text-[#260917] tabular-nums">
+                                <span className="font-bold text-[#be185d] block mb-1">Single Digit Born:</span>
                                 Born on the <strong>7th</strong><br />
                                 Mulank = <strong>7</strong> (Ketu)
                             </div>
-                            <div className="bg-secondary/60 rounded-xl p-3 text-xs">
-                                <span className="font-bold text-rose-600 dark:text-rose-400 block mb-1">Standard Double Digit:</span>
+                            <div className="bg-[#fff1f2] border border-[#fecdd3] rounded-xl p-3 text-xs text-[#260917] tabular-nums">
+                                <span className="font-bold text-[#be185d] block mb-1">Standard Double Digit:</span>
                                 Born on the <strong>15th</strong><br />
                                 1 + 5 = <strong>6</strong> (Venus)
                             </div>
-                            <div className="bg-secondary/60 rounded-xl p-3 text-xs">
-                                <span className="font-bold text-purple-600 dark:text-purple-400 block mb-1">Two-Stage Reduction:</span>
+                            <div className="bg-[#fff1f2] border border-[#fecdd3] rounded-xl p-3 text-xs text-[#260917] tabular-nums">
+                                <span className="font-bold text-[#be185d] block mb-1">Two-Stage Reduction:</span>
                                 Born on the <strong>29th</strong><br />
-                                2 + 9 = 11 ➔ 1 + 1 = <strong>2</strong> (Moon)
+                                2 + 9 = 11 &rarr; 1 + 1 = <strong>2</strong> (Moon)
                             </div>
                         </div>
                     </div>
@@ -279,16 +274,16 @@ export default function WhatIsMyMulankPage() {
 
                 {/* Section 2: Quick Lookup Table 1 to 31 */}
                 <section className="space-y-4">
-                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-[#260917] font-serif">
                         Complete 1 to 31 Birthdate-to-Mulank Quick Lookup Table
                     </h2>
-                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#6d283d] leading-relaxed">
                         Find your calendar birth day in the table below to immediately verify your root Mulank, ruling planet, elemental force, and defining life trait:
                     </p>
 
-                    <div className="overflow-x-auto rounded-2xl border border-border shadow-sm">
+                    <div className="overflow-x-auto rounded-2xl border border-[#fecdd3] bg-white shadow-xs">
                         <table className="w-full text-left text-xs sm:text-sm">
-                            <thead className="bg-secondary/70 text-foreground font-semibold border-b border-border">
+                            <thead className="bg-[#fff1f2] text-[#260917] font-semibold border-b border-[#fecdd3]">
                                 <tr>
                                     <th className="p-3.5">Mulank</th>
                                     <th className="p-3.5">Birth Days of Month</th>
@@ -297,22 +292,22 @@ export default function WhatIsMyMulankPage() {
                                     <th className="p-3.5">Core Archetype</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-border/60 bg-card">
+                            <tbody className="divide-y divide-[#fecdd3]/70">
                                 {MULANK_LOOKUP_TABLE.map((row) => (
-                                    <tr key={row.mulank} className="hover:bg-secondary/20 transition-colors">
-                                        <td className="p-3.5 font-bold text-amber-600 dark:text-amber-400 text-base">
+                                    <tr key={row.mulank} className="hover:bg-[#fff1f2]/60 transition-colors">
+                                        <td className="p-3.5 font-bold text-[#be185d] text-base tabular-nums">
                                             {row.mulank}
                                         </td>
-                                        <td className="p-3.5 font-medium text-foreground">
+                                        <td className="p-3.5 font-medium text-[#260917] tabular-nums">
                                             {row.day}
                                         </td>
-                                        <td className="p-3.5 text-muted-foreground">
+                                        <td className="p-3.5 text-[#6d283d]">
                                             {row.planet}
                                         </td>
-                                        <td className="p-3.5 text-muted-foreground">
+                                        <td className="p-3.5 text-[#6d283d]">
                                             {row.element}
                                         </td>
-                                        <td className="p-3.5 text-muted-foreground">
+                                        <td className="p-3.5 text-[#6d283d]">
                                             {row.keyTrait}
                                         </td>
                                     </tr>
@@ -324,110 +319,32 @@ export default function WhatIsMyMulankPage() {
 
                 {/* Section 3: Detailed Breakdown of Mulank 1 to 9 */}
                 <section className="space-y-6">
-                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-[#260917] font-serif">
                         Mulank in Numerology Meaning: Numbers 1 through 9 Explained
                     </h2>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-2">
-                            <span className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
-                                Mulank 1 &bull; Sun
-                            </span>
-                            <h3 className="font-bold text-base text-foreground">The Born Leader</h3>
-                            <p className="text-xs text-muted-foreground leading-relaxed">
-                                Independent, bold, and ambitious. Mulank 1 individuals demand autonomy and excel when leading organizations and initiating pioneering projects.
-                            </p>
-                        </div>
-
-                        <div className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-2">
-                            <span className="text-xs font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wider">
-                                Mulank 2 &bull; Moon
-                            </span>
-                            <h3 className="font-bold text-base text-foreground">The Diplomat</h3>
-                            <p className="text-xs text-muted-foreground leading-relaxed">
-                                Emotionally intuitive, peaceful, and empathetic. They excel in partnerships, mediation, arts, and resolving complex emotional disputes.
-                            </p>
-                        </div>
-
-                        <div className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-2">
-                            <span className="text-xs font-bold text-yellow-600 dark:text-yellow-400 uppercase tracking-wider">
-                                Mulank 3 &bull; Jupiter
-                            </span>
-                            <h3 className="font-bold text-base text-foreground">The Wise Counselor</h3>
-                            <p className="text-xs text-muted-foreground leading-relaxed">
-                                Expressive, optimistic, and knowledge-oriented. Born under Guru&apos;s blessing, they are natural teachers, advisors, speakers, and authors.
-                            </p>
-                        </div>
-
-                        <div className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-2">
-                            <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
-                                Mulank 4 &bull; Rahu
-                            </span>
-                            <h3 className="font-bold text-base text-foreground">The Rebel Strategist</h3>
-                            <p className="text-xs text-muted-foreground leading-relaxed">
-                                Unconventional, analytical, and relentless. They question dogma, engineer breakthrough technologies, and thrive where structure meets disruption.
-                            </p>
-                        </div>
-
-                        <div className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-2">
-                            <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
-                                Mulank 5 &bull; Mercury
-                            </span>
-                            <h3 className="font-bold text-base text-foreground">The Master Trader</h3>
-                            <p className="text-xs text-muted-foreground leading-relaxed">
-                                Fast, witty, adaptable, and commercially brilliant. They crave freedom, travel, and excel in marketing, business, and quick networking.
-                            </p>
-                        </div>
-
-                        <div className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-2">
-                            <span className="text-xs font-bold text-pink-600 dark:text-pink-400 uppercase tracking-wider">
-                                Mulank 6 &bull; Venus
-                            </span>
-                            <h3 className="font-bold text-base text-foreground">The Aesthetic Charmer</h3>
-                            <p className="text-xs text-muted-foreground leading-relaxed">
-                                Magnetic, loving, and fond of luxury and harmony. They uplift aesthetics in fashion, design, hospitality, relationships, and the home.
-                            </p>
-                        </div>
-
-                        <div className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-2">
-                            <span className="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider">
-                                Mulank 7 &bull; Ketu
-                            </span>
-                            <h3 className="font-bold text-base text-foreground">The Mystic Researcher</h3>
-                            <p className="text-xs text-muted-foreground leading-relaxed">
-                                Deeply introspective, spiritual, and analytical. They possess psychic intuition and excel in philosophy, occult sciences, and research.
-                            </p>
-                        </div>
-
-                        <div className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-2">
-                            <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
-                                Mulank 8 &bull; Saturn
-                            </span>
-                            <h3 className="font-bold text-base text-foreground">The Karmic Titan</h3>
-                            <p className="text-xs text-muted-foreground leading-relaxed">
-                                Stoic, disciplined, and hardworking. Governed by Lord Shani, their early struggles yield monumental authority and long-term executive success.
-                            </p>
-                        </div>
-
-                        <div className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-2">
-                            <span className="text-xs font-bold text-red-600 dark:text-red-400 uppercase tracking-wider">
-                                Mulank 9 &bull; Mars
-                            </span>
-                            <h3 className="font-bold text-base text-foreground">The Fearless Warrior</h3>
-                            <p className="text-xs text-muted-foreground leading-relaxed">
-                                Energetic, courageous, and protective. Ruled by Mangal, they fight fiercely for justice, protect the vulnerable, and achieve heroic triumphs.
-                            </p>
-                        </div>
+                        {MULANK_CARDS.map((card) => (
+                            <div key={card.label} className="bg-white border border-[#fecdd3] rounded-2xl p-5 shadow-xs space-y-2">
+                                <span className="text-xs font-semibold text-[#be185d] tabular-nums">
+                                    {card.label}
+                                </span>
+                                <h3 className="font-bold text-base text-[#260917]">{card.title}</h3>
+                                <p className="text-xs text-[#6d283d] leading-relaxed">
+                                    {card.body}
+                                </p>
+                            </div>
+                        ))}
                     </div>
                 </section>
 
                 {/* Section 4: FAQs */}
                 <section className="space-y-6">
                     <div className="text-center sm:text-left">
-                        <span className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                        <span className="text-xs font-semibold text-[#be185d]">
                             Common Questions
                         </span>
-                        <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif mt-1">
+                        <h2 className="text-2xl sm:text-3xl font-bold text-[#260917] font-serif mt-1">
                             Frequently Asked Questions About Mulank
                         </h2>
                     </div>
@@ -436,13 +353,13 @@ export default function WhatIsMyMulankPage() {
                         {faqSchema.mainEntity.map((faq, index) => (
                             <div
                                 key={index}
-                                className="bg-card border border-border rounded-2xl p-5 sm:p-6 shadow-sm hover:border-amber-500/30 transition-colors"
+                                className="bg-white border border-[#fecdd3] rounded-2xl p-5 sm:p-6 shadow-xs hover:border-[#fb7185] transition-colors"
                             >
-                                <h3 className="text-base sm:text-lg font-bold text-foreground flex items-start gap-2.5">
-                                    <HelpCircle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
+                                <h3 className="text-base sm:text-lg font-bold text-[#260917] flex items-start gap-2.5">
+                                    <HelpCircle className="w-5 h-5 text-[#be185d] shrink-0 mt-0.5" strokeWidth={1.5} />
                                     <span>{faq.name}</span>
                                 </h3>
-                                <p className="mt-2.5 text-xs sm:text-sm text-muted-foreground leading-relaxed pl-7">
+                                <p className="mt-2.5 text-xs sm:text-sm text-[#6d283d] leading-relaxed pl-7">
                                     {faq.acceptedAnswer.text}
                                 </p>
                             </div>
@@ -451,18 +368,18 @@ export default function WhatIsMyMulankPage() {
                 </section>
 
                 {/* Trust Seal */}
-                <section className="bg-secondary/30 border border-border rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-                    <ShieldCheck className="w-10 h-10 text-amber-500 shrink-0" />
+                <section className="bg-[#fff1f2] border border-[#fecdd3] rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                    <ShieldCheck className="w-10 h-10 text-[#be185d] shrink-0" strokeWidth={1.5} />
                     <div>
-                        <h4 className="text-sm font-bold text-foreground">
+                        <h4 className="text-sm font-bold text-[#260917]">
                             Explore Your Full Planetary Coordinates
                         </h4>
-                        <p className="text-xs text-muted-foreground mt-1">
+                        <p className="text-xs text-[#6d283d] mt-1">
                             Ready to see your Bhagyank, lucky colors, auspicious days, and gemstone pairings alongside your Mulank?
                             {" "}
                             <Link
                                 href="/lucky-number-calculator"
-                                className="text-amber-600 dark:text-amber-400 font-semibold underline underline-offset-2 hover:text-amber-700"
+                                className="text-[#be185d] font-semibold underline underline-offset-2 hover:text-[#9f1239] cursor-pointer"
                             >
                                 Launch the Lucky Number by Date of Birth Calculator
                             </Link>
@@ -472,15 +389,12 @@ export default function WhatIsMyMulankPage() {
                 </section>
             </article>
 
-            {/* Related Tools Suite */}
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 pb-12">
-                <RelatedToolsSection
-                    eyebrow="Related Vedic & Compatibility Guides"
-                    title="Continue Your Numerology Journey"
-                    description="Deepen your astrological understanding with our complete suite of destiny calculations and classic relationship tests."
-                    items={DEFAULT_RELATED_ITEMS.filter((item) => item.href !== "/lucky-number-calculator/what-is-my-mulank")}
-                />
-            </div>
+            <RelatedToolsSection
+                eyebrow="Related Vedic & Compatibility Guides"
+                title="Continue Your Numerology Journey"
+                description="Deepen your astrological understanding with our complete suite of destiny calculations and classic relationship tests."
+                items={DEFAULT_RELATED_ITEMS.filter((item) => item.href !== "/lucky-number-calculator/what-is-my-mulank")}
+            />
         </main>
     );
 }

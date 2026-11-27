@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-    Sparkles,
     ArrowRight,
     Compass,
     Heart,
@@ -12,7 +11,7 @@ import {
     Eye,
     Briefcase,
 } from "lucide-react";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection, DEFAULT_RELATED_ITEMS } from "@/components/RelatedToolsSection";
 import { NavamsaChartTool } from "./NavamsaChartTool";
 
@@ -174,8 +173,7 @@ const NAVAMSA_SIGNS_TABLE = [
 
 export default function D9NavamsaChartCalculatorPage() {
     return (
-        <main className="min-h-screen bg-background text-foreground antialiased selection:bg-purple-500/20">
-            {/* Schema Scripts */}
+        <main className="min-h-screen bg-[#fff5f6] text-[#260917]">
             <script
                 id="webapp-schema-d9-calculator"
                 type="application/ld+json"
@@ -192,162 +190,143 @@ export default function D9NavamsaChartCalculatorPage() {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
             />
 
-            {/* Breadcrumb Navigation */}
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6">
-                <Breadcrumbs
-                    items={[
-                        { label: "Home", href: "/" },
-                        { label: "D9 Navamsa Chart Calculator", href: "/d9-navamsa-chart-calculator" },
-                    ]}
-                />
-            </div>
-
-            {/* Header / Hero Section */}
-            <header className="max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-6 text-center">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/25 text-purple-700 dark:text-purple-300 text-xs sm:text-sm font-semibold mb-4">
-                    <Sparkles className="w-4 h-4 text-purple-500" />
-                    <span>Free Vedic 9th Harmonic Kundali Generator</span>
-                </div>
-
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground font-serif">
-                    D9 Chart Calculator (Free Vedic Navamsa Kundali &amp; Analysis)
-                </h1>
-
-                {/* First 80 Words targeting primary and secondary keywords */}
-                <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-                    Generate your accurate Vedic divisional Kundali with our free <strong className="text-foreground">d9 chart calculator</strong>. While your primary birth chart maps worldly circumstances, an authentic <strong className="text-foreground">navamsa chart calculator</strong> reveals marriage destiny, soul growth, and spouse characteristics. Use our online <strong className="text-foreground">navamsa calculator</strong> to plot your North Indian diamond chart and identify auspicious Vargottama placements.
-                </p>
-            </header>
+            <PageHero
+                breadcrumbs={[{ label: "D9 Navamsa Chart Calculator" }]}
+                eyebrow="Free Vedic 9th Harmonic Kundali Generator"
+                title="D9 Chart Calculator (Free Vedic Navamsa Kundali & Analysis)"
+                description="Generate your accurate Vedic divisional Kundali with our free d9 chart calculator. While your primary birth chart maps worldly circumstances, an authentic navamsa chart calculator reveals marriage destiny, soul growth, and spouse characteristics."
+                maxWidth="4xl"
+            />
 
             {/* Interactive Tool Component */}
-            <section className="max-w-5xl mx-auto px-4 sm:px-6 py-4">
+            <section className="mx-auto max-w-4xl px-4 pt-10 sm:px-6">
                 <NavamsaChartTool />
             </section>
 
-            {/* GEO / AI Overview Answer Capsule (Positioned in Top 30% Area) */}
-            <section className="max-w-4xl mx-auto px-4 sm:px-6 mt-8">
-                <div className="bg-gradient-to-br from-purple-500/10 via-card to-pink-500/10 border-2 border-purple-500/30 rounded-3xl p-6 sm:p-8 shadow-md relative overflow-hidden">
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-purple-700 dark:text-purple-300 mb-2">
-                        <Compass className="w-4 h-4 text-purple-500" />
+            {/* GEO / AI Overview Answer Capsule */}
+            <section className="mx-auto mt-10 max-w-4xl px-4 sm:px-6">
+                <div className="rounded-2xl border border-[#fecdd3] border-l-4 border-l-[#be185d] bg-[#fff1f2] p-6 sm:p-8">
+                    <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-[#9f1239]">
+                        <Compass className="h-4 w-4 text-[#be185d]" strokeWidth={1.5} />
                         Quick Summary &bull; AI Overview Capsule
                     </div>
-                    <p className="text-sm sm:text-base text-foreground leading-relaxed">
-                        A D9 chart calculator generates the Navamsa (ninth harmonic) divisional chart from a person&apos;s exact date, time, and city of birth. In Vedic astrology, while the primary D1 birth chart represents the physical body and external life events, the D9 Navamsa chart reveals the fruit of the tree—specifically your soul&apos;s true nature, spiritual evolution, and your spouse&apos;s character and appearance. Each zodiac sign of 30 degrees is divided into nine equal segments of 3 degrees and 20 minutes (one Nakshatra Pada). Planetary strengths in Navamsa determine whether relationships thrive after marriage and identify whether planets are Vargottama (occupying identical signs in both D1 and D9). Enter your birth details above to instantly generate your interactive North or South Indian style Navamsa chart.
+                    <p className="text-sm leading-relaxed text-[#6d283d] sm:text-base">
+                        A D9 chart calculator generates the Navamsa (ninth harmonic) divisional chart from a person&apos;s exact date, time, and city of birth. In Vedic astrology, while the primary D1 birth chart represents the physical body and external life events, the D9 Navamsa chart reveals the fruit of the tree—specifically your soul&apos;s true nature, spiritual evolution, and your spouse&apos;s character and appearance. Each zodiac sign of 30 degrees is divided into nine equal segments of 3 degrees and 20 minutes (one Nakshatra Pada). Planetary strengths in Navamsa determine whether relationships thrive after marriage and identify whether planets are Vargottama (occupying identical signs in both D1 and D9).
                     </p>
                 </div>
             </section>
 
             {/* Spoke Cluster Quick Navigation */}
-            <section className="max-w-4xl mx-auto px-4 sm:px-6 mt-12">
-                <div className="text-center mb-6">
-                    <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+            <section className="mx-auto mt-12 max-w-4xl px-4 sm:px-6">
+                <div className="mb-6 text-center">
+                    <span className="text-xs font-semibold text-[#883d52]">
                         Navamsa Knowledge Cluster
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-bold text-foreground mt-1">
+                    <h2 className="font-serif-display mt-1 text-xl font-semibold text-[#260917] sm:text-2xl">
                         Deepen Your Vedic Navamsa Knowledge
                     </h2>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                     <Link
                         href="/d9-navamsa-chart-calculator/navamsa-chart-meaning"
-                        className="group bg-card hover:bg-secondary/40 border border-border hover:border-purple-500/40 rounded-2xl p-5 transition-all shadow-sm flex flex-col justify-between"
+                        className="group flex flex-col justify-between rounded-2xl border border-[#fecdd3] bg-white p-5 shadow-xs transition-colors duration-200 hover:border-[#fb7185]"
                     >
                         <div>
-                            <div className="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold text-sm mb-3 group-hover:scale-110 transition-transform">
-                                <Star className="w-5 h-5" />
+                            <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-[#f5f3ff] text-[#6d28d9]">
+                                <Star className="h-5 w-5" strokeWidth={1.5} />
                             </div>
-                            <h3 className="font-bold text-foreground text-base group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+                            <h3 className="font-serif-display text-base font-semibold text-[#260917] transition-colors group-hover:text-[#be185d]">
                                 Navamsa Chart Meaning
                             </h3>
-                            <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
+                            <p className="mt-1.5 text-xs leading-relaxed text-[#6d283d]">
                                 Complete beginner&apos;s guide explaining what the D9 chart represents, why it activates after 28, and how to read it.
                             </p>
                         </div>
-                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-purple-600 dark:text-purple-400 mt-4">
-                            Read Guide <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                        <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#be185d]">
+                            Read Guide <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
                         </span>
                     </Link>
 
                     <Link
                         href="/d9-navamsa-chart-calculator/d9-chart-spouse-prediction"
-                        className="group bg-card hover:bg-secondary/40 border border-border hover:border-purple-500/40 rounded-2xl p-5 transition-all shadow-sm flex flex-col justify-between"
+                        className="group flex flex-col justify-between rounded-2xl border border-[#fecdd3] bg-white p-5 shadow-xs transition-colors duration-200 hover:border-[#fb7185]"
                     >
                         <div>
-                            <div className="w-9 h-9 rounded-xl bg-pink-500/10 text-pink-600 dark:text-pink-400 flex items-center justify-center font-bold text-sm mb-3 group-hover:scale-110 transition-transform">
-                                <Heart className="w-5 h-5" />
+                            <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-[#fff1f2] text-[#be185d]">
+                                <Heart className="h-5 w-5" strokeWidth={1.5} />
                             </div>
-                            <h3 className="font-bold text-foreground text-base group-hover:text-pink-600 dark:group-hover:text-pink-400 transition-colors">
+                            <h3 className="font-serif-display text-base font-semibold text-[#260917] transition-colors group-hover:text-[#be185d]">
                                 Spouse Prediction
                             </h3>
-                            <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
+                            <p className="mt-1.5 text-xs leading-relaxed text-[#6d283d]">
                                 Decode your future partner&apos;s physical traits, temper, and marital dynamics using the 7th house in Navamsa.
                             </p>
                         </div>
-                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-pink-600 dark:text-pink-400 mt-4">
-                            Decode Spouse <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                        <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#be185d]">
+                            Decode Spouse <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
                         </span>
                     </Link>
 
                     <Link
                         href="/d9-navamsa-chart-calculator/d10-chart-calculator"
-                        className="group bg-card hover:bg-secondary/40 border border-border hover:border-purple-500/40 rounded-2xl p-5 transition-all shadow-sm flex flex-col justify-between"
+                        className="group flex flex-col justify-between rounded-2xl border border-[#fecdd3] bg-white p-5 shadow-xs transition-colors duration-200 hover:border-[#fb7185]"
                     >
                         <div>
-                            <div className="w-9 h-9 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-sm mb-3 group-hover:scale-110 transition-transform">
-                                <Briefcase className="w-5 h-5" />
+                            <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-[#eff6ff] text-[#1d4ed8]">
+                                <Briefcase className="h-5 w-5" strokeWidth={1.5} />
                             </div>
-                            <h3 className="font-bold text-foreground text-base group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                            <h3 className="font-serif-display text-base font-semibold text-[#260917] transition-colors group-hover:text-[#be185d]">
                                 D10 Career Calculator
                             </h3>
-                            <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
+                            <p className="mt-1.5 text-xs leading-relaxed text-[#6d283d]">
                                 Move from marriage (D9) to professional prestige (D10). Discover your vocational strengths and leadership potential.
                             </p>
                         </div>
-                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 mt-4">
-                            Explore D10 Chart <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                        <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#be185d]">
+                            Explore D10 Chart <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
                         </span>
                     </Link>
                 </div>
             </section>
 
             {/* Core Educational Content Sections */}
-            <article className="max-w-4xl mx-auto px-4 sm:px-6 mt-16 space-y-16">
-                {/* Section 1: Calculation Mechanics */}
+            <article className="mx-auto mt-14 max-w-4xl space-y-14 px-4 pb-14 sm:px-6">
+                {/* Section 1 */}
                 <section>
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs font-bold uppercase tracking-wider mb-3">
-                        <Award className="w-3.5 h-3.5" />
+                    <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#fecdd3] bg-[#fff1f2] px-3 py-1 text-xs font-semibold text-[#9f1239]">
+                        <Award className="h-3.5 w-3.5 text-[#be185d]" strokeWidth={1.5} />
                         Classical Parashari Derivation
                     </div>
-                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif">
+                    <h2 className="font-serif-display text-2xl font-semibold text-[#260917] sm:text-3xl">
                         How the D9 Navamsa Calculation Works
                     </h2>
-                    <div className="mt-4 space-y-4 text-muted-foreground leading-relaxed text-sm sm:text-base">
+                    <div className="mt-4 space-y-4 text-sm leading-relaxed text-[#6d283d] sm:text-base">
                         <p>
                             In Vedic astrology, the Navamsa (D9) chart is the most vital divisional chart. While your birth chart (D1) shows your outer life, the D9 chart reveals your soul purpose, inner strength, and marital harmony.
                         </p>
                         <p>
-                            Mathematically, every 30-degree zodiac sign is segmented into nine equal divisions of <strong>3 degrees and 20 minutes (3°20&apos;)</strong>, which exactly mirrors one Nakshatra Pada. The starting sign for each segment is strictly determined by sign modality:
+                            Mathematically, every 30-degree zodiac sign is segmented into nine equal divisions of <strong className="tabular-nums text-[#260917]">3 degrees and 20 minutes (3°20&apos;)</strong>, which mirrors one Nakshatra Pada. The starting sign for each segment is determined by sign modality:
                         </p>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-                            <div className="bg-card border border-border rounded-xl p-4">
-                                <div className="font-bold text-foreground text-sm">Movable Signs (Chara)</div>
-                                <div className="text-xs text-purple-600 dark:text-purple-400 font-semibold mb-2">Aries, Cancer, Libra, Capricorn</div>
-                                <p className="text-xs text-muted-foreground">
+                        <div className="grid grid-cols-1 gap-4 pt-2 md:grid-cols-3">
+                            <div className="rounded-xl border border-[#fecdd3] bg-white p-4 shadow-xs">
+                                <div className="text-sm font-semibold text-[#260917]">Movable Signs (Chara)</div>
+                                <div className="mb-2 text-xs font-semibold text-[#be185d]">Aries, Cancer, Libra, Capricorn</div>
+                                <p className="text-xs text-[#6d283d]">
                                     Navamsa starts from the sign itself and proceeds sequentially through 9 zodiac signs.
                                 </p>
                             </div>
-                            <div className="bg-card border border-border rounded-xl p-4">
-                                <div className="font-bold text-foreground text-sm">Fixed Signs (Sthira)</div>
-                                <div className="text-xs text-purple-600 dark:text-purple-400 font-semibold mb-2">Taurus, Leo, Scorpio, Aquarius</div>
-                                <p className="text-xs text-muted-foreground">
+                            <div className="rounded-xl border border-[#fecdd3] bg-white p-4 shadow-xs">
+                                <div className="text-sm font-semibold text-[#260917]">Fixed Signs (Sthira)</div>
+                                <div className="mb-2 text-xs font-semibold text-[#6d28d9]">Taurus, Leo, Scorpio, Aquarius</div>
+                                <p className="text-xs text-[#6d283d]">
                                     Navamsa starts from the 9th sign from itself, establishing stability through the dharma trine.
                                 </p>
                             </div>
-                            <div className="bg-card border border-border rounded-xl p-4">
-                                <div className="font-bold text-foreground text-sm">Dual Signs (Dwiswabhava)</div>
-                                <div className="text-xs text-purple-600 dark:text-purple-400 font-semibold mb-2">Gemini, Virgo, Sagittarius, Pisces</div>
-                                <p className="text-xs text-muted-foreground">
+                            <div className="rounded-xl border border-[#fecdd3] bg-white p-4 shadow-xs">
+                                <div className="text-sm font-semibold text-[#260917]">Dual Signs (Dwiswabhava)</div>
+                                <div className="mb-2 text-xs font-semibold text-[#1d4ed8]">Gemini, Virgo, Sagittarius, Pisces</div>
+                                <p className="text-xs text-[#6d283d]">
                                     Navamsa starts from the 5th sign from itself, reflecting intellectual and creative transformation.
                                 </p>
                             </div>
@@ -355,45 +334,44 @@ export default function D9NavamsaChartCalculatorPage() {
                     </div>
                 </section>
 
-                {/* Section 2: 7th House Spouse Analysis */}
+                {/* Section 2 */}
                 <section>
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 text-pink-700 dark:text-pink-300 text-xs font-bold uppercase tracking-wider mb-3">
-                        <Heart className="w-3.5 h-3.5" />
+                    <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#fecdd3] bg-[#fff1f2] px-3 py-1 text-xs font-semibold text-[#9f1239]">
+                        <Heart className="h-3.5 w-3.5 text-[#be185d]" strokeWidth={1.5} />
                         Marital Destiny &amp; Partner Qualities
                     </div>
-                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif">
+                    <h2 className="font-serif-display text-2xl font-semibold text-[#260917] sm:text-3xl">
                         Reading the 7th House in Navamsa for Spouse Prediction
                     </h2>
-                    <p className="mt-4 text-muted-foreground leading-relaxed text-sm sm:text-base">
-                        In Vedic chart analysis, the 7th house of your Rashi (D1) chart indicates the societal circumstances of marriage and initial attraction. However, the <strong>7th house of the D9 Navamsa chart</strong> reveals the authentic soul traits, physical appearance, temper, and moral disposition of your lifelong companion.
+                    <p className="mt-4 text-sm leading-relaxed text-[#6d283d] sm:text-base">
+                        In Vedic chart analysis, the 7th house of your Rashi (D1) chart indicates the societal circumstances of marriage and initial attraction. However, the <strong className="text-[#260917]">7th house of the D9 Navamsa chart</strong> reveals the authentic soul traits, physical appearance, temper, and moral disposition of your lifelong companion.
                     </p>
 
-                    {/* Table of 12 signs in 7th house */}
-                    <div className="mt-6 border border-border rounded-2xl overflow-hidden shadow-sm bg-card">
-                        <div className="p-4 bg-muted/40 border-b border-border font-bold text-foreground text-sm sm:text-base flex items-center justify-between">
+                    <div className="mt-6 overflow-hidden rounded-2xl border border-[#fecdd3] bg-white shadow-xs">
+                        <div className="flex items-center justify-between border-b border-[#fecdd3] bg-[#fff1f2] p-4 text-sm font-semibold text-[#260917] sm:text-base">
                             <span>7th House Sign in D9 Chart</span>
-                            <span className="text-xs font-normal text-muted-foreground hidden sm:inline">Vedic Astrological Indicators</span>
+                            <span className="hidden text-xs font-normal text-[#883d52] sm:inline">Vedic Astrological Indicators</span>
                         </div>
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-xs sm:text-sm">
-                                <thead className="bg-secondary/40 text-muted-foreground border-b border-border">
+                                <thead className="border-b border-[#fecdd3] bg-[#fff5f6] text-[#6d283d]">
                                     <tr>
-                                        <th className="py-3 px-4 font-semibold">Navamsa Sign</th>
-                                        <th className="py-3 px-4 font-semibold">Element &amp; Lord</th>
-                                        <th className="py-3 px-4 font-semibold">Predicted Spouse Characteristics</th>
+                                        <th className="px-4 py-3 font-semibold">Navamsa Sign</th>
+                                        <th className="px-4 py-3 font-semibold">Element &amp; Lord</th>
+                                        <th className="px-4 py-3 font-semibold">Predicted Spouse Characteristics</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-border">
+                                <tbody className="divide-y divide-[#ffe4e6]">
                                     {NAVAMSA_SIGNS_TABLE.map((row) => (
-                                        <tr key={row.sign} className="hover:bg-muted/20 transition-colors">
-                                            <td className="py-3 px-4 font-bold text-foreground whitespace-nowrap">{row.sign}</td>
-                                            <td className="py-3 px-4 text-muted-foreground whitespace-nowrap">
-                                                <span className="px-2 py-0.5 rounded-md bg-secondary text-foreground text-xs font-medium mr-1.5">
+                                        <tr key={row.sign} className="hover:bg-[#fff5f6]">
+                                            <td className="whitespace-nowrap px-4 py-3 font-semibold text-[#260917]">{row.sign}</td>
+                                            <td className="whitespace-nowrap px-4 py-3 text-[#6d283d]">
+                                                <span className="mr-1.5 rounded-md border border-[#fecdd3] bg-[#fff1f2] px-2 py-0.5 text-xs font-medium text-[#9f1239]">
                                                     {row.element}
                                                 </span>
                                                 {row.lord}
                                             </td>
-                                            <td className="py-3 px-4 text-muted-foreground leading-relaxed">{row.spouseProfile}</td>
+                                            <td className="px-4 py-3 leading-relaxed text-[#6d283d]">{row.spouseProfile}</td>
                                         </tr>
                                     ))}
                                 </tbody>
@@ -402,38 +380,38 @@ export default function D9NavamsaChartCalculatorPage() {
                     </div>
                 </section>
 
-                {/* Section 3: Vargottama Significance */}
+                {/* Section 3 */}
                 <section>
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3">
-                        <ShieldCheck className="w-3.5 h-3.5" />
+                    <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
+                        <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" strokeWidth={1.5} />
                         Planetary Fortitude
                     </div>
-                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif">
+                    <h2 className="font-serif-display text-2xl font-semibold text-[#260917] sm:text-3xl">
                         The Meaning of Vargottama Planets in D9 Kundali
                     </h2>
-                    <div className="mt-4 space-y-4 text-muted-foreground leading-relaxed text-sm sm:text-base">
+                    <div className="mt-4 space-y-4 text-sm leading-relaxed text-[#6d283d] sm:text-base">
                         <p>
-                            When a celestial body occupies the identical zodiac sign in both your primary birth chart (D1) and your Navamsa chart (D9), that planet is officially designated as <strong>Vargottama</strong>. In Vedic Sanskrit, <em>Varga-Uttama</em> translates to &quot;supreme within the divisions.&quot;
+                            When a celestial body occupies the identical zodiac sign in both your primary birth chart (D1) and your Navamsa chart (D9), that planet is officially designated as <strong className="text-[#260917]">Vargottama</strong>. In Vedic Sanskrit, <em>Varga-Uttama</em> translates to &quot;supreme within the divisions.&quot;
                         </p>
                         <p>
                             Vargottama status imparts deep structural stability. Even if a planet sits in an enemy sign or suffers from minor combustions in D1, being Vargottama grants it the internal stamina to withstand tribulations and reliably deliver its promised life results during its Vimshottari Dasha or Antardasha periods.
                         </p>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                            <div className="p-4 rounded-xl border border-border bg-card">
-                                <div className="flex items-center gap-2 text-foreground font-bold text-sm mb-1">
-                                    <Eye className="w-4 h-4 text-purple-500" />
+                        <div className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2">
+                            <div className="rounded-xl border border-[#fecdd3] bg-white p-4 shadow-xs">
+                                <div className="mb-1 flex items-center gap-2 text-sm font-semibold text-[#260917]">
+                                    <Eye className="h-4 w-4 text-[#6d28d9]" strokeWidth={1.5} />
                                     Vargottama Lagna (Ascendant)
                                 </div>
-                                <p className="text-xs text-muted-foreground leading-relaxed">
+                                <p className="text-xs leading-relaxed text-[#6d283d]">
                                     Produces unwavering physical vitality, strong willpower, natural leadership, and high psychological immunity against life crises.
                                 </p>
                             </div>
-                            <div className="p-4 rounded-xl border border-border bg-card">
-                                <div className="flex items-center gap-2 text-foreground font-bold text-sm mb-1">
-                                    <Star className="w-4 h-4 text-pink-500" />
+                            <div className="rounded-xl border border-[#fecdd3] bg-white p-4 shadow-xs">
+                                <div className="mb-1 flex items-center gap-2 text-sm font-semibold text-[#260917]">
+                                    <Star className="h-4 w-4 text-[#be185d]" strokeWidth={1.5} />
                                     Vargottama Venus or Jupiter
                                 </div>
-                                <p className="text-xs text-muted-foreground leading-relaxed">
+                                <p className="text-xs leading-relaxed text-[#6d283d]">
                                     Blessed with lifelong financial stability, refined cultural pursuits, deep marital contentment, and elevated moral integrity.
                                 </p>
                             </div>
@@ -441,56 +419,56 @@ export default function D9NavamsaChartCalculatorPage() {
                     </div>
                 </section>
 
-                {/* Section 4: Relationship with Gun Milan */}
-                <section className="bg-secondary/30 border border-border rounded-3xl p-6 sm:p-8">
-                    <h2 className="text-xl sm:text-2xl font-bold text-foreground font-serif">
+                {/* Section 4 */}
+                <section className="velvet-surface rounded-2xl border border-rose-200/15 p-6 text-white sm:p-8">
+                    <h2 className="font-serif-display text-xl font-semibold text-white sm:text-2xl">
                         Bridging D9 Navamsa with Gun Milan Compatibility
                     </h2>
-                    <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    <p className="mt-3 text-sm leading-relaxed text-rose-100/85 sm:text-base">
                         While our popular{" "}
-                        <Link href="/gun-milan" className="text-primary font-semibold underline underline-offset-4 hover:text-primary/80">
+                        <Link href="/gun-milan" className="font-semibold text-[#fda4af] underline underline-offset-4 hover:text-white">
                             Gun Milan Kundali Matching tool
                         </Link>{" "}
                         evaluates the 36-point Ashtakoot score based purely on Janma Nakshatras, expert astrologers always cross-verify the D9 Navamsa chart before finalizing marital alliances. A high Gun Milan score accompanied by an afflicted 7th house in Navamsa can produce domestic friction, whereas an average Gun Milan score supported by strong Vargottama benefic placements in D9 yields unbreakable lifelong devotion.
                     </p>
-                    <div className="mt-4 flex flex-wrap gap-3">
+                    <div className="mt-5 flex flex-wrap gap-3">
                         <Link
                             href="/gun-milan"
-                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-xs sm:text-sm font-semibold hover:opacity-90 transition-opacity"
+                            className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-xs font-semibold text-[#260917] transition-colors duration-200 hover:bg-[#ffe4e6] sm:text-sm"
                         >
-                            Check Gun Milan Score (36 Gunas) <ArrowRight className="w-4 h-4" />
+                            Check Gun Milan Score (36 Gunas) <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
                         </Link>
                         <Link
                             href="/d9-navamsa-chart-calculator/d9-chart-spouse-prediction"
-                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-card border border-border text-foreground text-xs sm:text-sm font-semibold hover:bg-secondary transition-colors"
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200/25 bg-[#340e21] px-4 py-2.5 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#4c1630] sm:text-sm"
                         >
-                            Read Full Spouse Prediction Guide <ArrowRight className="w-4 h-4" />
+                            Read Full Spouse Prediction Guide <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
                         </Link>
                     </div>
                 </section>
 
-                {/* Section 5: FAQ Section */}
+                {/* Section 5: FAQ */}
                 <section>
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-700 dark:text-blue-300 text-xs font-bold uppercase tracking-wider mb-3">
-                        <HelpCircle className="w-3.5 h-3.5" />
+                    <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#fecdd3] bg-[#fff1f2] px-3 py-1 text-xs font-semibold text-[#9f1239]">
+                        <HelpCircle className="h-3.5 w-3.5 text-[#be185d]" strokeWidth={1.5} />
                         Frequently Asked Questions
                     </div>
-                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif">
+                    <h2 className="font-serif-display text-2xl font-semibold text-[#260917] sm:text-3xl">
                         Frequently Asked Questions on Navamsa Chart
                     </h2>
                     <div className="mt-6 space-y-4">
                         {faqSchema.mainEntity.map((faq, idx) => (
                             <details
                                 key={idx}
-                                className="group bg-card border border-border rounded-2xl p-5 open:bg-secondary/20 transition-colors"
+                                className="group rounded-2xl border border-[#fecdd3] bg-white p-5 transition-colors duration-200 open:bg-[#fff1f2]/60"
                             >
-                                <summary className="font-bold text-foreground text-base sm:text-lg cursor-pointer flex items-center justify-between list-none">
+                                <summary className="flex cursor-pointer list-none items-center justify-between text-base font-semibold text-[#260917] sm:text-lg">
                                     <span>{faq.name}</span>
-                                    <span className="text-muted-foreground group-open:rotate-180 transition-transform text-xl">
+                                    <span className="text-xl text-[#883d52] transition-transform group-open:rotate-180">
                                         &darr;
                                     </span>
                                 </summary>
-                                <p className="mt-3 text-muted-foreground text-sm sm:text-base leading-relaxed">
+                                <p className="mt-3 text-sm leading-relaxed text-[#6d283d] sm:text-base">
                                     {faq.acceptedAnswer.text}
                                 </p>
                             </details>
@@ -499,15 +477,12 @@ export default function D9NavamsaChartCalculatorPage() {
                 </section>
             </article>
 
-            {/* Related Tools Cross-Linking */}
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 mt-16 mb-16">
-                <RelatedToolsSection
-                    eyebrow="Explore Astrology &amp; Relationship Tools"
-                    title="Complementary Compatibility Calculators"
-                    description="Deepen your relationship insights with our suite of authentic Vedic astrology and numerology calculators."
-                    items={DEFAULT_RELATED_ITEMS.filter((item) => item.href !== "/d9-navamsa-chart-calculator")}
-                />
-            </div>
+            <RelatedToolsSection
+                eyebrow="Explore Astrology & Relationship Tools"
+                title="Complementary Compatibility Calculators"
+                description="Deepen your relationship insights with our suite of authentic Vedic astrology and numerology calculators."
+                items={DEFAULT_RELATED_ITEMS.filter((item) => item.href !== "/d9-navamsa-chart-calculator")}
+            />
         </main>
     );
 }

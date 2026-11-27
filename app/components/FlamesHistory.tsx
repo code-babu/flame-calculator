@@ -1,101 +1,96 @@
 import { BookOpen, Clock, Share2, Sparkles } from "lucide-react";
 
+const TIMELINE = [
+    {
+        era: "1990s",
+        title: "Classroom paper origins (FLAMES, HOPE, CAMEL)",
+        body: "Played on notebook margins during lunch breaks and passed between classmates with S representing Siblings.",
+        icon: BookOpen,
+    },
+    {
+        era: "2000s",
+        title: "Early web & online portals",
+        body: "Automated JavaScript calculators brought classroom letter-elimination games from paper margins to early web portals.",
+        icon: Clock,
+    },
+    {
+        era: "2010s",
+        title: "Social media & WhatsApp status quizzes",
+        body: "Result screenshots, friendship dares, and name compatibility tests spread across Facebook, Instagram, and WhatsApp.",
+        icon: Share2,
+    },
+    {
+        era: "2026+",
+        title: "Interactive notebook web app",
+        body: "Live letter-by-letter cancellation animations, percentage conversion benchmarks, and shareable story cards.",
+        icon: Sparkles,
+    },
+] as const;
+
 export const FlamesHistory = () => {
     return (
-        <section id="flames-history" className="bg-gradient-to-b from-pink-50/60 to-white py-20">
-            <div className="mx-auto max-w-4xl px-5">
-                <div className="flex items-center gap-2">
-                    <span className="inline-flex h-2 w-2 rounded-full bg-pink-500" />
-                    <p className="font-inter text-xs font-semibold text-pink-600">
-                        Origin &amp; Evolution
+        <section id="flames-history" className="velvet-surface border-t border-rose-200/15 py-20 text-[#fff5f6]">
+            <div className="mx-auto max-w-5xl px-6">
+                <div className="max-w-3xl">
+                    <p className="inline-flex items-center gap-2 text-xs font-medium text-[#fb7185]">
+                        <span className="h-3 w-0.5 bg-[#fb7185]" aria-hidden="true" />
+                        Origin &amp; evolution
                     </p>
+
+                    <h2 className="mt-3 font-serif-display text-3xl font-medium tracking-[-0.02em] text-white sm:text-4xl">
+                        History of the 90s FLAMES childhood game
+                    </h2>
+
+                    <div className="mt-5 space-y-4 text-base leading-relaxed text-[#fecdd3]/85">
+                        <p>
+                            Long before dating apps, students tested crushes and friendships using the classic{" "}
+                            <strong className="font-medium text-white">FLAMES notebook game</strong> on lined paper.
+                        </p>
+                        <p>
+                            Alongside 90s pen-and-paper games like <strong className="font-medium text-[#fbbf24]">FLAMES, HOPE, and CAMEL</strong> (and western equivalents like MASH), friends across India and Southeast Asia scribbled names on back pages during breaks, crossing out common letters to see what stayed.
+                        </p>
+                    </div>
                 </div>
 
-                <h2 className="mt-3 font-poppins text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-                    Nostalgic History of the FLAMES 90s Childhood Game
-                </h2>
-
-                <div className="mt-6 space-y-4 font-inter text-base leading-relaxed text-slate-600 sm:text-lg">
-                    <p>
-                        Long before dating apps and algorithmic matchmaking, students worldwide tested romance using the classic <strong className="font-semibold text-slate-900">FLAMES childhood game</strong> on paper notebooks.
-                    </p>
-                    <p>
-                        Alongside other famous 90s school pen-and-paper games like <strong className="font-semibold text-pink-600">FLAMES, HOPE, and CAMEL</strong> (and western equivalents like MASH), friends in India, Southeast Asia, and beyond scribbled names on back pages during lunch breaks, crossing out common letters to reveal their relationship destiny.
-                    </p>
-                </div>
-
-                {/* Timeline cards */}
+                {/* Timeline */}
                 <div className="mt-10 grid gap-4 sm:grid-cols-2">
-                    <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-xs transition-shadow hover:shadow-sm">
-                        <div className="flex items-center justify-between">
-                            <span className="font-poppins text-2xl font-bold text-pink-500">1990s</span>
-                            <BookOpen size={20} className="text-pink-300" />
-                        </div>
-                        <h3 className="mt-2 font-poppins text-base font-semibold text-slate-800 sm:text-lg">
-                            Classroom Paper Origins (FLAMES, HOPE, CAMEL)
-                        </h3>
-                        <p className="mt-1 font-inter text-xs leading-relaxed text-slate-600 sm:text-sm">
-                            Played on notebook margins during lunch breaks. Passed secretly between classmates with S representing Siblings (the classic sister calculator).
-                        </p>
-                    </div>
-
-                    <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-xs transition-shadow hover:shadow-sm">
-                        <div className="flex items-center justify-between">
-                            <span className="font-poppins text-2xl font-bold text-pink-500">2000s</span>
-                            <Clock size={20} className="text-pink-300" />
-                        </div>
-                        <h3 className="mt-2 font-poppins text-lg font-semibold text-slate-800">
-                            Early Web &amp; Online Portals
-                        </h3>
-                        <p className="mt-1 font-inter text-xs leading-relaxed text-slate-600 sm:text-sm">
-                            Automated JavaScript calculators and retro platforms (such as Jayshree online marriage and friendship calculators) brought paper games to the web.
-                        </p>
-                    </div>
-
-                    <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-xs transition-shadow hover:shadow-sm">
-                        <div className="flex items-center justify-between">
-                            <span className="font-poppins text-2xl font-bold text-pink-500">2010s</span>
-                            <Share2 size={20} className="text-pink-300" />
-                        </div>
-                        <h3 className="mt-2 font-poppins text-lg font-semibold text-slate-800">
-                            Social Media &amp; WhatsApp Status Quizzes
-                        </h3>
-                        <p className="mt-1 font-inter text-xs leading-relaxed text-slate-600 sm:text-sm">
-                            Result screenshots, friendship dares, and true love flame tests spread virally across Facebook, Instagram, and WhatsApp groups.
-                        </p>
-                    </div>
-
-                    <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-xs transition-shadow hover:shadow-sm">
-                        <div className="flex items-center justify-between">
-                            <span className="font-poppins text-2xl font-bold text-pink-500">2026+</span>
-                            <Sparkles size={20} className="text-pink-300" />
-                        </div>
-                        <h3 className="mt-2 font-poppins text-lg font-semibold text-slate-800">
-                            Modern Interactive FLAMES App Experience
-                        </h3>
-                        <p className="mt-1 font-inter text-xs leading-relaxed text-slate-600 sm:text-sm">
-                            Live letter-by-letter cancellation animations, percentage conversion analysis, shareable story cards, and instant online calculation.
-                        </p>
-                    </div>
+                    {TIMELINE.map((item) => {
+                        const Icon = item.icon;
+                        return (
+                            <article
+                                key={item.era}
+                                className="rounded-xl border border-rose-200/15 bg-[#340e21]/90 p-6"
+                            >
+                                <div className="flex items-center justify-between">
+                                    <span className="font-mono text-sm font-medium tabular-nums text-[#fbbf24]">
+                                        {item.era}
+                                    </span>
+                                    <Icon size={16} strokeWidth={1.5} className="text-[#fb7185]" />
+                                </div>
+                                <h3 className="mt-3 text-base font-medium text-white">
+                                    {item.title}
+                                </h3>
+                                <p className="mt-1.5 text-sm leading-relaxed text-[#fecdd3]/80">
+                                    {item.body}
+                                </p>
+                            </article>
+                        );
+                    })}
                 </div>
 
-                {/* Readability takeaway box */}
-                <div className="mt-8 rounded-2xl border border-pink-100 bg-gradient-to-r from-pink-50/70 via-white to-purple-50/70 p-5 sm:p-6">
-                    <h3 className="font-poppins text-base font-semibold text-slate-900">
-                        Why Has the FLAMES Paper Game Endured for Decades?
+                <div className="mt-8 rounded-r-xl border-l-2 border-[#fbbf24] bg-[#340e21]/90 p-5 sm:p-6">
+                    <h3 className="text-sm font-medium text-[#fbbf24]">
+                        Why the paper game has lasted for decades
                     </h3>
-                    <ul className="mt-3 space-y-2 font-inter text-xs leading-relaxed text-slate-600 sm:text-sm">
-                        <li className="flex items-start gap-2">
-                            <span className="text-pink-500 font-bold">•</span>
-                            <span><strong>Zero setup required:</strong> Needs only two names to compute an instantaneous match on paper or online.</span>
+                    <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#fecdd3]/85">
+                        <li>
+                            <strong className="font-medium text-white">Zero setup:</strong> Needs only two names to compute a result on paper or online.
                         </li>
-                        <li className="flex items-start gap-2">
-                            <span className="text-pink-500 font-bold">•</span>
-                            <span><strong>100% Repeatable:</strong> The mathematical letter cancellation produces the identical destiny every time.</span>
+                        <li>
+                            <strong className="font-medium text-white">Repeatable math:</strong> The same pair of names always produces the exact same outcome.
                         </li>
-                        <li className="flex items-start gap-2">
-                            <span className="text-pink-500 font-bold">•</span>
-                            <span><strong>Pure Nostalgia:</strong> Reconnects friends with the simple thrill of school romance, friendship tests, and notebook games.</span>
+                        <li>
+                            <strong className="font-medium text-white">Shared nostalgia:</strong> Reconnects friends with classic classroom paper games.
                         </li>
                     </ul>
                 </div>

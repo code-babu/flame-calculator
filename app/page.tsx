@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { ClientShell } from "@/components/ClientShell";
 import { Hero } from "@/components/Hero";
-import { EditorialMarquee } from "@/components/EditorialMarquee";
 import { TableOfContents } from "@/components/TableOfContents";
 import { SeoIntro } from "@/components/SeoIntro";
 import { FlamesFullForm } from "@/components/FlamesFullForm";
@@ -262,8 +261,6 @@ export default function Home() {
 
         <main>
           <Hero />
-
-          <EditorialMarquee />
 
           {/* Responsive Display Ad Unit */}
           <AdSenseDisplay className="my-8" />

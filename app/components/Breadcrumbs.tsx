@@ -9,9 +9,11 @@ export interface BreadcrumbItem {
 interface BreadcrumbsProps {
   items: BreadcrumbItem[];
   className?: string;
+  tone?: "light" | "dark";
 }
 
-export function Breadcrumbs({ items, className = "" }: BreadcrumbsProps) {
+export function Breadcrumbs({ items, className = "", tone = "light" }: BreadcrumbsProps) {
+  const isDark = tone === "dark";
   const baseUrl = "https://www.flamecalculator.in";
 
   // Build Schema.org BreadcrumbList
@@ -52,15 +54,23 @@ export function Breadcrumbs({ items, className = "" }: BreadcrumbsProps) {
 
       <nav
         aria-label="Breadcrumb"
-        className={`flex items-center text-xs sm:text-sm text-slate-500 ${className}`}
+        className={`flex items-center text-xs sm:text-sm ${
+          isDark ? "text-[#fda4af]" : "text-[#883d52]"
+        } ${className}`}
       >
         <ol className="inline-flex flex-wrap items-center gap-1 sm:gap-2">
           <li className="inline-flex items-center">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 font-medium text-slate-500 hover:text-pink-600 transition-colors"
+              className={`inline-flex items-center gap-1.5 font-medium transition-colors ${
+                isDark ? "text-[#fda4af] hover:text-[#fff5f6]" : "text-[#883d52] hover:text-[#be185d]"
+              }`}
             >
-              <Home className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+              <Home
+                className={`h-3.5 w-3.5 ${isDark ? "text-[#fda4af]" : "text-[#883d52]"}`}
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
               <span>Home</span>
             </Link>
           </li>
@@ -70,19 +80,24 @@ export function Breadcrumbs({ items, className = "" }: BreadcrumbsProps) {
             return (
               <li key={idx} className="inline-flex items-center gap-1 sm:gap-2">
                 <ChevronRight
-                  className="h-3.5 w-3.5 text-slate-300 shrink-0"
+                  className={`h-3.5 w-3.5 shrink-0 ${isDark ? "text-[#fb7185]/60" : "text-[#fda4af]"}`}
+                  strokeWidth={1.5}
                   aria-hidden="true"
                 />
                 {item.href && !isLast ? (
                   <Link
                     href={item.href}
-                    className="font-medium text-slate-500 hover:text-pink-600 transition-colors"
+                    className={`font-medium transition-colors ${
+                      isDark ? "text-[#fda4af] hover:text-[#fff5f6]" : "text-[#883d52] hover:text-[#be185d]"
+                    }`}
                   >
                     {item.label}
                   </Link>
                 ) : (
                   <span
-                    className="font-semibold text-slate-800 line-clamp-1 max-w-[200px] sm:max-w-xs"
+                    className={`line-clamp-1 max-w-[200px] font-medium sm:max-w-xs ${
+                      isDark ? "text-[#fff5f6]" : "text-[#260917]"
+                    }`}
                     aria-current={isLast ? "page" : undefined}
                   >
                     {item.label}

@@ -25,7 +25,6 @@ import {
     Share2,
     Copy,
     Check,
-    Sparkles,
     Loader2,
     Smartphone,
     Square,
@@ -38,6 +37,13 @@ interface StoryCardModalProps {
     name2: string;
     result: FlamesResult | null;
 }
+
+const QUOTE_PRESETS = [
+    "Cosmic match",
+    "Written in the stars",
+    "Electric chemistry",
+    "90s crush forever",
+] as const;
 
 export function StoryCardModal({
     open,
@@ -55,7 +61,6 @@ export function StoryCardModal({
 
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
-    // Re-render canvas whenever theme, ratio, or tagline changes
     useEffect(() => {
         if (!open || !result || !canvasRef.current) return;
 
@@ -92,12 +97,8 @@ export function StoryCardModal({
             const blob = await exportCardAsBlob(canvasRef.current);
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
-            const filename = `FLAMES_${name1}_and_${name2}_${theme}.png`.replace(
-                /\s+/g,
-                "_"
-            );
             a.href = url;
-            a.download = filename;
+            a.download = `FLAMES_${name1}_and_${name2}_${theme}.png`.replace(/\s+/g, "_");
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -138,15 +139,11 @@ export function StoryCardModal({
             const filename = `FLAMES_${name1}_and_${name2}.png`.replace(/\s+/g, "_");
             const file = new File([blob], filename, { type: "image/png" });
 
-            if (
-                navigator.canShare &&
-                navigator.canShare({ files: [file] }) &&
-                navigator.share
-            ) {
+            if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
                 await navigator.share({
                     files: [file],
                     title: `FLAMES Match: ${name1} & ${name2}`,
-                    text: `We scored ${result.compatibilityScore}% on FLAMES (${result.meaning.label})! Check your match:`,
+                    text: `We scored ${result.compatibilityScore}% on FLAMES (${result.meaning.label})`,
                     url: "https://www.flamecalculator.in",
                 });
                 setShared(true);
@@ -167,83 +164,78 @@ export function StoryCardModal({
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="max-h-[96vh] w-[95vw] max-w-3xl overflow-hidden rounded-3xl border-slate-200 bg-white/95 p-4 shadow-2xl backdrop-blur-2xl sm:p-6">
+            <DialogContent className="max-h-[96vh] w-[95vw] max-w-3xl overflow-hidden rounded-2xl border-[#fecdd3] bg-[#fffafb] p-6 shadow-2xl">
                 <DialogHeader className="space-y-1 pb-1">
-                    <div className="flex items-center gap-1.5 font-inter text-[11px] font-bold uppercase tracking-wider text-pink-600">
-                        <Sparkles size={14} /> Viral Story Card Generator
-                    </div>
-                    <DialogTitle className="font-poppins text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-                        Share Your FLAMES Story Card
+                    <p className="text-xs font-medium text-[#be185d]">
+                        Story card generator
+                    </p>
+                    <DialogTitle className="font-serif-display text-2xl font-medium tracking-[-0.01em] text-[#260917]">
+                        Share your FLAMES story card
                     </DialogTitle>
-                    <DialogDescription className="font-inter text-xs text-slate-500">
-                        HD aesthetic card customized for Instagram Stories, WhatsApp Status &amp; TikTok.
+                    <DialogDescription className="text-xs text-[#6d283d]">
+                        Export a 1080px image card for Instagram Stories or WhatsApp Status
                     </DialogDescription>
                 </DialogHeader>
 
                 <div className="mt-2 grid gap-4 lg:grid-cols-12 lg:items-center">
-                    {/* LEFT: Live Preview Canvas (Scaled to fit single screen) */}
-                    <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-200/80 bg-slate-950 p-2.5 shadow-inner lg:col-span-5">
+                    {/* Preview Canvas */}
+                    <div className="flex flex-col items-center justify-center rounded-xl border border-rose-200/20 bg-[#260917] p-3 lg:col-span-5">
                         <div
-                            className={`relative flex items-center justify-center overflow-hidden rounded-xl shadow-xl transition-all duration-300 ${
+                            className={`relative flex items-center justify-center overflow-hidden rounded-lg ${
                                 ratio === "story"
                                     ? "aspect-[9/16] h-[340px] max-h-[44vh] sm:h-[400px] sm:max-h-[48vh]"
                                     : "aspect-square h-[280px] max-h-[38vh] sm:h-[320px] sm:max-h-[42vh]"
                             }`}
                         >
-                            <canvas
-                                ref={canvasRef}
-                                className="h-full w-full object-contain"
-                            />
+                            <canvas ref={canvasRef} className="h-full w-full object-contain" />
                             {isRendering && (
-                                <div className="absolute inset-0 flex items-center justify-center bg-black/40 backdrop-blur-xs">
-                                    <Loader2 className="animate-spin text-pink-400" size={28} />
+                                <div className="absolute inset-0 flex items-center justify-center bg-black/40">
+                                    <Loader2 className="animate-spin text-white" size={24} strokeWidth={1.5} />
                                 </div>
                             )}
                         </div>
-                        <p className="mt-1.5 font-mono text-[10px] text-slate-400">
+                        <p className="mt-2 font-mono text-[11px] tabular-nums text-[#fda4af]">
                             {ratio === "story" ? "Story (1080 × 1920)" : "Square (1080 × 1080)"}
                         </p>
                     </div>
 
-                    {/* RIGHT: Compact Controls (All visible without scrolling) */}
-                    <div className="space-y-3 lg:col-span-7">
-                        {/* Format / Ratio Selector */}
+                    {/* Controls */}
+                    <div className="space-y-4 lg:col-span-7">
                         <div>
-                            <span className="mb-1 block font-poppins text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                                Aspect Ratio
+                            <span className="mb-1.5 block text-xs font-medium text-[#6d283d]">
+                                Aspect ratio
                             </span>
                             <div className="grid grid-cols-2 gap-2">
                                 <button
                                     type="button"
                                     onClick={() => setRatio("story")}
-                                    className={`flex items-center justify-center gap-1.5 rounded-xl border p-2 font-inter text-xs font-semibold transition ${
+                                    className={`flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-lg border text-xs font-medium transition-colors ${
                                         ratio === "story"
-                                            ? "border-pink-500 bg-pink-50 text-pink-700 shadow-2xs font-bold"
-                                            : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                                            ? "border-[#be185d] bg-[#ffe4e6] text-[#be185d]"
+                                            : "border-[#fecdd3] bg-white text-[#6d283d] hover:bg-[#fff1f2]"
                                     }`}
                                 >
-                                    <Smartphone size={15} />
+                                    <Smartphone size={14} strokeWidth={1.5} />
                                     <span>Story (9:16)</span>
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => setRatio("square")}
-                                    className={`flex items-center justify-center gap-1.5 rounded-xl border p-2 font-inter text-xs font-semibold transition ${
+                                    className={`flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-lg border text-xs font-medium transition-colors ${
                                         ratio === "square"
-                                            ? "border-pink-500 bg-pink-50 text-pink-700 shadow-2xs font-bold"
-                                            : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                                            ? "border-[#be185d] bg-[#ffe4e6] text-[#be185d]"
+                                            : "border-[#fecdd3] bg-white text-[#6d283d] hover:bg-[#fff1f2]"
                                     }`}
                                 >
-                                    <Square size={15} />
+                                    <Square size={14} strokeWidth={1.5} />
                                     <span>Square (1:1)</span>
                                 </button>
                             </div>
                         </div>
 
-                        {/* Theme Switcher */}
                         <div>
-                            <span className="mb-1 block font-poppins text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                                Card Aesthetic Theme
+                            <span className="mb-1.5 block text-xs font-medium text-[#6d283d]">
+                                Card theme
                             </span>
                             <div className="grid grid-cols-3 gap-2">
                                 {(["neon", "receipt", "polaroid"] as CardTheme[]).map((t) => {
@@ -254,38 +246,31 @@ export function StoryCardModal({
                                             key={t}
                                             type="button"
                                             onClick={() => setTheme(t)}
-                                            className={`flex flex-col items-center rounded-xl border p-2 text-center transition ${
+                                            className={`flex h-10 cursor-pointer items-center justify-center rounded-lg border px-2 text-xs font-medium transition-colors ${
                                                 active
-                                                    ? "border-pink-500 bg-pink-500 text-white shadow-xs"
-                                                    : "border-slate-200 bg-white text-slate-800 hover:bg-slate-50"
+                                                    ? "border-[#be185d] bg-[#be185d] text-white"
+                                                    : "border-[#fecdd3] bg-white text-[#260917] hover:bg-[#fff1f2]"
                                             }`}
                                         >
-                                            <span className="text-base">{cfg.icon}</span>
-                                            <span className="mt-0.5 font-poppins text-[11px] font-bold truncate w-full">
-                                                {cfg.label}
-                                            </span>
+                                            <span className="truncate">{cfg.label}</span>
                                         </button>
                                     );
                                 })}
                             </div>
                         </div>
 
-                        {/* Custom Love Tagline / Nickname */}
                         <div>
-                            <div className="mb-1 flex items-center justify-between">
-                                <label
-                                    htmlFor="card-tagline"
-                                    className="font-poppins text-[11px] font-bold uppercase tracking-wider text-slate-600"
-                                >
-                                    Custom Tagline / Quote
+                            <div className="mb-1.5 flex items-center justify-between">
+                                <label htmlFor="card-tagline" className="text-xs font-medium text-[#6d283d]">
+                                    Custom tagline
                                 </label>
                                 {tagline && (
                                     <button
                                         type="button"
                                         onClick={() => setTagline("")}
-                                        className="font-inter text-[10px] text-pink-600 hover:underline"
+                                        className="cursor-pointer text-xs text-[#be185d] hover:underline"
                                     >
-                                        Reset to default
+                                        Reset
                                     </button>
                                 )}
                             </div>
@@ -295,17 +280,11 @@ export function StoryCardModal({
                                 value={tagline}
                                 onChange={(e) => setTagline(e.target.value)}
                                 maxLength={60}
-                                className="h-9 rounded-xl border-slate-200 font-inter text-xs shadow-2xs focus-visible:ring-2 focus-visible:ring-pink-500"
+                                className="h-9 rounded-lg border-[#fecdd3] bg-white text-xs shadow-none focus-visible:border-[#be185d] focus-visible:ring-2 focus-visible:ring-[#be185d]/20"
                             />
 
-                            {/* Quick Quote Chips */}
-                            <div className="mt-1.5 flex flex-wrap gap-1">
-                                {[
-                                    "✨ Cosmic match",
-                                    "💕 Written in the stars",
-                                    "🔥 Electric chemistry",
-                                    "📸 90s crush forever",
-                                ].map((quote) => (
+                            <div className="mt-2 flex flex-wrap gap-1.5">
+                                {QUOTE_PRESETS.map((quote) => (
                                     <button
                                         key={quote}
                                         type="button"
@@ -313,10 +292,10 @@ export function StoryCardModal({
                                             soundManager.playPop();
                                             setTagline(quote);
                                         }}
-                                        className={`rounded-full border px-2 py-0.5 font-inter text-[10px] font-medium transition active:scale-95 ${
+                                        className={`cursor-pointer rounded-md border px-2 py-0.5 text-[11px] font-medium transition-colors ${
                                             tagline === quote
-                                                ? "border-pink-400 bg-pink-50 text-pink-700 font-bold"
-                                                : "border-slate-200 bg-slate-50 text-slate-600 hover:border-pink-200 hover:bg-white"
+                                                ? "border-[#be185d] bg-[#ffe4e6] text-[#be185d]"
+                                                : "border-[#fecdd3] bg-[#fff5f6] text-[#6d283d] hover:bg-[#ffe4e6]"
                                         }`}
                                     >
                                         {quote}
@@ -325,20 +304,19 @@ export function StoryCardModal({
                             </div>
                         </div>
 
-                        {/* Action Buttons */}
                         <div className="space-y-2 pt-1">
                             <Button
                                 type="button"
                                 onClick={handleNativeShare}
-                                className="h-11 w-full rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 font-poppins text-xs font-bold text-white shadow-md transition-transform hover:scale-[1.01]"
+                                className="h-10 w-full cursor-pointer rounded-lg bg-[#be185d] text-xs font-medium text-white shadow-none hover:bg-[#9f1239]"
                             >
                                 {shared ? (
                                     <>
-                                        <Check size={16} /> Shared Successfully!
+                                        <Check size={15} strokeWidth={1.5} /> Shared
                                     </>
                                 ) : (
                                     <>
-                                        <Share2 size={16} /> Share to WhatsApp / Instagram
+                                        <Share2 size={15} strokeWidth={1.5} /> Share image
                                     </>
                                 )}
                             </Button>
@@ -348,23 +326,23 @@ export function StoryCardModal({
                                     type="button"
                                     variant="outline"
                                     onClick={handleDownload}
-                                    className="h-9 rounded-xl border-slate-200 font-poppins text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                                    className="h-9 cursor-pointer rounded-lg border-[#fecdd3] bg-white text-xs font-medium text-[#260917] shadow-none hover:bg-[#fff1f2]"
                                 >
-                                    <Download size={14} /> Download PNG
+                                    <Download size={14} strokeWidth={1.5} /> Download PNG
                                 </Button>
                                 <Button
                                     type="button"
                                     variant="outline"
                                     onClick={handleCopyImage}
-                                    className="h-9 rounded-xl border-slate-200 font-poppins text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                                    className="h-9 cursor-pointer rounded-lg border-[#fecdd3] bg-white text-xs font-medium text-[#260917] shadow-none hover:bg-[#fff1f2]"
                                 >
                                     {copied ? (
                                         <>
-                                            <Check size={14} className="text-emerald-500" /> Copied!
+                                            <Check size={14} strokeWidth={1.5} className="text-[#16a34a]" /> Copied
                                         </>
                                     ) : (
                                         <>
-                                            <Copy size={14} /> Copy Image
+                                            <Copy size={14} strokeWidth={1.5} /> Copy image
                                         </>
                                     )}
                                 </Button>

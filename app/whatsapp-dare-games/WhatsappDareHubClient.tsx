@@ -2,17 +2,16 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { 
-    Sparkles, 
-    MessageCircle, 
-    Copy, 
-    Check, 
-    Heart, 
-    Flame, 
-    Smile, 
-    Hash, 
+import {
+    MessageCircle,
+    Copy,
+    Check,
+    Heart,
+    Flame,
+    Smile,
+    Hash,
     ArrowRight,
-    Users
+    Users,
 } from "lucide-react";
 
 export interface DareQuestion {
@@ -70,7 +69,7 @@ export const DARE_TEMPLATES: DareQuestion[] = [
     },
     {
         id: 8,
-        question: "Write my name on your WhatsApp status with the caption 'Best person alive ❤️'.",
+        question: "Write my name on your WhatsApp status with the caption 'Best person alive'.",
         answerOrAction: "Keep it for at least 1 hour and send screenshot.",
         category: "friends",
     },
@@ -145,108 +144,120 @@ export function WhatsappDareHubClient() {
     const [copiedId, setCopiedId] = useState<number | null>(null);
     const [creatorName, setCreatorName] = useState("");
 
-    const displayedDares = activeTab === "all" 
-        ? DARE_TEMPLATES 
-        : DARE_TEMPLATES.filter((d) => d.category === activeTab);
+    const displayedDares =
+        activeTab === "all"
+            ? DARE_TEMPLATES
+            : DARE_TEMPLATES.filter((d) => d.category === activeTab);
 
     const handleCopy = (d: DareQuestion) => {
-        const text = `🔥 WhatsApp Dare Game:\n"${d.question}"\n\nDare Action/Answer:\n${d.answerOrAction}\n\n👉 Create your own dare link: https://www.flamecalculator.in/dare`;
+        const text = `WhatsApp Dare Game:\n"${d.question}"\n\nDare Action/Answer:\n${d.answerOrAction}\n\nCreate your own dare link: https://www.flamecalculator.in/dare`;
         navigator.clipboard.writeText(text);
         setCopiedId(d.id);
         setTimeout(() => setCopiedId(null), 2000);
     };
 
     const handleWhatsApp = (d: DareQuestion) => {
-        const text = `🔥 WhatsApp Dare Challenge:\n"${d.question}"\n\nDare Rule:\n${d.answerOrAction}\n\n👉 Test your FLAMES compatibility with me: https://www.flamecalculator.in/dare`;
+        const text = `WhatsApp Dare Challenge:\n"${d.question}"\n\nDare Rule:\n${d.answerOrAction}\n\nTest your FLAMES compatibility with me: https://www.flamecalculator.in/dare`;
         window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, "_blank");
     };
 
     return (
         <div className="w-full space-y-8">
             {/* Quick Generator Box */}
-            <div className="rounded-3xl border border-purple-200 bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 p-6 sm:p-8 text-white shadow-xl">
-                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                    <div className="space-y-1">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-pink-500/20 border border-pink-400/30 px-3 py-0.5 text-xs font-semibold text-pink-300">
-                            <Flame size={13} className="text-pink-400 fill-pink-400" /> Interactive Viral Tool
+            <div className="velvet-surface rounded-2xl border border-rose-200/15 p-6 text-white shadow-sm sm:p-8">
+                <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+                    <div className="space-y-1.5">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-200/20 bg-[#340e21]/90 px-3 py-0.5 text-xs font-medium text-[#fda4af]">
+                            <Flame size={13} strokeWidth={1.5} className="text-[#fb7185]" />
+                            Interactive Challenge Tool
                         </span>
-                        <h3 className="font-poppins text-xl sm:text-2xl font-bold">
+                        <h3 className="font-serif-display text-xl font-semibold sm:text-2xl">
                             Create Your Personal WhatsApp Dare Link
                         </h3>
-                        <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
-                            Want to challenge your friends or secret crush directly on WhatsApp Status? Generate your custom link with automatic secret reveal!
+                        <p className="max-w-xl text-xs text-rose-100/85 sm:text-sm">
+                            Want to challenge your friends or secret crush directly on WhatsApp Status? Generate your custom link with instant reveal.
                         </p>
                     </div>
 
-                    <div className="w-full sm:w-auto flex flex-col sm:flex-row gap-2 shrink-0">
+                    <div className="flex w-full shrink-0 flex-col gap-2 sm:w-auto sm:flex-row">
                         <input
                             type="text"
                             value={creatorName}
                             onChange={(e) => setCreatorName(e.target.value)}
                             placeholder="Enter your name"
-                            className="rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-pink-500"
+                            className="rounded-xl border border-rose-200/25 bg-[#340e21]/90 px-4 py-2.5 text-sm text-white placeholder:text-rose-200/50 transition-colors duration-200 focus:border-[#fb7185] focus:outline-none focus:ring-2 focus:ring-[#fb7185]/20"
                         />
                         <Link
                             href={creatorName.trim() ? `/dare?to=${encodeURIComponent(creatorName.trim())}` : "/dare"}
-                            className="rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 px-5 py-2.5 text-sm font-semibold text-white text-center hover:from-pink-600 hover:to-rose-600 shadow-md transition-all flex items-center justify-center gap-1.5"
+                            className="flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#be185d] px-5 py-2.5 text-center text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#9f1239]"
                         >
-                            Create Link <ArrowRight size={15} />
+                            Create Link
+                            <ArrowRight size={15} strokeWidth={1.5} />
                         </Link>
                     </div>
                 </div>
             </div>
 
             {/* Filter Tabs */}
-            <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+            <div className="flex flex-wrap gap-2 border-b border-[#fecdd3] pb-3.5">
                 <button
+                    type="button"
                     onClick={() => setActiveTab("all")}
-                    className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                    className={`tabular-nums cursor-pointer rounded-xl px-4 py-2 text-xs font-semibold transition-colors duration-200 sm:text-sm ${
                         activeTab === "all"
-                            ? "bg-slate-900 text-white shadow-sm"
-                            : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                            ? "bg-[#260917] text-white"
+                            : "border border-[#fecdd3] bg-white text-[#6d283d] hover:bg-[#fff1f2]"
                     }`}
                 >
                     All Dares ({DARE_TEMPLATES.length})
                 </button>
                 <button
+                    type="button"
                     onClick={() => setActiveTab("crush")}
-                    className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                    className={`flex cursor-pointer items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition-colors duration-200 sm:text-sm ${
                         activeTab === "crush"
-                            ? "bg-rose-600 text-white shadow-sm"
-                            : "bg-rose-50 text-rose-700 hover:bg-rose-100"
+                            ? "bg-[#be185d] text-white"
+                            : "border border-[#fecdd3] bg-white text-[#be185d] hover:bg-[#fff1f2]"
                     }`}
                 >
-                    <Heart size={14} /> Crush &amp; Love Dares
+                    <Heart size={14} strokeWidth={1.5} />
+                    Crush &amp; Love Dares
                 </button>
                 <button
+                    type="button"
                     onClick={() => setActiveTab("friends")}
-                    className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                    className={`flex cursor-pointer items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition-colors duration-200 sm:text-sm ${
                         activeTab === "friends"
-                            ? "bg-purple-600 text-white shadow-sm"
-                            : "bg-purple-50 text-purple-700 hover:bg-purple-100"
+                            ? "bg-[#6d28d9] text-white"
+                            : "border border-[#ddd6fe] bg-[#f5f3ff] text-[#6d28d9] hover:bg-[#ede9fe]"
                     }`}
                 >
-                    <Users size={14} /> Best Friend Dares
+                    <Users size={14} strokeWidth={1.5} />
+                    Best Friend Dares
                 </button>
                 <button
+                    type="button"
                     onClick={() => setActiveTab("funny")}
-                    className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                    className={`flex cursor-pointer items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition-colors duration-200 sm:text-sm ${
                         activeTab === "funny"
-                            ? "bg-amber-600 text-white shadow-sm"
-                            : "bg-amber-50 text-amber-700 hover:bg-amber-100"
+                            ? "bg-[#b45309] text-white"
+                            : "border border-[#fde68a] bg-[#fffbeb] text-[#b45309] hover:bg-[#fef3c7]"
                     }`}
                 >
-                    <Smile size={14} /> Funny &amp; Truth Dares
+                    <Smile size={14} strokeWidth={1.5} />
+                    Funny &amp; Truth Dares
                 </button>
                 <button
+                    type="button"
                     onClick={() => setActiveTab("numbers")}
-                    className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                    className={`flex cursor-pointer items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition-colors duration-200 sm:text-sm ${
                         activeTab === "numbers"
-                            ? "bg-emerald-600 text-white shadow-sm"
-                            : "bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                            ? "bg-[#1d4ed8] text-white"
+                            : "border border-[#bfdbfe] bg-[#eff6ff] text-[#1d4ed8] hover:bg-[#dbeafe]"
                     }`}
                 >
-                    <Hash size={14} /> 1-to-5 Number Dares
+                    <Hash size={14} strokeWidth={1.5} />
+                    1-to-5 Number Dares
                 </button>
             </div>
 
@@ -258,41 +269,50 @@ export function WhatsappDareHubClient() {
                     return (
                         <div
                             key={d.id}
-                            className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs hover:border-purple-300 hover:shadow-md transition-all"
+                            className="flex flex-col justify-between rounded-2xl border border-[#fecdd3] bg-white p-5 shadow-xs transition-colors duration-200 hover:border-[#fb7185]"
                         >
                             <div className="space-y-3">
                                 <div className="flex items-center justify-between text-xs">
-                                    <span className="font-bold text-slate-400 uppercase tracking-wider text-[10px]">
+                                    <span className="tabular-nums font-medium text-[#883d52]">
                                         Dare #{d.id}
                                     </span>
-                                    <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 capitalize">
+                                    <span className="rounded-full border border-[#fecdd3] bg-[#fff1f2] px-2.5 py-0.5 text-[11px] font-medium capitalize text-[#6d283d]">
                                         {d.category}
                                     </span>
                                 </div>
 
-                                <p className="font-poppins font-semibold text-slate-900 text-sm leading-snug">
+                                <p className="text-sm font-semibold leading-snug text-[#260917]">
                                     &ldquo;{d.question}&rdquo;
                                 </p>
 
-                                <div className="rounded-xl bg-slate-50 border border-slate-100 p-2.5 text-xs text-slate-600">
-                                    <strong className="text-slate-800 block text-[11px] uppercase tracking-wider mb-0.5">Answer / Action:</strong>
+                                <div className="rounded-xl border border-[#ffe4e6] bg-[#fff5f6]/70 p-3 text-xs text-[#6d283d]">
+                                    <strong className="mb-0.5 block font-semibold text-[#260917]">
+                                        Answer / Action:
+                                    </strong>
                                     {d.answerOrAction}
                                 </div>
                             </div>
 
-                            <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                            <div className="mt-4 flex items-center justify-between border-t border-[#ffe4e6] pt-3">
                                 <button
+                                    type="button"
                                     onClick={() => handleCopy(d)}
-                                    className="inline-flex items-center gap-1 text-xs font-semibold text-purple-600 hover:text-purple-700 cursor-pointer"
+                                    className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#be185d] transition-colors duration-200 hover:text-[#9f1239]"
                                 >
-                                    {isCopied ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
-                                    {isCopied ? "Copied!" : "Copy Dare"}
+                                    {isCopied ? (
+                                        <Check size={14} strokeWidth={1.5} className="text-emerald-600" />
+                                    ) : (
+                                        <Copy size={14} strokeWidth={1.5} />
+                                    )}
+                                    {isCopied ? "Copied" : "Copy Dare"}
                                 </button>
                                 <button
+                                    type="button"
                                     onClick={() => handleWhatsApp(d)}
-                                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 text-emerald-700 px-3 py-1.5 text-xs font-semibold hover:bg-emerald-100 transition-colors cursor-pointer"
+                                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 transition-colors duration-200 hover:bg-emerald-100"
                                 >
-                                    <MessageCircle size={14} /> Send
+                                    <MessageCircle size={14} strokeWidth={1.5} />
+                                    Send
                                 </button>
                             </div>
                         </div>

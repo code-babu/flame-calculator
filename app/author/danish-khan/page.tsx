@@ -5,14 +5,13 @@ import {
     CheckCircle2,
     Calculator,
     ShieldCheck,
-    Sparkles,
     BookOpen,
     Code2,
     HeartHandshake,
     Flame,
     ArrowRight,
     Mail,
-    Award
+    Award,
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
@@ -92,72 +91,71 @@ const authorSchema = {
 
 export default function AuthorProfilePage() {
     return (
-        <main className="min-h-screen bg-slate-50/50 text-slate-800">
+        <main className="min-h-screen bg-[#fff5f6] text-[#260917]">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(authorSchema) }}
             />
 
-            {/* Profile Header Hero */}
-            <header className="border-b border-pink-100/60 bg-gradient-to-b from-pink-50/70 via-white to-transparent px-5 pb-14 pt-32 sm:pt-36">
+            {/* Velvet Claret Profile Header */}
+            <header className="velvet-surface border-b border-rose-200/15 px-6 pb-14 pt-28 text-[#fff5f6] sm:pt-32">
                 <div className="mx-auto max-w-4xl">
                     <Breadcrumbs
                         items={[
                             { label: "About Us", href: "/about" },
                             { label: "Danish Khan" },
                         ]}
-                        className="mb-6"
+                        tone="dark"
+                        className="mb-8"
                     />
 
-                    <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
-                        {/* Author Photo */}
+                    <div className="flex flex-col items-center gap-8 md:flex-row md:items-start">
                         <div className="relative shrink-0">
-                            <div className="relative h-44 w-44 sm:h-52 sm:w-52 overflow-hidden rounded-3xl border-4 border-white shadow-xl ring-2 ring-pink-200">
+                            <div className="relative h-44 w-44 overflow-hidden rounded-2xl border-2 border-rose-200/25 sm:h-48 sm:w-48">
                                 <Image
                                     src="/authors/danish-khan.jpg"
                                     alt="Danish Khan - Founder & Lead Algorithm Developer"
                                     fill
                                     priority
-                                    sizes="(max-width: 640px) 176px, 208px"
+                                    sizes="(max-width: 640px) 176px, 192px"
                                     className="object-cover"
                                 />
                             </div>
                             <span
                                 title="Verified Author & Engineer"
-                                className="absolute -bottom-2 -right-2 flex items-center gap-1.5 rounded-full bg-emerald-500 px-3 py-1 text-xs font-bold text-white shadow-md border-2 border-white"
+                                className="absolute -bottom-2 -right-2 flex items-center gap-1.5 rounded-lg border border-white/20 bg-[#16a34a] px-2.5 py-1 text-xs font-medium text-white"
                             >
-                                <CheckCircle2 size={14} /> Verified Author
+                                <CheckCircle2 size={13} strokeWidth={1.75} /> Verified Author
                             </span>
                         </div>
 
-                        {/* Author Info & Badges */}
-                        <div className="flex-1 text-center md:text-left space-y-4">
-                            <div className="inline-flex items-center gap-2 rounded-full border border-pink-200 bg-white/90 px-3.5 py-1 text-xs font-semibold text-pink-600 shadow-2xs">
-                                <Award size={14} /> Founder &amp; Chief Engineer
-                            </div>
+                        <div className="flex-1 space-y-3 text-center md:text-left">
+                            <p className="inline-flex items-center gap-2 text-xs font-medium text-[#fb7185]">
+                                <Award size={14} strokeWidth={1.5} />
+                                <span>Founder &amp; Chief Engineer</span>
+                            </p>
 
-                            <h1 className="font-poppins text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+                            <h1 className="font-serif-display text-3xl font-medium tracking-[-0.02em] text-white sm:text-4xl lg:text-5xl">
                                 Danish Khan
                             </h1>
 
-                            <p className="font-inter text-base sm:text-lg font-medium text-pink-600">
+                            <p className="text-base font-medium text-[#fb7185] sm:text-lg">
                                 Lead Algorithm Developer &amp; Nostalgia Computing Architect
                             </p>
 
-                            <p className="font-inter text-sm sm:text-base leading-relaxed text-slate-600 max-w-2xl">
-                                Danish Khan is the founder and lead computational engineer behind FLAMES Calculator. He specializes in discrete mathematics, deterministic relationship algorithms, and privacy-first web architecture that preserves classic 90s schoolroom games.
+                            <p className="max-w-2xl text-sm leading-relaxed text-[#fecdd3]/85 sm:text-base">
+                                Danish Khan is the founder and lead computational engineer behind FLAMES Calculator, specializing in discrete mathematics, deterministic relationship algorithms, and client-side privacy architecture.
                             </p>
 
-                            {/* Trust Signals */}
-                            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5 pt-2">
-                                <span className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3 py-1.5 font-inter text-xs font-medium text-slate-700 shadow-2xs">
-                                    <Calculator size={13} className="text-pink-600" /> Deterministic Math
+                            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2 md:justify-start">
+                                <span className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200/15 bg-[#340e21]/90 px-3 py-1.5 text-xs text-[#fecdd3]">
+                                    <Calculator size={13} strokeWidth={1.5} className="text-[#fb7185]" /> Deterministic math
                                 </span>
-                                <span className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3 py-1.5 font-inter text-xs font-medium text-slate-700 shadow-2xs">
-                                    <ShieldCheck size={13} className="text-emerald-600" /> 100% Client-Side Privacy
+                                <span className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200/15 bg-[#340e21]/90 px-3 py-1.5 text-xs text-[#fecdd3]">
+                                    <ShieldCheck size={13} strokeWidth={1.5} className="text-[#34d399]" /> Client-side privacy
                                 </span>
-                                <span className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3 py-1.5 font-inter text-xs font-medium text-slate-700 shadow-2xs">
-                                    <Code2 size={13} className="text-purple-600" /> 100/100 Lighthouse
+                                <span className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200/15 bg-[#340e21]/90 px-3 py-1.5 text-xs font-mono tabular-nums text-[#fecdd3]">
+                                    <Code2 size={13} strokeWidth={1.5} className="text-[#fbbf24]" /> 100/100 Lighthouse
                                 </span>
                             </div>
                         </div>
@@ -165,257 +163,200 @@ export default function AuthorProfilePage() {
                 </div>
             </header>
 
-            {/* Profile Content Body */}
-            <div className="mx-auto max-w-4xl px-5 py-12 sm:px-6 space-y-12">
-                {/* Biography Section */}
-                <section className="space-y-4 rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-xs">
-                    <div className="flex items-center gap-2 font-poppins text-xs font-bold uppercase tracking-wider text-pink-600">
-                        <HeartHandshake size={16} />
+            <div className="mx-auto max-w-4xl space-y-12 px-6 py-14">
+                {/* Biography */}
+                <section className="space-y-4 rounded-2xl border border-[#fecdd3] bg-white p-6 sm:p-8">
+                    <div className="flex items-center gap-2 text-xs font-medium text-[#be185d]">
+                        <HeartHandshake size={15} strokeWidth={1.5} />
                         <span>About Danish</span>
                     </div>
 
-                    <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                        Preserving 90s Nostalgia with Algorithmic Precision
+                    <h2 className="font-serif-display text-2xl font-medium tracking-[-0.02em] text-[#260917] sm:text-3xl">
+                        Preserving 90s nostalgia with algorithmic precision
                     </h2>
 
-                    <div className="space-y-4 font-inter text-sm sm:text-base leading-relaxed text-slate-700">
+                    <div className="space-y-4 text-sm leading-relaxed text-[#6d283d] sm:text-base">
                         <p>
-                            Like millions of students who grew up in the 1990s and 2000s, Danish spent school lunch breaks scribbling names on the back pages of notebooks, systematically striking out common letters and chanting the sacred acronym: <em>Friends, Love, Affection, Marriage, Enmity, Siblings</em>.
+                            Like millions of students growing up in the 1990s and 2000s, Danish spent school breaks scribbling names on notebook back pages, crossing out common letters and chanting{" "}
+                            <strong className="font-medium text-[#260917]">Friends, Love, Affection, Marriage, Enemies, Siblings</strong>.
                         </p>
                         <p>
-                            Years later, when searching for digital versions of the game online, he discovered that most existing websites were cluttered with deceptive popups, slow loading times, and fake &quot;love meters&quot; driven by random math. Danish founded <strong>FLAMES Calculator</strong> to restore the pure, authentic notebook experience using modern web technology.
+                            When looking for digital versions years later, most sites were cluttered with popups and random number generators. Danish founded{" "}
+                            <strong className="font-medium text-[#260917]">FLAMES Calculator</strong> to restore the authentic paper game with transparent math.
                         </p>
                         <p>
-                            As the site&apos;s lead computational engineer, Danish designed the deterministic <strong>circular modulo string elimination algorithm</strong> that powers every calculation on this platform. He also authored the formal specifications in the site&apos;s machine-readable AI manifests (<code>llms.txt</code>), ensuring conversational AI models and search engines cite accurate mathematical definitions.
+                            He designed the deterministic circular modulo string-elimination engine powering every tool on the site and authored the formal specifications in{" "}
+                            <code className="font-mono text-[#be185d]">llms.txt</code>.
                         </p>
                     </div>
                 </section>
 
-                {/* Core Architectural Principles */}
+                {/* Engineering Principles */}
                 <section className="space-y-6">
-                    <div className="flex items-center gap-2 font-poppins text-xs font-bold uppercase tracking-wider text-purple-600">
-                        <Code2 size={16} />
-                        <span>Engineering Standards</span>
+                    <div className="flex items-center gap-2 text-xs font-medium text-[#be185d]">
+                        <Code2 size={15} strokeWidth={1.5} />
+                        <span>Engineering standards</span>
                     </div>
 
-                    <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                        Danish&apos;s Engineering &amp; Privacy Ethos
+                    <h2 className="font-serif-display text-2xl font-medium tracking-[-0.02em] text-[#260917] sm:text-3xl">
+                        Engineering &amp; privacy ethos
                     </h2>
 
-                    <div className="grid gap-5 sm:grid-cols-3">
-                        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-2.5">
-                            <div className="grid h-10 w-10 place-items-center rounded-xl bg-pink-100 text-pink-600">
-                                <Calculator size={18} />
+                    <div className="grid gap-4 sm:grid-cols-3">
+                        <div className="space-y-2.5 rounded-xl border border-[#fecdd3] bg-white p-5">
+                            <div className="grid h-9 w-9 place-items-center rounded-lg bg-[#ffe4e6] text-[#be185d]">
+                                <Calculator size={17} strokeWidth={1.5} />
                             </div>
-                            <h3 className="font-poppins text-base font-bold text-slate-900">
-                                100% Deterministic Math
-                            </h3>
-                            <p className="font-inter text-xs leading-relaxed text-slate-600">
-                                No random percentages or seeded guesses. Two identical names tested today will yield the exact same result decades from now.
+                            <h3 className="text-base font-medium text-[#260917]">Deterministic math</h3>
+                            <p className="text-xs leading-relaxed text-[#6d283d]">
+                                No random percentages. Two identical names tested today yield the exact same result years from now.
                             </p>
                         </div>
 
-                        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-2.5">
-                            <div className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-100 text-emerald-600">
-                                <ShieldCheck size={18} />
+                        <div className="space-y-2.5 rounded-xl border border-[#fecdd3] bg-white p-5">
+                            <div className="grid h-9 w-9 place-items-center rounded-lg bg-[#d1fae5] text-[#047857]">
+                                <ShieldCheck size={17} strokeWidth={1.5} />
                             </div>
-                            <h3 className="font-poppins text-base font-bold text-slate-900">
-                                Zero Server Logging
-                            </h3>
-                            <p className="font-inter text-xs leading-relaxed text-slate-600">
-                                Name cancellation executes live in client device memory. Personal relationship queries are never sent to or stored in server databases.
+                            <h3 className="text-base font-medium text-[#260917]">Zero server logging</h3>
+                            <p className="text-xs leading-relaxed text-[#6d283d]">
+                                Calculations execute in browser memory — queries are never sent to or stored in server databases.
                             </p>
                         </div>
 
-                        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-2.5">
-                            <div className="grid h-10 w-10 place-items-center rounded-xl bg-purple-100 text-purple-600">
-                                <Sparkles size={18} />
+                        <div className="space-y-2.5 rounded-xl border border-[#fecdd3] bg-white p-5">
+                            <div className="grid h-9 w-9 place-items-center rounded-lg bg-[#f3e8ff] text-[#7e22ce]">
+                                <Code2 size={17} strokeWidth={1.5} />
                             </div>
-                            <h3 className="font-poppins text-base font-bold text-slate-900">
-                                Sub-100ms Performance
-                            </h3>
-                            <p className="font-inter text-xs leading-relaxed text-slate-600">
-                                Built with Next.js Turbopack and static pre-rendering, achieving 100/100 Lighthouse SEO and instant global edge caching.
+                            <h3 className="text-base font-medium text-[#260917]">Sub-100ms performance</h3>
+                            <p className="text-xs leading-relaxed text-[#6d283d]">
+                                Built with Next.js static pre-rendering for instant page loads across desktop and mobile.
                             </p>
                         </div>
                     </div>
                 </section>
 
-                {/* Calculators Architected by Danish */}
+                {/* Calculators Architected */}
                 <section className="space-y-6">
-                    <div className="flex items-center gap-2 font-poppins text-xs font-bold uppercase tracking-wider text-pink-600">
-                        <Flame size={16} />
-                        <span>Interactive Tools</span>
+                    <div className="flex items-center gap-2 text-xs font-medium text-[#be185d]">
+                        <Flame size={15} strokeWidth={1.5} />
+                        <span>Interactive tools</span>
                     </div>
 
-                    <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                        Calculators &amp; Models Architected by Danish
+                    <h2 className="font-serif-display text-2xl font-medium tracking-[-0.02em] text-[#260917] sm:text-3xl">
+                        Calculators &amp; models architected by Danish
                     </h2>
 
                     <div className="grid gap-4 sm:grid-cols-2">
-                        <Link
-                            href="/"
-                            className="group flex flex-col justify-between rounded-2xl border border-pink-100 bg-white p-5 shadow-xs transition hover:border-pink-300 hover:shadow-md"
-                        >
-                            <div className="space-y-1.5">
-                                <span className="font-inter text-[11px] font-bold uppercase tracking-wider text-pink-600">
-                                    Flagship Tool
+                        {[
+                            {
+                                href: "/",
+                                tag: "Flagship tool",
+                                title: "FLAMES Love Calculator",
+                                desc: "Authentic letter-cancellation game with real-time paper animation trace and shareable story cards.",
+                            },
+                            {
+                                href: "/flames-percentage-calculator",
+                                tag: "Analytical tool",
+                                title: "FLAMES Percentage Meter",
+                                desc: "Normalizes discrete letter elimination results into percentage compatibility with harmonic affinity tiers.",
+                            },
+                            {
+                                href: "/lucky-number-calculator",
+                                tag: "Vedic numerology",
+                                title: "Lucky Number & Mulank Calculator",
+                                desc: "Computes radical root numbers (Mulank) and destiny life path sums (Bhagyank) with planetary rulership.",
+                            },
+                            {
+                                href: "/d9-navamsa-chart-calculator",
+                                tag: "Vedic astrology",
+                                title: "D9 Navamsa Chart Calculator",
+                                desc: "Evaluates the 9th divisional harmonic chart for spiritual and marital compatibility using classical Parashara rules.",
+                            },
+                        ].map((tool) => (
+                            <Link
+                                key={tool.href}
+                                href={tool.href}
+                                className="group flex flex-col justify-between rounded-xl border border-[#fecdd3] bg-white p-5 transition-colors hover:border-[#fb7185]"
+                            >
+                                <div className="space-y-1.5">
+                                    <span className="font-mono text-xs text-[#be185d]">{tool.tag}</span>
+                                    <h3 className="text-base font-medium text-[#260917] group-hover:text-[#be185d]">
+                                        {tool.title}
+                                    </h3>
+                                    <p className="text-xs leading-relaxed text-[#6d283d]">{tool.desc}</p>
+                                </div>
+                                <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-[#be185d]">
+                                    Launch tool <ArrowRight size={13} strokeWidth={1.5} />
                                 </span>
-                                <h3 className="font-poppins text-lg font-bold text-slate-900 group-hover:text-pink-600 transition">
-                                    FLAMES Love Calculator
-                                </h3>
-                                <p className="font-inter text-xs leading-relaxed text-slate-600">
-                                    Authentic letter-cancellation game with real-time paper animation trace and shareable story cards.
-                                </p>
-                            </div>
-                            <span className="mt-4 inline-flex items-center gap-1 font-poppins text-xs font-semibold text-pink-600">
-                                Launch Tool <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
-                            </span>
-                        </Link>
-
-                        <Link
-                            href="/flames-percentage-calculator"
-                            className="group flex flex-col justify-between rounded-2xl border border-pink-100 bg-white p-5 shadow-xs transition hover:border-pink-300 hover:shadow-md"
-                        >
-                            <div className="space-y-1.5">
-                                <span className="font-inter text-[11px] font-bold uppercase tracking-wider text-rose-600">
-                                    Analytical Tool
-                                </span>
-                                <h3 className="font-poppins text-lg font-bold text-slate-900 group-hover:text-pink-600 transition">
-                                    FLAMES Percentage Meter
-                                </h3>
-                                <p className="font-inter text-xs leading-relaxed text-slate-600">
-                                    Normalizes discrete letter elimination results into percentage compatibility with harmonic affinity tiers.
-                                </p>
-                            </div>
-                            <span className="mt-4 inline-flex items-center gap-1 font-poppins text-xs font-semibold text-rose-600">
-                                Launch Tool <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
-                            </span>
-                        </Link>
-
-                        <Link
-                            href="/lucky-number-calculator"
-                            className="group flex flex-col justify-between rounded-2xl border border-amber-100 bg-white p-5 shadow-xs transition hover:border-amber-300 hover:shadow-md"
-                        >
-                            <div className="space-y-1.5">
-                                <span className="font-inter text-[11px] font-bold uppercase tracking-wider text-amber-600">
-                                    Vedic Numerology
-                                </span>
-                                <h3 className="font-poppins text-lg font-bold text-slate-900 group-hover:text-amber-600 transition">
-                                    Lucky Number &amp; Mulank Calculator
-                                </h3>
-                                <p className="font-inter text-xs leading-relaxed text-slate-600">
-                                    Computes radical root numbers (Mulank) and destiny life path sums (Bhagyank) with planetary rulership.
-                                </p>
-                            </div>
-                            <span className="mt-4 inline-flex items-center gap-1 font-poppins text-xs font-semibold text-amber-600">
-                                Launch Tool <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
-                            </span>
-                        </Link>
-
-                        <Link
-                            href="/d9-navamsa-chart-calculator"
-                            className="group flex flex-col justify-between rounded-2xl border border-purple-100 bg-white p-5 shadow-xs transition hover:border-purple-300 hover:shadow-md"
-                        >
-                            <div className="space-y-1.5">
-                                <span className="font-inter text-[11px] font-bold uppercase tracking-wider text-purple-600">
-                                    Vedic Astrology
-                                </span>
-                                <h3 className="font-poppins text-lg font-bold text-slate-900 group-hover:text-purple-600 transition">
-                                    D9 Navamsa Chart Calculator
-                                </h3>
-                                <p className="font-inter text-xs leading-relaxed text-slate-600">
-                                    Evaluates the 9th divisional harmonic chart for spiritual and marital compatibility using classical Parashara rules.
-                                </p>
-                            </div>
-                            <span className="mt-4 inline-flex items-center gap-1 font-poppins text-xs font-semibold text-purple-600">
-                                Launch Tool <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
-                            </span>
-                        </Link>
+                            </Link>
+                        ))}
                     </div>
                 </section>
 
-                {/* Articles & Guides Written by Danish */}
+                {/* Articles Authored */}
                 <section className="space-y-6">
-                    <div className="flex items-center gap-2 font-poppins text-xs font-bold uppercase tracking-wider text-pink-600">
-                        <BookOpen size={16} />
-                        <span>Editorial Articles</span>
+                    <div className="flex items-center gap-2 text-xs font-medium text-[#be185d]">
+                        <BookOpen size={15} strokeWidth={1.5} />
+                        <span>Editorial articles</span>
                     </div>
 
-                    <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                        Guides &amp; Articles Authored by Danish
+                    <h2 className="font-serif-display text-2xl font-medium tracking-[-0.02em] text-[#260917] sm:text-3xl">
+                        Guides &amp; articles authored by Danish
                     </h2>
 
                     <div className="space-y-3">
-                        <Link
-                            href="/how-to-play-flames"
-                            className="group block rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition hover:border-pink-300 hover:shadow-sm"
-                        >
-                            <div className="flex items-center justify-between">
-                                <div className="space-y-1">
-                                    <h3 className="font-poppins text-base font-bold text-slate-900 group-hover:text-pink-600 transition">
-                                        How to Play FLAMES with Names on Paper: 90s Step-by-Step Rules
-                                    </h3>
-                                    <p className="font-inter text-xs text-slate-600">
-                                        Comprehensive 4-step tutorial covering letter cancellation, remaining counts, and circular elimination with worked examples.
-                                    </p>
+                        {[
+                            {
+                                href: "/how-to-play-flames",
+                                title: "How to Play FLAMES with Names on Paper: 90s Step-by-Step Rules",
+                                desc: "Four-step tutorial covering letter cancellation, remaining counts, and circular elimination with worked examples.",
+                            },
+                            {
+                                href: "/flames-full-form",
+                                title: "FLAMES Full Form: Exact Meaning of F, L, A, M, E, S",
+                                desc: "Detailed breakdown of every letter's cultural origins, romantic interpretation, and elimination odds.",
+                            },
+                            {
+                                href: "/true-love-test-on-paper",
+                                title: "True Love Test on Paper: The 90s Nostalgia Math Guide",
+                                desc: "Explores the folklore of notebook pen-and-paper relationship games and why they remain popular.",
+                            },
+                        ].map((article) => (
+                            <Link
+                                key={article.href}
+                                href={article.href}
+                                className="group block rounded-xl border border-[#fecdd3] bg-white p-5 transition-colors hover:border-[#fb7185]"
+                            >
+                                <div className="flex items-center justify-between gap-4">
+                                    <div className="space-y-1">
+                                        <h3 className="text-base font-medium text-[#260917] group-hover:text-[#be185d]">
+                                            {article.title}
+                                        </h3>
+                                        <p className="text-xs text-[#6d283d]">{article.desc}</p>
+                                    </div>
+                                    <ArrowRight size={16} strokeWidth={1.5} className="shrink-0 text-[#883d52] group-hover:text-[#be185d]" />
                                 </div>
-                                <ArrowRight size={16} className="text-slate-400 group-hover:text-pink-600 group-hover:translate-x-1 transition" />
-                            </div>
-                        </Link>
-
-                        <Link
-                            href="/flames-full-form"
-                            className="group block rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition hover:border-pink-300 hover:shadow-sm"
-                        >
-                            <div className="flex items-center justify-between">
-                                <div className="space-y-1">
-                                    <h3 className="font-poppins text-base font-bold text-slate-900 group-hover:text-pink-600 transition">
-                                        FLAMES Full Form: Exact Meaning of F, L, A, M, E, S
-                                    </h3>
-                                    <p className="font-inter text-xs text-slate-600">
-                                        Detailed breakdown of every letter&apos;s cultural origins, romantic interpretation, and mathematical elimination odds.
-                                    </p>
-                                </div>
-                                <ArrowRight size={16} className="text-slate-400 group-hover:text-pink-600 group-hover:translate-x-1 transition" />
-                            </div>
-                        </Link>
-
-                        <Link
-                            href="/true-love-test-on-paper"
-                            className="group block rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition hover:border-pink-300 hover:shadow-sm"
-                        >
-                            <div className="flex items-center justify-between">
-                                <div className="space-y-1">
-                                    <h3 className="font-poppins text-base font-bold text-slate-900 group-hover:text-pink-600 transition">
-                                        True Love Test on Paper: The 90s Nostalgia Math Guide
-                                    </h3>
-                                    <p className="font-inter text-xs text-slate-600">
-                                        Explores the historical folklore of notebook pen-and-paper relationship games and why they retain timeless charm.
-                                    </p>
-                                </div>
-                                <ArrowRight size={16} className="text-slate-400 group-hover:text-pink-600 group-hover:translate-x-1 transition" />
-                            </div>
-                        </Link>
+                            </Link>
+                        ))}
                     </div>
                 </section>
 
-                {/* Contact & Editorial Verification */}
-                <section className="rounded-3xl border border-pink-200 bg-gradient-to-br from-pink-50/70 via-white to-purple-50/40 p-6 sm:p-8 shadow-xs">
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                {/* Contact Callout */}
+                <section className="rounded-2xl border border-[#fecdd3] bg-white p-6 sm:p-8">
+                    <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                         <div className="space-y-1">
-                            <h3 className="font-poppins text-lg font-bold text-slate-900">
-                                Have an Algorithmic Question or Editorial Feedback?
+                            <h3 className="font-serif-display text-xl font-medium text-[#260917]">
+                                Algorithmic question or editorial feedback?
                             </h3>
-                            <p className="font-inter text-xs sm:text-sm text-slate-600">
-                                Danish actively reviews calculation edge cases and suggestions from mathematics educators, retro enthusiasts, and developers.
+                            <p className="text-sm text-[#6d283d]">
+                                Danish reviews calculation edge cases and suggestions from educators, retro enthusiasts, and developers.
                             </p>
                         </div>
                         <Link
                             href="/contact"
-                            className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-pink-600 px-4 py-2.5 font-poppins text-xs font-bold text-white shadow-xs hover:bg-pink-700 transition active:scale-95"
+                            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg bg-[#be185d] px-4 text-xs font-medium text-white transition-colors hover:bg-[#9f1239]"
                         >
-                            <Mail size={14} /> Contact Danish
+                            <Mail size={14} strokeWidth={1.5} /> Contact Danish
                         </Link>
                     </div>
                 </section>
@@ -425,4 +366,3 @@ export default function AuthorProfilePage() {
         </main>
     );
 }
-

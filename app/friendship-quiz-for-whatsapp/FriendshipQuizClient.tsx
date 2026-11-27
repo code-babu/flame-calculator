@@ -13,7 +13,6 @@ import {
     User,
     Heart,
     MessageCircle,
-    ArrowRight,
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import { soundManager } from "@/lib/audio";
@@ -29,60 +28,60 @@ const QUESTIONS = [
         titleCreator: "What is YOUR go-to comfort food / craving?",
         titleFriend: (name: string) => `What is ${name}'s go-to comfort food?`,
         options: [
-            "🍗 Biryani (Anytime, anywhere)",
-            "🍕 Pizza, Burgers & Fries",
-            "🥟 Street Food (Chaat, Momos, Golgappe)",
-            "🍜 Maggi & Ghar ka Khana",
+            "Biryani (Anytime, anywhere)",
+            "Pizza, Burgers & Fries",
+            "Street Food (Chaat, Momos, Golgappe)",
+            "Maggi & Homemade Food",
         ],
     },
     {
         titleCreator: "What is YOUR typical weekend mood?",
         titleFriend: (name: string) => `What is ${name}'s typical weekend mood?`,
         options: [
-            "😴 Sleep till noon & binge movies/shows",
-            "☕ Hanging out at cafes with friends",
-            "🚗 Spontaneous road trips & drives",
-            "📱 Scrolling Reels & gaming all day",
+            "Sleep till noon & binge movies/shows",
+            "Hanging out at cafes with friends",
+            "Spontaneous road trips & drives",
+            "Scrolling Reels & gaming all day",
         ],
     },
     {
-        titleCreator: "What is YOUR biggest bad habit or toxic trait?",
+        titleCreator: "What is YOUR biggest bad habit or quirk?",
         titleFriend: (name: string) => `What is ${name}'s biggest bad habit?`,
         options: [
-            "👻 Leaving texts on seen & replying late",
-            "🧠 Overthinking every tiny detail at 2 AM",
-            "💸 Impulsive shopping & ordering food",
-            "⏰ Being chronically late for every plan",
+            "Leaving texts on seen & replying late",
+            "Overthinking every tiny detail at 2 AM",
+            "Impulsive shopping & ordering food",
+            "Being chronically late for every plan",
         ],
     },
     {
         titleCreator: "What is YOUR dream vacation destination?",
         titleFriend: (name: string) => `What is ${name}'s dream vacation?`,
         options: [
-            "🏔️ Mountains (Manali, Ladakh, Alps)",
-            "🏖️ Beach & Sunsets (Goa, Maldives)",
-            "✈️ Exploring Europe or historic cities",
-            "🏡 Quiet luxury staycation / forest cabin",
+            "Mountains (Manali, Ladakh, Alps)",
+            "Beach & Sunsets (Goa, Maldives)",
+            "Exploring Europe or historic cities",
+            "Quiet luxury staycation / forest cabin",
         ],
     },
     {
         titleCreator: "What do YOU do when you are genuinely super angry?",
         titleFriend: (name: string) => `What does ${name} do when they are super angry?`,
         options: [
-            "🤐 Go completely silent and ignore everyone",
-            "🗣️ Vent and rant to my best friend for hours",
-            "🍕 Eat comfort food and sleep it off",
-            "🎧 Put on headphones, loud music & isolate",
+            "Go completely silent and ignore everyone",
+            "Vent and rant to my best friend for hours",
+            "Eat comfort food and sleep it off",
+            "Put on headphones, loud music & isolate",
         ],
     },
     {
         titleCreator: "What is YOUR unofficial secret superpower?",
         titleFriend: (name: string) => `What is ${name}'s secret superpower?`,
         options: [
-            "🕵️ Spotting fake people in under 2 minutes",
-            "😂 Making anyone laugh even in bad situations",
-            "💡 Giving elite relationship advice while single",
-            "🛌 The ability to fall asleep anywhere, anytime",
+            "Spotting fake people in under 2 minutes",
+            "Making anyone laugh even in bad situations",
+            "Giving elite relationship advice while single",
+            "The ability to fall asleep anywhere, anytime",
         ],
     },
 ];
@@ -96,14 +95,14 @@ export function FriendshipQuizClient({ initialBy = "", initialA = "" }: Friendsh
 
     const [mode, setMode] = useState<"create" | "answer">(isValidQuiz ? "answer" : "create");
 
-    // ─── CREATOR STATE ───
+    // CREATOR STATE
     const [creatorName, setCreatorName] = useState<string>("");
     const [creatorStep, setCreatorStep] = useState<"name" | "questions" | "ready">("name");
     const [creatorCurrentQ, setCreatorCurrentQ] = useState<number>(0);
     const [creatorAnswers, setCreatorAnswers] = useState<number[]>([]);
     const [generatedLink, setGeneratedLink] = useState<string>("");
 
-    // ─── ANSWERER / FRIEND STATE ───
+    // ANSWERER / FRIEND STATE
     const [targetName] = useState<string>(initialBy);
     const [targetAnswers] = useState<number[]>(
         isValidQuiz ? initialA.split("").map(Number) : []
@@ -116,7 +115,7 @@ export function FriendshipQuizClient({ initialBy = "", initialA = "" }: Friendsh
 
     const [copied, setCopied] = useState<boolean>(false);
 
-    // ─── CREATOR HANDLERS ───
+    // CREATOR HANDLERS
     const handleStartCreatorQuiz = (e: React.FormEvent) => {
         e.preventDefault();
         if (!creatorName.trim()) return;
@@ -134,7 +133,6 @@ export function FriendshipQuizClient({ initialBy = "", initialA = "" }: Friendsh
         if (creatorCurrentQ < QUESTIONS.length - 1) {
             setCreatorCurrentQ((prev) => prev + 1);
         } else {
-            // Done! Generate Link
             const baseUrl =
                 typeof window !== "undefined" ? window.location.origin : "https://www.flamecalculator.in";
             const encodedAnswers = next.join("");
@@ -147,15 +145,15 @@ export function FriendshipQuizClient({ initialBy = "", initialA = "" }: Friendsh
 
             if (soundManager.isEnabled()) soundManager.playCelebration();
             confetti({
-                particleCount: 90,
-                spread: 75,
+                particleCount: 80,
+                spread: 70,
                 origin: { y: 0.6 },
-                colors: ["#10b981", "#3b82f6", "#ec4899", "#f59e0b", "#8b5cf6"],
+                colors: ["#be185d", "#fb7185", "#fbbf24", "#fda4af"],
             });
         }
     };
 
-    // ─── ANSWERER HANDLERS ───
+    // ANSWERER HANDLERS
     const handleStartAnswerQuiz = (e: React.FormEvent) => {
         e.preventDefault();
         if (!answererName.trim()) return;
@@ -167,7 +165,7 @@ export function FriendshipQuizClient({ initialBy = "", initialA = "" }: Friendsh
     };
 
     const handleAnswererPickOption = (chosenIdx: number) => {
-        if (selectedOption !== null) return; // Prevent double clicking
+        if (selectedOption !== null) return;
         setSelectedOption(chosenIdx);
 
         const correctIdx = targetAnswers[answererCurrentQ];
@@ -180,7 +178,6 @@ export function FriendshipQuizClient({ initialBy = "", initialA = "" }: Friendsh
             if (soundManager.isEnabled()) soundManager.playPenScratch();
         }
 
-        // Brief delay so user sees if they got it right or wrong
         setTimeout(() => {
             if (answererCurrentQ < QUESTIONS.length - 1) {
                 setAnswererCurrentQ((prev) => prev + 1);
@@ -191,28 +188,28 @@ export function FriendshipQuizClient({ initialBy = "", initialA = "" }: Friendsh
 
                 if (soundManager.isEnabled()) soundManager.playCelebration();
                 confetti({
-                    particleCount: 90,
-                    spread: 80,
+                    particleCount: 80,
+                    spread: 75,
                     origin: { y: 0.6 },
-                    colors: ["#10b981", "#3b82f6", "#ec4899", "#f59e0b"],
+                    colors: ["#be185d", "#fb7185", "#fbbf24", "#fda4af"],
                 });
             }
-        }, 850);
+        }, 800);
     };
 
     const handleCopy = async (textToCopy: string) => {
         try {
             await navigator.clipboard.writeText(textToCopy);
             setCopied(true);
-            toast.success("Link copied to clipboard!");
+            toast.success("Link copied to clipboard.");
             setTimeout(() => setCopied(false), 2500);
         } catch {
-            toast.error("Could not copy link");
+            toast.error("Could not copy link.");
         }
     };
 
     const whatsappCreatorShareText = generatedLink
-        ? `🔥 Dare for all my friends! How well do you actually know ${creatorName}? Take my 6-question Friendship Quiz and prove it 👉 ${generatedLink}`
+        ? `Dare for all my friends! How well do you actually know ${creatorName}? Take my 6-question Friendship Quiz and prove it: ${generatedLink}`
         : "";
 
     const finalPercent = Math.round((correctCount / QUESTIONS.length) * 100);
@@ -220,50 +217,50 @@ export function FriendshipQuizClient({ initialBy = "", initialA = "" }: Friendsh
     const getScoreTier = (score: number) => {
         if (score >= 5) {
             return {
-                title: "Soul Twins 🤞",
-                badge: "God-Tier BFF",
-                color: "text-emerald-700 bg-emerald-50 border-emerald-200",
-                desc: `You know ${targetName} inside out! You two share one brain cell.`,
+                title: "Soul Twins",
+                badge: "Top-Tier BFF",
+                color: "border-emerald-300/30 bg-emerald-500/20 text-emerald-200",
+                desc: `You know ${targetName} inside out! You two share one wavelength.`,
             };
         }
         if (score >= 3) {
             return {
-                title: "Ride-or-Die Besties 🛡️",
+                title: "Ride-or-Die Besties",
                 badge: "Solid Bond",
-                color: "text-blue-700 bg-blue-50 border-blue-200",
+                color: "border-rose-200/25 bg-[#4c1630] text-[#fda4af]",
                 desc: `Great score! You know ${targetName} very well, with just a few surprise secrets.`,
             };
         }
         return {
-            title: "Friends in Training 🌱",
-            badge: "Time to Catch Up!",
-            color: "text-amber-700 bg-amber-50 border-amber-200",
-            desc: `${targetName} surprised you on a few questions! Time to meet up and gossip.`,
+            title: "Friends in Training",
+            badge: "Time to Catch Up",
+            color: "border-amber-300/30 bg-amber-500/20 text-amber-200",
+            desc: `${targetName} surprised you on a few questions! Time to meet up and catch up.`,
         };
     };
 
     const scoreTier = getScoreTier(correctCount);
 
-    const whatsappReplyText = `Hey ${targetName}! 🙈 I just took your Friendship Quiz and scored ${correctCount}/${QUESTIONS.length} (${finalPercent}%)! We got ${scoreTier.title}! Check my score 👉 https://www.flamecalculator.in/friendship-quiz-for-whatsapp?by=${encodeURIComponent(
+    const whatsappReplyText = `Hey ${targetName}! I just took your Friendship Quiz and scored ${correctCount}/${QUESTIONS.length} (${finalPercent}%)! We got ${scoreTier.title}! Check my score: https://www.flamecalculator.in/friendship-quiz-for-whatsapp?by=${encodeURIComponent(
         targetName
     )}&a=${initialA}`;
 
     return (
-        <div className="rounded-3xl border border-emerald-200/90 bg-white/95 p-6 shadow-xl shadow-emerald-500/5 backdrop-blur-md sm:p-8">
+        <div className="rounded-2xl border border-[#fecdd3] bg-white p-6 shadow-sm sm:p-8">
             {/* Top Switcher */}
             {isValidQuiz && (
                 <div className="mb-6 flex justify-center">
-                    <div className="inline-flex rounded-full bg-slate-100 p-1 shadow-inner">
+                    <div className="inline-flex rounded-full border border-[#fecdd3] bg-[#ffe4e6]/70 p-1">
                         <button
                             type="button"
                             onClick={() => setMode("answer")}
-                            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
+                            className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-colors duration-200 ${
                                 mode === "answer"
-                                    ? "bg-white text-emerald-700 shadow-sm"
-                                    : "text-slate-600 hover:text-slate-900"
+                                    ? "bg-[#be185d] text-white shadow-xs"
+                                    : "text-[#6d283d] hover:text-[#260917]"
                             }`}
                         >
-                            🎯 Answer {targetName}&apos;s Quiz
+                            Answer {targetName}&apos;s Quiz
                         </button>
                         <button
                             type="button"
@@ -271,41 +268,39 @@ export function FriendshipQuizClient({ initialBy = "", initialA = "" }: Friendsh
                                 setMode("create");
                                 setCreatorStep("name");
                             }}
-                            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
+                            className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-colors duration-200 ${
                                 mode === "create"
-                                    ? "bg-white text-emerald-700 shadow-sm"
-                                    : "text-slate-600 hover:text-slate-900"
+                                    ? "bg-[#be185d] text-white shadow-xs"
+                                    : "text-[#6d283d] hover:text-[#260917]"
                             }`}
                         >
-                            🚀 Create Your Own Quiz
+                            Create Your Own Quiz
                         </button>
                     </div>
                 </div>
             )}
 
-            {/* ═══════════════════════════════════════════════
-                MODE A: ANSWERING FRIEND'S QUIZ
-            ═══════════════════════════════════════════════ */}
+            {/* MODE A: ANSWERING FRIEND'S QUIZ */}
             {mode === "answer" && isValidQuiz && (
                 <div>
                     {answererStep === "name" && (
                         <div>
                             <div className="text-center">
-                                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 font-inter text-xs font-semibold text-emerald-800">
-                                    <Sparkles size={13} className="text-emerald-600" />
+                                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#fecdd3] bg-[#fff1f2] px-3 py-1 text-xs font-medium text-[#9f1239]">
+                                    <Sparkles size={13} strokeWidth={1.5} className="text-[#be185d]" />
                                     WhatsApp Friendship Challenge
                                 </span>
-                                <h2 className="mt-3 font-poppins text-2xl font-bold text-slate-900 sm:text-3xl">
-                                    How well do you know <span className="text-emerald-600">{targetName}</span>? 🙈
+                                <h2 className="font-serif-display mt-3 text-2xl font-semibold text-[#260917] sm:text-3xl">
+                                    How well do you know <span className="text-[#be185d]">{targetName}</span>?
                                 </h2>
-                                <p className="mt-2 font-inter text-sm text-slate-600">
-                                    {targetName} answered 6 personal questions. Enter your name and see how many you can get right!
+                                <p className="mt-2 text-sm text-[#6d283d]">
+                                    {targetName} answered 6 personal questions. Enter your name and see how many you can get right.
                                 </p>
                             </div>
 
-                            <form onSubmit={handleStartAnswerQuiz} className="mt-6 space-y-4 max-w-md mx-auto">
+                            <form onSubmit={handleStartAnswerQuiz} className="mx-auto mt-6 max-w-md space-y-4">
                                 <div>
-                                    <label className="mb-1 block font-inter text-xs font-semibold text-slate-700">
+                                    <label className="mb-1.5 block text-xs font-medium text-[#6d283d]">
                                         Your Name
                                     </label>
                                     <div className="relative">
@@ -316,11 +311,12 @@ export function FriendshipQuizClient({ initialBy = "", initialA = "" }: Friendsh
                                             placeholder="Enter your name (e.g. Priya, Rahul)..."
                                             maxLength={30}
                                             required
-                                            className="w-full rounded-2xl border border-emerald-200 px-4 py-3 font-poppins text-sm text-slate-900 transition-all focus:border-emerald-500 focus:outline-hidden focus:ring-2 focus:ring-emerald-200"
+                                            className="w-full rounded-xl border border-[#fecdd3] bg-[#fff5f6]/60 px-4 py-3 text-sm text-[#260917] placeholder-[#883d52]/50 transition-colors duration-200 focus:border-[#be185d] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#be185d]/15"
                                         />
                                         <User
                                             size={16}
-                                            className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"
+                                            strokeWidth={1.5}
+                                            className="absolute right-4 top-1/2 -translate-y-1/2 text-[#883d52]"
                                         />
                                     </div>
                                 </div>
@@ -328,9 +324,9 @@ export function FriendshipQuizClient({ initialBy = "", initialA = "" }: Friendsh
                                 <button
                                     type="submit"
                                     disabled={!answererName.trim()}
-                                    className="w-full rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 py-3.5 font-poppins text-sm font-bold text-white shadow-md shadow-emerald-600/25 transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50"
+                                    className="w-full cursor-pointer rounded-xl bg-[#be185d] py-3.5 text-sm font-semibold text-white shadow-xs transition-colors duration-200 hover:bg-[#9f1239] disabled:cursor-not-allowed disabled:opacity-55"
                                 >
-                                    Start {targetName}&apos;s Quiz 🚀
+                                    Start {targetName}&apos;s Quiz
                                 </button>
                             </form>
                         </div>
@@ -338,37 +334,38 @@ export function FriendshipQuizClient({ initialBy = "", initialA = "" }: Friendsh
 
                     {answererStep === "quiz" && (
                         <div>
-                            <div className="mb-4 flex items-center justify-between text-xs font-semibold text-slate-500">
+                            <div className="mb-4 flex items-center justify-between text-xs font-medium text-[#883d52]">
                                 <span>
-                                    Player: <strong className="text-emerald-700">{answererName}</strong>
+                                    Player: <strong className="font-semibold text-[#be185d]">{answererName}</strong>
                                 </span>
-                                <span>
+                                <span className="tabular-nums">
                                     Question {answererCurrentQ + 1} of {QUESTIONS.length}
                                 </span>
                             </div>
-                            <div className="mb-6 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                            <div className="mb-6 h-2 w-full overflow-hidden rounded-full bg-[#ffe4e6]">
                                 <div
-                                    className="h-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-300"
+                                    className="h-full bg-[#be185d] transition-[width] duration-300"
                                     style={{ width: `${((answererCurrentQ + 1) / QUESTIONS.length) * 100}%` }}
                                 />
                             </div>
 
-                            <h3 className="font-poppins text-lg font-bold text-slate-900 sm:text-xl">
+                            <h3 className="font-serif-display text-lg font-semibold text-[#260917] sm:text-xl">
                                 {QUESTIONS[answererCurrentQ].titleFriend(targetName)}
                             </h3>
 
                             <div className="mt-5 space-y-3">
                                 {QUESTIONS[answererCurrentQ].options.map((optText, idx) => {
                                     const correctIdx = targetAnswers[answererCurrentQ];
-                                    let btnStyle = "border-slate-200 bg-slate-50/70 text-slate-800 hover:border-emerald-400 hover:bg-emerald-50/50";
+                                    let btnStyle =
+                                        "border-[#fecdd3] bg-[#fff5f6]/70 text-[#260917] hover:border-[#fb7185] hover:bg-[#fff1f2]";
 
                                     if (selectedOption !== null) {
                                         if (idx === correctIdx) {
-                                            btnStyle = "border-emerald-500 bg-emerald-100 text-emerald-900 font-bold";
+                                            btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
                                         } else if (idx === selectedOption) {
                                             btnStyle = "border-rose-400 bg-rose-100 text-rose-900";
                                         } else {
-                                            btnStyle = "border-slate-200 bg-slate-100/50 text-slate-400 opacity-60";
+                                            btnStyle = "border-[#ffe4e6] bg-[#fff5f6]/40 text-[#883d52] opacity-60";
                                         }
                                     }
 
@@ -378,14 +375,14 @@ export function FriendshipQuizClient({ initialBy = "", initialA = "" }: Friendsh
                                             type="button"
                                             disabled={selectedOption !== null}
                                             onClick={() => handleAnswererPickOption(idx)}
-                                            className={`flex w-full items-center justify-between rounded-2xl border p-4 text-left font-inter text-sm transition-all ${btnStyle}`}
+                                            className={`flex w-full cursor-pointer items-center justify-between rounded-xl border p-4 text-left text-sm transition-colors duration-200 disabled:cursor-default ${btnStyle}`}
                                         >
                                             <span>{optText}</span>
                                             {selectedOption !== null && idx === correctIdx && (
-                                                <CheckCircle2 size={18} className="text-emerald-600 shrink-0" />
+                                                <CheckCircle2 size={18} strokeWidth={1.5} className="shrink-0 text-emerald-600" />
                                             )}
                                             {selectedOption !== null && idx === selectedOption && idx !== correctIdx && (
-                                                <XCircle size={18} className="text-rose-600 shrink-0" />
+                                                <XCircle size={18} strokeWidth={1.5} className="shrink-0 text-rose-600" />
                                             )}
                                         </button>
                                     );
@@ -396,44 +393,44 @@ export function FriendshipQuizClient({ initialBy = "", initialA = "" }: Friendsh
 
                     {answererStep === "result" && (
                         <div className="text-center">
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 font-inter text-xs font-semibold text-emerald-800">
-                                Quiz Completed!
+                            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#fecdd3] bg-[#fff1f2] px-3 py-1 text-xs font-medium text-[#9f1239]">
+                                Quiz Completed
                             </span>
 
-                            <h2 className="mt-3 font-poppins text-2xl font-bold text-slate-900 sm:text-3xl">
+                            <h2 className="font-serif-display mt-3 text-2xl font-semibold text-[#260917] sm:text-3xl">
                                 {answererName} &amp; {targetName}
                             </h2>
 
-                            <div className="mt-4 rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-teal-50/30 to-white p-6 shadow-inner">
-                                <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-tr from-emerald-500 to-teal-500 text-white shadow-lg shadow-emerald-500/30">
-                                    <span className="font-poppins text-2xl font-extrabold">
+                            <div className="velvet-surface mt-4 rounded-2xl border border-rose-200/15 p-6 text-white">
+                                <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full border border-rose-200/25 bg-[#be185d] text-white">
+                                    <span className="font-serif-display tabular-nums text-2xl font-semibold">
                                         {correctCount}/{QUESTIONS.length}
                                     </span>
                                 </div>
 
                                 <div className="mt-4">
-                                    <span className={`inline-block rounded-full border px-3 py-1 font-inter text-xs font-bold ${scoreTier.color}`}>
+                                    <span className={`inline-block rounded-full border px-3 py-1 text-xs font-semibold ${scoreTier.color}`}>
                                         {scoreTier.badge}
                                     </span>
-                                    <h3 className="mt-2 font-poppins text-xl font-bold text-slate-900">
+                                    <h3 className="font-serif-display tabular-nums mt-2 text-xl font-semibold text-white">
                                         {scoreTier.title} ({finalPercent}%)
                                     </h3>
-                                    <p className="mt-2 font-inter text-xs text-slate-600 sm:text-sm">
+                                    <p className="mt-2 text-xs text-rose-100/85 sm:text-sm">
                                         {scoreTier.desc}
                                     </p>
                                 </div>
                             </div>
 
                             {/* Share result with friend */}
-                            <div className="mt-6 space-y-3 max-w-md mx-auto">
+                            <div className="mx-auto mt-6 max-w-md space-y-3">
                                 <a
                                     href={`https://api.whatsapp.com/send?text=${encodeURIComponent(whatsappReplyText)}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#25D366] py-3.5 font-poppins text-sm font-bold text-white shadow-md shadow-emerald-500/20 transition-all hover:bg-[#20ba59] active:scale-[0.99]"
+                                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#15803d] py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#166534]"
                                 >
-                                    <MessageCircle size={18} />
-                                    Send Score to {targetName} on WhatsApp 🟢
+                                    <MessageCircle size={18} strokeWidth={1.5} />
+                                    Send Score to {targetName} on WhatsApp
                                 </a>
 
                                 <button
@@ -442,17 +439,17 @@ export function FriendshipQuizClient({ initialBy = "", initialA = "" }: Friendsh
                                         setMode("create");
                                         setCreatorStep("name");
                                     }}
-                                    className="flex w-full items-center justify-center gap-2 rounded-2xl border border-emerald-300 bg-white py-3.5 font-poppins text-sm font-bold text-emerald-700 shadow-xs transition-all hover:bg-emerald-50 active:scale-[0.99]"
+                                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#fecdd3] bg-[#fff5f6] py-3.5 text-sm font-semibold text-[#be185d] transition-colors duration-200 hover:bg-[#ffe4e6]"
                                 >
-                                    <Sparkles size={16} />
-                                    Now Create YOUR Own Quiz (Put on Status) 🚀
+                                    <Sparkles size={16} strokeWidth={1.5} />
+                                    Now Create YOUR Own Quiz (Put on Status)
                                 </button>
 
                                 <Link
                                     href={`/?name1=${encodeURIComponent(answererName)}&name2=${encodeURIComponent(targetName)}`}
-                                    className="flex items-center justify-center gap-1.5 rounded-xl border border-pink-200 bg-pink-50/70 py-2.5 font-poppins text-xs font-bold text-pink-700 transition-colors hover:bg-pink-100"
+                                    className="flex items-center justify-center gap-1.5 rounded-xl border border-[#fecdd3] bg-white py-2.5 text-xs font-semibold text-[#be185d] transition-colors duration-200 hover:bg-[#fff1f2]"
                                 >
-                                    <Heart size={14} className="text-pink-500" />
+                                    <Heart size={14} strokeWidth={1.5} className="text-[#be185d]" />
                                     Also Run FLAMES with {targetName}
                                 </Link>
                             </div>
@@ -461,29 +458,27 @@ export function FriendshipQuizClient({ initialBy = "", initialA = "" }: Friendsh
                 </div>
             )}
 
-            {/* ═══════════════════════════════════════════════
-                MODE B: CREATING YOUR OWN QUIZ
-            ═══════════════════════════════════════════════ */}
+            {/* MODE B: CREATING YOUR OWN QUIZ */}
             {mode === "create" && (
                 <div>
                     {creatorStep === "name" && (
                         <div>
                             <div className="text-center">
-                                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 font-inter text-xs font-semibold text-emerald-800">
-                                    <Sparkles size={13} className="text-emerald-600" />
+                                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#fecdd3] bg-[#fff1f2] px-3 py-1 text-xs font-medium text-[#9f1239]">
+                                    <Sparkles size={13} strokeWidth={1.5} className="text-[#be185d]" />
                                     Create Friendship Dare 2026
                                 </span>
-                                <h2 className="mt-3 font-poppins text-2xl font-bold text-slate-900 sm:text-3xl">
+                                <h2 className="font-serif-display mt-3 text-2xl font-semibold text-[#260917] sm:text-3xl">
                                     Create Your Friendship Quiz
                                 </h2>
-                                <p className="mt-2 font-inter text-sm text-slate-600">
+                                <p className="mt-2 text-sm text-[#6d283d]">
                                     Answer 6 quick questions about yourself, get your custom WhatsApp dare link, and see how well your friends actually know you!
                                 </p>
                             </div>
 
-                            <form onSubmit={handleStartCreatorQuiz} className="mt-6 space-y-4 max-w-md mx-auto">
+                            <form onSubmit={handleStartCreatorQuiz} className="mx-auto mt-6 max-w-md space-y-4">
                                 <div>
-                                    <label className="mb-1 block font-inter text-xs font-semibold text-slate-700">
+                                    <label className="mb-1.5 block text-xs font-medium text-[#6d283d]">
                                         Your Name
                                     </label>
                                     <div className="relative">
@@ -494,11 +489,12 @@ export function FriendshipQuizClient({ initialBy = "", initialA = "" }: Friendsh
                                             placeholder="Enter your name (e.g. Rahul, Sneha)..."
                                             maxLength={30}
                                             required
-                                            className="w-full rounded-2xl border border-emerald-200 px-4 py-3 font-poppins text-sm text-slate-900 transition-all focus:border-emerald-500 focus:outline-hidden focus:ring-2 focus:ring-emerald-200"
+                                            className="w-full rounded-xl border border-[#fecdd3] bg-[#fff5f6]/60 px-4 py-3 text-sm text-[#260917] placeholder-[#883d52]/50 transition-colors duration-200 focus:border-[#be185d] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#be185d]/15"
                                         />
                                         <User
                                             size={16}
-                                            className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"
+                                            strokeWidth={1.5}
+                                            className="absolute right-4 top-1/2 -translate-y-1/2 text-[#883d52]"
                                         />
                                     </div>
                                 </div>
@@ -506,9 +502,9 @@ export function FriendshipQuizClient({ initialBy = "", initialA = "" }: Friendsh
                                 <button
                                     type="submit"
                                     disabled={!creatorName.trim()}
-                                    className="w-full rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 py-3.5 font-poppins text-sm font-bold text-white shadow-md shadow-emerald-600/25 transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50"
+                                    className="w-full cursor-pointer rounded-xl bg-[#be185d] py-3.5 text-sm font-semibold text-white shadow-xs transition-colors duration-200 hover:bg-[#9f1239] disabled:cursor-not-allowed disabled:opacity-55"
                                 >
-                                    Start Answering Your 6 Questions 🚀
+                                    Start Answering Your 6 Questions
                                 </button>
                             </form>
                         </div>
@@ -516,25 +512,25 @@ export function FriendshipQuizClient({ initialBy = "", initialA = "" }: Friendsh
 
                     {creatorStep === "questions" && (
                         <div>
-                            <div className="mb-4 flex items-center justify-between text-xs font-semibold text-slate-500">
+                            <div className="mb-4 flex items-center justify-between text-xs font-medium text-[#883d52]">
                                 <span>
-                                    Creator: <strong className="text-emerald-700">{creatorName}</strong>
+                                    Creator: <strong className="font-semibold text-[#be185d]">{creatorName}</strong>
                                 </span>
-                                <span>
+                                <span className="tabular-nums">
                                     Question {creatorCurrentQ + 1} of {QUESTIONS.length}
                                 </span>
                             </div>
-                            <div className="mb-6 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                            <div className="mb-6 h-2 w-full overflow-hidden rounded-full bg-[#ffe4e6]">
                                 <div
-                                    className="h-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-300"
+                                    className="h-full bg-[#be185d] transition-[width] duration-300"
                                     style={{ width: `${((creatorCurrentQ + 1) / QUESTIONS.length) * 100}%` }}
                                 />
                             </div>
 
-                            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-600">
+                            <span className="text-xs font-semibold text-[#be185d]">
                                 Choose YOUR answer:
                             </span>
-                            <h3 className="mt-1 font-poppins text-lg font-bold text-slate-900 sm:text-xl">
+                            <h3 className="font-serif-display mt-1 text-lg font-semibold text-[#260917] sm:text-xl">
                                 {QUESTIONS[creatorCurrentQ].titleCreator}
                             </h3>
 
@@ -544,7 +540,7 @@ export function FriendshipQuizClient({ initialBy = "", initialA = "" }: Friendsh
                                         key={idx}
                                         type="button"
                                         onClick={() => handleCreatorPickOption(idx)}
-                                        className="w-full rounded-2xl border border-slate-200/90 bg-slate-50/70 p-4 text-left font-inter text-sm font-medium text-slate-800 transition-all hover:border-emerald-500 hover:bg-emerald-50/70 active:scale-[0.99]"
+                                        className="w-full cursor-pointer rounded-xl border border-[#fecdd3] bg-[#fff5f6]/70 p-4 text-left text-sm font-medium text-[#260917] transition-colors duration-200 hover:border-[#be185d] hover:bg-[#fff1f2]"
                                     >
                                         {optText}
                                     </button>
@@ -555,30 +551,31 @@ export function FriendshipQuizClient({ initialBy = "", initialA = "" }: Friendsh
 
                     {creatorStep === "ready" && (
                         <div className="text-center">
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 font-inter text-xs font-semibold text-emerald-800">
-                                🎉 Quiz Ready!
+                            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#fecdd3] bg-[#fff1f2] px-3 py-1 text-xs font-medium text-[#9f1239]">
+                                Quiz Ready
                             </span>
 
-                            <h2 className="mt-3 font-poppins text-2xl font-bold text-slate-900 sm:text-3xl">
-                                Your Quiz Link is Ready, {creatorName}!
+                            <h2 className="font-serif-display mt-3 text-2xl font-semibold text-[#260917] sm:text-3xl">
+                                Your Quiz Link is Ready, {creatorName}
                             </h2>
-                            <p className="mt-2 font-inter text-sm text-slate-600">
+                            <p className="mt-2 text-sm text-[#6d283d]">
                                 Share this on your WhatsApp Status or send it to friends. See who gets 6/6!
                             </p>
 
-                            <div className="mt-6 space-y-4 max-w-md mx-auto">
-                                <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 text-left">
-                                    <span className="font-inter text-[11px] font-semibold text-slate-500">
+                            <div className="mx-auto mt-6 max-w-md space-y-4">
+                                <div className="rounded-2xl border border-[#fecdd3] bg-[#fff1f2] p-4 text-left">
+                                    <span className="text-xs font-medium text-[#883d52]">
                                         Your Challenge Link
                                     </span>
-                                    <div className="mt-1 flex items-center justify-between gap-2 overflow-hidden rounded-xl border border-emerald-200 bg-white px-3 py-2 text-xs font-medium text-slate-700">
+                                    <div className="mt-1.5 flex items-center justify-between gap-2 overflow-hidden rounded-xl border border-[#fecdd3] bg-white px-3 py-2.5 text-xs font-medium text-[#260917]">
                                         <span className="truncate">{generatedLink}</span>
                                         <button
                                             type="button"
                                             onClick={() => handleCopy(generatedLink)}
-                                            className="shrink-0 text-emerald-600 hover:text-emerald-700 font-semibold"
+                                            className="shrink-0 cursor-pointer font-semibold text-[#be185d] hover:text-[#9f1239]"
+                                            aria-label="Copy quiz link"
                                         >
-                                            {copied ? <Check size={16} /> : <Copy size={16} />}
+                                            {copied ? <Check size={16} strokeWidth={1.5} /> : <Copy size={16} strokeWidth={1.5} />}
                                         </button>
                                     </div>
                                 </div>
@@ -589,25 +586,25 @@ export function FriendshipQuizClient({ initialBy = "", initialA = "" }: Friendsh
                                     )}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#25D366] py-3.5 font-poppins text-sm font-bold text-white shadow-md shadow-emerald-500/20 transition-all hover:bg-[#20ba59] active:scale-[0.99]"
+                                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#15803d] py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#166534]"
                                 >
-                                    <Share2 size={18} />
-                                    Share on WhatsApp Status 🟢
+                                    <Share2 size={18} strokeWidth={1.5} />
+                                    Share on WhatsApp Status
                                 </a>
 
                                 <button
                                     type="button"
                                     onClick={() => handleCopy(generatedLink)}
-                                    className="flex w-full items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white py-3.5 font-poppins text-sm font-semibold text-slate-700 shadow-xs transition-all hover:bg-slate-50 active:scale-[0.99]"
+                                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#fecdd3] bg-white py-3.5 text-sm font-semibold text-[#260917] transition-colors duration-200 hover:bg-[#fff5f6]"
                                 >
                                     {copied ? (
                                         <>
-                                            <CheckCircle2 size={18} className="text-emerald-500" />
-                                            Copied to Clipboard!
+                                            <CheckCircle2 size={18} strokeWidth={1.5} className="text-emerald-600" />
+                                            Copied to Clipboard
                                         </>
                                     ) : (
                                         <>
-                                            <Copy size={18} />
+                                            <Copy size={18} strokeWidth={1.5} />
                                             Copy Link for Instagram Story / Bio
                                         </>
                                     )}
@@ -620,9 +617,9 @@ export function FriendshipQuizClient({ initialBy = "", initialA = "" }: Friendsh
                                         setCreatorName("");
                                         setGeneratedLink("");
                                     }}
-                                    className="inline-flex items-center gap-1 text-xs font-semibold text-slate-400 hover:text-slate-600 pt-2"
+                                    className="inline-flex cursor-pointer items-center gap-1.5 pt-2 text-xs font-medium text-[#883d52] hover:text-[#260917]"
                                 >
-                                    <RotateCcw size={12} />
+                                    <RotateCcw size={13} strokeWidth={1.5} />
                                     Create a new quiz
                                 </button>
                             </div>

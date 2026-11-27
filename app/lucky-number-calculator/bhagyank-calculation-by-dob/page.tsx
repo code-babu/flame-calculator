@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Sparkles, Moon, Sun, ArrowRight, HelpCircle, Compass, Calculator, Briefcase, ShieldCheck } from "lucide-react";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { Moon, Sun, ArrowRight, HelpCircle, Compass, Calculator, ShieldCheck } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection, DEFAULT_RELATED_ITEMS } from "@/components/RelatedToolsSection";
 
 const pageTitle = "Bhagyank Calculation: Find Your Life Path Destiny Number";
@@ -147,7 +147,7 @@ const BHAGYANK_CAREER_TABLE = [
 
 export default function BhagyankCalculationPage() {
     return (
-        <main className="min-h-screen bg-background text-foreground antialiased selection:bg-rose-500/20">
+        <main className="min-h-screen bg-[#fff5f6] text-[#260917] antialiased">
             {/* Schema Scripts */}
             <script
                 id="article-schema-bhagyank"
@@ -165,68 +165,52 @@ export default function BhagyankCalculationPage() {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
             />
 
-            {/* Breadcrumb Navigation */}
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-6">
-                <Breadcrumbs
-                    items={[
-                        { label: "Home", href: "/" },
-                        { label: "Lucky Number Calculator", href: "/lucky-number-calculator" },
-                        { label: "Bhagyank Calculation", href: "/lucky-number-calculator/bhagyank-calculation-by-dob" },
-                    ]}
-                />
-            </div>
-
-            {/* Header / Hero */}
-            <header className="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-6 text-center">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/25 text-rose-700 dark:text-rose-300 text-xs sm:text-sm font-semibold mb-4">
-                    <Moon className="w-4 h-4 text-rose-500" />
-                    <span>Destiny &amp; Life Path Numerology</span>
-                </div>
-
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground font-serif">
-                    Bhagyank Calculation: How to Find Your Destiny Number by Date of Birth
-                </h1>
-
-                {/* Opening paragraph with primary and secondary keywords */}
-                <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-                    Master precise <strong className="text-foreground">bhagyank calculation</strong> to uncover your true life purpose and vocational blueprint. Learn step-by-step <strong className="text-foreground">how to calculate bhagyank</strong> using our worked examples, and understand how <strong className="text-foreground">destiny number calculation by date of birth</strong> dictates your adult success.
-                </p>
-            </header>
+            <PageHero
+                breadcrumbs={[
+                    { label: "Home", href: "/" },
+                    { label: "Lucky Number Calculator", href: "/lucky-number-calculator" },
+                    { label: "Bhagyank Calculation", href: "/lucky-number-calculator/bhagyank-calculation-by-dob" },
+                ]}
+                eyebrow="Destiny & Life Path Numerology"
+                title="Bhagyank Calculation: How to Find Your Destiny Number by Date of Birth"
+                description="Master precise bhagyank calculation to uncover your true life purpose and vocational blueprint. Learn step-by-step how to calculate bhagyank using worked examples."
+                align="center"
+            />
 
             {/* High-Converting Parent CTA Banner */}
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4">
-                <div className="bg-gradient-to-r from-rose-500 via-purple-500 to-indigo-600 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-4">
+                <div className="velvet-surface border border-rose-200/15 rounded-3xl p-6 sm:p-8 text-white shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
                     <div className="text-center md:text-left space-y-2">
-                        <span className="text-xs font-bold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full">
+                        <span className="inline-block text-xs font-semibold text-[#fda4af] bg-white/10 border border-white/15 px-3 py-1 rounded-full">
                             Free Automated Calculation
                         </span>
-                        <h2 className="text-xl sm:text-2xl font-bold">
+                        <h2 className="text-xl sm:text-2xl font-bold font-serif">
                             Find Your Bhagyank Using Our Free Calculator
                         </h2>
-                        <p className="text-sm text-white/90 max-w-md">
+                        <p className="text-sm text-rose-100/80 max-w-md">
                             Eliminate manual math errors. Select your exact day, month, and year of birth to reveal your Bhagyank, Mulank, and planetary alignments instantly.
                         </p>
                     </div>
 
                     <Link
                         href="/lucky-number-calculator"
-                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white text-slate-900 font-bold text-sm shadow-md hover:bg-slate-50 hover:scale-105 active:scale-95 transition-all shrink-0 cursor-pointer"
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-[#260917] font-semibold text-sm shadow-sm hover:bg-[#ffe4e6] transition-colors shrink-0 cursor-pointer"
                     >
-                        <Calculator className="w-4 h-4 text-rose-600" />
+                        <Calculator className="w-4 h-4 text-[#be185d]" strokeWidth={1.5} />
                         <span>Launch Calculator</span>
-                        <ArrowRight className="w-4 h-4 text-slate-700" />
+                        <ArrowRight className="w-4 h-4 text-[#be185d]" strokeWidth={1.5} />
                     </Link>
                 </div>
             </div>
 
             {/* GEO / AI Overview Citable Answer Capsule */}
             <section className="max-w-4xl mx-auto px-4 sm:px-6 mt-6">
-                <div className="bg-secondary/40 border border-border rounded-2xl p-6 shadow-sm">
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-2">
-                        <Compass className="w-4 h-4" />
+                <div className="bg-[#fff1f2] border border-[#fecdd3] border-l-4 border-l-[#be185d] rounded-2xl p-6 shadow-xs">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#be185d] mb-2">
+                        <Compass className="w-4 h-4" strokeWidth={1.5} />
                         Quick Definition &bull; AI Overview Capsule
                     </div>
-                    <p className="text-sm sm:text-base text-foreground leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#4c1026] leading-relaxed">
                         Bhagyank (often called Destiny Number, Fate Number, or Life Path Number in Western numerology) is calculated by adding every single digit of an individual&apos;s complete date of birth (Day + Month + Year) and continuously reducing the sum until a single root digit from 1 to 9 is achieved. While your Mulank governs your inherent nature in youth, Bhagyank activates with full force after age 30 to 35, dictating your overarching life mission, professional peaks, karmic debts, and legacy.
                     </p>
                 </div>
@@ -236,42 +220,42 @@ export default function BhagyankCalculationPage() {
             <article className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-12">
                 {/* Section 1: Step-by-Step Worked Examples */}
                 <section className="space-y-4">
-                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-[#260917] font-serif">
                         Step-by-Step Bhagyank Calculation with Worked Examples
                     </h2>
-                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#6d283d] leading-relaxed">
                         Follow this simple 3-stage mathematical procedure to compute the Bhagyank for any calendar date:
                     </p>
 
                     <div className="space-y-4">
-                        <div className="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-3">
-                            <span className="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">
+                        <div className="bg-white border border-[#fecdd3] rounded-2xl p-6 shadow-xs space-y-3">
+                            <span className="text-xs font-semibold text-[#be185d]">
                                 Worked Example 1: Full Standard Birthdate
                             </span>
-                            <h3 className="text-lg font-bold text-foreground">
+                            <h3 className="text-lg font-bold text-[#260917]">
                                 Date of Birth: 15 August 1995 (15-08-1995)
                             </h3>
-                            <div className="space-y-2 text-xs sm:text-sm font-mono text-muted-foreground bg-secondary/40 rounded-xl p-4">
-                                <p><strong>Step 1 (Sum all digits):</strong> 1 + 5 + 0 + 8 + 1 + 9 + 9 + 5 = 38</p>
-                                <p><strong>Step 2 (Reduce first sum):</strong> 3 + 8 = 11</p>
-                                <p><strong>Step 3 (Reduce to single digit):</strong> 1 + 1 = <strong>2</strong></p>
-                                <p className="text-foreground font-sans font-semibold pt-1">
+                            <div className="space-y-2 text-xs sm:text-sm font-mono text-[#6d283d] bg-[#fff1f2] border border-[#fecdd3] rounded-xl p-4 tabular-nums">
+                                <p><strong className="text-[#260917]">Step 1 (Sum all digits):</strong> 1 + 5 + 0 + 8 + 1 + 9 + 9 + 5 = 38</p>
+                                <p><strong className="text-[#260917]">Step 2 (Reduce first sum):</strong> 3 + 8 = 11</p>
+                                <p><strong className="text-[#260917]">Step 3 (Reduce to single digit):</strong> 1 + 1 = <strong className="text-[#be185d]">2</strong></p>
+                                <p className="text-[#260917] font-sans font-semibold pt-1">
                                     Result: Bhagyank is <strong>2</strong> (Ruled by Moon &bull; Chandra).
                                 </p>
                             </div>
                         </div>
 
-                        <div className="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-3">
-                            <span className="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">
+                        <div className="bg-white border border-[#fecdd3] rounded-2xl p-6 shadow-xs space-y-3">
+                            <span className="text-xs font-semibold text-[#be185d]">
                                 Worked Example 2: Landmark Historic Date
                             </span>
-                            <h3 className="text-lg font-bold text-foreground">
+                            <h3 className="text-lg font-bold text-[#260917]">
                                 Date of Birth: 15 August 1947 (15-08-1947)
                             </h3>
-                            <div className="space-y-2 text-xs sm:text-sm font-mono text-muted-foreground bg-secondary/40 rounded-xl p-4">
-                                <p><strong>Step 1 (Sum all digits):</strong> 1 + 5 + 0 + 8 + 1 + 9 + 4 + 7 = 35</p>
-                                <p><strong>Step 2 (Reduce sum):</strong> 3 + 5 = <strong>8</strong></p>
-                                <p className="text-foreground font-sans font-semibold pt-1">
+                            <div className="space-y-2 text-xs sm:text-sm font-mono text-[#6d283d] bg-[#fff1f2] border border-[#fecdd3] rounded-xl p-4 tabular-nums">
+                                <p><strong className="text-[#260917]">Step 1 (Sum all digits):</strong> 1 + 5 + 0 + 8 + 1 + 9 + 4 + 7 = 35</p>
+                                <p><strong className="text-[#260917]">Step 2 (Reduce sum):</strong> 3 + 5 = <strong className="text-[#be185d]">8</strong></p>
+                                <p className="text-[#260917] font-sans font-semibold pt-1">
                                     Result: Bhagyank is <strong>8</strong> (Ruled by Saturn &bull; Shani).
                                 </p>
                             </div>
@@ -281,30 +265,30 @@ export default function BhagyankCalculationPage() {
 
                 {/* Section 2: Bhagyank vs Mulank Role Transition */}
                 <section className="space-y-4">
-                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-[#260917] font-serif">
                         The Age 30 Shift: Why Bhagyank Takes Command
                     </h2>
-                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#6d283d] leading-relaxed">
                         In classical Indian Ank Shastra, your life is divided into two major astrological epochs:
                     </p>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
-                        <div className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-2">
-                            <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-bold text-sm">
-                                <Sun className="w-4 h-4" />
+                        <div className="bg-white border border-[#fecdd3] rounded-2xl p-5 shadow-xs space-y-2">
+                            <div className="flex items-center gap-2 text-[#be185d] font-bold text-sm">
+                                <Sun className="w-4 h-4" strokeWidth={1.5} />
                                 <span>Ages 0 to 30: The Mulank Phase</span>
                             </div>
-                            <p className="text-xs sm:text-sm text-muted-foreground">
+                            <p className="text-xs sm:text-sm text-[#6d283d] leading-relaxed">
                                 During childhood, schooling, and early romantic pursuits, you operate predominantly through your Mulank (birth number). Your temperament, impulses, and day-to-day reactions are steered by the planet ruling the day you were born.
                             </p>
                         </div>
 
-                        <div className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-2">
-                            <div className="flex items-center gap-2 text-rose-600 dark:text-rose-400 font-bold text-sm">
-                                <Moon className="w-4 h-4" />
+                        <div className="bg-white border border-[#fecdd3] rounded-2xl p-5 shadow-xs space-y-2">
+                            <div className="flex items-center gap-2 text-[#be185d] font-bold text-sm">
+                                <Moon className="w-4 h-4" strokeWidth={1.5} />
                                 <span>Ages 30+: The Bhagyank Phase</span>
                             </div>
-                            <p className="text-xs sm:text-sm text-muted-foreground">
+                            <p className="text-xs sm:text-sm text-[#6d283d] leading-relaxed">
                                 As you take on corporate responsibilities, marriage, parenthood, and major financial commitments, your Bhagyank takes the driver&apos;s seat. The universe aligns circumstances to fulfill your overarching destiny.
                             </p>
                         </div>
@@ -313,16 +297,16 @@ export default function BhagyankCalculationPage() {
 
                 {/* Section 3: Bhagyank Numbers 1 to 9 Career Matrix */}
                 <section className="space-y-4">
-                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-[#260917] font-serif">
                         Bhagyank Career &amp; Karmic Path Matrix (Numbers 1 to 9)
                     </h2>
-                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#6d283d] leading-relaxed">
                         Review the table below to see which professional sectors and karmic lessons align with your destiny number:
                     </p>
 
-                    <div className="overflow-x-auto rounded-2xl border border-border shadow-sm">
+                    <div className="overflow-x-auto rounded-2xl border border-[#fecdd3] bg-white shadow-xs">
                         <table className="w-full text-left text-xs sm:text-sm">
-                            <thead className="bg-secondary/70 text-foreground font-semibold border-b border-border">
+                            <thead className="bg-[#fff1f2] text-[#260917] font-semibold border-b border-[#fecdd3]">
                                 <tr>
                                     <th className="p-3.5">Bhagyank</th>
                                     <th className="p-3.5">Ruling Planet</th>
@@ -330,19 +314,19 @@ export default function BhagyankCalculationPage() {
                                     <th className="p-3.5">Key Karmic Lesson</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-border/60 bg-card">
+                            <tbody className="divide-y divide-[#fecdd3]/70">
                                 {BHAGYANK_CAREER_TABLE.map((row) => (
-                                    <tr key={row.num} className="hover:bg-secondary/20 transition-colors">
-                                        <td className="p-3.5 font-bold text-rose-600 dark:text-rose-400 text-base">
+                                    <tr key={row.num} className="hover:bg-[#fff1f2]/60 transition-colors">
+                                        <td className="p-3.5 font-bold text-[#be185d] text-base tabular-nums">
                                             {row.num}
                                         </td>
-                                        <td className="p-3.5 font-semibold text-foreground">
+                                        <td className="p-3.5 font-semibold text-[#260917]">
                                             {row.planet}
                                         </td>
-                                        <td className="p-3.5 text-muted-foreground">
+                                        <td className="p-3.5 text-[#6d283d]">
                                             {row.career}
                                         </td>
-                                        <td className="p-3.5 text-muted-foreground">
+                                        <td className="p-3.5 text-[#6d283d]">
                                             {row.lesson}
                                         </td>
                                     </tr>
@@ -355,10 +339,10 @@ export default function BhagyankCalculationPage() {
                 {/* Section 4: FAQs */}
                 <section className="space-y-6">
                     <div className="text-center sm:text-left">
-                        <span className="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">
+                        <span className="text-xs font-semibold text-[#be185d]">
                             FAQ Guide
                         </span>
-                        <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif mt-1">
+                        <h2 className="text-2xl sm:text-3xl font-bold text-[#260917] font-serif mt-1">
                             Frequently Asked Questions on Bhagyank
                         </h2>
                     </div>
@@ -367,13 +351,13 @@ export default function BhagyankCalculationPage() {
                         {faqSchema.mainEntity.map((faq, index) => (
                             <div
                                 key={index}
-                                className="bg-card border border-border rounded-2xl p-5 sm:p-6 shadow-sm hover:border-rose-500/30 transition-colors"
+                                className="bg-white border border-[#fecdd3] rounded-2xl p-5 sm:p-6 shadow-xs hover:border-[#fb7185] transition-colors"
                             >
-                                <h3 className="text-base sm:text-lg font-bold text-foreground flex items-start gap-2.5">
-                                    <HelpCircle className="w-5 h-5 text-rose-500 shrink-0 mt-0.5" />
+                                <h3 className="text-base sm:text-lg font-bold text-[#260917] flex items-start gap-2.5">
+                                    <HelpCircle className="w-5 h-5 text-[#be185d] shrink-0 mt-0.5" strokeWidth={1.5} />
                                     <span>{faq.name}</span>
                                 </h3>
-                                <p className="mt-2.5 text-xs sm:text-sm text-muted-foreground leading-relaxed pl-7">
+                                <p className="mt-2.5 text-xs sm:text-sm text-[#6d283d] leading-relaxed pl-7">
                                     {faq.acceptedAnswer.text}
                                 </p>
                             </div>
@@ -382,18 +366,18 @@ export default function BhagyankCalculationPage() {
                 </section>
 
                 {/* Trust Seal */}
-                <section className="bg-secondary/30 border border-border rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-                    <ShieldCheck className="w-10 h-10 text-rose-500 shrink-0" />
+                <section className="bg-[#fff1f2] border border-[#fecdd3] rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                    <ShieldCheck className="w-10 h-10 text-[#be185d] shrink-0" strokeWidth={1.5} />
                     <div>
-                        <h4 className="text-sm font-bold text-foreground">
+                        <h4 className="text-sm font-bold text-[#260917]">
                             Calculate Your Complete Destiny Profile Today
                         </h4>
-                        <p className="text-xs text-muted-foreground mt-1">
+                        <p className="text-xs text-[#6d283d] mt-1">
                             Discover your Mulank, Bhagyank, auspicious colors, and compatible partner numbers simultaneously on our
                             {" "}
                             <Link
                                 href="/lucky-number-calculator"
-                                className="text-rose-600 dark:text-rose-400 font-semibold underline underline-offset-2 hover:text-rose-700"
+                                className="text-[#be185d] font-semibold underline underline-offset-2 hover:text-[#9f1239] cursor-pointer"
                             >
                                 Lucky Number by Date of Birth Calculator
                             </Link>
@@ -403,15 +387,12 @@ export default function BhagyankCalculationPage() {
                 </section>
             </article>
 
-            {/* Related Tools Suite */}
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 pb-12">
-                <RelatedToolsSection
-                    eyebrow="Related Destiny & Compatibility Tools"
-                    title="Deepen Your Cosmic Analysis"
-                    description="Compare your life path with our complete collection of relationship compatibility tests, percentage meters, and horoscope tools."
-                    items={DEFAULT_RELATED_ITEMS.filter((item) => item.href !== "/lucky-number-calculator/bhagyank-calculation-by-dob")}
-                />
-            </div>
+            <RelatedToolsSection
+                eyebrow="Related Destiny & Compatibility Tools"
+                title="Deepen Your Cosmic Analysis"
+                description="Compare your life path with our complete collection of relationship compatibility tests, percentage meters, and horoscope tools."
+                items={DEFAULT_RELATED_ITEMS.filter((item) => item.href !== "/lucky-number-calculator/bhagyank-calculation-by-dob")}
+            />
         </main>
     );
 }

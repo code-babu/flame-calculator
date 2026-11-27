@@ -1,18 +1,16 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { 
-    HeartHandshake, 
-    ShieldCheck, 
-    Calculator, 
-    Sparkles, 
-    Users, 
-    Award, 
-    Flame, 
-    CheckCircle2, 
-    Lock
+import {
+    ShieldCheck,
+    Calculator,
+    Users,
+    Award,
+    Flame,
+    CheckCircle2,
+    Lock,
 } from "lucide-react";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
 const pageTitle = "About FLAMES Calculator — Mission, Math & Editorial Team";
@@ -70,20 +68,23 @@ const aboutSchema = {
             jobTitle: "Founder & Lead Computational Engineer",
             image: "https://www.flamecalculator.in/authors/danish-khan.jpg",
             url: "https://www.flamecalculator.in/author/danish-khan",
-            description: "Software engineer and algorithm designer passionate about nostalgic software, combinatorial mathematics, and delightful privacy-first user experiences.",
+            description:
+                "Software engineer and algorithm designer passionate about nostalgic software, combinatorial mathematics, and delightful privacy-first user experiences.",
         },
         employee: [
             {
                 "@type": "Person",
                 name: "Priya Sharma",
                 jobTitle: "Editorial Director & Relationship Culture Researcher",
-                description: "Writer and pop-culture archivist specializing in retro childhood games, social anthropology, and relationship psychology.",
+                description:
+                    "Writer and pop-culture archivist specializing in retro childhood games, social anthropology, and relationship psychology.",
             },
             {
                 "@type": "Person",
                 name: "Rohan Varma",
                 jobTitle: "UI/UX & Interactive Design Lead",
-                description: "Product designer specializing in micro-interactions, responsive paper simulators, and accessible web standards.",
+                description:
+                    "Product designer specializing in micro-interactions, responsive paper simulators, and accessible web standards.",
             },
         ],
     },
@@ -91,158 +92,147 @@ const aboutSchema = {
 
 export default function AboutPage() {
     return (
-        <main className="min-h-screen bg-slate-50/50 text-slate-800">
+        <main className="min-h-screen bg-[#fff5f6] text-[#260917]">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }}
             />
 
-            {/* Header Hero */}
-            <header className="border-b border-pink-100/60 bg-gradient-to-b from-pink-50/70 via-white to-transparent px-5 pb-14 pt-32 sm:pt-36">
-                <div className="mx-auto max-w-4xl">
-                    <Breadcrumbs items={[{ label: "About Us" }]} className="mb-6" />
-
-                    <div className="inline-flex items-center gap-2 rounded-full border border-pink-200 bg-white/80 px-3.5 py-1 text-xs font-semibold text-pink-600 shadow-2xs">
-                        <HeartHandshake size={14} /> Our Mission &amp; Methodology
+            <PageHero
+                breadcrumbs={[{ label: "About Us" }]}
+                eyebrow="Mission & methodology"
+                title="Preserving 90s school romance through transparent math"
+                description="FLAMES Calculator brings back 1990s notebook games with fast, deterministic math and zero data collection."
+            >
+                <div className="mt-8 grid grid-cols-2 gap-3 border-t border-rose-200/15 pt-6 sm:grid-cols-4">
+                    <div className="rounded-xl border border-rose-200/15 bg-[#340e21]/90 p-4 text-center">
+                        <p className="font-mono text-2xl font-medium tabular-nums text-[#fb7185] sm:text-3xl">100%</p>
+                        <p className="mt-1 text-xs text-[#fecdd3]/80">Deterministic math</p>
                     </div>
-
-                    <h1 className="mt-4 font-poppins text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-                        Preserving 90s School Romance Through Transparent Math
-                    </h1>
-
-                    <p className="mt-5 font-inter text-lg leading-relaxed text-slate-600">
-                        FLAMES Calculator brings back 1990s school memories. Millions of students secretly played FLAMES in their notebooks. We built a fast, free, and private website so you can relive this classic love game online.
-                    </p>
-
-                    {/* Stats Grid */}
-                    <div className="mt-8 grid grid-cols-2 gap-4 border-t border-slate-200/60 pt-6 sm:grid-cols-4">
-                        <div className="rounded-2xl border border-pink-100 bg-white/70 p-4 text-center">
-                            <p className="font-poppins text-2xl font-bold text-pink-600 sm:text-3xl">100%</p>
-                            <p className="mt-1 font-inter text-xs text-slate-500">Deterministic Math</p>
-                        </div>
-                        <div className="rounded-2xl border border-purple-100 bg-white/70 p-4 text-center">
-                            <p className="font-poppins text-2xl font-bold text-purple-600 sm:text-3xl">0%</p>
-                            <p className="mt-1 font-inter text-xs text-slate-500">Data Tracked / Stored</p>
-                        </div>
-                        <div className="rounded-2xl border border-rose-100 bg-white/70 p-4 text-center">
-                            <p className="font-poppins text-2xl font-bold text-rose-600 sm:text-3xl">1990s</p>
-                            <p className="mt-1 font-inter text-xs text-slate-500">Authentic Heritage</p>
-                        </div>
-                        <div className="rounded-2xl border border-amber-100 bg-white/70 p-4 text-center">
-                            <p className="font-poppins text-2xl font-bold text-amber-600 sm:text-3xl">6</p>
-                            <p className="mt-1 font-inter text-xs text-slate-500">Canonical Outcomes</p>
-                        </div>
+                    <div className="rounded-xl border border-rose-200/15 bg-[#340e21]/90 p-4 text-center">
+                        <p className="font-mono text-2xl font-medium tabular-nums text-[#34d399] sm:text-3xl">0%</p>
+                        <p className="mt-1 text-xs text-[#fecdd3]/80">Data tracked</p>
+                    </div>
+                    <div className="rounded-xl border border-rose-200/15 bg-[#340e21]/90 p-4 text-center">
+                        <p className="font-mono text-2xl font-medium tabular-nums text-[#fbbf24] sm:text-3xl">1990s</p>
+                        <p className="mt-1 text-xs text-[#fecdd3]/80">Paper heritage</p>
+                    </div>
+                    <div className="rounded-xl border border-rose-200/15 bg-[#340e21]/90 p-4 text-center">
+                        <p className="font-mono text-2xl font-medium tabular-nums text-[#c084fc] sm:text-3xl">6</p>
+                        <p className="mt-1 text-xs text-[#fecdd3]/80">Canonical outcomes</p>
                     </div>
                 </div>
-            </header>
+            </PageHero>
 
-            {/* Main Content Sections */}
-            <div className="mx-auto max-w-4xl px-5 py-12 sm:px-6">
-                <article className="space-y-12 font-inter text-base leading-relaxed text-slate-700 sm:text-lg">
-                    
-                    {/* Section 1: The Origin Story */}
+            <div className="mx-auto max-w-4xl px-6 py-14">
+                <article className="space-y-12 text-base leading-relaxed text-[#6d283d]">
+                    {/* Section 1: Origin Story */}
                     <section className="space-y-4">
-                        <div className="flex items-center gap-2 font-poppins text-xs font-bold uppercase tracking-wider text-pink-600">
-                            <Sparkles size={16} />
-                            <span>The Origin Story</span>
-                        </div>
-                        <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                            From Torn Notebook Pages to Modern Web Engineering
+                        <p className="inline-flex items-center gap-2 text-xs font-medium text-[#be185d]">
+                            <span className="h-3 w-0.5 bg-[#be185d]" aria-hidden="true" />
+                            The origin story
+                        </p>
+                        <h2 className="font-serif-display text-2xl font-medium tracking-[-0.02em] text-[#260917] sm:text-3xl">
+                            From torn notebook pages to modern web engineering
                         </h2>
                         <p>
-                            Before smartphones and dating apps existed, students had a fun way to test romance: <strong>the paper FLAMES game</strong>. Friends played it during lunch breaks and study halls. You wrote two names, crossed out matching letters with a pen, and counted what was left.
+                            Before smartphones and dating apps existed, students had a simple way to test romance:{" "}
+                            <strong className="font-medium text-[#260917]">the paper FLAMES game</strong>. You wrote two names, crossed out matching letters with a pen, and counted what remained.
                         </p>
                         <p>
-                            Over time, early websites replaced this simple game with random generators or spammy ads. In 2024, our team set out to fix that. We wanted to build a clean, accurate home for FLAMES.
-                        </p>
-                        <p>
-                            We launched <strong>FLAMES Calculator</strong> with one goal: give you the real nostalgia of the 90s paper game with modern speed and complete privacy.
+                            Over time, early websites replaced those rules with random number generators and cluttered popups. In 2024, we built{" "}
+                            <strong className="font-medium text-[#260917]">FLAMES Calculator</strong> to restore the exact 90s notebook experience with instant speed and complete privacy.
                         </p>
                     </section>
 
-                    {/* Section 2: Mathematical Rigor & Methodology */}
-                    <section className="space-y-4 rounded-3xl border border-pink-100 bg-gradient-to-br from-pink-50/50 via-white to-purple-50/30 p-6 sm:p-8">
-                        <div className="flex items-center gap-2 font-poppins text-xs font-bold uppercase tracking-wider text-purple-600">
-                            <Calculator size={16} />
-                            <span>Algorithmic Methodology</span>
+                    {/* Section 2: Mathematical Rigor */}
+                    <section className="space-y-4 rounded-2xl border border-[#fecdd3] bg-white p-6 sm:p-8">
+                        <div className="flex items-center gap-2 text-xs font-medium text-[#be185d]">
+                            <Calculator size={15} strokeWidth={1.5} />
+                            <span>Algorithmic methodology</span>
                         </div>
-                        <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                            Our 100% Deterministic Mathematical Standard
+                        <h2 className="font-serif-display text-2xl font-medium tracking-[-0.02em] text-[#260917] sm:text-3xl">
+                            Our deterministic mathematical standard
                         </h2>
-                        <p>
-                            Generic love testers pick random numbers. Our calculator uses the exact step-by-step rules from 1990s school notebooks:
+                        <p className="text-sm sm:text-base">
+                            Generic love testers pick random numbers. Our calculator follows the exact step-by-step rules from 1990s school notebooks:
                         </p>
-                        <div className="space-y-3 font-inter text-sm text-slate-700">
-                            <div className="flex items-start gap-3 rounded-xl bg-white p-4 shadow-2xs border border-slate-200/60">
-                                <CheckCircle2 className="mt-0.5 shrink-0 text-pink-600" size={18} />
+                        <div className="space-y-3 text-sm text-[#6d283d]">
+                            <div className="flex items-start gap-3 rounded-xl border border-[#fecdd3] bg-[#fff5f6] p-4">
+                                <CheckCircle2 className="mt-0.5 shrink-0 text-[#be185d]" size={17} strokeWidth={1.5} />
                                 <div>
-                                    <strong className="text-slate-900">Pairwise Letter Cancellation:</strong> Common characters across both names are stripped pair-by-pair (case-insensitive, whitespace-filtered) so that every occurrence is accurately matched.
+                                    <strong className="font-medium text-[#260917]">Pairwise letter cancellation:</strong>{" "}
+                                    Common characters across both names are stripped pair-by-pair (case-insensitive, whitespace-filtered) so every occurrence matches accurately.
                                 </div>
                             </div>
-                            <div className="flex items-start gap-3 rounded-xl bg-white p-4 shadow-2xs border border-slate-200/60">
-                                <CheckCircle2 className="mt-0.5 shrink-0 text-pink-600" size={18} />
+                            <div className="flex items-start gap-3 rounded-xl border border-[#fecdd3] bg-[#fff5f6] p-4">
+                                <CheckCircle2 className="mt-0.5 shrink-0 text-[#be185d]" size={17} strokeWidth={1.5} />
                                 <div>
-                                    <strong className="text-slate-900">Remainder Counting (N):</strong> Total remaining unmatched characters across both names are summed to define the step interval <code>N</code>.
+                                    <strong className="font-medium text-[#260917]">Remainder counting (N):</strong>{" "}
+                                    Remaining unmatched characters across both names are summed to define the step interval <code className="font-mono text-[#be185d]">N</code>.
                                 </div>
                             </div>
-                            <div className="flex items-start gap-3 rounded-xl bg-white p-4 shadow-2xs border border-slate-200/60">
-                                <CheckCircle2 className="mt-0.5 shrink-0 text-pink-600" size={18} />
+                            <div className="flex items-start gap-3 rounded-xl border border-[#fecdd3] bg-[#fff5f6] p-4">
+                                <CheckCircle2 className="mt-0.5 shrink-0 text-[#be185d]" size={17} strokeWidth={1.5} />
                                 <div>
-                                    <strong className="text-slate-900">Circular Elimination:</strong> Counting steps clockwise through <code>F-L-A-M-E-S</code>, eliminating the landed letter, and beginning the next round immediately from the succeeding character until exactly 1 letter remains.
+                                    <strong className="font-medium text-[#260917]">Circular elimination:</strong>{" "}
+                                    Counting clockwise through <code className="font-mono text-[#be185d]">F-L-A-M-E-S</code>, eliminating the landed letter, and continuing from the next character until one letter remains.
                                 </div>
                             </div>
                         </div>
-                        <p className="text-sm italic text-slate-600">
-                            This guarantees that testing the exact same two names will produce the identical result every single time — just like doing it on physical paper.
+                        <p className="text-sm text-[#883d52]">
+                            Testing the same two names always produces the identical outcome — just like on paper.
                         </p>
                     </section>
 
-                    {/* Section 3: Privacy & Zero-Retention Commitment */}
+                    {/* Section 3: Privacy */}
                     <section className="space-y-4">
-                        <div className="flex items-center gap-2 font-poppins text-xs font-bold uppercase tracking-wider text-emerald-600">
-                            <Lock size={16} />
-                            <span>Privacy &amp; Data Ethics</span>
+                        <div className="flex items-center gap-2 text-xs font-medium text-[#047857]">
+                            <Lock size={15} strokeWidth={1.5} />
+                            <span>Privacy &amp; data ethics</span>
                         </div>
-                        <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                            Zero Logging. 100% Client-Side Calculations.
+                        <h2 className="font-serif-display text-2xl font-medium tracking-[-0.02em] text-[#260917] sm:text-3xl">
+                            Zero logging. 100% client-side calculations.
                         </h2>
-                        <p>
-                            We know that testing names is an intimate, personal activity. That is why we adhere to an uncompromising privacy-first architecture:
-                        </p>
-                        <ul className="space-y-2.5 font-inter text-base text-slate-700">
+                        <ul className="space-y-3 text-sm sm:text-base">
                             <li className="flex items-start gap-2.5">
-                                <ShieldCheck size={20} className="mt-1 shrink-0 text-emerald-600" />
-                                <span><strong>No Names Are Stored:</strong> Your names never touch a database or persistent server storage. All string cancellation happens live in your device&apos;s browser memory.</span>
+                                <ShieldCheck size={18} strokeWidth={1.5} className="mt-1 shrink-0 text-[#047857]" />
+                                <span>
+                                    <strong className="font-medium text-[#260917]">No names stored:</strong>{" "}
+                                    Names never touch a database or server storage. String cancellation runs locally in browser memory.
+                                </span>
                             </li>
                             <li className="flex items-start gap-2.5">
-                                <ShieldCheck size={20} className="mt-1 shrink-0 text-emerald-600" />
-                                <span><strong>No Account or Login Required:</strong> You never have to provide an email, phone number, or social login to calculate compatibility or generate shareable story cards.</span>
+                                <ShieldCheck size={18} strokeWidth={1.5} className="mt-1 shrink-0 text-[#047857]" />
+                                <span>
+                                    <strong className="font-medium text-[#260917]">No account required:</strong>{" "}
+                                    No sign-ups, emails, or social logins needed to run tests or export story cards.
+                                </span>
                             </li>
                             <li className="flex items-start gap-2.5">
-                                <ShieldCheck size={20} className="mt-1 shrink-0 text-emerald-600" />
-                                <span><strong>Encrypted Transport:</strong> All site assets and interactions are protected via 256-bit TLS/HTTPS encryption with HTTP Strict Transport Security (HSTS).</span>
+                                <ShieldCheck size={18} strokeWidth={1.5} className="mt-1 shrink-0 text-[#047857]" />
+                                <span>
+                                    <strong className="font-medium text-[#260917]">Encrypted transport:</strong>{" "}
+                                    Protected via TLS/HTTPS encryption with HSTS.
+                                </span>
                             </li>
                         </ul>
                     </section>
 
-                    {/* Section 4: Editorial & Engineering Team */}
+                    {/* Section 4: Team */}
                     <section className="space-y-6">
-                        <div className="flex items-center gap-2 font-poppins text-xs font-bold uppercase tracking-wider text-pink-600">
-                            <Users size={16} />
-                            <span>Editorial &amp; Engineering Team</span>
+                        <div className="flex items-center gap-2 text-xs font-medium text-[#be185d]">
+                            <Users size={15} strokeWidth={1.5} />
+                            <span>Editorial &amp; engineering team</span>
                         </div>
-                        <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                            The People Behind the Platform
+                        <h2 className="font-serif-display text-2xl font-medium tracking-[-0.02em] text-[#260917] sm:text-3xl">
+                            The people behind the platform
                         </h2>
-                        <p>
-                            Our multidisciplinary team combines software engineering, combinatorics research, and pop-culture archiving to ensure every article, tool, and game is accurate, educational, and fun:
-                        </p>
 
-                        <div className="grid gap-6 sm:grid-cols-3">
-                            {/* Team Member 1 */}
-                            <div className="rounded-2xl border border-pink-200/80 bg-white p-5 shadow-xs flex flex-col justify-between">
+                        <div className="grid gap-4 sm:grid-cols-3">
+                            <div className="flex flex-col justify-between rounded-xl border border-[#fecdd3] bg-white p-5">
                                 <div>
-                                    <div className="relative h-14 w-14 overflow-hidden rounded-xl border border-pink-200 shadow-xs">
+                                    <div className="relative h-14 w-14 overflow-hidden rounded-lg border border-[#fecdd3]">
                                         <Image
                                             src="/authors/danish-khan.jpg"
                                             alt="Danish Khan"
@@ -251,95 +241,99 @@ export default function AboutPage() {
                                             className="object-cover"
                                         />
                                     </div>
-                                    <h3 className="mt-4 font-poppins text-lg font-bold text-slate-900">
-                                        <Link href="/author/danish-khan" className="hover:text-pink-600 transition">
+                                    <h3 className="mt-4 text-base font-medium text-[#260917]">
+                                        <Link href="/author/danish-khan" className="hover:text-[#be185d]">
                                             Danish Khan
                                         </Link>
                                     </h3>
-                                    <p className="font-inter text-xs font-semibold text-pink-600">Founder &amp; Computational Lead</p>
-                                    <p className="mt-3 font-inter text-xs leading-relaxed text-slate-600">
-                                        Software engineer and mathematical algorithm researcher. Designed the platform&apos;s deterministic circular modulo letter elimination engine and privacy-first architecture.
+                                    <p className="text-xs font-medium text-[#be185d]">Founder &amp; Computational Lead</p>
+                                    <p className="mt-2.5 text-xs leading-relaxed text-[#6d283d]">
+                                        Software engineer and mathematical algorithm researcher behind the deterministic letter-elimination engine.
                                     </p>
                                 </div>
-                                <div className="mt-4 pt-3 border-t border-slate-100">
-                                    <Link href="/author/danish-khan" className="font-poppins text-xs font-semibold text-pink-600 hover:text-pink-700 inline-flex items-center gap-1">
-                                        View Full Profile &amp; Bio &rarr;
+                                <div className="mt-4 border-t border-[#ffe4e6] pt-3">
+                                    <Link href="/author/danish-khan" className="text-xs font-medium text-[#be185d] hover:underline">
+                                        View profile &amp; bio →
                                     </Link>
                                 </div>
                             </div>
 
-                            {/* Team Member 2 */}
-                            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-                                <div className="grid h-12 w-12 place-items-center rounded-xl bg-purple-100 text-purple-600 font-poppins font-bold text-lg">
+                            <div className="rounded-xl border border-[#fecdd3] bg-white p-5">
+                                <div className="grid h-12 w-12 place-items-center rounded-lg bg-[#f3e8ff] font-serif-display text-lg font-medium text-[#7e22ce]">
                                     PS
                                 </div>
-                                <h3 className="mt-4 font-poppins text-lg font-bold text-slate-900">Priya Sharma</h3>
-                                <p className="font-inter text-xs font-semibold text-purple-600">Editorial Director</p>
-                                <p className="mt-3 font-inter text-xs leading-relaxed text-slate-600">
-                                    Cultural journalist and researcher studying relationship traditions, retro school games, and digital folklore across South Asia and beyond.
+                                <h3 className="mt-4 text-base font-medium text-[#260917]">Priya Sharma</h3>
+                                <p className="text-xs font-medium text-[#7e22ce]">Editorial Director</p>
+                                <p className="mt-2.5 text-xs leading-relaxed text-[#6d283d]">
+                                    Cultural journalist and researcher studying relationship traditions, retro school games, and digital folklore.
                                 </p>
                             </div>
 
-                            {/* Team Member 3 */}
-                            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-                                <div className="grid h-12 w-12 place-items-center rounded-xl bg-rose-100 text-rose-600 font-poppins font-bold text-lg">
+                            <div className="rounded-xl border border-[#fecdd3] bg-white p-5">
+                                <div className="grid h-12 w-12 place-items-center rounded-lg bg-[#ffe4e6] font-serif-display text-lg font-medium text-[#be185d]">
                                     RV
                                 </div>
-                                <h3 className="mt-4 font-poppins text-lg font-bold text-slate-900">Rohan Varma</h3>
-                                <p className="font-inter text-xs font-semibold text-rose-600">UX &amp; Creative Designer</p>
-                                <p className="mt-3 font-inter text-xs leading-relaxed text-slate-600">
-                                    UI/UX specialist focused on tactile animations, SVG graphics, responsive canvas rendering, and accessible web standards.
+                                <h3 className="mt-4 text-base font-medium text-[#260917]">Rohan Varma</h3>
+                                <p className="text-xs font-medium text-[#be185d]">UX &amp; Creative Designer</p>
+                                <p className="mt-2.5 text-xs leading-relaxed text-[#6d283d]">
+                                    Product designer focused on paper simulators, canvas rendering, and accessible web interfaces.
                                 </p>
                             </div>
                         </div>
                     </section>
 
-                    {/* Section 5: Editorial Standards, Ongoing Curation & Contact */}
-                    <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-                        <div className="flex items-center gap-2 font-poppins text-xs font-bold uppercase tracking-wider text-pink-600">
-                            <Award size={16} />
-                            <span>Editorial Principles &amp; Curation Standards</span>
+                    {/* Section 5: Editorial Standards */}
+                    <section className="rounded-2xl border border-[#fecdd3] bg-white p-6 sm:p-8">
+                        <div className="flex items-center gap-2 text-xs font-medium text-[#be185d]">
+                            <Award size={15} strokeWidth={1.5} />
+                            <span>Editorial principles &amp; curation</span>
                         </div>
-                        <h2 className="mt-2 font-poppins text-2xl font-bold tracking-tight text-slate-900">
-                            Ongoing Curation, Mathematical Verification &amp; Maintenance
+                        <h2 className="mt-2 font-serif-display text-2xl font-medium tracking-[-0.02em] text-[#260917]">
+                            Ongoing curation &amp; mathematical verification
                         </h2>
-                        <p className="mt-3 text-base text-slate-600">
-                            Every interactive calculator, analytical model, and reference guide published on FLAMES Calculator undergoes structured review:
-                        </p>
                         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                            <div className="rounded-2xl border border-pink-100 bg-pink-50/40 p-4">
-                                <h3 className="font-poppins text-sm font-bold text-slate-900">Deterministic Mathematical Audits</h3>
-                                <p className="mt-1 font-inter text-xs leading-relaxed text-slate-600">
-                                    Our computational algorithms (circular modulo string elimination, Chaldean sound frequencies, Mulank DOB reductions, and Parashara D9 harmonic matrices) are systematically tested against edge cases to prevent calculation drift.
+                            <div className="rounded-xl border border-[#fecdd3] bg-[#fff5f6] p-4">
+                                <h3 className="text-sm font-medium text-[#260917]">Deterministic mathematical audits</h3>
+                                <p className="mt-1.5 text-xs leading-relaxed text-[#6d283d]">
+                                    Every algorithm (circular modulo elimination, Chaldean frequencies, Mulank reductions, and D9 harmonic matrices) is tested against edge cases.
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-purple-100 bg-purple-50/40 p-4">
-                                <h3 className="font-poppins text-sm font-bold text-slate-900">Bi-Annual Editorial Curation</h3>
-                                <p className="mt-1 font-inter text-xs leading-relaxed text-slate-600">
-                                    All cultural histories, game rules, and technical guides are reviewed and refreshed bi-annually to ensure accuracy, mobile accessibility, and user-centric clarity.
+                            <div className="rounded-xl border border-[#e9d5ff] bg-[#faf5ff] p-4">
+                                <h3 className="text-sm font-medium text-[#260917]">Bi-annual editorial curation</h3>
+                                <p className="mt-1.5 text-xs leading-relaxed text-[#6d283d]">
+                                    Cultural histories, game rules, and technical guides are reviewed regularly for accuracy and accessibility.
                                 </p>
                             </div>
                         </div>
-                        <p className="mt-4 text-sm text-slate-600">
-                            Found a discrepancy or want to suggest an algorithmic refinement? Contact our editorial team directly at <a href="mailto:contact@flamecalculator.in" className="font-semibold text-pink-600 underline hover:text-pink-700">contact@flamecalculator.in</a> or visit our <Link href="/contact" className="font-semibold text-pink-600 underline hover:text-pink-700">Contact Us</Link> portal. All genuine inquiries receive a response within 24–48 hours.
+                        <p className="mt-4 text-sm text-[#6d283d]">
+                            Questions or corrections? Email{" "}
+                            <a href="mailto:biosstyle909@gmail.com" className="font-medium text-[#be185d] underline underline-offset-4 hover:text-[#9f1239]">
+                                biosstyle909@gmail.com
+                            </a>{" "}
+                            or visit our{" "}
+                            <Link href="/contact" className="font-medium text-[#be185d] underline underline-offset-4 hover:text-[#9f1239]">
+                                Contact Us
+                            </Link>{" "}
+                            page.
                         </p>
                     </section>
 
                     {/* Interactive CTA */}
-                    <div className="flex flex-col items-center justify-between gap-4 rounded-3xl bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 p-8 text-white shadow-lg sm:flex-row">
+                    <div className="velvet-surface flex flex-col items-center justify-between gap-4 rounded-2xl border border-rose-200/15 p-8 text-[#fff5f6] sm:flex-row">
                         <div>
-                            <h2 className="font-poppins text-xl font-bold">Ready to try the game?</h2>
-                            <p className="mt-1 font-inter text-sm text-pink-100">Test your compatibility with our authentic, instant FLAMES calculator.</p>
+                            <h2 className="font-serif-display text-2xl font-medium text-white">Ready to try the game?</h2>
+                            <p className="mt-1 text-sm text-[#fecdd3]/85">
+                                Test your compatibility with the classic FLAMES calculator.
+                            </p>
                         </div>
                         <Link
                             href="/"
-                            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 font-poppins text-sm font-bold text-pink-600 shadow-md transition hover:scale-105"
+                            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-lg bg-[#be185d] px-5 text-sm font-medium text-white transition-colors hover:bg-[#9f1239]"
                         >
-                            <Flame size={18} className="fill-pink-600 text-pink-600" />
-                            Calculate FLAMES Now
+                            <Flame size={16} strokeWidth={1.5} />
+                            Calculate FLAMES
                         </Link>
                     </div>
-
                 </article>
             </div>
 

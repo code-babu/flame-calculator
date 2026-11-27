@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Sparkles, ArrowRight, HelpCircle, Gamepad2 } from "lucide-react";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { Sparkles, ArrowRight, HelpCircle } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
 const pageTitle = "7 Nostalgic Games Like FLAMES (MASH, Cootie Catcher & Paper Tests)";
@@ -193,7 +193,7 @@ const NOSTALGIA_GAMES = [
 
 export default function GamesLikeFlamesPage() {
     return (
-        <div className="min-h-screen bg-slate-50/50 pb-20 pt-28 sm:pt-32">
+        <div className="min-h-screen bg-[#fff5f6] text-[#260917]">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
@@ -207,70 +207,55 @@ export default function GamesLikeFlamesPage() {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
             />
 
-            <div className="mx-auto max-w-4xl px-4 sm:px-6">
-                <Breadcrumbs
-                    items={[
-                        { label: "Percentage Meter", href: "/flames-percentage-calculator" },
-                        { label: "Games Like FLAMES" },
-                    ]}
-                    className="mb-6"
-                />
+            <PageHero
+                breadcrumbs={[
+                    { label: "Percentage Meter", href: "/flames-percentage-calculator" },
+                    { label: "Games Like FLAMES" },
+                ]}
+                eyebrow="90s Nostalgia Collection"
+                title="7 Fun Games Like FLAMES to Play on Paper with Friends"
+                description="If you loved crossing out letters in the 90s, discovering games like flames will take you straight down memory lane. From MASH and Origami Fortune Tellers to classic paper love games, here are the best nostalgic school paper games to play with a pen and notebook."
+                maxWidth="4xl"
+            />
 
-                <header className="max-w-3xl">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-pink-200 bg-pink-50/80 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-pink-700">
-                        <Gamepad2 size={14} />
-                        90s Nostalgia Collection
-                    </span>
-
-                    <h1 className="mt-4 font-poppins text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-                        7 Fun Games Like FLAMES to Play on Paper with Friends
-                    </h1>
-
-                    <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
-                        If you loved crossing out letters in the 90s, discovering <strong className="font-semibold text-slate-900">games like flames</strong> will
-                        take you straight down memory lane. From MASH and Origami Fortune Tellers to classic{" "}
-                        <strong className="font-semibold text-pink-600">paper love games</strong>, here are the best{" "}
-                        <strong className="font-semibold text-slate-900">nostalgic school paper games</strong> to play with a pen and notebook.
+            <div className="mx-auto max-w-4xl space-y-10 px-4 py-12 sm:px-6">
+                {/* GEO Answer Capsule */}
+                <aside className="rounded-2xl border border-[#fecdd3] border-l-4 border-l-[#be185d] bg-[#fff1f2] p-5 text-left">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#9f1239]">
+                        <Sparkles size={15} strokeWidth={1.5} />
+                        <span>Quick Answer: What are the Best Alternatives to FLAMES?</span>
+                    </div>
+                    <p className="mt-2 text-sm leading-relaxed text-[#6d283d]">
+                        The best games like FLAMES are MASH (Mansion, Apartment, Shack, House), the True Love Test on Paper,
+                        and Origami Fortune Tellers (Cootie Catchers). While FLAMES specializes in 6-category relationship
+                        compatibility (Friends, Love, Affection, Marriage, Enemies, Soulmates) through letter cancellation, MASH
+                        offers a broader fortune-telling experience by determining where you will live, whom you will marry, your
+                        future career, and how many children you will have. Other popular 90s school paper games include HOPE (Hate,
+                        Order, Passion, Enemy), CAMEL, and number-summing paper love meters that require only a pen and notebook.
                     </p>
-
-                    {/* GEO Answer Capsule (Top 30% area) */}
-                    <aside className="mt-6 rounded-2xl border border-pink-200/80 bg-gradient-to-r from-pink-50/90 via-purple-50/50 to-white p-5 text-left shadow-xs">
-                        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-pink-700">
-                            <Sparkles size={16} />
-                            <span>Quick Answer: What are the Best Alternatives to FLAMES?</span>
-                        </div>
-                        <p className="mt-2 text-sm leading-relaxed text-slate-700">
-                            The best games like FLAMES are MASH (Mansion, Apartment, Shack, House), the True Love Test on Paper,
-                            and Origami Fortune Tellers (Cootie Catchers). While FLAMES specializes in 6-category relationship
-                            compatibility (Friends, Love, Affection, Marriage, Enemies, Soulmates) through letter cancellation, MASH
-                            offers a broader fortune-telling experience by determining where you will live, whom you will marry, your
-                            future career, and how many children you will have. Other popular 90s school paper games include HOPE (Hate,
-                            Order, Passion, Enemy), CAMEL, and number-summing paper love meters that require only a pen and notebook.
-                        </p>
-                    </aside>
-                </header>
+                </aside>
 
                 {/* Callout Banner to Percentage Meter Tool */}
-                <div className="my-10 flex flex-col items-start justify-between gap-4 rounded-3xl border border-pink-200 bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 p-6 text-white shadow-lg sm:flex-row sm:items-center sm:p-8">
+                <div className="velvet-surface flex flex-col items-start justify-between gap-4 rounded-2xl border border-rose-200/15 p-6 text-white sm:flex-row sm:items-center sm:p-8">
                     <div>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white backdrop-blur">
-                            <Sparkles size={14} />
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-200/20 bg-[#340e21]/90 px-3 py-1 text-xs font-medium text-[#fda4af]">
+                            <Sparkles size={14} strokeWidth={1.5} />
                             Modern Online Edition
                         </span>
-                        <h2 className="mt-2 font-poppins text-xl font-bold text-white sm:text-2xl">
+                        <h2 className="font-serif-display mt-2.5 text-xl font-semibold text-white sm:text-2xl">
                             Play FLAMES Percentage Meter Online
                         </h2>
-                        <p className="mt-1 text-xs text-white/90 sm:text-sm">
+                        <p className="mt-1 text-xs text-rose-100/85 sm:text-sm">
                             Enjoy the nostalgic letter cancellation game with modern 0%–100% radial love meter graphics.
                         </p>
                     </div>
 
                     <Link
                         href="/flames-percentage-calculator"
-                        className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-xs font-bold text-slate-900 shadow-md transition-all hover:bg-slate-100 hover:scale-105 shrink-0"
+                        className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-white px-5 py-3 text-xs font-semibold text-[#260917] shadow-xs transition-colors duration-200 hover:bg-[#ffe4e6]"
                     >
                         <span>Launch Percentage Tool</span>
-                        <ArrowRight size={14} />
+                        <ArrowRight size={14} strokeWidth={1.5} />
                     </Link>
                 </div>
 
@@ -279,31 +264,31 @@ export default function GamesLikeFlamesPage() {
                     {NOSTALGIA_GAMES.map((game) => (
                         <div
                             key={game.rank}
-                            className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-8"
+                            className="rounded-2xl border border-[#fecdd3] bg-white p-6 shadow-xs transition-colors duration-200 hover:border-[#fb7185] sm:p-8"
                         >
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                                <span className="inline-flex items-center gap-2 font-poppins text-lg font-extrabold text-pink-600">
-                                    <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-pink-100 text-xs font-bold text-pink-700">
+                            <div className="flex flex-wrap items-center justify-between gap-3">
+                                <span className="font-serif-display inline-flex items-center gap-2.5 text-lg font-semibold text-[#260917] sm:text-xl">
+                                    <span className="tabular-nums flex h-7 w-7 items-center justify-center rounded-lg bg-[#ffe4e6] font-sans text-xs font-semibold text-[#be185d]">
                                         #{game.rank}
                                     </span>
                                     {game.name}
                                 </span>
-                                <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+                                <span className="rounded-full border border-[#fecdd3] bg-[#fff1f2] px-3 py-1 text-xs font-medium text-[#6d283d]">
                                     {game.type}
                                 </span>
                             </div>
 
-                            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                            <p className="mt-3 text-sm leading-relaxed text-[#6d283d]">
                                 {game.overview}
                             </p>
 
-                            <div className="mt-4 pt-3 border-t border-slate-100">
+                            <div className="mt-4 border-t border-[#ffe4e6] pt-3">
                                 <Link
                                     href={game.link}
-                                    className="inline-flex items-center gap-1.5 text-xs font-bold text-pink-600 transition-colors hover:text-pink-800"
+                                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#be185d] transition-colors duration-200 hover:text-[#9f1239]"
                                 >
                                     <span>{game.linkText}</span>
-                                    <ArrowRight size={14} />
+                                    <ArrowRight size={14} strokeWidth={1.5} />
                                 </Link>
                             </div>
                         </div>
@@ -311,67 +296,64 @@ export default function GamesLikeFlamesPage() {
                 </div>
 
                 {/* FAQ Section */}
-                <article className="mt-12 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-10">
-                    <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                <article className="rounded-2xl border border-[#fecdd3] bg-white p-6 shadow-xs sm:p-10">
+                    <h2 className="font-serif-display text-2xl font-semibold tracking-tight text-[#260917] sm:text-3xl">
                         Frequently Asked Questions
                     </h2>
                     <div className="mt-6 space-y-4">
-                        <div className="rounded-2xl border border-slate-200/80 bg-slate-50/50 p-5">
-                            <h3 className="flex items-center gap-2 text-base font-bold text-slate-900">
-                                <HelpCircle size={18} className="text-pink-600" />
+                        <div className="rounded-2xl border border-[#fecdd3] bg-[#fff5f6]/70 p-5">
+                            <h3 className="flex items-center gap-2 text-base font-semibold text-[#260917]">
+                                <HelpCircle size={18} strokeWidth={1.5} className="shrink-0 text-[#be185d]" />
                                 What are the best games like FLAMES to play with pen and paper?
                             </h3>
-                            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                            <p className="mt-2 text-sm leading-relaxed text-[#6d283d]">
                                 MASH, Origami Fortune Tellers (Cootie Catchers), the True Love Test on Paper, HOPE, and CAMEL
                                 are the most popular nostalgic pen-and-paper games.
                             </p>
                         </div>
 
-                        <div className="rounded-2xl border border-slate-200/80 bg-slate-50/50 p-5">
-                            <h3 className="flex items-center gap-2 text-base font-bold text-slate-900">
-                                <HelpCircle size={18} className="text-pink-600" />
+                        <div className="rounded-2xl border border-[#fecdd3] bg-[#fff5f6]/70 p-5">
+                            <h3 className="flex items-center gap-2 text-base font-semibold text-[#260917]">
+                                <HelpCircle size={18} strokeWidth={1.5} className="shrink-0 text-[#be185d]" />
                                 How does MASH compare to FLAMES?
                             </h3>
-                            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                            <p className="mt-2 text-sm leading-relaxed text-[#6d283d]">
                                 FLAMES focuses purely on relationship destiny (Friends, Love, Marriage, etc.), while MASH predicts
                                 your entire future lifestyle, including home, spouse, career, and vehicle.
                             </p>
                         </div>
                     </div>
                 </article>
-
-                {/* Related Tools */}
-                <div className="mt-12">
-                    <RelatedToolsSection
-                        items={[
-                            {
-                                title: "FLAMES vs MASH: 90s Paper Games",
-                                description:
-                                    "A detailed comparison of the two greatest 90s childhood games with rules and outcomes.",
-                                href: "/flames-vs-mash",
-                            },
-                            {
-                                title: "True Love Test on Paper",
-                                description:
-                                    "A step-by-step guide to calculating love compatibility using pen and paper.",
-                                href: "/true-love-test-on-paper",
-                            },
-                            {
-                                title: "FLAMES Calculator Percentage Meter",
-                                description:
-                                    "Experience modern FLAMES with an animated radial percentage score and love meter.",
-                                href: "/flames-percentage-calculator",
-                            },
-                            {
-                                title: "FLAMES Full Form & Meaning",
-                                description:
-                                    "Learn what F, L, A, M, E, S stands for with historical origins and meanings.",
-                                href: "/flames-full-form",
-                            },
-                        ]}
-                    />
-                </div>
             </div>
+
+            <RelatedToolsSection
+                items={[
+                    {
+                        title: "FLAMES vs MASH: 90s Paper Games",
+                        description:
+                            "A detailed comparison of the two greatest 90s childhood games with rules and outcomes.",
+                        href: "/flames-vs-mash",
+                    },
+                    {
+                        title: "True Love Test on Paper",
+                        description:
+                            "A step-by-step guide to calculating love compatibility using pen and paper.",
+                        href: "/true-love-test-on-paper",
+                    },
+                    {
+                        title: "FLAMES Calculator Percentage Meter",
+                        description:
+                            "Experience modern FLAMES with an animated radial percentage score and love meter.",
+                        href: "/flames-percentage-calculator",
+                    },
+                    {
+                        title: "FLAMES Full Form & Meaning",
+                        description:
+                            "Learn what F, L, A, M, E, S stands for with historical origins and meanings.",
+                        href: "/flames-full-form",
+                    },
+                ]}
+            />
         </div>
     );
 }

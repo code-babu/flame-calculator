@@ -38,7 +38,7 @@ export const MODERN_FLAMES_MEANINGS: Record<FlameKey, FlameMeaning> = {
             "Your relationship thrives on companionship, effortless communication, and comfort. You can talk about anything for hours without awkwardness, creating a safe emotional foundation.",
         traits: ["High Trust", "Unbreakable Loyalty", "Effortless Communication", "Mutual Respect"],
         advice: "Cherish this bond; great friendships often outlast all transient flings and form the strongest foundation in life.",
-        roast: "Permanent members of the friend zone. You two share memes and emotional damage, not wedding vows. 🤝",
+        roast: "Permanent members of the friend zone. You two share memes and emotional damage, not wedding vows.",
     },
     L: {
         key: "L",
@@ -51,7 +51,7 @@ export const MODERN_FLAMES_MEANINGS: Record<FlameKey, FlameMeaning> = {
             "An unmistakable romantic flame burns between you two. The energy is intense, magnetic, and deeply affectionate, drawing your hearts closer every day.",
         traits: ["Passionate Chemistry", "Romantic Sparks", "Emotional Warmth", "Deep Attraction"],
         advice: "Express your feelings openly and nurture your connection with small everyday romantic gestures.",
-        roast: "The romantic tension is dangerously obvious. Stop overthinking and just send the text already. ❤️",
+        roast: "The romantic tension is dangerously obvious. Stop overthinking and send the text already.",
     },
     A: {
         key: "A",
@@ -64,7 +64,7 @@ export const MODERN_FLAMES_MEANINGS: Record<FlameKey, FlameMeaning> = {
             "You share a sweet, nurturing dynamic where both people feel comforted and safe. There is a natural instinct to protect, care for, and support one another through life's highs and lows.",
         traits: ["Tender Care", "Emotional Comfort", "Quiet Devotion", "Protective Fondness"],
         advice: "Let your appreciation show through active listening, words of encouragement, and meaningful quality time.",
-        roast: "Pure golden retriever energy. Soft, affectionate, zero drama, and definitely holding hands under the table. 🧸",
+        roast: "Pure golden retriever energy. Soft, affectionate, zero drama, and definitely holding hands under the table.",
     },
     M: {
         key: "M",
@@ -77,7 +77,7 @@ export const MODERN_FLAMES_MEANINGS: Record<FlameKey, FlameMeaning> = {
             "A rare combination of shared values, emotional stability, and long-term vision. This connection has the maturity, resilience, and balance needed for lifelong partnership.",
         traits: ["Shared Vision", "Lifelong Stability", "Deep Harmony", "Unshakable Commitment"],
         advice: "Keep building shared dreams and celebrating each milestone as a team.",
-        roast: "Start booking the caterer. Math doesn't lie, and you two are practically picking curtain colors. 💍",
+        roast: "Start booking the caterer. Math doesn't lie, and you two are practically picking curtain colors.",
     },
     E: {
         key: "E",
@@ -90,7 +90,7 @@ export const MODERN_FLAMES_MEANINGS: Record<FlameKey, FlameMeaning> = {
             "Opposing temperaments and intense pride create a rollercoaster dynamic. While clashes are common, the underlying tension often stems from strong unspoken curiosity and magnetic push-pull energy.",
         traits: ["High Intensity", "Strong Opinions", "Push-Pull Tension", "Unpredictable Sparks"],
         advice: "Practice active patience and try to find common ground before letting small differences escalate.",
-        roast: "Would survive exactly 4 minutes in a locked room before someone throws a chair and calls the police. Stay back! 💀",
+        roast: "Would survive 4 minutes in a locked room before someone throws a chair.",
     },
     S: {
         key: "S",
@@ -103,7 +103,7 @@ export const MODERN_FLAMES_MEANINGS: Record<FlameKey, FlameMeaning> = {
             "An intuitive, almost telepathic harmony where words are often unnecessary. You understand each other's silences, mirror each other's dreams, and feel complete in each other's presence.",
         traits: ["Cosmic Harmony", "Intuitive Sync", "Complete Acceptance", "Spiritual Depth"],
         advice: "Trust this extraordinary synchronicity and protect your bond from outside noise.",
-        roast: "Cosmic twin flames. Either destined to rule the world together or be each other's lifelong chaotic blessing. ✨",
+        roast: "Cosmic twin flames. Destined to either rule the world together or be each other's favorite chaos.",
     },
 };
 
@@ -122,7 +122,7 @@ export const CLASSIC_FLAMES_MEANINGS: Record<FlameKey, FlameMeaning> = {
             "The classic 1990s school edition outcome representing a family-like warmth. You look out for each other like siblings, sharing inside jokes and timeless loyalty.",
         traits: ["Protective Care", "Playful Teasing", "Unconditional Loyalty", "Familiar Comfort"],
         advice: "Enjoy the lighthearted comfort and effortless camaraderie of this protective relationship.",
-        roast: "Zero romantic hope detected — you two share childhood trauma, borrow hoodies, and threaten to tell each other's parents. 🧢",
+        roast: "Zero romantic hope detected — you two borrow hoodies and threaten to tell each other's parents.",
     },
 };
 

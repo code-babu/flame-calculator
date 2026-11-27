@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, Clock, ArrowRight, Sparkles, Compass, Flame, Heart, Users, FileText } from "lucide-react";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { Clock, ArrowRight } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
 
 const pageTitle = "FLAMES Guides & Rules: Complete Love Calculator Library";
 const pageDescription =
@@ -84,8 +84,14 @@ interface GuideArticle {
     href: string;
     category: "FLAMES Essentials" | "90s Paper Games" | "Relationship Astrology" | "Quizzes & Dares";
     readTime: string;
-    badgeColor: string;
 }
+
+const CATEGORY_STYLE: Record<GuideArticle["category"], { bg: string; text: string }> = {
+    "FLAMES Essentials": { bg: "#ffe4e6", text: "#be185d" },
+    "90s Paper Games": { bg: "#f3e8ff", text: "#7e22ce" },
+    "Relationship Astrology": { bg: "#fef3c7", text: "#b45309" },
+    "Quizzes & Dares": { bg: "#eff6ff", text: "#1d4ed8" },
+};
 
 const ALL_GUIDES: GuideArticle[] = [
     {
@@ -95,7 +101,6 @@ const ALL_GUIDES: GuideArticle[] = [
         href: "/flames-percentage-calculator/love-calculator-flames",
         category: "FLAMES Essentials",
         readTime: "5 min read",
-        badgeColor: "bg-pink-100 text-pink-700",
     },
     {
         title: "Love Percentage by Name: Algorithm Guide",
@@ -104,7 +109,6 @@ const ALL_GUIDES: GuideArticle[] = [
         href: "/flames-percentage-calculator/love-percentage-by-name",
         category: "FLAMES Essentials",
         readTime: "5 min read",
-        badgeColor: "bg-pink-100 text-pink-700",
     },
     {
         title: "7 Fun Games Like FLAMES to Play on Paper",
@@ -113,7 +117,6 @@ const ALL_GUIDES: GuideArticle[] = [
         href: "/flames-percentage-calculator/games-like-flames",
         category: "90s Paper Games",
         readTime: "6 min read",
-        badgeColor: "bg-purple-100 text-purple-700",
     },
     {
         title: "FLAMES Full Form & Acronym Meaning",
@@ -122,7 +125,6 @@ const ALL_GUIDES: GuideArticle[] = [
         href: "/flames-full-form",
         category: "FLAMES Essentials",
         readTime: "4 min read",
-        badgeColor: "bg-pink-100 text-pink-700",
     },
     {
         title: "How to Play FLAMES with Names on Paper",
@@ -131,7 +133,6 @@ const ALL_GUIDES: GuideArticle[] = [
         href: "/how-to-play-flames",
         category: "FLAMES Essentials",
         readTime: "5 min read",
-        badgeColor: "bg-pink-100 text-pink-700",
     },
     {
         title: "FLAMES Rules & Mathematical Algorithm Guide",
@@ -140,7 +141,6 @@ const ALL_GUIDES: GuideArticle[] = [
         href: "/flames-calculator-guide",
         category: "FLAMES Essentials",
         readTime: "7 min read",
-        badgeColor: "bg-pink-100 text-pink-700",
     },
     {
         title: "FLAMES vs MASH: 90s Paper Games Battle",
@@ -149,7 +149,6 @@ const ALL_GUIDES: GuideArticle[] = [
         href: "/flames-vs-mash",
         category: "90s Paper Games",
         readTime: "6 min read",
-        badgeColor: "bg-purple-100 text-purple-700",
     },
     {
         title: "Retro Name Compatibility Games on Paper",
@@ -158,7 +157,6 @@ const ALL_GUIDES: GuideArticle[] = [
         href: "/name-compatibility-game",
         category: "90s Paper Games",
         readTime: "5 min read",
-        badgeColor: "bg-purple-100 text-purple-700",
     },
     {
         title: "True Love Test on Paper & Flame",
@@ -167,7 +165,6 @@ const ALL_GUIDES: GuideArticle[] = [
         href: "/true-love-test-on-paper",
         category: "90s Paper Games",
         readTime: "5 min read",
-        badgeColor: "bg-purple-100 text-purple-700",
     },
     {
         title: "Name Matching for Marriage Compatibility",
@@ -176,7 +173,6 @@ const ALL_GUIDES: GuideArticle[] = [
         href: "/name-matching-for-marriage",
         category: "Relationship Astrology",
         readTime: "5 min read",
-        badgeColor: "bg-amber-100 text-amber-800",
     },
     {
         title: "What Is My Mulank? Complete Vedic Guide",
@@ -185,7 +181,6 @@ const ALL_GUIDES: GuideArticle[] = [
         href: "/lucky-number-calculator/what-is-my-mulank",
         category: "Relationship Astrology",
         readTime: "5 min read",
-        badgeColor: "bg-amber-100 text-amber-800",
     },
     {
         title: "Bhagyank Calculation: Life Path Destiny Number",
@@ -194,7 +189,6 @@ const ALL_GUIDES: GuideArticle[] = [
         href: "/lucky-number-calculator/bhagyank-calculation-by-dob",
         category: "Relationship Astrology",
         readTime: "5 min read",
-        badgeColor: "bg-amber-100 text-amber-800",
     },
     {
         title: "How to Find My Lucky Number in Astrology",
@@ -203,7 +197,6 @@ const ALL_GUIDES: GuideArticle[] = [
         href: "/lucky-number-calculator/how-to-find-lucky-number",
         category: "Relationship Astrology",
         readTime: "6 min read",
-        badgeColor: "bg-amber-100 text-amber-800",
     },
     {
         title: "Numerology Name Correction Online Free Guide",
@@ -212,7 +205,6 @@ const ALL_GUIDES: GuideArticle[] = [
         href: "/lucky-name-numerology-calculator/numerology-name-correction",
         category: "Relationship Astrology",
         readTime: "5 min read",
-        badgeColor: "bg-amber-100 text-amber-800",
     },
     {
         title: "Chaldean Chart: Alphabet Numbers & Values",
@@ -221,7 +213,6 @@ const ALL_GUIDES: GuideArticle[] = [
         href: "/lucky-name-numerology-calculator/chaldean-numerology-chart",
         category: "Relationship Astrology",
         readTime: "5 min read",
-        badgeColor: "bg-amber-100 text-amber-800",
     },
     {
         title: "Numerology Calculator Tamil (எண் கணிதம்)",
@@ -230,7 +221,6 @@ const ALL_GUIDES: GuideArticle[] = [
         href: "/lucky-name-numerology-calculator/numerology-calculator-tamil",
         category: "Relationship Astrology",
         readTime: "6 min read",
-        badgeColor: "bg-amber-100 text-amber-800",
     },
     {
         title: "Lucky Mobile Number by Date of Birth Match Guide",
@@ -239,7 +229,6 @@ const ALL_GUIDES: GuideArticle[] = [
         href: "/mobile-number-numerology-calculator/lucky-mobile-number-by-date-of-birth",
         category: "Relationship Astrology",
         readTime: "5 min read",
-        badgeColor: "bg-amber-100 text-amber-800",
     },
     {
         title: "Business Phone Number Numerology for Sales",
@@ -248,7 +237,6 @@ const ALL_GUIDES: GuideArticle[] = [
         href: "/mobile-number-numerology-calculator/business-phone-number-numerology",
         category: "Relationship Astrology",
         readTime: "5 min read",
-        badgeColor: "bg-amber-100 text-amber-800",
     },
     {
         title: "Numerology Friendly Numbers Complete 9x9 Chart",
@@ -257,7 +245,6 @@ const ALL_GUIDES: GuideArticle[] = [
         href: "/mobile-number-numerology-calculator/numerology-friendly-numbers",
         category: "Relationship Astrology",
         readTime: "6 min read",
-        badgeColor: "bg-amber-100 text-amber-800",
     },
     {
         title: "Navamsa Chart Meaning & Beginner's Analysis Guide",
@@ -266,7 +253,6 @@ const ALL_GUIDES: GuideArticle[] = [
         href: "/d9-navamsa-chart-calculator/navamsa-chart-meaning",
         category: "Relationship Astrology",
         readTime: "6 min read",
-        badgeColor: "bg-purple-100 text-purple-700",
     },
     {
         title: "D9 Chart Spouse Prediction: 7th House Analysis",
@@ -275,7 +261,6 @@ const ALL_GUIDES: GuideArticle[] = [
         href: "/d9-navamsa-chart-calculator/d9-chart-spouse-prediction",
         category: "Relationship Astrology",
         readTime: "5 min read",
-        badgeColor: "bg-pink-100 text-pink-700",
     },
     {
         title: "D10 Dashamsha Career Kundali Calculator Guide",
@@ -284,7 +269,6 @@ const ALL_GUIDES: GuideArticle[] = [
         href: "/d9-navamsa-chart-calculator/d10-chart-calculator",
         category: "Relationship Astrology",
         readTime: "5 min read",
-        badgeColor: "bg-blue-100 text-blue-700",
     },
     {
         title: "Gun Milan 36 Gunas Vedic Astrology Matching",
@@ -293,7 +277,6 @@ const ALL_GUIDES: GuideArticle[] = [
         href: "/gun-milan",
         category: "Relationship Astrology",
         readTime: "6 min read",
-        badgeColor: "bg-amber-100 text-amber-800",
     },
     {
         title: "Best Friend Test Questions Curated List",
@@ -302,7 +285,6 @@ const ALL_GUIDES: GuideArticle[] = [
         href: "/best-friend-test-questions",
         category: "Quizzes & Dares",
         readTime: "4 min read",
-        badgeColor: "bg-blue-100 text-blue-700",
     },
     {
         title: "Friendship Quiz for WhatsApp Generator Guide",
@@ -311,22 +293,12 @@ const ALL_GUIDES: GuideArticle[] = [
         href: "/friendship-quiz-for-whatsapp",
         category: "Quizzes & Dares",
         readTime: "4 min read",
-        badgeColor: "bg-blue-100 text-blue-700",
     },
 ];
 
-const CATEGORIES = [
-    "All Guides",
-    "FLAMES Essentials",
-    "90s Paper Games",
-    "Relationship Astrology",
-    "Quizzes & Dares",
-] as const;
-
 export default function GuidesHubPage() {
     return (
-        <div className="min-h-screen bg-slate-50/50 pb-24 pt-28 sm:pt-32">
-            {/* Structured Data */}
+        <main className="min-h-screen bg-[#fff5f6] pb-24">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionPageSchema) }}
@@ -336,102 +308,93 @@ export default function GuidesHubPage() {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
             />
 
-            <div className="mx-auto max-w-6xl px-4 sm:px-6">
-                <Breadcrumbs items={[{ label: "Guides & Resources" }]} className="mb-6" />
+            <PageHero
+                breadcrumbs={[{ label: "Guides & Resources" }]}
+                eyebrow="Editorial knowledge hub"
+                title="FLAMES guides, game rules & relationship library"
+                description="Master the circular letter-elimination algorithm, revisit 1990s classroom paper games, and explore Vedic compatibility guides."
+                maxWidth="6xl"
+            />
 
-                {/* Hero Header */}
-                <header className="max-w-3xl">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-purple-50/80 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-purple-700">
-                        <Compass size={14} />
-                        Editorial Knowledge Hub
-                    </span>
-
-                    <h1 className="mt-4 font-poppins text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-                        FLAMES Guides, Game Rules &amp; Relationship Library
-                    </h1>
-
-                    <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
-                        Welcome to our official resource center. Whether you want to master the mathematical formula behind
-                        circular letter cancellation, explore 1990s classroom paper games, or learn relationship compatibility
-                        secrets, our guides break it down simply.
-                    </p>
-                </header>
-
+            <div className="mx-auto max-w-6xl px-6">
                 {/* Interactive Tools Highlight Banner */}
-                <aside className="my-10 flex flex-col items-start justify-between gap-4 rounded-3xl border border-pink-200 bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 p-6 text-white shadow-lg sm:flex-row sm:items-center sm:p-8">
+                <aside className="my-10 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#fecdd3] bg-white p-6 sm:flex-row sm:items-center sm:p-8">
                     <div>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white backdrop-blur">
-                            <Sparkles size={14} />
-                            Interactive Tools
-                        </span>
-                        <h2 className="mt-2 font-poppins text-xl font-bold text-white sm:text-2xl">
-                            Ready to test your compatibility right now?
+                        <p className="text-xs font-medium text-[#be185d]">Interactive tools</p>
+                        <h2 className="mt-1 font-serif-display text-2xl font-medium text-[#260917]">
+                            Ready to test your compatibility now?
                         </h2>
-                        <p className="mt-1 text-xs text-white/90 sm:text-sm">
-                            Try our classic FLAMES calculator or get a granular 0%–100% affinity score with our Percentage Meter.
+                        <p className="mt-1 text-sm text-[#6d283d]">
+                            Try the classic FLAMES calculator or get a 0%–100% affinity score with the Percentage Meter.
                         </p>
                     </div>
 
-                    <div className="flex flex-wrap gap-2.5">
+                    <div className="flex flex-wrap gap-3">
                         <Link
                             href="/"
-                            className="rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-slate-900 shadow-xs transition-colors hover:bg-slate-100"
+                            className="inline-flex h-10 items-center rounded-lg bg-[#be185d] px-4 text-xs font-medium text-white transition-colors hover:bg-[#9f1239]"
                         >
                             Classic FLAMES
                         </Link>
                         <Link
                             href="/flames-percentage-calculator"
-                            className="rounded-xl border border-white/40 bg-white/10 px-4 py-2.5 text-xs font-bold text-white backdrop-blur transition-colors hover:bg-white/20"
+                            className="inline-flex h-10 items-center rounded-lg border border-[#fecdd3] bg-[#fff5f6] px-4 text-xs font-medium text-[#260917] transition-colors hover:bg-[#ffe4e6]"
                         >
                             Percentage Meter
                         </Link>
                     </div>
                 </aside>
 
-                {/* Grid of All Supporting Guides */}
-                <section aria-label="Guides Directory" className="mt-12">
-                    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                        {ALL_GUIDES.map((guide) => (
-                            <article
-                                key={guide.href}
-                                className="group flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-7 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-purple-200 hover:shadow-xl hover:shadow-purple-500/5"
-                            >
-                                <div>
-                                    <div className="flex items-center justify-between text-xs font-semibold">
-                                        <span className={`inline-flex items-center rounded-full px-2.5 py-1 ${guide.badgeColor}`}>
-                                            {guide.category}
-                                        </span>
-                                        <span className="flex items-center gap-1 text-slate-400">
-                                            <Clock size={12} />
-                                            {guide.readTime}
-                                        </span>
+                {/* Guides Directory */}
+                <section aria-label="Guides Directory">
+                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        {ALL_GUIDES.map((guide) => {
+                            const badge = CATEGORY_STYLE[guide.category];
+                            return (
+                                <article
+                                    key={guide.href}
+                                    className="flex flex-col justify-between rounded-xl border border-[#fecdd3] bg-white p-6 transition-colors duration-150 hover:border-[#fb7185]"
+                                >
+                                    <div>
+                                        <div className="flex items-center justify-between text-xs">
+                                            <span
+                                                className="rounded-md px-2.5 py-0.5 font-medium"
+                                                style={{ backgroundColor: badge.bg, color: badge.text }}
+                                            >
+                                                {guide.category}
+                                            </span>
+                                            <span className="inline-flex items-center gap-1 font-mono tabular-nums text-[#883d52]">
+                                                <Clock size={12} strokeWidth={1.5} />
+                                                {guide.readTime}
+                                            </span>
+                                        </div>
+
+                                        <h3 className="mt-4 text-base font-medium text-[#260917]">
+                                            <Link href={guide.href} className="hover:text-[#be185d]">
+                                                {guide.title}
+                                            </Link>
+                                        </h3>
+
+                                        <p className="mt-2 text-sm leading-relaxed text-[#6d283d]">
+                                            {guide.description}
+                                        </p>
                                     </div>
 
-                                    <h3 className="mt-5 font-poppins text-xl font-bold text-slate-900 transition-colors group-hover:text-purple-600">
-                                        <Link href={guide.href}>
-                                            {guide.title}
+                                    <div className="mt-6 border-t border-[#ffe4e6] pt-4">
+                                        <Link
+                                            href={guide.href}
+                                            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#be185d] transition-colors hover:text-[#9f1239]"
+                                        >
+                                            <span>Read full guide</span>
+                                            <ArrowRight size={14} strokeWidth={1.5} />
                                         </Link>
-                                    </h3>
-
-                                    <p className="mt-3 font-inter text-sm leading-relaxed text-slate-600">
-                                        {guide.description}
-                                    </p>
-                                </div>
-
-                                <div className="mt-6 pt-4 border-t border-slate-100">
-                                    <Link
-                                        href={guide.href}
-                                        className="inline-flex items-center gap-1.5 text-xs font-bold text-purple-700 transition-all hover:text-purple-900 group-hover:translate-x-1"
-                                    >
-                                        <span>Read Full Guide</span>
-                                        <ArrowRight size={14} />
-                                    </Link>
-                                </div>
-                            </article>
-                        ))}
+                                    </div>
+                                </article>
+                            );
+                        })}
                     </div>
                 </section>
             </div>
-        </div>
+        </main>
     );
 }

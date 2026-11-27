@@ -3,12 +3,11 @@
 import { FormEvent, useState } from "react";
 import {
     MessageCircle,
-    Sparkles,
     Lightbulb,
     ShieldCheck,
+    Mail,
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -25,343 +24,166 @@ export function ContactUsPage() {
 
     const [feedback, setFeedback] = useState("");
 
-    const handleSubmit = async (
-        event: FormEvent<HTMLFormElement>
-    ) => {
+    const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-
         setStatus("sending");
         setFeedback("");
 
         try {
             const response = await fetch("/api/contact", {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
+                headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(formData),
             });
 
             const data = await response.json();
 
             if (!response.ok) {
-                throw new Error(
-                    data.error ||
-                    "Unable to send your message right now."
-                );
+                throw new Error(data.error || "Unable to send your message right now.");
             }
 
             setStatus("success");
-
-            setFeedback(
-                "Thanks! Your message has been sent successfully. We appreciate your feedback and will respond as soon as possible."
-            );
-
-            setFormData({
-                name: "",
-                email: "",
-                message: "",
-            });
+            setFeedback("Your message has been sent. We review every inquiry and will respond within 24–48 hours.");
+            setFormData({ name: "", email: "", message: "" });
         } catch (error) {
             setStatus("error");
-
-            setFeedback(
-                error instanceof Error
-                    ? error.message
-                    : "Something went wrong."
-            );
+            setFeedback(error instanceof Error ? error.message : "Something went wrong.");
         }
     };
 
     return (
-        <main className="flex-1 bg-[radial-gradient(circle_at_top,_rgba(244,114,182,0.14),_transparent_45%)] px-5 py-24 sm:px-6 lg:px-8">
+        <main className="flex-1 bg-[#fff5f6] px-6 py-24 sm:py-28">
             <div className="mx-auto max-w-6xl">
+                <Breadcrumbs items={[{ label: "Contact Us" }]} className="mb-8" />
 
-                {/* Breadcrumb */}
-                <Breadcrumbs items={[{ label: "Contact Us" }]} className="mb-10" />
-
-                <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr]">
-
+                <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
                     {/* LEFT CONTENT */}
-
-                    <article className="rounded-[2rem] border border-slate-200 bg-white/80 p-8 shadow-[0_20px_80px_-24px_rgba(15,23,42,0.2)] backdrop-blur sm:p-10">
-
+                    <article className="rounded-2xl border border-[#fecdd3] bg-white p-6 sm:p-10">
                         <header>
+                            <p className="inline-flex items-center gap-2 text-xs font-medium text-[#be185d]">
+                                <span className="h-3 w-0.5 bg-[#be185d]" aria-hidden="true" />
+                                Contact FLAMES Calculator
+                            </p>
 
-                            <div className="inline-flex items-center gap-2 rounded-full border border-pink-100 bg-pink-50 px-3 py-1 text-sm font-medium text-pink-600">
-                                <Sparkles size={16} />
-                                Contact Flames Calculator
-                            </div>
-
-                            <h1 className="mt-5 font-poppins text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
-                                Contact the Flames Calculator Team for Support,
-                                Feedback, Questions & Suggestions
+                            <h1 className="mt-3 font-serif-display text-3xl font-medium leading-[1.1] tracking-[-0.02em] text-[#260917] sm:text-4xl">
+                                Contact our team for support, feedback, and suggestions
                             </h1>
 
-                            <p className="mt-6 max-w-3xl font-inter text-base leading-8 text-slate-600">
-                                Welcome to the official Contact Us page of
-                                Flames Calculator. Whether you have a question
-                                about using our FLAMES Calculator, discovered a
-                                bug, want to suggest a new feature, or simply
-                                wish to share your experience, we&apos;d love to hear
-                                from you. Every message received through this
-                                page is reviewed carefully by our team because
-                                user feedback plays an important role in helping
-                                us improve the website, introduce useful
-                                features, and create a better experience for
-                                everyone.
+                            <p className="mt-5 max-w-3xl text-base leading-relaxed text-[#6d283d]">
+                                Whether you have a question about using the FLAMES Calculator, found a bug, or want to suggest a new tool, every message sent through this page is reviewed directly by our editorial and engineering team.
                             </p>
-
-                            <p className="mt-5 max-w-3xl font-inter text-base leading-8 text-slate-600">
-                                Our goal is to provide one of the most accurate,
-                                easy-to-use, and enjoyable FLAMES Calculator
-                                experiences on the web. If something isn&apos;t
-                                working correctly, you&apos;ve found incorrect
-                                information, or you have ideas that could make
-                                the website even better, please let us know.
-                                Every genuine suggestion helps us continue
-                                improving the platform for visitors around the
-                                world.
-                            </p>
-
                         </header>
 
-                        {/* Contact Highlights */}
-
-                        <section className="mt-10 space-y-5">
-
-                            <div className="flex gap-4 rounded-2xl border border-pink-200 bg-gradient-to-r from-pink-50 to-rose-50/50 p-5 shadow-xs">
-                                <MessageCircle
-                                    className="mt-1 text-pink-600 shrink-0"
-                                    size={22}
-                                />
+                        <section className="mt-8 space-y-4">
+                            <div className="flex gap-4 rounded-xl border border-[#fecdd3] bg-[#fff1f2] p-5">
+                                <MessageCircle className="mt-0.5 shrink-0 text-[#be185d]" size={20} strokeWidth={1.5} />
                                 <div>
-                                    <h2 className="font-poppins text-lg font-semibold text-slate-900">
-                                        Direct Editorial &amp; Support Inquiries
+                                    <h2 className="text-base font-medium text-[#260917]">
+                                        Direct editorial &amp; support inquiries
                                     </h2>
-                                    <p className="mt-1 leading-7 text-slate-700 text-sm">
-                                        You can reach our editorial and technical team directly at:
+                                    <p className="mt-1 text-sm leading-relaxed text-[#6d283d]">
+                                        Reach our editorial and technical team directly:
                                     </p>
-                                    <div className="mt-2 flex flex-wrap gap-4 text-sm font-semibold">
-                                        <a href="mailto:contact@flamecalculator.in" className="inline-flex items-center gap-1.5 text-pink-600 hover:underline">
-                                            ✉️ contact@flamecalculator.in
-                                        </a>
-                                        <a href="mailto:support@flamecalculator.in" className="inline-flex items-center gap-1.5 text-pink-600 hover:underline">
-                                            🛠️ support@flamecalculator.in
+                                    <div className="mt-2.5 flex flex-wrap gap-4 text-sm font-medium">
+                                        <a href="mailto:biosstyle909@gmail.com" className="inline-flex items-center gap-1.5 text-[#be185d] hover:underline">
+                                            <Mail size={14} strokeWidth={1.5} /> biosstyle909@gmail.com
                                         </a>
                                     </div>
-                                    <p className="mt-2 text-xs text-slate-500">
-                                        Operating Entity: FLAMES Calculator Editorial &amp; Computational Team • Response SLA: 24–48 hours
+                                    <p className="mt-2 font-mono text-xs text-[#883d52]">
+                                        FLAMES Calculator Team · Response SLA: 24–48 hours
                                     </p>
                                 </div>
                             </div>
 
-                            <div className="flex gap-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-5">
-
-                                <Lightbulb
-                                    className="mt-1 text-pink-500"
-                                    size={22}
-                                />
-
+                            <div className="flex gap-4 rounded-xl border border-[#fecdd3] bg-[#fff5f6] p-5">
+                                <Lightbulb className="mt-0.5 shrink-0 text-[#b45309]" size={20} strokeWidth={1.5} />
                                 <div>
-
-                                    <h2 className="font-poppins text-lg font-semibold text-slate-900">
-                                        Share Ideas & Feature Requests
+                                    <h2 className="text-base font-medium text-[#260917]">
+                                        Ideas &amp; feature requests
                                     </h2>
-
-                                    <p className="mt-2 leading-7 text-slate-600">
-                                        Have an idea that could improve Flames
-                                        Calculator? We&apos;re always looking for new
-                                        features, better user experiences,
-                                        design improvements, and helpful tools.
-                                        Your suggestions help shape future
-                                        updates and make the website more useful
-                                        for everyone.
+                                    <p className="mt-1 text-sm leading-relaxed text-[#6d283d]">
+                                        Have an idea for a new compatibility calculator, design improvement, or guide? Your suggestions help shape future updates.
                                     </p>
-
                                 </div>
-
                             </div>
 
-                            <div className="flex gap-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-5">
-
-                                <ShieldCheck
-                                    className="mt-1 text-pink-500"
-                                    size={22}
-                                />
-
+                            <div className="flex gap-4 rounded-xl border border-[#fecdd3] bg-[#fff5f6] p-5">
+                                <ShieldCheck className="mt-0.5 shrink-0 text-[#16a34a]" size={20} strokeWidth={1.5} />
                                 <div>
-
-                                    <h2 className="font-poppins text-lg font-semibold text-slate-900">
-                                        Report Technical Problems
+                                    <h2 className="text-base font-medium text-[#260917]">
+                                        Report technical problems
                                     </h2>
-
-                                    <p className="mt-2 leading-7 text-slate-600">
-                                        If you&apos;ve encountered an error while
-                                        using our FLAMES Calculator, noticed a
-                                        page that isn&apos;t working correctly, or
-                                        found inaccurate information, please
-                                        describe the issue in as much detail as
-                                        possible. Including your browser, device,
-                                        and what happened before the problem
-                                        occurred helps us investigate much
-                                        faster.
+                                    <p className="mt-1 text-sm leading-relaxed text-[#6d283d]">
+                                        If you spot a calculation edge case or layout bug, include your browser, device, and steps to reproduce so we can investigate quickly.
                                     </p>
-
                                 </div>
-
                             </div>
-
-                            <div className="flex gap-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-5">
-
-                                <MessageCircle
-                                    className="mt-1 text-pink-500"
-                                    size={22}
-                                />
-
-                                <div>
-
-                                    <h2 className="font-poppins text-lg font-semibold text-slate-900">
-                                        Fast Response Time
-                                    </h2>
-
-                                    <p className="mt-2 leading-7 text-slate-600">
-                                        We typically respond to genuine
-                                        inquiries within <strong>24 to 48
-                                            hours</strong>. While response times may
-                                        occasionally vary depending on message
-                                        volume, we do our best to answer every
-                                        legitimate question as quickly as
-                                        possible.
-                                    </p>
-
-                                </div>
-
-                            </div>
-
                         </section>
 
-                        {/* Why Contact Us */}
-
-                        <section className="mt-12 rounded-3xl border border-pink-100 bg-gradient-to-br from-pink-50 to-white p-8">
-
-                            <h2 className="font-poppins text-2xl font-semibold text-slate-900">
-                                Why Contact Flames Calculator?
+                        <section className="mt-8 rounded-xl border border-[#fecdd3] bg-[#fff5f6] p-6">
+                            <h2 className="font-serif-display text-xl font-medium text-[#260917]">
+                                Why contact FLAMES Calculator?
                             </h2>
-
-                            <p className="mt-5 leading-8 text-slate-600">
-                                Our website continues to improve because of the
-                                valuable feedback we receive from users every
-                                day. Whether you&apos;re using our FLAMES Calculator
-                                for entertainment, sharing it with friends, or
-                                simply exploring relationship compatibility for
-                                fun, your opinions help us understand what works
-                                well and what can be improved.
+                            <p className="mt-3 text-sm leading-relaxed text-[#6d283d]">
+                                We welcome accessibility feedback, educational questions about the 90s FLAMES rules, partnership inquiries, and corrections. Every genuine message helps improve the tools for visitors worldwide.
                             </p>
-
-                            <p className="mt-5 leading-8 text-slate-600">
-                                We also welcome partnership inquiries, content
-                                suggestions, accessibility feedback, educational
-                                questions about the FLAMES game, and general
-                                comments regarding the overall experience. Every
-                                genuine message contributes to making Flames
-                                Calculator a better resource for thousands of
-                                visitors worldwide.
-                            </p>
-
                         </section>
-
                     </article>
 
-                    {/* RIGHT COLUMN */}
-
-                    <section className="rounded-[2rem] border border-slate-200 bg-slate-950 p-8 text-white shadow-[0_20px_80px_-24px_rgba(15,23,42,0.45)] sm:p-10">
-
-                        <h2 className="font-poppins text-2xl font-semibold">
-                            Send Us Your Message
+                    {/* RIGHT COLUMN — VELVET CLARET FORM */}
+                    <section className="velvet-surface rounded-2xl border border-rose-200/15 p-6 text-[#fff5f6] sm:p-10">
+                        <h2 className="font-serif-display text-2xl font-medium text-white">
+                            Send us a message
                         </h2>
 
-                        <p className="mt-3 text-sm leading-7 text-slate-300">
-                            Complete the contact form below with your name,
-                            email address, and message. Whether you&apos;re reporting
-                            an issue, asking a question, or sharing feedback,
-                            we&apos;ll review your inquiry and respond as soon as
-                            possible.
+                        <p className="mt-2 text-sm leading-relaxed text-[#fecdd3]/80">
+                            Complete the form below and we&apos;ll reply within 24–48 hours.
                         </p>
 
-                        <form
-                            className="mt-8 space-y-5"
-                            onSubmit={handleSubmit}
-                        >                            <div>
-                                <label
-                                    className="mb-2 block text-sm font-medium text-slate-200"
-                                    htmlFor="name"
-                                >
-                                    Your Name
+                        <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
+                            <div>
+                                <label className="mb-1.5 block text-xs font-medium text-[#fecdd3]" htmlFor="name">
+                                    Your name
                                 </label>
-
                                 <Input
                                     id="name"
                                     name="name"
                                     value={formData.name}
-                                    onChange={(event) =>
-                                        setFormData({
-                                            ...formData,
-                                            name: event.target.value,
-                                        })
-                                    }
-                                    placeholder="John Doe"
-                                    className="border-slate-700 bg-slate-900 text-white placeholder:text-slate-400"
+                                    onChange={(event) => setFormData({ ...formData, name: event.target.value })}
+                                    placeholder="Your name"
+                                    className="h-11 rounded-lg border-rose-200/20 bg-[#340e21] text-white placeholder:text-[#fda4af]/55 focus-visible:border-[#fb7185] focus-visible:ring-2 focus-visible:ring-[#fb7185]/25"
                                     required
                                 />
                             </div>
 
                             <div>
-                                <label
-                                    className="mb-2 block text-sm font-medium text-slate-200"
-                                    htmlFor="email"
-                                >
-                                    Email Address
+                                <label className="mb-1.5 block text-xs font-medium text-[#fecdd3]" htmlFor="email">
+                                    Email address
                                 </label>
-
                                 <Input
                                     id="email"
                                     name="email"
                                     type="email"
                                     value={formData.email}
-                                    onChange={(event) =>
-                                        setFormData({
-                                            ...formData,
-                                            email: event.target.value,
-                                        })
-                                    }
+                                    onChange={(event) => setFormData({ ...formData, email: event.target.value })}
                                     placeholder="you@example.com"
-                                    className="border-slate-700 bg-slate-900 text-white placeholder:text-slate-400"
+                                    className="h-11 rounded-lg border-rose-200/20 bg-[#340e21] text-white placeholder:text-[#fda4af]/55 focus-visible:border-[#fb7185] focus-visible:ring-2 focus-visible:ring-[#fb7185]/25"
                                     required
                                 />
                             </div>
 
                             <div>
-                                <label
-                                    className="mb-2 block text-sm font-medium text-slate-200"
-                                    htmlFor="message"
-                                >
-                                    Your Message
+                                <label className="mb-1.5 block text-xs font-medium text-[#fecdd3]" htmlFor="message">
+                                    Your message
                                 </label>
-
                                 <textarea
                                     id="message"
                                     name="message"
-                                    rows={7}
+                                    rows={6}
                                     value={formData.message}
-                                    onChange={(event) =>
-                                        setFormData({
-                                            ...formData,
-                                            message: event.target.value,
-                                        })
-                                    }
-                                    placeholder="Tell us how we can help you..."
-                                    className="min-h-[180px] w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-3 text-base text-white shadow-sm transition-colors placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-pink-500 md:text-sm"
+                                    onChange={(event) => setFormData({ ...formData, message: event.target.value })}
+                                    placeholder="Tell us how we can help..."
+                                    className="min-h-[160px] w-full rounded-lg border border-rose-200/20 bg-[#340e21] px-3 py-2.5 text-sm text-white placeholder:text-[#fda4af]/55 focus-visible:border-[#fb7185] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fb7185]/25"
                                     required
                                 />
                             </div>
@@ -369,137 +191,53 @@ export function ContactUsPage() {
                             <Button
                                 type="submit"
                                 disabled={status === "sending"}
-                                className="w-full rounded-full bg-gradient-to-r from-pink-500 to-purple-500 px-5 py-6 font-poppins font-medium text-white shadow-md transition-transform hover:scale-[1.01]"
+                                className="h-11 w-full cursor-pointer rounded-lg bg-[#be185d] text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-colors duration-150 hover:bg-[#9f1239]"
                             >
-                                {status === "sending"
-                                    ? "Sending Message..."
-                                    : "Send Message"}
+                                {status === "sending" ? "Sending message..." : "Send message"}
                             </Button>
 
                             {feedback && (
-                                <p
-                                    className={`text-sm leading-7 ${status === "success"
-                                        ? "text-emerald-400"
-                                        : "text-rose-300"
-                                        }`}
-                                >
+                                <p className={`text-sm leading-relaxed ${status === "success" ? "text-[#34d399]" : "text-[#fda4af]"}`}>
                                     {feedback}
                                 </p>
                             )}
                         </form>
 
-                        {/* FAQ */}
-
-                        <section className="mt-12 border-t border-slate-800 pt-10">
-
-                            <h2 className="font-poppins text-2xl font-semibold">
-                                Frequently Asked Questions
+                        <section className="mt-10 border-t border-rose-200/15 pt-8">
+                            <h2 className="font-serif-display text-xl font-medium text-white">
+                                Frequently asked questions
                             </h2>
 
-                            <div className="mt-8 space-y-8">
-
+                            <div className="mt-5 space-y-5">
                                 <div>
-
-                                    <h3 className="font-semibold text-white">
+                                    <h3 className="text-sm font-medium text-white">
                                         Do you respond to every message?
                                     </h3>
-
-                                    <p className="mt-2 text-sm leading-7 text-slate-300">
-                                        Yes. We do our best to respond to every
-                                        genuine inquiry submitted through our
-                                        contact form. Most responses are sent
-                                        within one to two business days.
+                                    <p className="mt-1 text-xs leading-relaxed text-[#fecdd3]/80">
+                                        Yes. Most genuine inquiries receive a reply within one to two business days.
                                     </p>
-
                                 </div>
-
                                 <div>
-
-                                    <h3 className="font-semibold text-white">
+                                    <h3 className="text-sm font-medium text-white">
                                         Can I report bugs or technical issues?
                                     </h3>
-
-                                    <p className="mt-2 text-sm leading-7 text-slate-300">
-                                        Absolutely. If you notice anything that
-                                        isn&apos;t working properly, please include
-                                        as much detail as possible, such as your
-                                        browser, device, and the steps that led
-                                        to the issue. This helps us identify and
-                                        resolve problems much faster.
+                                    <p className="mt-1 text-xs leading-relaxed text-[#fecdd3]/80">
+                                        Please include your browser, device, and the names or steps that triggered the issue so we can reproduce it quickly.
                                     </p>
-
                                 </div>
-
                                 <div>
-
-                                    <h3 className="font-semibold text-white">
-                                        Can I suggest new features?
+                                    <h3 className="text-sm font-medium text-white">
+                                        Do you accept partnership inquiries?
                                     </h3>
-
-                                    <p className="mt-2 text-sm leading-7 text-slate-300">
-                                        Yes. We welcome ideas for new tools,
-                                        design improvements, usability
-                                        enhancements, and additional
-                                        relationship-related features that could
-                                        improve the overall experience.
+                                    <p className="mt-1 text-xs leading-relaxed text-[#fecdd3]/80">
+                                        Yes, send your proposal through the form above or email our editorial team directly.
                                     </p>
-
                                 </div>
-
-                                <div>
-
-                                    <h3 className="font-semibold text-white">
-                                        Do you accept partnerships or business
-                                        inquiries?
-                                    </h3>
-
-                                    <p className="mt-2 text-sm leading-7 text-slate-300">
-                                        Yes. If you are interested in
-                                        collaborating with Flames Calculator,
-                                        discussing partnerships, or exploring
-                                        promotional opportunities, simply send
-                                        us your proposal using the contact form.
-                                    </p>
-
-                                </div>
-
                             </div>
-
                         </section>
-
-                        {/* Closing */}
-
-                        <section className="mt-12 rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
-
-                            <h2 className="font-poppins text-xl font-semibold">
-                                Thank You for Contacting Us
-                            </h2>
-
-                            <p className="mt-4 text-sm leading-7 text-slate-300">
-                                Every message, suggestion, and question helps us
-                                improve Flames Calculator for our growing
-                                community of users. Whether you are reporting a
-                                bug, requesting a feature, or simply sharing
-                                your thoughts, your feedback is genuinely
-                                appreciated.
-                            </p>
-
-                            <p className="mt-4 text-sm leading-7 text-slate-300">
-                                We are committed to providing a reliable,
-                                user-friendly, and enjoyable experience for
-                                everyone who visits our website. Thank you for
-                                taking the time to get in touch with us—we look
-                                forward to hearing from you.
-                            </p>
-
-                        </section>
-
                     </section>
-
                 </div>
-
             </div>
-
         </main>
     );
 }

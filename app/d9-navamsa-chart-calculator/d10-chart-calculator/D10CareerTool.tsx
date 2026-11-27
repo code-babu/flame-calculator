@@ -11,9 +11,9 @@ import {
     RotateCcw,
     Award,
     TrendingUp,
-    ShieldCheck,
     UserCheck,
     Coins,
+    Loader2,
 } from "lucide-react";
 import { toast } from "sonner";
 import { ZODIAC_SIGNS, type ZodiacSign } from "@/lib/navamsa";
@@ -40,7 +40,7 @@ export function D10CareerTool(): React.ReactElement {
                 particleCount: 70,
                 spread: 60,
                 origin: { y: 0.6 },
-                colors: ["#3b82f6", "#10b981", "#8b5cf6", "#f59e0b"],
+                colors: ["#be185d", "#fb7185", "#fbbf24", "#fda4af"],
             });
         } catch {
             // Silently ignore
@@ -67,7 +67,7 @@ export function D10CareerTool(): React.ReactElement {
 
     const handleCopy = async () => {
         if (!result) return;
-        const text = `⭐ D10 Dashamsha Career Analysis ⭐
+        const text = `D10 Dashamsha Career Analysis
 D1 Ascendant: ${result.d1Sign} (${result.degree.toFixed(1)}°)
 D10 Career Lagna: ${result.d10Sign} (${result.element} - Ruled by ${result.rulingPlanet})
 Career Theme: ${result.careerTheme}
@@ -78,7 +78,7 @@ Calculated free at: https://www.flamecalculator.in/d9-navamsa-chart-calculator/d
         try {
             await navigator.clipboard.writeText(text);
             setCopied(true);
-            toast.success("D10 Career reading copied to clipboard!");
+            toast.success("D10 Career reading copied to clipboard.");
             setTimeout(() => setCopied(false), 2500);
         } catch {
             toast.error("Failed to copy reading.");
@@ -104,17 +104,17 @@ Calculated free at: https://www.flamecalculator.in/d9-navamsa-chart-calculator/d
     };
 
     return (
-        <div className="w-full bg-card border border-border/80 rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden backdrop-blur-sm">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-border/60">
+        <div className="w-full rounded-2xl border border-[#fecdd3] bg-white p-6 shadow-sm sm:p-8">
+            <div className="flex flex-col justify-between gap-4 border-b border-[#ffe4e6] pb-6 md:flex-row md:items-center">
                 <div>
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-1">
-                        <Briefcase className="w-4 h-4" />
+                    <div className="mb-1 flex items-center gap-2 text-xs font-semibold text-[#be185d]">
+                        <Briefcase className="h-4 w-4" strokeWidth={1.5} />
                         <span>Interactive 10th Harmonic Divisional Calculator</span>
                     </div>
-                    <h2 className="text-xl sm:text-2xl font-bold text-foreground">
+                    <h2 className="font-serif-display text-xl font-semibold text-[#260917] sm:text-2xl">
                         Calculate Your D10 Dashamsha Career Lagna
                     </h2>
-                    <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
+                    <p className="mt-0.5 text-xs text-[#6d283d] sm:text-sm">
                         Select your Rashi (D1) Ascendant or 10th house sign and exact degree to compute your vocational D10 sign.
                     </p>
                 </div>
@@ -123,18 +123,18 @@ Calculated free at: https://www.flamecalculator.in/d9-navamsa-chart-calculator/d
                     <button
                         type="button"
                         onClick={handleReset}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-border text-xs font-medium text-muted-foreground hover:bg-secondary transition-colors"
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#fecdd3] bg-[#fff5f6] px-3.5 py-2 text-xs font-semibold text-[#6d283d] transition-colors duration-200 hover:bg-[#ffe4e6] hover:text-[#260917]"
                         title="Reset inputs"
                     >
-                        <RotateCcw className="w-3.5 h-3.5" />
+                        <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
                         Reset
                     </button>
                 </div>
             </div>
 
             {/* Presets */}
-            <div className="pt-4 pb-2">
-                <span className="text-xs font-semibold text-muted-foreground block mb-2">
+            <div className="pb-2 pt-4">
+                <span className="mb-2 block text-xs font-semibold text-[#883d52]">
                     Popular Preset Positions:
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -148,10 +148,10 @@ Calculated free at: https://www.flamecalculator.in/d9-navamsa-chart-calculator/d
                                 const res = calculateD10Sign(p.sign, p.deg);
                                 setResult(res);
                             }}
-                            className={`text-xs px-3 py-1.5 rounded-xl border transition-all ${
+                            className={`cursor-pointer rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
                                 d1Sign === p.sign && Math.abs(degree - p.deg) < 0.1
-                                    ? "bg-blue-600 text-white border-blue-600 font-semibold"
-                                    : "bg-secondary/40 hover:bg-secondary border-border text-foreground"
+                                    ? "border-[#be185d] bg-[#be185d] font-semibold text-white"
+                                    : "border-[#fecdd3] bg-[#fff5f6] text-[#6d283d] hover:border-[#fb7185] hover:bg-[#ffe4e6]"
                             }`}
                         >
                             {p.label}
@@ -161,15 +161,15 @@ Calculated free at: https://www.flamecalculator.in/d9-navamsa-chart-calculator/d
             </div>
 
             {/* Form */}
-            <form onSubmit={handleCalculate} className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+            <form onSubmit={handleCalculate} className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                    <label className="block text-xs font-semibold text-foreground mb-1.5">
+                    <label className="mb-1.5 block text-xs font-semibold text-[#6d283d]">
                         D1 Ascendant (Lagna) or 10th House Sign:
                     </label>
                     <select
                         value={d1Sign}
                         onChange={(e) => setD1Sign(e.target.value as ZodiacSign)}
-                        className="w-full px-4 py-2.5 rounded-xl bg-background border border-border text-foreground text-sm font-medium focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                        className="w-full cursor-pointer rounded-xl border border-[#fecdd3] bg-[#fff5f6]/60 px-4 py-2.5 text-sm font-medium text-[#260917] transition-colors duration-200 focus:border-[#be185d] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#be185d]/15"
                     >
                         {ZODIAC_SIGNS.map((s) => (
                             <option key={s} value={s}>
@@ -180,7 +180,7 @@ Calculated free at: https://www.flamecalculator.in/d9-navamsa-chart-calculator/d
                 </div>
 
                 <div>
-                    <label className="block text-xs font-semibold text-foreground mb-1.5">
+                    <label className="mb-1.5 block text-xs font-semibold text-[#6d283d]">
                         Exact Degrees (0.0° to 29.9°):
                     </label>
                     <div className="flex items-center gap-3">
@@ -191,28 +191,28 @@ Calculated free at: https://www.flamecalculator.in/d9-navamsa-chart-calculator/d
                             step="0.1"
                             value={degree}
                             onChange={(e) => setDegree(parseFloat(e.target.value))}
-                            className="w-full h-2 bg-secondary rounded-lg appearance-none cursor-pointer accent-blue-600"
+                            className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-[#ffe4e6] accent-[#be185d]"
                         />
-                        <span className="px-3 py-1.5 rounded-lg bg-secondary text-foreground text-sm font-mono font-bold w-16 text-center">
+                        <span className="tabular-nums w-16 rounded-lg border border-[#fecdd3] bg-[#fff1f2] px-3 py-1.5 text-center font-mono text-sm font-semibold text-[#260917]">
                             {degree.toFixed(1)}°
                         </span>
                     </div>
                 </div>
 
-                <div className="sm:col-span-2 pt-2">
+                <div className="pt-2 sm:col-span-2">
                     <button
                         type="submit"
                         disabled={isCalculating}
-                        className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-500/20 transition-all hover:scale-[1.01] flex items-center justify-center gap-2"
+                        className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#be185d] px-6 py-3.5 text-sm font-semibold text-white shadow-xs transition-colors duration-200 hover:bg-[#9f1239] disabled:cursor-not-allowed disabled:opacity-65 sm:text-base"
                     >
                         {isCalculating ? (
                             <>
-                                <span className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent" />
+                                <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} />
                                 Computing Dashamsha Harmonic...
                             </>
                         ) : (
                             <>
-                                <Sparkles className="w-4 h-4" />
+                                <Sparkles className="h-4 w-4" strokeWidth={1.5} />
                                 Compute D10 Career Dashamsha
                             </>
                         )}
@@ -224,71 +224,71 @@ Calculated free at: https://www.flamecalculator.in/d9-navamsa-chart-calculator/d
             <AnimatePresence>
                 {result && !isCalculating && (
                     <motion.div
-                        initial={{ opacity: 0, y: 15 }}
+                        initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -10 }}
-                        className="mt-8 pt-8 border-t border-border/80"
+                        exit={{ opacity: 0, y: -8 }}
+                        transition={{ duration: 0.25 }}
+                        className="mt-8 border-t border-[#ffe4e6] pt-8"
                     >
-                        {/* Result Card */}
-                        <div className="bg-gradient-to-br from-blue-500/10 via-card to-purple-500/10 border-2 border-blue-500/30 rounded-3xl p-6 sm:p-8 shadow-lg">
-                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border/60">
+                        <div className="velvet-surface rounded-2xl border border-rose-200/15 p-6 text-white sm:p-8">
+                            <div className="flex flex-col justify-between gap-4 border-b border-rose-200/15 pb-6 sm:flex-row sm:items-center">
                                 <div>
-                                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-1">
-                                        <Award className="w-4 h-4" />
+                                    <div className="mb-1 flex items-center gap-2 text-xs font-semibold text-[#fda4af]">
+                                        <Award className="h-4 w-4" strokeWidth={1.5} />
                                         Your D10 Dashamsha Career Identity
                                     </div>
-                                    <div className="text-3xl sm:text-4xl font-extrabold text-foreground font-serif">
+                                    <div className="font-serif-display text-3xl font-semibold text-white sm:text-4xl">
                                         {result.d10Sign}
                                     </div>
-                                    <div className="text-xs sm:text-sm text-muted-foreground mt-1">
+                                    <div className="tabular-nums mt-1 text-xs text-rose-200/80 sm:text-sm">
                                         Derived from {result.d1Sign} at {result.degree.toFixed(1)}° (Part #{result.partIndex + 1} of 10)
                                     </div>
                                 </div>
 
                                 <div className="flex flex-wrap items-center gap-2">
-                                    <span className="px-3 py-1.5 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-700 dark:text-blue-300 text-xs font-semibold">
+                                    <span className="rounded-xl border border-rose-200/20 bg-[#340e21]/90 px-3 py-1.5 text-xs font-semibold text-[#fda4af]">
                                         {result.element} Element
                                     </span>
-                                    <span className="px-3 py-1.5 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-700 dark:text-purple-300 text-xs font-semibold">
+                                    <span className="rounded-xl border border-rose-200/20 bg-[#340e21]/90 px-3 py-1.5 text-xs font-semibold text-[#fbbf24]">
                                         Lord: {result.rulingPlanet}
                                     </span>
                                 </div>
                             </div>
 
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                            <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
                                 <div className="space-y-4">
-                                    <div className="bg-card/70 border border-border/70 rounded-2xl p-4">
-                                        <div className="flex items-center gap-2 font-bold text-foreground text-sm mb-1.5">
-                                            <TrendingUp className="w-4 h-4 text-blue-500" />
+                                    <div className="rounded-2xl border border-rose-200/15 bg-[#340e21]/90 p-4">
+                                        <div className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-white">
+                                            <TrendingUp className="h-4 w-4 text-[#fb7185]" strokeWidth={1.5} />
                                             Professional Theme &amp; Life Calling
                                         </div>
-                                        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                                        <p className="text-xs leading-relaxed text-rose-100/85 sm:text-sm">
                                             {result.careerTheme}
                                         </p>
                                     </div>
 
-                                    <div className="bg-card/70 border border-border/70 rounded-2xl p-4">
-                                        <div className="flex items-center gap-2 font-bold text-foreground text-sm mb-1.5">
-                                            <UserCheck className="w-4 h-4 text-indigo-500" />
+                                    <div className="rounded-2xl border border-rose-200/15 bg-[#340e21]/90 p-4">
+                                        <div className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-white">
+                                            <UserCheck className="h-4 w-4 text-[#fda4af]" strokeWidth={1.5} />
                                             Executive &amp; Leadership Style
                                         </div>
-                                        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                                        <p className="text-xs leading-relaxed text-rose-100/85 sm:text-sm">
                                             {result.leadershipStyle}
                                         </p>
                                     </div>
                                 </div>
 
                                 <div className="space-y-4">
-                                    <div className="bg-card/70 border border-border/70 rounded-2xl p-4">
-                                        <div className="flex items-center gap-2 font-bold text-foreground text-sm mb-1.5">
-                                            <Briefcase className="w-4 h-4 text-purple-500" />
+                                    <div className="rounded-2xl border border-rose-200/15 bg-[#340e21]/90 p-4">
+                                        <div className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-white">
+                                            <Briefcase className="h-4 w-4 text-[#fbbf24]" strokeWidth={1.5} />
                                             Top Recommended Career Sectors
                                         </div>
-                                        <div className="flex flex-wrap gap-1.5 mt-2">
+                                        <div className="mt-2 flex flex-wrap gap-1.5">
                                             {result.keyProfessions.map((prof) => (
                                                 <span
                                                     key={prof}
-                                                    className="px-2.5 py-1 rounded-lg bg-secondary text-foreground text-xs font-medium"
+                                                    className="rounded-lg border border-rose-200/15 bg-[#260917]/80 px-2.5 py-1 text-xs font-medium text-rose-100"
                                                 >
                                                     {prof}
                                                 </span>
@@ -296,12 +296,12 @@ Calculated free at: https://www.flamecalculator.in/d9-navamsa-chart-calculator/d
                                         </div>
                                     </div>
 
-                                    <div className="bg-card/70 border border-border/70 rounded-2xl p-4">
-                                        <div className="flex items-center gap-2 font-bold text-foreground text-sm mb-1.5">
-                                            <Coins className="w-4 h-4 text-emerald-500" />
+                                    <div className="rounded-2xl border border-rose-200/15 bg-[#340e21]/90 p-4">
+                                        <div className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-white">
+                                            <Coins className="h-4 w-4 text-emerald-300" strokeWidth={1.5} />
                                             Long-Term Wealth Potential
                                         </div>
-                                        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                                        <p className="text-xs leading-relaxed text-rose-100/85 sm:text-sm">
                                             {result.wealthPotential}
                                         </p>
                                     </div>
@@ -309,27 +309,31 @@ Calculated free at: https://www.flamecalculator.in/d9-navamsa-chart-calculator/d
                             </div>
 
                             {/* Action Buttons */}
-                            <div className="flex flex-wrap items-center justify-between gap-3 mt-6 pt-6 border-t border-border/60">
+                            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-rose-200/15 pt-6">
                                 <div className="flex items-center gap-2">
                                     <button
                                         type="button"
                                         onClick={handleCopy}
-                                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-secondary hover:bg-secondary/80 text-foreground text-xs font-semibold transition-colors"
+                                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-rose-200/20 bg-[#340e21] px-4 py-2 text-xs font-semibold text-rose-100 transition-colors duration-200 hover:bg-[#4c1630]"
                                     >
-                                        {copied ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
+                                        {copied ? (
+                                            <Check className="h-4 w-4 text-emerald-400" strokeWidth={1.5} />
+                                        ) : (
+                                            <Copy className="h-4 w-4" strokeWidth={1.5} />
+                                        )}
                                         {copied ? "Copied" : "Copy Analysis"}
                                     </button>
                                     <button
                                         type="button"
                                         onClick={handleShare}
-                                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-secondary hover:bg-secondary/80 text-foreground text-xs font-semibold transition-colors"
+                                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#be185d] px-4 py-2 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#9f1239]"
                                     >
-                                        <Share2 className="w-4 h-4" />
+                                        <Share2 className="h-4 w-4" strokeWidth={1.5} />
                                         Share
                                     </button>
                                 </div>
 
-                                <div className="text-xs text-muted-foreground">
+                                <div className="text-xs text-rose-200/75">
                                     Based on authentic Parashara Dashamsha mathematics (Brihat Parashara Hora Shastra).
                                 </div>
                             </div>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Sparkles, ArrowRight, ShieldCheck, HelpCircle, Compass, Calculator, BookOpen, Globe } from "lucide-react";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ArrowRight, ShieldCheck, HelpCircle, Compass, Calculator } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection, DEFAULT_RELATED_ITEMS } from "@/components/RelatedToolsSection";
 
 const pageTitle = "Numerology Calculator Tamil: Lucky Name & Number Guide";
@@ -147,7 +147,7 @@ const TAMIL_NUMEROLOGY_TABLE = [
 
 export default function NumerologyCalculatorTamilPage() {
     return (
-        <main className="min-h-screen bg-background text-foreground antialiased selection:bg-amber-500/20">
+        <main className="min-h-screen bg-[#fff5f6] text-[#260917] antialiased">
             {/* Schema Scripts */}
             <script
                 id="article-schema-tamil"
@@ -165,68 +165,52 @@ export default function NumerologyCalculatorTamilPage() {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
             />
 
-            {/* Breadcrumb Navigation */}
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-6">
-                <Breadcrumbs
-                    items={[
-                        { label: "Home", href: "/" },
-                        { label: "Name Numerology Calculator", href: "/lucky-name-numerology-calculator" },
-                        { label: "Numerology Calculator Tamil", href: "/lucky-name-numerology-calculator/numerology-calculator-tamil" },
-                    ]}
-                />
-            </div>
-
-            {/* Header / Hero */}
-            <header className="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-6 text-center">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-300 text-xs sm:text-sm font-semibold mb-4">
-                    <Globe className="w-4 h-4 text-amber-500" />
-                    <span>தமிழ் எண் கணித சாஸ்திரம் &bull; Tamil Numerology Guide</span>
-                </div>
-
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground font-serif">
-                    Numerology Calculator Tamil: Lucky Name Numbers &amp; Chart (எண் கணிதம்)
-                </h1>
-
-                {/* Opening paragraph with primary and secondary keywords */}
-                <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-                    Looking for a reliable <strong className="text-foreground">numerology calculator tamil</strong>? Discover your core <strong className="text-foreground">numerology numbers in tamil</strong> (எண் கணிதம்) and reference the complete <strong className="text-foreground">tamil name numerology chart</strong> to find your lucky planetary letters, birth numbers, and baby name vibrations.
-                </p>
-            </header>
+            <PageHero
+                breadcrumbs={[
+                    { label: "Home", href: "/" },
+                    { label: "Name Numerology Calculator", href: "/lucky-name-numerology-calculator" },
+                    { label: "Numerology Calculator Tamil", href: "/lucky-name-numerology-calculator/numerology-calculator-tamil" },
+                ]}
+                eyebrow="தமிழ் எண் கணித சாஸ்திரம் · Tamil Numerology Guide"
+                title="Numerology Calculator Tamil: Lucky Name Numbers & Chart (எண் கணிதம்)"
+                description="Discover your core numerology numbers in tamil (எண் கணிதம்) and reference the complete tamil name numerology chart to find your lucky planetary letters and birth numbers."
+                align="center"
+            />
 
             {/* High-Converting Parent CTA Banner */}
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4">
-                <div className="bg-gradient-to-r from-amber-600 via-orange-600 to-rose-600 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-4">
+                <div className="velvet-surface border border-rose-200/15 rounded-3xl p-6 sm:p-8 text-white shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
                     <div className="text-center md:text-left space-y-2">
-                        <span className="text-xs font-bold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full">
+                        <span className="inline-block text-xs font-semibold text-[#fda4af] bg-white/10 border border-white/15 px-3 py-1 rounded-full">
                             Online Name Calculator
                         </span>
-                        <h2 className="text-xl sm:text-2xl font-bold">
+                        <h2 className="text-xl sm:text-2xl font-bold font-serif">
                             Use Our Free Lucky Name Numerology Calculator
                         </h2>
-                        <p className="text-sm text-white/90 max-w-md">
+                        <p className="text-sm text-rose-100/80 max-w-md">
                             Decode your English or Tamil name spelling in seconds. Check compatibility with your birth date and discover your ruling planet.
                         </p>
                     </div>
 
                     <Link
                         href="/lucky-name-numerology-calculator"
-                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white text-slate-900 font-bold text-sm shadow-md hover:bg-slate-50 hover:scale-105 active:scale-95 transition-all shrink-0 cursor-pointer"
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-[#260917] font-semibold text-sm shadow-sm hover:bg-[#ffe4e6] transition-colors shrink-0 cursor-pointer"
                     >
-                        <Calculator className="w-4 h-4 text-amber-600" />
+                        <Calculator className="w-4 h-4 text-[#be185d]" strokeWidth={1.5} />
                         <span>Launch Calculator</span>
-                        <ArrowRight className="w-4 h-4 text-slate-700" />
+                        <ArrowRight className="w-4 h-4 text-[#be185d]" strokeWidth={1.5} />
                     </Link>
                 </div>
             </div>
 
             {/* GEO / AI Overview Citable Answer Capsule */}
             <section className="max-w-4xl mx-auto px-4 sm:px-6 mt-6">
-                <div className="bg-secondary/40 border border-border rounded-2xl p-6 shadow-sm">
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-2">
-                        <Compass className="w-4 h-4" />
+                <div className="bg-[#fff1f2] border border-[#fecdd3] border-l-4 border-l-[#be185d] rounded-2xl p-6 shadow-xs">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#be185d] mb-2">
+                        <Compass className="w-4 h-4" strokeWidth={1.5} />
                         Regional Overview &bull; AI Overview Capsule
                     </div>
-                    <p className="text-sm sm:text-base text-foreground leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#4c1026] leading-relaxed">
                         In Tamil culture, numerology—known as <strong>எண் கணிதம் (Enn Kaniyam)</strong>—is deeply intertwined with classical Vedic astrology (ஜோதிடம்). It evaluates an individual&apos;s destiny through three primary numbers: <strong>பிறந்த எண் (Pirandha Enn / Birth Number)</strong> derived from the calendar day of birth (1 to 31), <strong>விதி எண் (Vidhi Enn / Destiny Number)</strong> derived from the entire birth date, and <strong>பெயர் எண் (Peyar Enn / Name Number)</strong> calculated by adding the numerical values of each alphabet letter in the person&apos;s name. Ensuring harmony between the Peyar Enn and Pirandha Enn is considered vital for prosperous marriage, business success, and naming newborns.
                     </p>
                 </div>
@@ -236,46 +220,46 @@ export default function NumerologyCalculatorTamilPage() {
             <article className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-12">
                 {/* Section 1: The Three Core Numbers in Tamil Tradition */}
                 <section className="space-y-4">
-                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-[#260917] font-serif">
                         The Three Essential Numbers in Tamil Numerology (எண் கணிதம்)
                     </h2>
-                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#6d283d] leading-relaxed">
                         Tamil numerology categorizes human life and destiny into three distinct vibrational layers:
                     </p>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-1">
-                        <div className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-2">
-                            <span className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                        <div className="bg-white border border-[#fecdd3] rounded-2xl p-5 shadow-xs space-y-2">
+                            <span className="text-xs font-semibold text-[#be185d]">
                                 1. பிறந்த எண் (Pirandha Enn)
                             </span>
-                            <h3 className="text-base font-bold text-foreground">
+                            <h3 className="text-base font-bold text-[#260917]">
                                 Birth Number / Mulank
                             </h3>
-                            <p className="text-xs text-muted-foreground leading-relaxed">
+                            <p className="text-xs text-[#6d283d] leading-relaxed">
                                 Calculated from the day of your birth (1–31) reduced to a single digit (1–9). Dictates your psychological persona, core talents, and emotional nature.
                             </p>
                         </div>
 
-                        <div className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-2">
-                            <span className="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">
+                        <div className="bg-white border border-[#fecdd3] rounded-2xl p-5 shadow-xs space-y-2">
+                            <span className="text-xs font-semibold text-[#be185d]">
                                 2. விதி எண் (Vidhi Enn)
                             </span>
-                            <h3 className="text-base font-bold text-foreground">
+                            <h3 className="text-base font-bold text-[#260917]">
                                 Destiny / Life Path Number
                             </h3>
-                            <p className="text-xs text-muted-foreground leading-relaxed">
+                            <p className="text-xs text-[#6d283d] leading-relaxed">
                                 Calculated by adding Day + Month + Year to a single root digit. Governs your life career path, fortune after age 30, and overarching karmic fate.
                             </p>
                         </div>
 
-                        <div className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-2">
-                            <span className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                        <div className="bg-white border border-[#fecdd3] rounded-2xl p-5 shadow-xs space-y-2">
+                            <span className="text-xs font-semibold text-[#be185d]">
                                 3. பெயர் எண் (Peyar Enn)
                             </span>
-                            <h3 className="text-base font-bold text-foreground">
+                            <h3 className="text-base font-bold text-[#260917]">
                                 Name Number / Namaank
                             </h3>
-                            <p className="text-xs text-muted-foreground leading-relaxed">
+                            <p className="text-xs text-[#6d283d] leading-relaxed">
                                 Calculated from your name letters using the Chaldean chart. When aligned with your Pirandha Enn, it attracts continuous good fortune and social respect.
                             </p>
                         </div>
@@ -284,16 +268,16 @@ export default function NumerologyCalculatorTamilPage() {
 
                 {/* Section 2: Complete Tamil Numerology Chart Table */}
                 <section className="space-y-4">
-                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-[#260917] font-serif">
                         Tamil Name Numerology Chart &amp; Planetary Correspondences
                     </h2>
-                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#6d283d] leading-relaxed">
                         Reference the bilingual table below to identify your Tamil planetary ruler, assigned English alphabets, lucky colors, and compatible partner numbers:
                     </p>
 
-                    <div className="overflow-x-auto rounded-2xl border border-border shadow-sm">
+                    <div className="overflow-x-auto rounded-2xl border border-[#fecdd3] bg-white shadow-xs">
                         <table className="w-full text-left text-xs sm:text-sm">
-                            <thead className="bg-secondary/70 text-foreground font-semibold border-b border-border">
+                            <thead className="bg-[#fff1f2] text-[#260917] font-semibold border-b border-[#fecdd3]">
                                 <tr>
                                     <th className="p-3.5">எண் (No.)</th>
                                     <th className="p-3.5">ஆளும் கிரகம் (Planetary Ruler)</th>
@@ -302,22 +286,22 @@ export default function NumerologyCalculatorTamilPage() {
                                     <th className="p-3.5">நட்பு எண்கள் (Friendly Numbers)</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-border/60 bg-card">
+                            <tbody className="divide-y divide-[#fecdd3]/70">
                                 {TAMIL_NUMEROLOGY_TABLE.map((row) => (
-                                    <tr key={row.number} className="hover:bg-secondary/20 transition-colors">
-                                        <td className="p-3.5 font-bold text-amber-600 dark:text-amber-400 text-base">
+                                    <tr key={row.number} className="hover:bg-[#fff1f2]/60 transition-colors">
+                                        <td className="p-3.5 font-bold text-[#be185d] text-base tabular-nums">
                                             {row.number}
                                         </td>
-                                        <td className="p-3.5 font-semibold text-foreground">
+                                        <td className="p-3.5 font-semibold text-[#260917]">
                                             {row.tamilPlanet}
                                         </td>
-                                        <td className="p-3.5 font-medium text-foreground">
+                                        <td className="p-3.5 font-medium text-[#260917]">
                                             {row.letters}
                                         </td>
-                                        <td className="p-3.5 text-muted-foreground">
+                                        <td className="p-3.5 text-[#6d283d]">
                                             {row.luckyColors}
                                         </td>
-                                        <td className="p-3.5 text-muted-foreground">
+                                        <td className="p-3.5 text-[#6d283d] tabular-nums">
                                             {row.friendly}
                                         </td>
                                     </tr>
@@ -329,38 +313,38 @@ export default function NumerologyCalculatorTamilPage() {
 
                 {/* Section 3: Auspicious Baby Naming Guide */}
                 <section className="space-y-4">
-                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-[#260917] font-serif">
                         Guidelines for Baby Naming in Tamil Numerology
                     </h2>
-                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#6d283d] leading-relaxed">
                         In Tamil families, naming ceremonies (பெயர் சூட்டு விழா - Peyar Soottu Vizha) follow strict astrological guidelines:
                     </p>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                        <div className="bg-card border border-border rounded-xl p-5 space-y-1.5 shadow-sm">
-                            <h4 className="font-bold text-sm text-foreground">1. Nakshatra Initial Matching</h4>
-                            <p className="text-xs text-muted-foreground">
+                        <div className="bg-white border border-[#fecdd3] rounded-xl p-5 space-y-1.5 shadow-xs">
+                            <h4 className="font-bold text-sm text-[#260917]">1. Nakshatra Initial Matching</h4>
+                            <p className="text-xs text-[#6d283d] leading-relaxed">
                                 The first syllable of the child&apos;s name is chosen according to the Moon&apos;s birth star (Jenma Nakshatram), ensuring traditional celestial blessings.
                             </p>
                         </div>
 
-                        <div className="bg-card border border-border rounded-xl p-5 space-y-1.5 shadow-sm">
-                            <h4 className="font-bold text-sm text-foreground">2. Highly Fortunate Compound Sums</h4>
-                            <p className="text-xs text-muted-foreground">
+                        <div className="bg-white border border-[#fecdd3] rounded-xl p-5 space-y-1.5 shadow-xs">
+                            <h4 className="font-bold text-sm text-[#260917]">2. Highly Fortunate Compound Sums</h4>
+                            <p className="text-xs text-[#6d283d] leading-relaxed">
                                 The full English spelling of the baby&apos;s name is tuned to equal prestigious Chaldean compounds like 19 (Prince of Heaven), 23 (Lion of Success), or 32 (Magnetic Alliance).
                             </p>
                         </div>
 
-                        <div className="bg-card border border-border rounded-xl p-5 space-y-1.5 shadow-sm">
-                            <h4 className="font-bold text-sm text-foreground">3. Avoiding Planetary Enmity</h4>
-                            <p className="text-xs text-muted-foreground">
+                        <div className="bg-white border border-[#fecdd3] rounded-xl p-5 space-y-1.5 shadow-xs">
+                            <h4 className="font-bold text-sm text-[#260917]">3. Avoiding Planetary Enmity</h4>
+                            <p className="text-xs text-[#6d283d] leading-relaxed">
                                 If the child is born on an 8th (Saturn), the name total should never be reduced to 1 (Sun), avoiding generational friction between father and child.
                             </p>
                         </div>
 
-                        <div className="bg-card border border-border rounded-xl p-5 space-y-1.5 shadow-sm">
-                            <h4 className="font-bold text-sm text-foreground">4. Meaning &amp; Cultural Resonance</h4>
-                            <p className="text-xs text-muted-foreground">
+                        <div className="bg-white border border-[#fecdd3] rounded-xl p-5 space-y-1.5 shadow-xs">
+                            <h4 className="font-bold text-sm text-[#260917]">4. Meaning &amp; Cultural Resonance</h4>
+                            <p className="text-xs text-[#6d283d] leading-relaxed">
                                 Beyond numbers, the name must convey noble Tamil meanings—such as courage (வீரம்), wisdom (அறிவு), or beauty (அழகு).
                             </p>
                         </div>
@@ -370,10 +354,10 @@ export default function NumerologyCalculatorTamilPage() {
                 {/* Section 4: FAQs */}
                 <section className="space-y-6">
                     <div className="text-center sm:text-left">
-                        <span className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                        <span className="text-xs font-semibold text-[#be185d]">
                             Knowledge Base
                         </span>
-                        <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif mt-1">
+                        <h2 className="text-2xl sm:text-3xl font-bold text-[#260917] font-serif mt-1">
                             Frequently Asked Questions on Tamil Numerology
                         </h2>
                     </div>
@@ -382,13 +366,13 @@ export default function NumerologyCalculatorTamilPage() {
                         {faqSchema.mainEntity.map((faq, index) => (
                             <div
                                 key={index}
-                                className="bg-card border border-border rounded-2xl p-5 sm:p-6 shadow-sm hover:border-amber-500/30 transition-colors"
+                                className="bg-white border border-[#fecdd3] rounded-2xl p-5 sm:p-6 shadow-xs hover:border-[#fb7185] transition-colors"
                             >
-                                <h3 className="text-base sm:text-lg font-bold text-foreground flex items-start gap-2.5">
-                                    <HelpCircle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
+                                <h3 className="text-base sm:text-lg font-bold text-[#260917] flex items-start gap-2.5">
+                                    <HelpCircle className="w-5 h-5 text-[#be185d] shrink-0 mt-0.5" strokeWidth={1.5} />
                                     <span>{faq.name}</span>
                                 </h3>
-                                <p className="mt-2.5 text-xs sm:text-sm text-muted-foreground leading-relaxed pl-7">
+                                <p className="mt-2.5 text-xs sm:text-sm text-[#6d283d] leading-relaxed pl-7">
                                     {faq.acceptedAnswer.text}
                                 </p>
                             </div>
@@ -397,18 +381,18 @@ export default function NumerologyCalculatorTamilPage() {
                 </section>
 
                 {/* Trust Seal */}
-                <section className="bg-secondary/30 border border-border rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-                    <ShieldCheck className="w-10 h-10 text-amber-500 shrink-0" />
+                <section className="bg-[#fff1f2] border border-[#fecdd3] rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                    <ShieldCheck className="w-10 h-10 text-[#be185d] shrink-0" strokeWidth={1.5} />
                     <div>
-                        <h4 className="text-sm font-bold text-foreground">
+                        <h4 className="text-sm font-bold text-[#260917]">
                             Calculate Your Peyar Enn in Seconds
                         </h4>
-                        <p className="text-xs text-muted-foreground mt-1">
+                        <p className="text-xs text-[#6d283d] mt-1">
                             Evaluate your name vibration and test live spelling adjustments right now on our
                             {" "}
                             <Link
                                 href="/lucky-name-numerology-calculator"
-                                className="text-amber-600 dark:text-amber-400 font-semibold underline underline-offset-2 hover:text-amber-700"
+                                className="text-[#be185d] font-semibold underline underline-offset-2 hover:text-[#9f1239] cursor-pointer"
                             >
                                 Lucky Name Numerology Calculator
                             </Link>
@@ -418,15 +402,12 @@ export default function NumerologyCalculatorTamilPage() {
                 </section>
             </article>
 
-            {/* Related Tools Suite */}
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 pb-12">
-                <RelatedToolsSection
-                    eyebrow="Related Tamil & Astrological Tools"
-                    title="Explore More Relationship & Destiny Guides"
-                    description="Deepen your compatibility insights with our full range of Gun Milan horoscope tools, birth Mulank calculators, and relationship tests."
-                    items={DEFAULT_RELATED_ITEMS.filter((item) => item.href !== "/lucky-name-numerology-calculator/numerology-calculator-tamil")}
-                />
-            </div>
+            <RelatedToolsSection
+                eyebrow="Related Tamil & Astrological Tools"
+                title="Explore More Relationship & Destiny Guides"
+                description="Deepen your compatibility insights with our full range of Gun Milan horoscope tools, birth Mulank calculators, and relationship tests."
+                items={DEFAULT_RELATED_ITEMS.filter((item) => item.href !== "/lucky-name-numerology-calculator/numerology-calculator-tamil")}
+            />
         </main>
     );
 }

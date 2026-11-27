@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Sparkles, ShieldCheck, Compass, BookOpen, AlertCircle } from "lucide-react";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import { AdSenseDisplay } from "@/components/ads";
 import { KundaliClient } from "./KundaliClient";
@@ -148,7 +148,7 @@ const faqSchema = {
 
 export default function KundaliMatchingPage() {
     return (
-        <>
+        <div className="min-h-screen bg-[#fff5f6] text-[#260917]">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
@@ -162,330 +162,316 @@ export default function KundaliMatchingPage() {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
             />
 
-            <main className="min-h-screen bg-slate-50/50 py-10 px-4 sm:px-6">
-                <div className="mx-auto max-w-4xl">
-                    <Breadcrumbs
-                        items={[
-                            { label: "Home", href: "/" },
-                            { label: "Kundali Matching", href: "/kundali-matching" },
-                        ]}
-                    />
+            <PageHero
+                breadcrumbs={[{ label: "Kundali Matching" }]}
+                eyebrow="Vedic Horoscope Matchmaking"
+                title="Kundali Matching by Name and Date of Birth Online"
+                description="Check authentic Kundali matching by name and date of birth using the Vedic 36 Guna Ashtakoota system. Calculate marriage compatibility, inspect Nadi and Bhakoot doshas, and discover marital harmony instantly."
+                maxWidth="4xl"
+            />
 
-                    {/* Hero Header */}
-                    <div className="mt-6 mb-8 text-center space-y-3">
-                        <div className="inline-flex items-center gap-2 rounded-full border border-rose-200 bg-rose-50 px-3.5 py-1 text-xs font-semibold text-rose-700">
-                            <Sparkles size={14} /> Vedic Horoscope Matchmaking
-                        </div>
+            <main className="mx-auto max-w-4xl space-y-10 px-4 py-12 sm:px-6">
+                {/* Interactive Tool Component */}
+                <KundaliClient />
 
-                        <h1 className="font-poppins text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
-                            Kundali Matching by Name and Date of Birth Online
-                        </h1>
+                {/* Responsive Display Ad Unit */}
+                <AdSenseDisplay className="my-4" />
 
-                        <p className="mx-auto max-w-2xl font-inter text-sm sm:text-base text-slate-600 leading-relaxed">
-                            Check authentic <strong>Kundali matching by name and date of birth</strong> using the Vedic 
-                            36 Guna Ashtakoota system. Calculate marriage compatibility, inspect Nadi and Bhakoot doshas, 
-                            and discover marital harmony instantly.
+                {/* Comprehensive SEO Content Section */}
+                <article className="space-y-10 rounded-2xl border border-[#fecdd3] bg-white p-6 leading-relaxed text-[#6d283d] shadow-xs sm:p-10">
+                    {/* Section 1 */}
+                    <section className="space-y-4">
+                        <h2 className="font-serif-display flex items-center gap-2 text-xl font-semibold text-[#260917] sm:text-2xl">
+                            <Compass className="shrink-0 text-[#be185d]" size={20} strokeWidth={1.5} />
+                            <span>Free Online Kundali Milan for Marriage Compatibility</span>
+                        </h2>
+                        <p>
+                            In Vedic astrology, marriage unites two souls across lifetimes.{" "}
+                            <strong className="font-semibold text-[#260917]">Kundali Matching</strong> (or Kundli Milan) compares the birth charts of prospective partners. It helps check emotional, mental, and spiritual compatibility.
                         </p>
-                    </div>
+                        <p>
+                            The foundation of Vedic matchmaking is{" "}
+                            <strong className="font-semibold text-[#260917]">Ashtakoota 36 Guna Milan</strong>. Our free calculator lets you check compatibility using either names alone or dates of birth for deeper planetary accuracy.
+                        </p>
+                    </section>
 
-                    {/* Interactive Tool Component */}
-                    <KundaliClient />
+                    {/* Section 2: 36 Guna Table */}
+                    <section className="space-y-4">
+                        <h2 className="font-serif-display flex items-center gap-2 text-xl font-semibold text-[#260917] sm:text-2xl">
+                            <Sparkles className="shrink-0 text-[#b45309]" size={20} strokeWidth={1.5} />
+                            <span>Understanding the 36 Guna Ashtakoota Scoring System</span>
+                        </h2>
+                        <p>
+                            The term <em>Ashta-Koota</em> literally translates to &quot;eight categories&quot;. Each Koota governs a specific dimension
+                            of human life, psychological temperament, and marital health. Together, they carry a cumulative weight of 36 points:
+                        </p>
 
-                    {/* Responsive Display Ad Unit */}
-                    <AdSenseDisplay className="my-10" />
+                        <div className="mt-4 overflow-x-auto rounded-2xl border border-[#fecdd3]">
+                            <table className="w-full border-collapse text-left text-xs sm:text-sm">
+                                <thead className="bg-[#fff1f2] font-semibold text-[#260917]">
+                                    <tr className="border-b border-[#fecdd3]">
+                                        <th className="px-4 py-3">Koota</th>
+                                        <th className="px-3 py-3">Max Gunas</th>
+                                        <th className="px-4 py-3">Governing Life Dimension</th>
+                                        <th className="px-4 py-3">Astrological Core</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-[#ffe4e6]">
+                                    <tr className="hover:bg-[#fff5f6]">
+                                        <td className="px-4 py-2.5 font-semibold text-[#260917]">1. Varna (वर्ण)</td>
+                                        <td className="tabular-nums px-3 py-2.5 font-semibold text-[#be185d]">1 Point</td>
+                                        <td className="px-4 py-2.5">Spiritual Compatibility &amp; Ego Alignment</td>
+                                        <td className="px-4 py-2.5 text-[#883d52]">Brahmin, Kshatriya, Vaishya, Shudra</td>
+                                    </tr>
+                                    <tr className="hover:bg-[#fff5f6]">
+                                        <td className="px-4 py-2.5 font-semibold text-[#260917]">2. Vasya (वश्य)</td>
+                                        <td className="tabular-nums px-3 py-2.5 font-semibold text-[#be185d]">2 Points</td>
+                                        <td className="px-4 py-2.5">Mutual Attraction, Power Dynamics &amp; Dominance</td>
+                                        <td className="px-4 py-2.5 text-[#883d52]">Sign nature (Quadruped, Human, Water)</td>
+                                    </tr>
+                                    <tr className="hover:bg-[#fff5f6]">
+                                        <td className="px-4 py-2.5 font-semibold text-[#260917]">3. Tara (तारा)</td>
+                                        <td className="tabular-nums px-3 py-2.5 font-semibold text-[#be185d]">3 Points</td>
+                                        <td className="px-4 py-2.5">Destiny, Karmic Fate, Health &amp; Well-Being</td>
+                                        <td className="px-4 py-2.5 text-[#883d52]">Birth star distance mod 9</td>
+                                    </tr>
+                                    <tr className="hover:bg-[#fff5f6]">
+                                        <td className="px-4 py-2.5 font-semibold text-[#260917]">4. Yoni (योनि)</td>
+                                        <td className="tabular-nums px-3 py-2.5 font-semibold text-[#be185d]">4 Points</td>
+                                        <td className="px-4 py-2.5">Physical Chemistry &amp; Sexual Compatibility</td>
+                                        <td className="px-4 py-2.5 text-[#883d52]">14 Animal archetypes &amp; biological affinity</td>
+                                    </tr>
+                                    <tr className="hover:bg-[#fff5f6]">
+                                        <td className="px-4 py-2.5 font-semibold text-[#260917]">5. Graha Maitri (ग्रह मैत्री)</td>
+                                        <td className="tabular-nums px-3 py-2.5 font-semibold text-[#be185d]">5 Points</td>
+                                        <td className="px-4 py-2.5">Mental Outlook, Friendship &amp; Worldview</td>
+                                        <td className="px-4 py-2.5 text-[#883d52]">Planetary friendships of Moon lords</td>
+                                    </tr>
+                                    <tr className="hover:bg-[#fff5f6]">
+                                        <td className="px-4 py-2.5 font-semibold text-[#260917]">6. Gana (गण)</td>
+                                        <td className="tabular-nums px-3 py-2.5 font-semibold text-[#be185d]">6 Points</td>
+                                        <td className="px-4 py-2.5">Temperament &amp; Behavioral Chemistry</td>
+                                        <td className="px-4 py-2.5 text-[#883d52]">Deva (Divine), Manushya, Rakshasa</td>
+                                    </tr>
+                                    <tr className="hover:bg-[#fff5f6]">
+                                        <td className="px-4 py-2.5 font-semibold text-[#260917]">7. Bhakoot (भकूट)</td>
+                                        <td className="tabular-nums px-3 py-2.5 font-semibold text-[#be185d]">7 Points</td>
+                                        <td className="px-4 py-2.5">Emotional Closeness, Prosperity &amp; Family Welfare</td>
+                                        <td className="px-4 py-2.5 text-[#883d52]">Relative Moon sign distance</td>
+                                    </tr>
+                                    <tr className="bg-[#fff1f2]/60 hover:bg-[#fff1f2]">
+                                        <td className="px-4 py-2.5 font-semibold text-[#9f1239]">8. Nadi (नाड़ी)</td>
+                                        <td className="tabular-nums px-3 py-2.5 font-semibold text-[#be185d]">8 Points</td>
+                                        <td className="px-4 py-2.5 font-medium text-[#9f1239]">Genetic Compatibility, Progeny &amp; Nervous Energy</td>
+                                        <td className="px-4 py-2.5 text-[#883d52]">Aadi (Vata), Madhya (Pitta), Antya (Kapha)</td>
+                                    </tr>
+                                    <tr className="bg-[#fff1f2] font-semibold text-[#260917]">
+                                        <td className="px-4 py-3">Total Gunas</td>
+                                        <td className="tabular-nums px-3 py-3 text-[#be185d]">36 Gunas</td>
+                                        <td className="px-4 py-3" colSpan={2}>100% Comprehensive Vedic Ashtakoota Coverage</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
 
-                    {/* Comprehensive SEO Content Section */}
-                    <article className="mt-14 space-y-10 rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm font-inter text-slate-700 leading-relaxed">
-                        {/* Section 1 */}
-                        <section className="space-y-4">
-                            <h2 className="font-poppins text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                                <Compass className="text-rose-600" size={22} /> Free Online Kundali Milan for Marriage Compatibility
-                            </h2>
-                            <p>
-                                In Vedic astrology, marriage unites two souls across lifetimes. <strong>Kundali Matching</strong> (or Kundli Milan) compares the birth charts of prospective partners. It helps check emotional, mental, and spiritual compatibility.
-                            </p>
-                            <p>
-                                The foundation of Vedic matchmaking is <strong>Ashtakoota 36 Guna Milan</strong>. Our free calculator lets you check compatibility using either names alone or dates of birth for deeper planetary accuracy.
-                            </p>
-                        </section>
+                    {/* Section 3: Scoring Thresholds */}
+                    <section className="space-y-4">
+                        <h2 className="font-serif-display flex items-center gap-2 text-xl font-semibold text-[#260917] sm:text-2xl">
+                            <ShieldCheck className="shrink-0 text-emerald-600" size={20} strokeWidth={1.5} />
+                            <span>Score Interpretations: How Many Gunas Match for Marriage?</span>
+                        </h2>
+                        <p>
+                            Classical astrological treatises, including <em>Brihat Parashara Hora Shastra</em> and <em>Muhurta Chintamani</em>,
+                            provide specific benchmarks for evaluating marriage matchmaking scores:
+                        </p>
 
-                        {/* Section 2: 36 Guna Table */}
-                        <section className="space-y-4">
-                            <h2 className="font-poppins text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                                <Sparkles className="text-amber-500" size={22} /> Understanding the 36 Guna Ashtakoota Scoring System
-                            </h2>
-                            <p>
-                                The term <em>Ashta-Koota</em> literally translates to &quot;eight categories&quot;. Each Koota governs a specific dimension 
-                                of human life, psychological temperament, and marital health. Together, they carry a cumulative weight of 36 points:
-                            </p>
-
-                            <div className="overflow-x-auto rounded-2xl border border-slate-200 mt-4">
-                                <table className="w-full text-left text-xs sm:text-sm border-collapse">
-                                    <thead className="bg-slate-100/75 text-slate-900 font-semibold">
-                                        <tr className="border-b border-slate-200">
-                                            <th className="py-3 px-4">Koota</th>
-                                            <th className="py-3 px-3">Max Gunas</th>
-                                            <th className="py-3 px-4">Governing Life Dimension</th>
-                                            <th className="py-3 px-4">Astrological Core</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody className="divide-y divide-slate-100">
-                                        <tr className="hover:bg-slate-50">
-                                            <td className="py-2.5 px-4 font-semibold text-slate-900">1. Varna (वर्ण)</td>
-                                            <td className="py-2.5 px-3 font-bold text-rose-600">1 Point</td>
-                                            <td className="py-2.5 px-4">Spiritual Compatibility &amp; Ego Alignment</td>
-                                            <td className="py-2.5 px-4 text-slate-500">Brahmin, Kshatriya, Vaishya, Shudra</td>
-                                        </tr>
-                                        <tr className="hover:bg-slate-50">
-                                            <td className="py-2.5 px-4 font-semibold text-slate-900">2. Vasya (वश्य)</td>
-                                            <td className="py-2.5 px-3 font-bold text-rose-600">2 Points</td>
-                                            <td className="py-2.5 px-4">Mutual Attraction, Power Dynamics &amp; Dominance</td>
-                                            <td className="py-2.5 px-4 text-slate-500">Sign nature (Quadruped, Human, Water)</td>
-                                        </tr>
-                                        <tr className="hover:bg-slate-50">
-                                            <td className="py-2.5 px-4 font-semibold text-slate-900">3. Tara (तारा)</td>
-                                            <td className="py-2.5 px-3 font-bold text-rose-600">3 Points</td>
-                                            <td className="py-2.5 px-4">Destiny, Karmic Fate, Health &amp; Well-Being</td>
-                                            <td className="py-2.5 px-4 text-slate-500">Birth star distance mod 9</td>
-                                        </tr>
-                                        <tr className="hover:bg-slate-50">
-                                            <td className="py-2.5 px-4 font-semibold text-slate-900">4. Yoni (योनि)</td>
-                                            <td className="py-2.5 px-3 font-bold text-rose-600">4 Points</td>
-                                            <td className="py-2.5 px-4">Physical Chemistry &amp; Sexual Compatibility</td>
-                                            <td className="py-2.5 px-4 text-slate-500">14 Animal archetypes &amp; biological affinity</td>
-                                        </tr>
-                                        <tr className="hover:bg-slate-50">
-                                            <td className="py-2.5 px-4 font-semibold text-slate-900">5. Graha Maitri (ग्रह मैत्री)</td>
-                                            <td className="py-2.5 px-3 font-bold text-rose-600">5 Points</td>
-                                            <td className="py-2.5 px-4">Mental Outlook, Friendship &amp; Worldview</td>
-                                            <td className="py-2.5 px-4 text-slate-500">Planetary friendships of Moon lords</td>
-                                        </tr>
-                                        <tr className="hover:bg-slate-50">
-                                            <td className="py-2.5 px-4 font-semibold text-slate-900">6. Gana (गण)</td>
-                                            <td className="py-2.5 px-3 font-bold text-rose-600">6 Points</td>
-                                            <td className="py-2.5 px-4">Temperament &amp; Behavioral Chemistry</td>
-                                            <td className="py-2.5 px-4 text-slate-500">Deva (Divine), Manushya, Rakshasa</td>
-                                        </tr>
-                                        <tr className="hover:bg-slate-50">
-                                            <td className="py-2.5 px-4 font-semibold text-slate-900">7. Bhakoot (भकूट)</td>
-                                            <td className="py-2.5 px-3 font-bold text-rose-600">7 Points</td>
-                                            <td className="py-2.5 px-4">Emotional Closeness, Prosperity &amp; Family Welfare</td>
-                                            <td className="py-2.5 px-4 text-slate-500">Relative Moon sign distance</td>
-                                        </tr>
-                                        <tr className="hover:bg-slate-50 bg-rose-50/30">
-                                            <td className="py-2.5 px-4 font-semibold text-rose-900">8. Nadi (नाड़ी)</td>
-                                            <td className="py-2.5 px-3 font-bold text-rose-600">8 Points</td>
-                                            <td className="py-2.5 px-4 font-medium text-rose-900">Genetic Compatibility, Progeny &amp; Nervous Energy</td>
-                                            <td className="py-2.5 px-4 text-slate-500">Aadi (Vata), Madhya (Pitta), Antya (Kapha)</td>
-                                        </tr>
-                                        <tr className="bg-slate-100 font-bold text-slate-900">
-                                            <td className="py-3 px-4">Total Gunas</td>
-                                            <td className="py-3 px-3 text-rose-700">36 Gunas</td>
-                                            <td className="py-3 px-4" colSpan={2}>100% Comprehensive Vedic Ashtakoota Coverage</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
+                        <div className="grid gap-3 sm:grid-cols-2">
+                            <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4">
+                                <div className="tabular-nums mb-1 text-sm font-semibold text-emerald-900">
+                                    28 to 36 Gunas — Uttam (Exceptional Match)
+                                </div>
+                                <p className="text-xs leading-relaxed text-[#6d283d]">
+                                    Considered a harmonious union. Mental, emotional, intellectual, and physical energies align naturally.
+                                    Couples enjoy long-lasting mutual respect, financial growth, and peace.
+                                </p>
                             </div>
-                        </section>
 
-                        {/* Section 3: Scoring Thresholds */}
-                        <section className="space-y-4">
-                            <h2 className="font-poppins text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                                <ShieldCheck className="text-emerald-600" size={22} /> Score Interpretations: How Many Gunas Match for Marriage?
-                            </h2>
-                            <p>
-                                Classical astrological treatises, including <em>Brihat Parashara Hora Shastra</em> and <em>Muhurta Chintamani</em>, 
-                                provide specific benchmarks for evaluating marriage matchmaking scores:
-                            </p>
-
-                            <div className="grid gap-3 sm:grid-cols-2">
-                                <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4">
-                                    <div className="font-poppins font-bold text-emerald-900 text-sm mb-1">
-                                        🌟 28 to 36 Gunas — Uttam (Exceptional Match)
-                                    </div>
-                                    <p className="text-xs text-slate-600 leading-relaxed">
-                                        Considered a divine union. Mental, emotional, intellectual, and physical energies are in sublime harmony. 
-                                        Couples enjoy long-lasting mutual respect, financial growth, and peace.
-                                    </p>
+                            <div className="rounded-2xl border border-[#bfdbfe] bg-[#eff6ff] p-4">
+                                <div className="tabular-nums mb-1 text-sm font-semibold text-[#1e3a8a]">
+                                    21 to 27 Gunas — Madhyam (Very Good Match)
                                 </div>
-
-                                <div className="rounded-2xl border border-blue-200 bg-blue-50/40 p-4">
-                                    <div className="font-poppins font-bold text-blue-900 text-sm mb-1">
-                                        ✨ 21 to 27 Gunas — Madhyam (Very Good Match)
-                                    </div>
-                                    <p className="text-xs text-slate-600 leading-relaxed">
-                                        Highly favorable marriage compatibility. The foundation for enduring companionship is strong, and minor 
-                                        temperamental differences are balanced naturally.
-                                    </p>
-                                </div>
-
-                                <div className="rounded-2xl border border-amber-200 bg-amber-50/40 p-4">
-                                    <div className="font-poppins font-bold text-amber-900 text-sm mb-1">
-                                        ⚖️ 18 to 20 Gunas — Sadharan (Average Match)
-                                    </div>
-                                    <p className="text-xs text-slate-600 leading-relaxed">
-                                        Passes the minimum traditional Vedic threshold for marriage approval. Astrological remedies and conscious 
-                                        communication ensure a stable relationship.
-                                    </p>
-                                </div>
-
-                                <div className="rounded-2xl border border-rose-200 bg-rose-50/40 p-4">
-                                    <div className="font-poppins font-bold text-rose-900 text-sm mb-1">
-                                        ⚠️ Below 18 Gunas — Varjya (Not Recommended)
-                                    </div>
-                                    <p className="text-xs text-slate-600 leading-relaxed">
-                                        Falls below the threshold. Potential friction in temperament or major doshas (such as Nadi or Bhakoot Dosha) 
-                                        may cause strain unless mitigated by favorable Navamsa (D9) positions.
-                                    </p>
-                                </div>
+                                <p className="text-xs leading-relaxed text-[#6d283d]">
+                                    Highly favorable marriage compatibility. The foundation for enduring companionship is strong, and minor
+                                    temperamental differences are balanced naturally.
+                                </p>
                             </div>
-                        </section>
 
-                        {/* Section 4: Matching by Name Only */}
-                        <section className="space-y-4">
-                            <h2 className="font-poppins text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                                <BookOpen className="text-purple-600" size={22} /> How to Match Kundali by Name Only (Naam Rashi &amp; Swar Shastra)
-                            </h2>
-                            <p>
-                                A very common question among modern couples is: <em>&quot;Can I match Kundali if I do not know my exact birth time or date of birth?&quot;</em>
-                            </p>
-                            <p>
-                                In authentic Vedic traditions, the answer is <strong>yes</strong>. When birth charts are not preserved, astrologers rely on 
-                                <strong> Naam Rashi (Name Zodiac)</strong> through the classical <em>Avakahada Chakra</em>. Under this system, the 27 Nakshatras 
-                                are divided into 108 quarters (Padas), each assigned a unique Sanskrit phonetic syllable (such as <em>Chu, Che, Cho, La</em> for Ashwini, 
-                                or <em>A, Ee, U, E</em> for Krittika).
-                            </p>
-                            <p>
-                                Because Indian naming ceremonies (<em>Namakarana</em>) historically assigned baby names strictly according to the rising Moon Nakshatra 
-                                pada at birth, a person&apos;s given name carries the identical vibrational frequency as their planetary Moon placement. 
-                                Our tool seamlessly maps first-letter phonetics to compute authentic Guna scores even without birth timestamps.
-                            </p>
-                        </section>
-
-                        {/* Section 5: Critical Doshas */}
-                        <section className="space-y-4">
-                            <h2 className="font-poppins text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                                <AlertCircle className="text-rose-600" size={22} /> Critical Kundli Doshas and Vedic Remedies
-                            </h2>
-                            <div className="space-y-4">
-                                <div className="rounded-2xl border border-slate-200 p-4">
-                                    <h3 className="font-poppins font-bold text-slate-900 text-base mb-1">
-                                        1. Nadi Dosha (नाड़ी दोष)
-                                    </h3>
-                                    <p className="text-sm text-slate-600 leading-relaxed">
-                                        Nadi represents the physiological and Ayurvedic dosha temperament (Vata, Pitta, Kapha). When both partners share the same 
-                                        Nadi, 0 out of 8 points are awarded. In ancient texts, this indicated genetic vulnerability for future progeny. 
-                                        <strong>Remedies:</strong> Reciting the Maha Mrityunjaya mantra, performing Nadi Dosha Nivaran puja, and gifting sesame/brass 
-                                        to needy persons helps appease this affliction.
-                                    </p>
+                            <div className="rounded-2xl border border-[#fde68a] bg-[#fffbeb] p-4">
+                                <div className="tabular-nums mb-1 text-sm font-semibold text-[#92400e]">
+                                    18 to 20 Gunas — Sadharan (Average Match)
                                 </div>
-
-                                <div className="rounded-2xl border border-slate-200 p-4">
-                                    <h3 className="font-poppins font-bold text-slate-900 text-base mb-1">
-                                        2. Bhakoot Dosha (भकूट दोष)
-                                    </h3>
-                                    <p className="text-sm text-slate-600 leading-relaxed">
-                                        Bhakoot carries 7 points and measures the angular distance between the two Moon signs. If the Moon signs stand in 
-                                        a 2/12 (Dwirdwadash) or 6/8 (Shadashtak) relationship, 0 points are assigned. This suggests emotional misalignments 
-                                        or financial fluctuations. 
-                                        <strong>Remedies:</strong> Lord Shiva worship on Mondays and joint charity neutralize Bhakoot influences.
-                                    </p>
-                                </div>
+                                <p className="text-xs leading-relaxed text-[#6d283d]">
+                                    Passes the minimum traditional Vedic threshold for marriage approval. Astrological remedies and conscious
+                                    communication ensure a stable relationship.
+                                </p>
                             </div>
-                        </section>
 
-                        {/* Section 6: FAQ */}
-                        <section className="space-y-6 pt-4 border-t border-slate-100">
-                            <h2 className="font-poppins text-xl sm:text-2xl font-bold text-slate-900">
-                                Frequently Asked Questions (FAQ)
-                            </h2>
-
-                            <div className="space-y-4 text-sm">
-                                <div className="rounded-xl border border-slate-200/80 p-4">
-                                    <h3 className="font-poppins font-semibold text-slate-900 mb-1">
-                                        Can Kundali be matched accurately only by name?
-                                    </h3>
-                                    <p className="text-slate-600">
-                                        Yes. When birth time or horoscope charts are unavailable, Vedic astrology employs Naam Rashi (Name Zodiac) 
-                                        derived from Swar Shastra phonetics. It allows an authentic Ashtakoota 36 Guna calculation based on the 
-                                        sound vibrations of each partner&apos;s name.
-                                    </p>
+                            <div className="rounded-2xl border border-[#fecdd3] bg-[#fff1f2] p-4">
+                                <div className="tabular-nums mb-1 text-sm font-semibold text-[#9f1239]">
+                                    Below 18 Gunas — Varjya (Not Recommended)
                                 </div>
-
-                                <div className="rounded-xl border border-slate-200/80 p-4">
-                                    <h3 className="font-poppins font-semibold text-slate-900 mb-1">
-                                        How many Gunas must match for a successful marriage?
-                                    </h3>
-                                    <p className="text-slate-600">
-                                        Vedic astrology requires a minimum of 18 out of 36 Gunas. A score of 18 to 24 is acceptable, 25 to 32 is 
-                                        highly auspicious, and 33 or higher is an exceptional celestial union.
-                                    </p>
-                                </div>
-
-                                <div className="rounded-xl border border-slate-200/80 p-4">
-                                    <h3 className="font-poppins font-semibold text-slate-900 mb-1">
-                                        What happens if Nadi Dosha is present in Kundali matching?
-                                    </h3>
-                                    <p className="text-slate-600">
-                                        Nadi Koota carries 8 points. Having the same Nadi leads to Nadi Dosha. However, classical texts state that if both partners 
-                                        have the same Nakshatra but different Rashis, or different Nakshatras within the same Rashi, the dosha is neutralized.
-                                    </p>
-                                </div>
-
-                                <div className="rounded-xl border border-slate-200/80 p-4">
-                                    <h3 className="font-poppins font-semibold text-slate-900 mb-1">
-                                        What is the difference between FLAMES calculator and Kundali matching?
-                                    </h3>
-                                    <p className="text-slate-600">
-                                        FLAMES is a nostalgic 90s social school game based on recreational letter cancellation. Kundali matching is an authentic 
-                                        astrological framework based on lunar constellations (Nakshatras), planetary lords, and marital harmony principles.
-                                    </p>
-                                </div>
-
-                                <div className="rounded-xl border border-slate-200/80 p-4">
-                                    <h3 className="font-poppins font-semibold text-slate-900 mb-1">
-                                        Is this online Kundali matching tool completely free?
-                                    </h3>
-                                    <p className="text-slate-600">
-                                        Yes, our tool is 100% free with no hidden fees, subscriptions, or login walls. You receive an instant 36 Guna score 
-                                        and dosha analysis in real time.
-                                    </p>
-                                </div>
+                                <p className="text-xs leading-relaxed text-[#6d283d]">
+                                    Falls below the threshold. Potential friction in temperament or major doshas (such as Nadi or Bhakoot Dosha)
+                                    may cause strain unless mitigated by favorable Navamsa (D9) positions.
+                                </p>
                             </div>
-                        </section>
-                    </article>
+                        </div>
+                    </section>
 
-                    {/* Related Tools Navigation */}
-                    <div className="mt-12">
-                        <RelatedToolsSection
-                            title="Explore Related Vedic & Love Compatibility Calculators"
-                            description="Deepen your relationship analysis with our complete suite of Vedic horoscope tools and love compatibility games."
-                            items={[
-                                {
-                                    title: "Gun Milan 36 Gunas Horoscope Matching",
-                                    description: "Explore the comprehensive Ashtakoota 36 Guna matching system for marriage compatibility and scoring thresholds.",
-                                    href: "/gun-milan",
-                                },
-                                {
-                                    title: "D9 Navamsa Chart & Spouse Prediction",
-                                    description: "Calculate your 9th harmonic divisional Kundali to predict spouse appearance, nature, and marital destiny.",
-                                    href: "/d9-navamsa-chart-calculator",
-                                },
-                                {
-                                    title: "Name Matching for Marriage Compatibility",
-                                    description: "Learn how phonetic name matching and sound vibrations influence relationship harmony and mutual attraction.",
-                                    href: "/name-matching-for-marriage",
-                                },
-                                {
-                                    title: "FLAMES Percentage Calculator Meter",
-                                    description: "Calculate your numerical love percentage (0% to 100%) alongside classic FLAMES letters with our animated radial meter.",
-                                    href: "/flames-percentage-calculator",
-                                },
-                            ]}
-                        />
-                    </div>
-                </div>
+                    {/* Section 4: Matching by Name Only */}
+                    <section className="space-y-4">
+                        <h2 className="font-serif-display flex items-center gap-2 text-xl font-semibold text-[#260917] sm:text-2xl">
+                            <BookOpen className="shrink-0 text-[#6d28d9]" size={20} strokeWidth={1.5} />
+                            <span>How to Match Kundali by Name Only (Naam Rashi &amp; Swar Shastra)</span>
+                        </h2>
+                        <p>
+                            A very common question among modern couples is: <em>&quot;Can I match Kundali if I do not know my exact birth time or date of birth?&quot;</em>
+                        </p>
+                        <p>
+                            In authentic Vedic traditions, the answer is <strong className="font-semibold text-[#260917]">yes</strong>. When birth charts are not preserved, astrologers rely on{" "}
+                            <strong className="font-semibold text-[#260917]">Naam Rashi (Name Zodiac)</strong> through the classical <em>Avakahada Chakra</em>. Under this system, the 27 Nakshatras
+                            are divided into 108 quarters (Padas), each assigned a unique Sanskrit phonetic syllable (such as <em>Chu, Che, Cho, La</em> for Ashwini,
+                            or <em>A, Ee, U, E</em> for Krittika).
+                        </p>
+                        <p>
+                            Because Indian naming ceremonies (<em>Namakarana</em>) historically assigned baby names strictly according to the rising Moon Nakshatra
+                            pada at birth, a person&apos;s given name carries the identical vibrational frequency as their planetary Moon placement.
+                            Our tool maps first-letter phonetics to compute authentic Guna scores even without birth timestamps.
+                        </p>
+                    </section>
+
+                    {/* Section 5: Critical Doshas */}
+                    <section className="space-y-4">
+                        <h2 className="font-serif-display flex items-center gap-2 text-xl font-semibold text-[#260917] sm:text-2xl">
+                            <AlertCircle className="shrink-0 text-[#be185d]" size={20} strokeWidth={1.5} />
+                            <span>Critical Kundli Doshas and Vedic Remedies</span>
+                        </h2>
+                        <div className="space-y-4">
+                            <div className="rounded-2xl border border-[#fecdd3] bg-[#fff5f6]/70 p-5">
+                                <h3 className="mb-1.5 text-base font-semibold text-[#260917]">
+                                    1. Nadi Dosha (नाड़ी दोष)
+                                </h3>
+                                <p className="text-sm leading-relaxed text-[#6d283d]">
+                                    Nadi represents the physiological and Ayurvedic dosha temperament (Vata, Pitta, Kapha). When both partners share the same
+                                    Nadi, 0 out of 8 points are awarded. In ancient texts, this indicated genetic vulnerability for future progeny.{" "}
+                                    <strong className="font-semibold text-[#260917]">Remedies:</strong> Reciting the Maha Mrityunjaya mantra, performing Nadi Dosha Nivaran puja, and gifting sesame/brass
+                                    to needy persons helps appease this affliction.
+                                </p>
+                            </div>
+
+                            <div className="rounded-2xl border border-[#fecdd3] bg-[#fff5f6]/70 p-5">
+                                <h3 className="mb-1.5 text-base font-semibold text-[#260917]">
+                                    2. Bhakoot Dosha (भकूट दोष)
+                                </h3>
+                                <p className="text-sm leading-relaxed text-[#6d283d]">
+                                    Bhakoot carries 7 points and measures the angular distance between the two Moon signs. If the Moon signs stand in
+                                    a 2/12 (Dwirdwadash) or 6/8 (Shadashtak) relationship, 0 points are assigned. This suggests emotional misalignments
+                                    or financial fluctuations.{" "}
+                                    <strong className="font-semibold text-[#260917]">Remedies:</strong> Lord Shiva worship on Mondays and joint charity neutralize Bhakoot influences.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Section 6: FAQ */}
+                    <section className="space-y-4 border-t border-[#ffe4e6] pt-6">
+                        <h2 className="font-serif-display text-xl font-semibold text-[#260917] sm:text-2xl">
+                            Frequently Asked Questions (FAQ)
+                        </h2>
+
+                        <div className="space-y-4 text-sm">
+                            <div className="rounded-2xl border border-[#fecdd3] bg-[#fff5f6]/70 p-5">
+                                <h3 className="mb-1.5 font-semibold text-[#260917]">
+                                    Can Kundali be matched accurately only by name?
+                                </h3>
+                                <p className="text-[#6d283d]">
+                                    Yes. When birth time or horoscope charts are unavailable, Vedic astrology employs Naam Rashi (Name Zodiac)
+                                    derived from Swar Shastra phonetics. It allows an authentic Ashtakoota 36 Guna calculation based on the
+                                    sound vibrations of each partner&apos;s name.
+                                </p>
+                            </div>
+
+                            <div className="rounded-2xl border border-[#fecdd3] bg-[#fff5f6]/70 p-5">
+                                <h3 className="mb-1.5 font-semibold text-[#260917]">
+                                    How many Gunas must match for a successful marriage?
+                                </h3>
+                                <p className="text-[#6d283d]">
+                                    Vedic astrology requires a minimum of 18 out of 36 Gunas. A score of 18 to 24 is acceptable, 25 to 32 is
+                                    highly auspicious, and 33 or higher is an exceptional celestial union.
+                                </p>
+                            </div>
+
+                            <div className="rounded-2xl border border-[#fecdd3] bg-[#fff5f6]/70 p-5">
+                                <h3 className="mb-1.5 font-semibold text-[#260917]">
+                                    What happens if Nadi Dosha is present in Kundali matching?
+                                </h3>
+                                <p className="text-[#6d283d]">
+                                    Nadi Koota carries 8 points. Having the same Nadi leads to Nadi Dosha. However, classical texts state that if both partners
+                                    have the same Nakshatra but different Rashis, or different Nakshatras within the same Rashi, the dosha is neutralized.
+                                </p>
+                            </div>
+
+                            <div className="rounded-2xl border border-[#fecdd3] bg-[#fff5f6]/70 p-5">
+                                <h3 className="mb-1.5 font-semibold text-[#260917]">
+                                    What is the difference between FLAMES calculator and Kundali matching?
+                                </h3>
+                                <p className="text-[#6d283d]">
+                                    FLAMES is a nostalgic 90s social school game based on recreational letter cancellation. Kundali matching is an authentic
+                                    astrological framework based on lunar constellations (Nakshatras), planetary lords, and marital harmony principles.
+                                </p>
+                            </div>
+
+                            <div className="rounded-2xl border border-[#fecdd3] bg-[#fff5f6]/70 p-5">
+                                <h3 className="mb-1.5 font-semibold text-[#260917]">
+                                    Is this online Kundali matching tool completely free?
+                                </h3>
+                                <p className="text-[#6d283d]">
+                                    Yes, our tool is 100% free with no hidden fees, subscriptions, or login walls. You receive an instant 36 Guna score
+                                    and dosha analysis in real time.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+                </article>
             </main>
-        </>
+
+            <RelatedToolsSection
+                title="Explore Related Vedic & Love Compatibility Calculators"
+                description="Deepen your relationship analysis with our complete suite of Vedic horoscope tools and love compatibility games."
+                items={[
+                    {
+                        title: "Gun Milan 36 Gunas Horoscope Matching",
+                        description: "Explore the comprehensive Ashtakoota 36 Guna matching system for marriage compatibility and scoring thresholds.",
+                        href: "/gun-milan",
+                    },
+                    {
+                        title: "D9 Navamsa Chart & Spouse Prediction",
+                        description: "Calculate your 9th harmonic divisional Kundali to predict spouse appearance, nature, and marital destiny.",
+                        href: "/d9-navamsa-chart-calculator",
+                    },
+                    {
+                        title: "Name Matching for Marriage Compatibility",
+                        description: "Learn how phonetic name matching and sound vibrations influence relationship harmony and mutual attraction.",
+                        href: "/name-matching-for-marriage",
+                    },
+                    {
+                        title: "FLAMES Percentage Calculator Meter",
+                        description: "Calculate your numerical love percentage (0% to 100%) alongside classic FLAMES letters with our animated radial meter.",
+                        href: "/flames-percentage-calculator",
+                    },
+                ]}
+            />
+        </div>
     );
 }

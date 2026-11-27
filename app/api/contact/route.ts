@@ -49,16 +49,17 @@ export async function POST(request: NextRequest) {
         }
 
         const safeName = escapeHtml(rawName);
+        const headerName = rawName.replace(/[\r\n]+/g, " ");
         const safeEmail = escapeHtml(rawEmail);
         const safeMessage = escapeHtml(rawMessage).replace(/\n/g, "<br />");
         const recipientEmail =
-            process.env.CONTACT_RECIPIENT_EMAIL || "danishk9770@gmail.com";
+            process.env.CONTACT_RECIPIENT_EMAIL || "biosstyle909@gmail.com";
 
         const { data, error } = await resend.emails.send({
             from: "Flames Calculator <no-reply@flamecalculator.in>",
             to: [recipientEmail],
             replyTo: rawEmail,
-            subject: `New contact form message from ${safeName}`,
+            subject: `New contact form message from ${headerName}`,
             text: `Name: ${rawName}\nEmail: ${rawEmail}\n\nMessage:\n${rawMessage}`,
             html: `
         <p><strong>Name:</strong> ${safeName}</p>

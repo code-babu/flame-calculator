@@ -1,27 +1,28 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Poppins, Inter, Cormorant_Garamond } from "next/font/google";
+import { DM_Sans, Newsreader, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Footer } from "./components/Footer";
 import { Header } from "@/components/Header";
 
-const poppins = Poppins({
-  variable: "--font-poppins",
+const dmSans = DM_Sans({
+  variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const newsreader = Newsreader({
+  variable: "--font-display",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -146,7 +147,7 @@ const rootStructuredData = {
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "customer support",
-        "email": "contact@flamecalculator.in",
+        "email": "biosstyle909@gmail.com",
         "url": "https://www.flamecalculator.in/contact"
       },
     },
@@ -181,7 +182,7 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${poppins.variable} ${inter.variable} ${cormorant.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${newsreader.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
       <head suppressHydrationWarning>
         {/* Google AdSense: native <script> inside <head> without data-nscript attribute */}
@@ -191,7 +192,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
       </head>
-      <body className="min-h-full flex flex-col font-inter bg-background text-foreground selection:bg-pink-500 selection:text-white">
+      <body className="min-h-full flex flex-col font-inter bg-background text-foreground selection:bg-[#be185d] selection:text-white">
         <script
           id="root-schema-jsonld"
           type="application/ld+json"
@@ -229,13 +230,13 @@ export default function RootLayout({
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Join our WhatsApp Channel"
-          className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl transition-transform hover:scale-110 active:scale-95"
+          className="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-rose-200/25 bg-[#be185d] text-white shadow-md transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#9f1239] active:scale-[0.97]"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
             fill="currentColor"
-            className="h-8 w-8"
+            className="h-6 w-6"
           >
             <path d="M12.01 2.004c-5.502 0-9.98 4.478-9.98 9.98 0 1.762.464 3.482 1.345 5.01L2.004 22l5.127-1.343a9.92 9.92 0 0 0 4.879 1.272h.004c5.502 0 9.98-4.478 9.98-9.98 0-2.666-1.038-5.174-2.925-7.06A9.914 9.914 0 0 0 12.01 2.004zm0 18.258h-.003a8.27 8.27 0 0 1-4.218-1.153l-.302-.18-3.136.822.837-3.056-.197-.314a8.238 8.238 0 0 1-1.265-4.397c0-4.57 3.718-8.288 8.288-8.288 2.213 0 4.294.862 5.86 2.427a8.23 8.23 0 0 1 2.424 5.858c0 4.57-3.718 8.289-8.288 8.289zm4.542-6.198c-.249-.125-1.474-.728-1.703-.811-.228-.083-.395-.125-.561.125-.166.249-.644.811-.79 1-.145.187-.291.208-.54.083-.25-.125-1.054-.388-2.008-1.239-.742-.662-1.243-1.48-1.389-1.73-.145-.249-.016-.384.109-.508.113-.112.25-.291.374-.437.125-.145.166-.25.249-.416.083-.166.042-.312-.02-.437-.063-.125-.562-1.352-.77-1.85-.203-.486-.41-.42-.562-.428l-.478-.008c-.166 0-.437.062-.666.312-.229.249-.873.853-.873 2.08 0 1.228.894 2.413 1.019 2.58.125.166 1.76 2.688 4.263 3.769.596.257 1.061.41 1.424.526.598.19 1.143.163 1.573.099.479-.071 1.474-.603 1.682-1.185.208-.582.208-1.081.145-1.185-.062-.104-.229-.166-.478-.291z" />
           </svg>

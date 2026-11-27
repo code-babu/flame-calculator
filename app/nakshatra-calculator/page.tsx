@@ -1,17 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { 
-    Sparkles, 
-    Moon, 
-    Compass, 
-    BookOpen, 
-    CheckCircle2, 
-    HelpCircle, 
-    ShieldCheck, 
-    Heart, 
-    ArrowRight 
-} from "lucide-react";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { Sparkles, Compass, BookOpen, Heart } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import { AdSenseDisplay } from "@/components/ads";
 import { NakshatraClient } from "./NakshatraClient";
@@ -190,7 +180,7 @@ const NAKSHATRA_TABLE = [
 
 export default function NakshatraCalculatorPage() {
     return (
-        <>
+        <div className="min-h-screen bg-[#fff5f6] text-[#260917]">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
@@ -204,224 +194,215 @@ export default function NakshatraCalculatorPage() {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
             />
 
-            <main className="min-h-screen bg-slate-50/50 py-10 px-4 sm:px-6">
-                <div className="mx-auto max-w-4xl">
-                    <Breadcrumbs
-                        items={[
-                            { label: "Home", href: "/" },
-                            { label: "Nakshatra Calculator", href: "/nakshatra-calculator" },
-                        ]}
-                    />
+            <PageHero
+                breadcrumbs={[{ label: "Nakshatra Calculator" }]}
+                eyebrow="Vedic Birth Star Finder"
+                title="Nakshatra Calculator: Find Your Janma Nakshatra by Date of Birth"
+                description="Discover your authentic Janma Nakshatra (birth star), Moon Sign (Rashi), Pada (quarter), ruling deity, lucky gemstone, and innate personality traits using traditional Vedic astronomical calculations."
+                maxWidth="4xl"
+            />
 
-                    {/* Hero Header */}
-                    <div className="mt-6 mb-8 text-center space-y-3">
-                        <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1 text-xs font-semibold text-indigo-700">
-                            <Moon size={14} /> Vedic Birth Star Finder
-                        </div>
+            <main className="mx-auto max-w-4xl space-y-10 px-4 py-12 sm:px-6">
+                {/* Interactive Tool Component */}
+                <NakshatraClient />
 
-                        <h1 className="font-poppins text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
-                            Nakshatra Calculator: Find Your Janma Nakshatra by Date of Birth
-                        </h1>
+                {/* Responsive Display Ad Unit */}
+                <AdSenseDisplay className="my-4" />
 
-                        <p className="mx-auto max-w-2xl font-inter text-sm sm:text-base text-slate-600 leading-relaxed">
-                            Discover your authentic <strong>Janma Nakshatra (birth star)</strong>, Moon Sign (Rashi), 
-                            Pada (quarter), ruling deity, lucky gemstone, and innate personality traits using traditional 
-                            Vedic astronomical calculations.
+                {/* Comprehensive SEO Content Section */}
+                <article className="space-y-10 rounded-2xl border border-[#fecdd3] bg-white p-6 leading-relaxed text-[#6d283d] shadow-xs sm:p-10">
+                    {/* Section 1 */}
+                    <section className="space-y-4">
+                        <h2 className="font-serif-display flex items-center gap-2 text-xl font-semibold text-[#260917] sm:text-2xl">
+                            <Compass className="shrink-0 text-[#be185d]" size={20} strokeWidth={1.5} />
+                            <span>What is a Janma Nakshatra in Vedic Astrology?</span>
+                        </h2>
+                        <p>
+                            In Vedic astrology (Jyotish), the sky is viewed through the lunar journey. While the Sun takes approximately 30 days
+                            to traverse a single zodiac sign, the <strong className="font-semibold text-[#260917]">Moon (Chandra)</strong> completes its orbit around the Earth every
+                            27.3 days, residing in a different stellar constellation—known as a <strong className="font-semibold text-[#260917]">Nakshatra</strong>—each day.
                         </p>
-                    </div>
+                        <p>
+                            Your <strong className="font-semibold text-[#260917]">Janma Nakshatra</strong> (Birth Star) is the specific lunar constellation the Moon was occupying
+                            at the precise moment you took your first breath. In Vedic philosophy, your Nakshatra reveals your subconscious mind,
+                            karmic blueprint, instinctual reactions, and primary life lessons far more accurately than your general Sun sign.
+                        </p>
+                    </section>
 
-                    {/* Interactive Tool Component */}
-                    <NakshatraClient />
+                    {/* Section 2: Complete 27 Nakshatras Table */}
+                    <section className="space-y-4">
+                        <h2 className="font-serif-display flex items-center gap-2 text-xl font-semibold text-[#260917] sm:text-2xl">
+                            <Sparkles className="shrink-0 text-[#b45309]" size={20} strokeWidth={1.5} />
+                            <span>Complete List of 27 Nakshatras and Their Ruling Lords</span>
+                        </h2>
+                        <p>
+                            The 360-degree celestial zodiac is divided into 27 equal segments of <strong className="tabular-nums font-semibold text-[#260917]">13° 20&apos; (13 degrees and 20 minutes)</strong> each.
+                            Below is the authoritative roster of all 27 Nakshatras, their planetary rulers, corresponding Rashis, and sacred symbols:
+                        </p>
 
-                    {/* Responsive Display Ad Unit */}
-                    <AdSenseDisplay className="my-10" />
-
-                    {/* Comprehensive SEO Content Section */}
-                    <article className="mt-14 space-y-10 rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm font-inter text-slate-700 leading-relaxed">
-                        {/* Section 1 */}
-                        <section className="space-y-4">
-                            <h2 className="font-poppins text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                                <Compass className="text-indigo-600" size={22} /> What is a Janma Nakshatra in Vedic Astrology?
-                            </h2>
-                            <p>
-                                In Vedic astrology (Jyotish), the sky is viewed through the lunar journey. While the Sun takes approximately 30 days 
-                                to traverse a single zodiac sign, the <strong>Moon (Chandra)</strong> completes its orbit around the Earth every 
-                                27.3 days, residing in a different stellar constellation—known as a <strong>Nakshatra</strong>—each day.
-                            </p>
-                            <p>
-                                Your <strong>Janma Nakshatra</strong> (Birth Star) is the specific lunar constellation the Moon was occupying 
-                                at the precise moment you took your first breath. In Vedic philosophy, your Nakshatra reveals your subconscious mind, 
-                                karmic blueprint, instinctual reactions, and primary life lessons far more accurately than your general Sun sign.
-                            </p>
-                        </section>
-
-                        {/* Section 2: Complete 27 Nakshatras Table */}
-                        <section className="space-y-4">
-                            <h2 className="font-poppins text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                                <Sparkles className="text-amber-500" size={22} /> Complete List of 27 Nakshatras and Their Ruling Lords
-                            </h2>
-                            <p>
-                                The 360-degree celestial zodiac is divided into 27 equal segments of <strong>13° 20&apos; (13 degrees and 20 minutes)</strong> each. 
-                                Below is the authoritative roster of all 27 Nakshatras, their planetary rulers, corresponding Rashis, and sacred symbols:
-                            </p>
-
-                            <div className="overflow-x-auto rounded-2xl border border-slate-200 mt-4">
-                                <table className="w-full text-left text-xs sm:text-sm border-collapse">
-                                    <thead className="bg-slate-100 text-slate-900 font-semibold">
-                                        <tr className="border-b border-slate-200">
-                                            <th className="py-2.5 px-3">#</th>
-                                            <th className="py-2.5 px-3">Nakshatra Name</th>
-                                            <th className="py-2.5 px-3">Ruling Lord</th>
-                                            <th className="py-2.5 px-3">Zodiac (Rashi)</th>
-                                            <th className="py-2.5 px-3">Symbol</th>
+                        <div className="mt-4 overflow-x-auto rounded-2xl border border-[#fecdd3]">
+                            <table className="w-full border-collapse text-left text-xs sm:text-sm">
+                                <thead className="bg-[#fff1f2] font-semibold text-[#260917]">
+                                    <tr className="border-b border-[#fecdd3]">
+                                        <th className="px-3 py-2.5">#</th>
+                                        <th className="px-3 py-2.5">Nakshatra Name</th>
+                                        <th className="px-3 py-2.5">Ruling Lord</th>
+                                        <th className="px-3 py-2.5">Zodiac (Rashi)</th>
+                                        <th className="px-3 py-2.5">Symbol</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-[#ffe4e6]">
+                                    {NAKSHATRA_TABLE.map((n) => (
+                                        <tr key={n.no} className="transition-colors duration-150 hover:bg-[#fff5f6]">
+                                            <td className="tabular-nums px-3 py-2 font-semibold text-[#883d52]">{n.no}</td>
+                                            <td className="px-3 py-2 font-semibold text-[#260917]">{n.name}</td>
+                                            <td className="px-3 py-2 font-medium text-[#be185d]">{n.lord}</td>
+                                            <td className="px-3 py-2 text-[#6d283d]">{n.rashi}</td>
+                                            <td className="px-3 py-2 text-[#883d52]">{n.symbol}</td>
                                         </tr>
-                                    </thead>
-                                    <tbody className="divide-y divide-slate-100">
-                                        {NAKSHATRA_TABLE.map((n) => (
-                                            <tr key={n.no} className="hover:bg-slate-50 transition-colors">
-                                                <td className="py-2 px-3 font-semibold text-slate-400">{n.no}</td>
-                                                <td className="py-2 px-3 font-bold text-slate-900">{n.name}</td>
-                                                <td className="py-2 px-3 text-indigo-600 font-medium">{n.lord}</td>
-                                                <td className="py-2 px-3 text-slate-600">{n.rashi}</td>
-                                                <td className="py-2 px-3 text-slate-500">{n.symbol}</td>
-                                            </tr>
-                                        ))}
-                                    </tbody>
-                                </table>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    {/* Section 3: Name-Based Method */}
+                    <section className="space-y-4">
+                        <h2 className="font-serif-display flex items-center gap-2 text-xl font-semibold text-[#260917] sm:text-2xl">
+                            <BookOpen className="shrink-0 text-[#6d28d9]" size={20} strokeWidth={1.5} />
+                            <span>How to Find Your Nakshatra by Name (Naam Nakshatra)</span>
+                        </h2>
+                        <p>
+                            If your exact birth time or date of birth is not known, Vedic tradition allows you to determine your{" "}
+                            <strong className="font-semibold text-[#260917]">Naam Nakshatra (Name Star)</strong> using the <em>Avakahada Chakra</em>.
+                        </p>
+                        <p>
+                            Each of the 27 Nakshatras is divided into 4 quarters (Padas), creating 108 Padas corresponding to the sacred
+                            count of Vedic prayer beads. Each Pada possesses a designated Sanskrit starting sound. In traditional Hindu families,
+                            newborn naming ceremonies (<em>Namakarana Sanskar</em>) select names starting with the exact phonetic sound of the birth Pada.
+                            Thus, if your name is <em>Rohan</em>, the sound &quot;Ro&quot; corresponds to the sacred Swati Nakshatra.
+                        </p>
+                    </section>
+
+                    {/* Section 4: Marriage Compatibility */}
+                    <section className="space-y-4">
+                        <h2 className="font-serif-display flex items-center gap-2 text-xl font-semibold text-[#260917] sm:text-2xl">
+                            <Heart className="shrink-0 text-[#be185d]" size={20} strokeWidth={1.5} />
+                            <span>Nakshatra Compatibility for Marriage (Koota Matching)</span>
+                        </h2>
+                        <p>
+                            In marriage matchmaking (Kundali Milan), Nakshatras play the central operational role. Five of the eight critical
+                            Kootas in the 36 Guna Ashtakoota system depend entirely on the relative interaction between the bride&apos;s and groom&apos;s Nakshatras:
+                        </p>
+                        <ul className="list-inside list-disc space-y-2 pl-2">
+                            <li>
+                                <strong className="font-semibold text-[#260917]">Tara Koota (3 Points):</strong> Measures whether the partner&apos;s star brings health, wealth, or karmic obstacles.
+                            </li>
+                            <li>
+                                <strong className="font-semibold text-[#260917]">Yoni Koota (4 Points):</strong> Evaluates animal archetypes to measure physical and biological harmony.
+                            </li>
+                            <li>
+                                <strong className="font-semibold text-[#260917]">Gana Koota (6 Points):</strong> Classifies temperament into Deva (divine), Manushya (human), or Rakshasa (intense).
+                            </li>
+                            <li>
+                                <strong className="font-semibold text-[#260917]">Nadi Koota (8 Points):</strong> Assesses genetic and physiological health to prevent hereditary complications in progeny.
+                            </li>
+                        </ul>
+                        <p className="pt-1">
+                            Ready to test your Nakshatra compatibility? Use our free{" "}
+                            <Link href="/kundali-matching" className="font-semibold text-[#be185d] underline underline-offset-4 hover:text-[#9f1239]">
+                                Kundali Matching by Name &amp; Date of Birth
+                            </Link>{" "}
+                            tool to see your full 36 Gunas breakdown.
+                        </p>
+                    </section>
+
+                    {/* Section 5: FAQ */}
+                    <section className="space-y-4 border-t border-[#ffe4e6] pt-6">
+                        <h2 className="font-serif-display text-xl font-semibold text-[#260917] sm:text-2xl">
+                            Frequently Asked Questions (FAQ)
+                        </h2>
+
+                        <div className="space-y-4 text-sm">
+                            <div className="rounded-2xl border border-[#fecdd3] bg-[#fff5f6]/70 p-5">
+                                <h3 className="mb-1.5 font-semibold text-[#260917]">
+                                    Can I find my Nakshatra without exact birth time?
+                                </h3>
+                                <p className="text-[#6d283d]">
+                                    Yes. The Moon takes roughly 24 hours to pass through a single Nakshatra. If your birth time is unknown,
+                                    entering noon on your date of birth gives high accuracy, or you can use your name initial sound via Naam Nakshatra.
+                                </p>
                             </div>
-                        </section>
 
-                        {/* Section 3: Name-Based Method */}
-                        <section className="space-y-4">
-                            <h2 className="font-poppins text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                                <BookOpen className="text-purple-600" size={22} /> How to Find Your Nakshatra by Name (Naam Nakshatra)
-                            </h2>
-                            <p>
-                                If your exact birth time or date of birth is not known, Vedic tradition allows you to determine your 
-                                <strong> Naam Nakshatra (Name Star)</strong> using the <em>Avakahada Chakra</em>. 
-                            </p>
-                            <p>
-                                Each of the 27 Nakshatras is divided into 4 quarters (Padas), creating 108 Padas corresponding to the sacred 
-                                count of Vedic prayer beads. Each Pada possesses a designated Sanskrit starting sound. In traditional Hindu families, 
-                                newborn naming ceremonies (<em>Namakarana Sanskar</em>) select names starting with the exact phonetic sound of the birth Pada. 
-                                Thus, if your name is <em>Rohan</em>, the sound &quot;Ro&quot; corresponds to the sacred Swati Nakshatra.
-                            </p>
-                        </section>
-
-                        {/* Section 4: Marriage Compatibility */}
-                        <section className="space-y-4">
-                            <h2 className="font-poppins text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                                <Heart className="text-rose-600" size={22} /> Nakshatra Compatibility for Marriage (Koota Matching)
-                            </h2>
-                            <p>
-                                In marriage matchmaking (Kundali Milan), Nakshatras play the central operational role. Five of the eight critical 
-                                Kootas in the 36 Guna Ashtakoota system depend entirely on the relative interaction between the bride&apos;s and groom&apos;s Nakshatras:
-                            </p>
-                            <ul className="list-disc list-inside space-y-2 pl-2">
-                                <li><strong>Tara Koota (3 Points):</strong> Measures whether the partner&apos;s star brings health, wealth, or karmic obstacles.</li>
-                                <li><strong>Yoni Koota (4 Points):</strong> Evaluates animal archetypes to measure physical and biological harmony.</li>
-                                <li><strong>Gana Koota (6 Points):</strong> Classifies temperament into Deva (divine), Manushya (human), or Rakshasa (demonic).</li>
-                                <li><strong>Nadi Koota (8 Points):</strong> Assesses genetic and physiological health to prevent hereditary complications in progeny.</li>
-                            </ul>
-                            <p className="pt-1">
-                                Ready to test your Nakshatra compatibility? Use our free{" "}
-                                <Link href="/kundali-matching" className="font-semibold text-rose-600 underline underline-offset-4">
-                                    Kundali Matching by Name &amp; Date of Birth
-                                </Link>{" "}
-                                tool to see your full 36 Gunas breakdown.
-                            </p>
-                        </section>
-
-                        {/* Section 5: FAQ */}
-                        <section className="space-y-6 pt-4 border-t border-slate-100">
-                            <h2 className="font-poppins text-xl sm:text-2xl font-bold text-slate-900">
-                                Frequently Asked Questions (FAQ)
-                            </h2>
-
-                            <div className="space-y-4 text-sm">
-                                <div className="rounded-xl border border-slate-200/80 p-4">
-                                    <h3 className="font-poppins font-semibold text-slate-900 mb-1">
-                                        Can I find my Nakshatra without exact birth time?
-                                    </h3>
-                                    <p className="text-slate-600">
-                                        Yes. The Moon takes roughly 24 hours to pass through a single Nakshatra. If your birth time is unknown, 
-                                        entering noon on your date of birth gives high accuracy, or you can use your name initial sound via Naam Nakshatra.
-                                    </p>
-                                </div>
-
-                                <div className="rounded-xl border border-slate-200/80 p-4">
-                                    <h3 className="font-poppins font-semibold text-slate-900 mb-1">
-                                        What is the difference between Rashi and Nakshatra?
-                                    </h3>
-                                    <p className="text-slate-600">
-                                        Rashi divides the zodiac into 12 signs of 30 degrees each, whereas Nakshatras divide it into 27 refined lunar mansions 
-                                        of 13 degrees 20 minutes each. Nakshatras reveal your detailed karmic, subconscious, and psychological tendencies.
-                                    </p>
-                                </div>
-
-                                <div className="rounded-xl border border-slate-200/80 p-4">
-                                    <h3 className="font-poppins font-semibold text-slate-900 mb-1">
-                                        Which is the most auspicious Nakshatra?
-                                    </h3>
-                                    <p className="text-slate-600">
-                                        Pushya Nakshatra (ruled by Saturn and guided by Brihaspati) is considered the supreme star for beginnings, spiritual pursuits, 
-                                        and prosperity. Rohini and Shravana are also traditionally praised for auspiciousness.
-                                    </p>
-                                </div>
-
-                                <div className="rounded-xl border border-slate-200/80 p-4">
-                                    <h3 className="font-poppins font-semibold text-slate-900 mb-1">
-                                        What does a Nakshatra Pada mean?
-                                    </h3>
-                                    <p className="text-slate-600">
-                                        Each Nakshatra is divided into 4 equal quarters called Padas (spanning 3° 20&apos; each). Your Pada determines your 
-                                        Navamsa (D9) sign, fine-tuning your personality traits and marital destiny.
-                                    </p>
-                                </div>
-
-                                <div className="rounded-xl border border-slate-200/80 p-4">
-                                    <h3 className="font-poppins font-semibold text-slate-900 mb-1">
-                                        Is this Vedic Nakshatra calculator completely free?
-                                    </h3>
-                                    <p className="text-slate-600">
-                                        Yes, our calculator is 100% free with instant calculations and no registration or paywalls required.
-                                    </p>
-                                </div>
+                            <div className="rounded-2xl border border-[#fecdd3] bg-[#fff5f6]/70 p-5">
+                                <h3 className="mb-1.5 font-semibold text-[#260917]">
+                                    What is the difference between Rashi and Nakshatra?
+                                </h3>
+                                <p className="text-[#6d283d]">
+                                    Rashi divides the zodiac into 12 signs of 30 degrees each, whereas Nakshatras divide it into 27 refined lunar mansions
+                                    of 13 degrees 20 minutes each. Nakshatras reveal your detailed karmic, subconscious, and psychological tendencies.
+                                </p>
                             </div>
-                        </section>
-                    </article>
 
-                    {/* Related Tools Navigation */}
-                    <div className="mt-12">
-                        <RelatedToolsSection
-                            title="Explore Related Vedic Horoscope &amp; Compatibility Calculators"
-                            description="Expand your astrological knowledge with our complete suite of divisional charts, 36 Guna matchmaking, and numerology tools."
-                            items={[
-                                {
-                                    title: "Kundali Matching by Name & Date of Birth",
-                                    description: "Check authentic 36 Guna Ashtakoota marriage compatibility, inspect Nadi and Bhakoot doshas, and view detailed horoscope harmony.",
-                                    href: "/kundali-matching",
-                                },
-                                {
-                                    title: "Gun Milan 36 Gunas Horoscope Matching",
-                                    description: "Explore the comprehensive Ashtakoota 36 Guna matching system for marriage compatibility and scoring thresholds.",
-                                    href: "/gun-milan",
-                                },
-                                {
-                                    title: "D9 Navamsa Chart & Spouse Prediction",
-                                    description: "Generate your 9th harmonic divisional Kundali to predict spouse appearance, nature, and marital destiny.",
-                                    href: "/d9-navamsa-chart-calculator",
-                                },
-                                {
-                                    title: "Lucky Number by Date of Birth (Mulank)",
-                                    description: "Calculate your core Vedic psychic number (Mulank) and destiny number (Bhagyank) with lucky colors and gemstone recommendations.",
-                                    href: "/lucky-number-calculator",
-                                },
-                            ]}
-                        />
-                    </div>
-                </div>
+                            <div className="rounded-2xl border border-[#fecdd3] bg-[#fff5f6]/70 p-5">
+                                <h3 className="mb-1.5 font-semibold text-[#260917]">
+                                    Which is the most auspicious Nakshatra?
+                                </h3>
+                                <p className="text-[#6d283d]">
+                                    Pushya Nakshatra (ruled by Saturn and guided by Brihaspati) is considered the supreme star for beginnings, spiritual pursuits,
+                                    and prosperity. Rohini and Shravana are also traditionally praised for auspiciousness.
+                                </p>
+                            </div>
+
+                            <div className="rounded-2xl border border-[#fecdd3] bg-[#fff5f6]/70 p-5">
+                                <h3 className="mb-1.5 font-semibold text-[#260917]">
+                                    What does a Nakshatra Pada mean?
+                                </h3>
+                                <p className="text-[#6d283d]">
+                                    Each Nakshatra is divided into 4 equal quarters called Padas (spanning 3° 20&apos; each). Your Pada determines your
+                                    Navamsa (D9) sign, fine-tuning your personality traits and marital destiny.
+                                </p>
+                            </div>
+
+                            <div className="rounded-2xl border border-[#fecdd3] bg-[#fff5f6]/70 p-5">
+                                <h3 className="mb-1.5 font-semibold text-[#260917]">
+                                    Is this Vedic Nakshatra calculator completely free?
+                                </h3>
+                                <p className="text-[#6d283d]">
+                                    Yes, our calculator is 100% free with instant calculations and no registration or paywalls required.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+                </article>
             </main>
-        </>
+
+            <RelatedToolsSection
+                title="Explore Related Vedic Horoscope & Compatibility Calculators"
+                description="Expand your astrological knowledge with our complete suite of divisional charts, 36 Guna matchmaking, and numerology tools."
+                items={[
+                    {
+                        title: "Kundali Matching by Name & Date of Birth",
+                        description: "Check authentic 36 Guna Ashtakoota marriage compatibility, inspect Nadi and Bhakoot doshas, and view detailed horoscope harmony.",
+                        href: "/kundali-matching",
+                    },
+                    {
+                        title: "Gun Milan 36 Gunas Horoscope Matching",
+                        description: "Explore the comprehensive Ashtakoota 36 Guna matching system for marriage compatibility and scoring thresholds.",
+                        href: "/gun-milan",
+                    },
+                    {
+                        title: "D9 Navamsa Chart & Spouse Prediction",
+                        description: "Generate your 9th harmonic divisional Kundali to predict spouse appearance, nature, and marital destiny.",
+                        href: "/d9-navamsa-chart-calculator",
+                    },
+                    {
+                        title: "Lucky Number by Date of Birth (Mulank)",
+                        description: "Calculate your core Vedic psychic number (Mulank) and destiny number (Bhagyank) with lucky colors and gemstone recommendations.",
+                        href: "/lucky-number-calculator",
+                    },
+                ]}
+            />
+        </div>
     );
 }

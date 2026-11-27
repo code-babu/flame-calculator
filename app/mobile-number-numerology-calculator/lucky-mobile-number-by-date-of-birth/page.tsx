@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Sparkles, ArrowRight, ShieldCheck, HelpCircle, Compass, Phone, Calculator, CheckCircle2, Calendar } from "lucide-react";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ArrowRight, ShieldCheck, HelpCircle, Compass, Calculator } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection, DEFAULT_RELATED_ITEMS } from "@/components/RelatedToolsSection";
 
 const pageTitle = "Lucky Mobile Number by Date of Birth: Complete Match Guide";
@@ -147,7 +147,7 @@ const MULANK_PHONE_TABLE = [
 
 export default function LuckyMobileNumberByDobPage() {
     return (
-        <main className="min-h-screen bg-background text-foreground antialiased selection:bg-emerald-500/20">
+        <main className="min-h-screen bg-[#fff5f6] text-[#260917] antialiased">
             {/* Schema Scripts */}
             <script
                 id="article-schema-dob-phone"
@@ -165,68 +165,52 @@ export default function LuckyMobileNumberByDobPage() {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
             />
 
-            {/* Breadcrumb Navigation */}
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-6">
-                <Breadcrumbs
-                    items={[
-                        { label: "Home", href: "/" },
-                        { label: "Mobile Number Numerology", href: "/mobile-number-numerology-calculator" },
-                        { label: "Lucky Mobile Number by DOB", href: "/mobile-number-numerology-calculator/lucky-mobile-number-by-date-of-birth" },
-                    ]}
-                />
-            </div>
-
-            {/* Header / Hero */}
-            <header className="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-6 text-center">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-semibold mb-4">
-                    <Calendar className="w-4 h-4 text-emerald-500" />
-                    <span>Birthdate &amp; Phone Line Compatibility Guide</span>
-                </div>
-
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground font-serif">
-                    Lucky Mobile Number by Date of Birth: Complete Compatibility Guide
-                </h1>
-
-                {/* Opening paragraph with primary and secondary keywords */}
-                <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-                    Selecting a <strong className="text-foreground">lucky mobile number by date of birth</strong> ensures that every phone call and digital transaction resonates with your cosmic blueprint. Learn how to verify <strong className="text-foreground">mobile number compatibility with dob</strong> and discover <strong className="text-foreground">how to choose lucky phone number</strong> combinations for career and personal peace.
-                </p>
-            </header>
+            <PageHero
+                breadcrumbs={[
+                    { label: "Home", href: "/" },
+                    { label: "Mobile Number Numerology", href: "/mobile-number-numerology-calculator" },
+                    { label: "Lucky Mobile Number by DOB", href: "/mobile-number-numerology-calculator/lucky-mobile-number-by-date-of-birth" },
+                ]}
+                eyebrow="Birthdate & Phone Line Compatibility Guide"
+                title="Lucky Mobile Number by Date of Birth: Complete Compatibility Guide"
+                description="Verify mobile number compatibility with your date of birth and discover how to choose a lucky phone number that resonates with your Mulank for career and peace."
+                align="center"
+            />
 
             {/* High-Converting Parent CTA Banner */}
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4">
-                <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-blue-600 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-4">
+                <div className="velvet-surface border border-rose-200/15 rounded-3xl p-6 sm:p-8 text-white shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
                     <div className="text-center md:text-left space-y-2">
-                        <span className="text-xs font-bold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full">
+                        <span className="inline-block text-xs font-semibold text-[#fda4af] bg-white/10 border border-white/15 px-3 py-1 rounded-full">
                             Instant Phone Checker
                         </span>
-                        <h2 className="text-xl sm:text-2xl font-bold">
+                        <h2 className="text-xl sm:text-2xl font-bold font-serif">
                             Check Your Phone Number Compatibility Now
                         </h2>
-                        <p className="text-sm text-white/90 max-w-md">
+                        <p className="text-sm text-rose-100/80 max-w-md">
                             Enter your phone number and birth day to see if your SIM frequency harmonizes with your ruling planet and career goals.
                         </p>
                     </div>
 
                     <Link
                         href="/mobile-number-numerology-calculator"
-                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white text-slate-900 font-bold text-sm shadow-md hover:bg-slate-50 hover:scale-105 active:scale-95 transition-all shrink-0 cursor-pointer"
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-[#260917] font-semibold text-sm shadow-sm hover:bg-[#ffe4e6] transition-colors shrink-0 cursor-pointer"
                     >
-                        <Calculator className="w-4 h-4 text-emerald-600" />
+                        <Calculator className="w-4 h-4 text-[#be185d]" strokeWidth={1.5} />
                         <span>Open Phone Calculator</span>
-                        <ArrowRight className="w-4 h-4 text-slate-700" />
+                        <ArrowRight className="w-4 h-4 text-[#be185d]" strokeWidth={1.5} />
                     </Link>
                 </div>
             </div>
 
             {/* GEO / AI Overview Citable Answer Capsule */}
             <section className="max-w-4xl mx-auto px-4 sm:px-6 mt-6">
-                <div className="bg-secondary/40 border border-border rounded-2xl p-6 shadow-sm">
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">
-                        <Compass className="w-4 h-4" />
+                <div className="bg-[#fff1f2] border border-[#fecdd3] border-l-4 border-l-[#be185d] rounded-2xl p-6 shadow-xs">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#be185d] mb-2">
+                        <Compass className="w-4 h-4" strokeWidth={1.5} />
                         Quick Summary &bull; AI Overview Capsule
                     </div>
-                    <p className="text-sm sm:text-base text-foreground leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#4c1026] leading-relaxed">
                         To match a lucky mobile number with your date of birth, first identify your Vedic Mulank (the day of the month you were born reduced to a single digit 1 to 9). Your telephone number is then summed across all 10 digits and reduced to its root total. A harmonious match occurs when your phone number&apos;s root planet shares astrological friendship with your Mulank&apos;s planetary ruler. For example, individuals with Mulank 1 (Sun) thrive with phone numbers totaling 1, 2, 3, 5, or 9, while numbers totaling 8 (Saturn) or 6 (Venus) can produce energetic friction or delayed communication.
                     </p>
                 </div>
@@ -236,16 +220,16 @@ export default function LuckyMobileNumberByDobPage() {
             <article className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-12">
                 {/* Section 1: The 1 to 9 Mulank-to-Phone Compatibility Table */}
                 <section className="space-y-4">
-                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-[#260917] font-serif">
                         Master Birth Date to Phone Number Compatibility Table (1 to 9)
                     </h2>
-                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#6d283d] leading-relaxed">
                         Find your calendar birth day below to see which phone number root totals produce harmonious fortunes, and which totals should be avoided:
                     </p>
 
-                    <div className="overflow-x-auto rounded-2xl border border-border shadow-sm">
+                    <div className="overflow-x-auto rounded-2xl border border-[#fecdd3] bg-white shadow-xs">
                         <table className="w-full text-left text-xs sm:text-sm">
-                            <thead className="bg-secondary/70 text-foreground font-semibold border-b border-border">
+                            <thead className="bg-[#fff1f2] text-[#260917] font-semibold border-b border-[#fecdd3]">
                                 <tr>
                                     <th className="p-3.5">Mulank</th>
                                     <th className="p-3.5">Calendar Dates</th>
@@ -254,22 +238,22 @@ export default function LuckyMobileNumberByDobPage() {
                                     <th className="p-3.5">Totals to Avoid</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-border/60 bg-card">
+                            <tbody className="divide-y divide-[#fecdd3]/70">
                                 {MULANK_PHONE_TABLE.map((row) => (
-                                    <tr key={row.mulank} className="hover:bg-secondary/20 transition-colors">
-                                        <td className="p-3.5 font-bold text-emerald-600 dark:text-emerald-400 text-base">
+                                    <tr key={row.mulank} className="hover:bg-[#fff1f2]/60 transition-colors">
+                                        <td className="p-3.5 font-bold text-[#be185d] text-base tabular-nums">
                                             {row.mulank}
                                         </td>
-                                        <td className="p-3.5 font-medium text-foreground">
+                                        <td className="p-3.5 font-medium text-[#260917] tabular-nums">
                                             {row.dates}
                                         </td>
-                                        <td className="p-3.5 text-muted-foreground">
+                                        <td className="p-3.5 text-[#6d283d]">
                                             {row.planet}
                                         </td>
-                                        <td className="p-3.5 font-bold text-emerald-700 dark:text-emerald-300">
+                                        <td className="p-3.5 font-bold text-emerald-700 tabular-nums">
                                             {row.bestPhoneTotals}
                                         </td>
-                                        <td className="p-3.5 text-rose-600 dark:text-rose-400 font-medium">
+                                        <td className="p-3.5 text-[#be185d] font-medium tabular-nums">
                                             {row.avoidTotals}
                                         </td>
                                     </tr>
@@ -281,42 +265,42 @@ export default function LuckyMobileNumberByDobPage() {
 
                 {/* Section 2: How to Choose a New SIM Number */}
                 <section className="space-y-4">
-                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-[#260917] font-serif">
                         3 Rules for Selecting an Auspicious New Mobile SIM
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-1">
-                        <div className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-2">
-                            <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                        <div className="bg-white border border-[#fecdd3] rounded-2xl p-5 shadow-xs space-y-2">
+                            <span className="text-xs font-semibold text-[#be185d]">
                                 Rule 1: Prioritize 5 or 6 Totals
                             </span>
-                            <h3 className="text-base font-bold text-foreground">
+                            <h3 className="text-base font-bold text-[#260917]">
                                 Versatile Commercial Energy
                             </h3>
-                            <p className="text-xs text-muted-foreground leading-relaxed">
+                            <p className="text-xs text-[#6d283d] leading-relaxed">
                                 When in doubt, select numbers totaling 5 (Mercury) or 6 (Venus). These two vibrations carry minimal astrological hostility across all nine birth digits and naturally support commerce, luxury, and networking.
                             </p>
                         </div>
 
-                        <div className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-2">
-                            <span className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                        <div className="bg-white border border-[#fecdd3] rounded-2xl p-5 shadow-xs space-y-2">
+                            <span className="text-xs font-semibold text-[#be185d]">
                                 Rule 2: Inspect Ending Digits
                             </span>
-                            <h3 className="text-base font-bold text-foreground">
+                            <h3 className="text-base font-bold text-[#260917]">
                                 Auspicious Concluding Pairs
                             </h3>
-                            <p className="text-xs text-muted-foreground leading-relaxed">
+                            <p className="text-xs text-[#6d283d] leading-relaxed">
                                 The concluding 2 to 4 digits leave the strongest lingering acoustic impression. Opt for concluding pairs like 15, 24, 33, 55, 66, or 99 rather than ending in 00 or 48.
                             </p>
                         </div>
 
-                        <div className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-2">
-                            <span className="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">
+                        <div className="bg-white border border-[#fecdd3] rounded-2xl p-5 shadow-xs space-y-2">
+                            <span className="text-xs font-semibold text-[#be185d]">
                                 Rule 3: Balance Missing Numbers
                             </span>
-                            <h3 className="text-base font-bold text-foreground">
+                            <h3 className="text-base font-bold text-[#260917]">
                                 Harmonize Your Numerology Grid
                             </h3>
-                            <p className="text-xs text-muted-foreground leading-relaxed">
+                            <p className="text-xs text-[#6d283d] leading-relaxed">
                                 If your birth date lacks numbers like 3 or 5, selecting a phone number that contains multiple 3s or 5s replenishes that planetary vibration in your daily communications.
                             </p>
                         </div>
@@ -326,10 +310,10 @@ export default function LuckyMobileNumberByDobPage() {
                 {/* Section 3: FAQs */}
                 <section className="space-y-6">
                     <div className="text-center sm:text-left">
-                        <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                        <span className="text-xs font-semibold text-[#be185d]">
                             Common Questions
                         </span>
-                        <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif mt-1">
+                        <h2 className="text-2xl sm:text-3xl font-bold text-[#260917] font-serif mt-1">
                             Frequently Asked Questions on Mobile Number Matching
                         </h2>
                     </div>
@@ -338,13 +322,13 @@ export default function LuckyMobileNumberByDobPage() {
                         {faqSchema.mainEntity.map((faq, index) => (
                             <div
                                 key={index}
-                                className="bg-card border border-border rounded-2xl p-5 sm:p-6 shadow-sm hover:border-emerald-500/30 transition-colors"
+                                className="bg-white border border-[#fecdd3] rounded-2xl p-5 sm:p-6 shadow-xs hover:border-[#fb7185] transition-colors"
                             >
-                                <h3 className="text-base sm:text-lg font-bold text-foreground flex items-start gap-2.5">
-                                    <HelpCircle className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
+                                <h3 className="text-base sm:text-lg font-bold text-[#260917] flex items-start gap-2.5">
+                                    <HelpCircle className="w-5 h-5 text-[#be185d] shrink-0 mt-0.5" strokeWidth={1.5} />
                                     <span>{faq.name}</span>
                                 </h3>
-                                <p className="mt-2.5 text-xs sm:text-sm text-muted-foreground leading-relaxed pl-7">
+                                <p className="mt-2.5 text-xs sm:text-sm text-[#6d283d] leading-relaxed pl-7">
                                     {faq.acceptedAnswer.text}
                                 </p>
                             </div>
@@ -353,18 +337,18 @@ export default function LuckyMobileNumberByDobPage() {
                 </section>
 
                 {/* Trust Seal */}
-                <section className="bg-secondary/30 border border-border rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-                    <ShieldCheck className="w-10 h-10 text-emerald-500 shrink-0" />
+                <section className="bg-[#fff1f2] border border-[#fecdd3] rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                    <ShieldCheck className="w-10 h-10 text-[#be185d] shrink-0" strokeWidth={1.5} />
                     <div>
-                        <h4 className="text-sm font-bold text-foreground">
+                        <h4 className="text-sm font-bold text-[#260917]">
                             Test Your Mobile Number Compatibility Online
                         </h4>
-                        <p className="text-xs text-muted-foreground mt-1">
+                        <p className="text-xs text-[#6d283d] mt-1">
                             Ready to check your exact phone root digit and commercial rating?
                             {" "}
                             <Link
                                 href="/mobile-number-numerology-calculator"
-                                className="text-emerald-600 dark:text-emerald-400 font-semibold underline underline-offset-2 hover:text-emerald-700"
+                                className="text-[#be185d] font-semibold underline underline-offset-2 hover:text-[#9f1239] cursor-pointer"
                             >
                                 Open the Mobile Number Numerology Calculator
                             </Link>
@@ -374,15 +358,12 @@ export default function LuckyMobileNumberByDobPage() {
                 </section>
             </article>
 
-            {/* Related Tools Suite */}
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 pb-12">
-                <RelatedToolsSection
-                    eyebrow="Related Numerology Tools & Guides"
-                    title="Deepen Your Astrological Analysis"
-                    description="Explore more tools to evaluate your birth Mulank, name spelling vibrations, and marriage compatibility charts."
-                    items={DEFAULT_RELATED_ITEMS.filter((item) => item.href !== "/mobile-number-numerology-calculator/lucky-mobile-number-by-date-of-birth")}
-                />
-            </div>
+            <RelatedToolsSection
+                eyebrow="Related Numerology Tools & Guides"
+                title="Deepen Your Astrological Analysis"
+                description="Explore more tools to evaluate your birth Mulank, name spelling vibrations, and marriage compatibility charts."
+                items={DEFAULT_RELATED_ITEMS.filter((item) => item.href !== "/mobile-number-numerology-calculator/lucky-mobile-number-by-date-of-birth")}
+            />
         </main>
     );
 }

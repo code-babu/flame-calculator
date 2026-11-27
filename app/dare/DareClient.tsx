@@ -61,12 +61,12 @@ export function DareClient({ initialTo = "" }: DareClientProps) {
             }
 
             confetti({
-                particleCount: 80,
-                spread: 70,
+                particleCount: 75,
+                spread: 65,
                 origin: { y: 0.6 },
-                colors: ["#ec4899", "#f43f5e", "#8b5cf6", "#3b82f6", "#10b981"],
+                colors: ["#be185d", "#fb7185", "#fbbf24", "#fda4af"],
             });
-        }, 500);
+        }, 450);
     };
 
     const handleGenerate = (e: React.FormEvent) => {
@@ -74,88 +74,90 @@ export function DareClient({ initialTo = "" }: DareClientProps) {
         const trimmed = creatorName.trim();
         if (!trimmed) return;
 
-        const baseUrl = typeof window !== "undefined" ? window.location.origin : "https://www.flamecalculator.in";
+        const baseUrl =
+            typeof window !== "undefined" ? window.location.origin : "https://www.flamecalculator.in";
         const link = `${baseUrl}/dare?to=${encodeURIComponent(trimmed)}`;
         setGeneratedLink(link);
         if (soundManager.isEnabled()) soundManager.playPop();
-        toast.success("Dare link ready to share!");
+        toast.success("Dare link ready to share.");
     };
 
     const handleCopy = async (textToCopy: string) => {
         try {
             await navigator.clipboard.writeText(textToCopy);
             setCopied(true);
-            toast.success("Link copied to clipboard!");
+            toast.success("Link copied to clipboard.");
             setTimeout(() => setCopied(false), 2500);
         } catch {
-            toast.error("Could not copy link");
+            toast.error("Could not copy link.");
         }
     };
 
     const whatsappStatusMessage = generatedLink
-        ? `🔥 FLAMES Challenge! What letter do our names get? Test our compatibility here 👉 ${generatedLink}`
+        ? `FLAMES Challenge! What letter do our names get? Test our compatibility here: ${generatedLink}`
         : "";
 
-    const whatsappReplyMessage = result && targetName
-        ? `Hey ${targetName}! 🙈 I just tested our names on your FLAMES Dare link and we got ${result.meaning.label.toUpperCase()} (${result.compatibilityScore}% match)!\n\n"${result.meaning.roast}" 👀\n\nTest yours: https://www.flamecalculator.in/dare?to=${encodeURIComponent(targetName)}`
-        : "";
+    const whatsappReplyMessage =
+        result && targetName
+            ? `Hey ${targetName}! I just tested our names on your FLAMES Dare link and we got ${result.meaning.label.toUpperCase()} (${result.compatibilityScore}% match)!\n\n"${result.meaning.roast}"\n\nTest yours: https://www.flamecalculator.in/dare?to=${encodeURIComponent(targetName)}`
+            : "";
 
     return (
         <div className="mx-auto max-w-xl">
             {/* Top Navigation Mode Pills */}
             <div className="mb-6 flex justify-center">
-                <div className="inline-flex rounded-full bg-slate-100 p-1 shadow-inner">
+                <div className="inline-flex rounded-full border border-[#fecdd3] bg-[#ffe4e6]/70 p-1">
                     <button
                         type="button"
                         onClick={() => {
                             setMode("create");
                             setResult(null);
                         }}
-                        className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
+                        className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-colors duration-200 ${
                             mode === "create"
-                                ? "bg-white text-pink-600 shadow-sm"
-                                : "text-slate-600 hover:text-slate-900"
+                                ? "bg-[#be185d] text-white shadow-xs"
+                                : "text-[#6d283d] hover:text-[#260917]"
                         }`}
                     >
-                        🚀 Create My Dare
+                        Create My Dare
                     </button>
                     {targetName && (
                         <button
                             type="button"
                             onClick={() => setMode("answer")}
-                            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
+                            className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-colors duration-200 ${
                                 mode === "answer"
-                                    ? "bg-white text-pink-600 shadow-sm"
-                                    : "text-slate-600 hover:text-slate-900"
+                                    ? "bg-[#be185d] text-white shadow-xs"
+                                    : "text-[#6d283d] hover:text-[#260917]"
                             }`}
                         >
-                            🎯 Answer {targetName}&apos;s Dare
+                            Answer {targetName}&apos;s Dare
                         </button>
                     )}
                 </div>
             </div>
 
-            {/* ─── MODE 1: ANSWER DARE ─── */}
+            {/* MODE 1: ANSWER DARE */}
             {mode === "answer" && targetName && (
-                <div className="rounded-3xl border border-pink-100 bg-white/90 p-6 shadow-xl shadow-pink-100/50 backdrop-blur-md sm:p-8">
+                <div className="rounded-2xl border border-[#fecdd3] bg-white p-6 shadow-sm sm:p-8">
                     {!result ? (
                         <>
                             <div className="text-center">
-                                <span className="inline-flex items-center gap-1.5 rounded-full bg-pink-100 px-3 py-1 font-inter text-xs font-semibold text-pink-700">
-                                    <Sparkles size={13} className="text-pink-600" />
+                                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#fecdd3] bg-[#fff1f2] px-3 py-1 text-xs font-medium text-[#9f1239]">
+                                    <Sparkles size={13} strokeWidth={1.5} className="text-[#be185d]" />
                                     WhatsApp FLAMES Dare
                                 </span>
-                                <h1 className="mt-3 font-poppins text-2xl font-bold text-slate-900 sm:text-3xl">
-                                    <span className="text-pink-600">{targetName}</span> has dared you! 🙈
+                                <h1 className="font-serif-display mt-3 text-2xl font-semibold text-[#260917] sm:text-3xl">
+                                    <span className="text-[#be185d]">{targetName}</span> has dared you
                                 </h1>
-                                <p className="mt-2 font-inter text-sm text-slate-600">
-                                    Enter your name to run the authentic 90s FLAMES math and see what letter you two get.
+                                <p className="mt-2 text-sm text-[#6d283d]">
+                                    Enter your name to run the classic 90s FLAMES letter calculation and reveal what you two get.
                                 </p>
                             </div>
 
                             <form onSubmit={handleCalculate} className="mt-6 space-y-4">
                                 <div>
-                                    <label className="mb-1 block font-inter text-xs font-semibold text-slate-500">
+                                    <label className="mb-1.5 block text-xs font-medium text-[#883d52]">
                                         Challenger (Locked)
                                     </label>
                                     <div className="relative">
@@ -163,17 +165,18 @@ export function DareClient({ initialTo = "" }: DareClientProps) {
                                             type="text"
                                             value={targetName}
                                             disabled
-                                            className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-poppins text-sm font-semibold text-slate-600 shadow-inner"
+                                            className="w-full rounded-xl border border-[#fecdd3] bg-[#fff5f6] px-4 py-3 text-sm font-semibold text-[#6d283d]"
                                         />
                                         <Lock
                                             size={16}
-                                            className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"
+                                            strokeWidth={1.5}
+                                            className="absolute right-4 top-1/2 -translate-y-1/2 text-[#883d52]"
                                         />
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label className="mb-1 block font-inter text-xs font-semibold text-slate-700">
+                                    <label className="mb-1.5 block text-xs font-medium text-[#6d283d]">
                                         Your Name
                                     </label>
                                     <div className="relative">
@@ -184,11 +187,12 @@ export function DareClient({ initialTo = "" }: DareClientProps) {
                                             placeholder="Enter your name (e.g. Rahul, Priya)..."
                                             maxLength={30}
                                             required
-                                            className="w-full rounded-2xl border border-pink-200 px-4 py-3 font-poppins text-sm text-slate-900 shadow-xs transition-all focus:border-pink-500 focus:outline-hidden focus:ring-2 focus:ring-pink-200"
+                                            className="w-full rounded-xl border border-[#fecdd3] bg-[#fff5f6]/60 px-4 py-3 text-sm text-[#260917] placeholder-[#883d52]/50 transition-colors duration-200 focus:border-[#be185d] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#be185d]/15"
                                         />
                                         <User
                                             size={16}
-                                            className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"
+                                            strokeWidth={1.5}
+                                            className="absolute right-4 top-1/2 -translate-y-1/2 text-[#883d52]"
                                         />
                                     </div>
                                 </div>
@@ -196,36 +200,36 @@ export function DareClient({ initialTo = "" }: DareClientProps) {
                                 <button
                                     type="submit"
                                     disabled={!responderName.trim() || isCalculating}
-                                    className="w-full rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 py-3.5 font-poppins text-sm font-bold text-white shadow-md shadow-pink-500/25 transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50"
+                                    className="w-full cursor-pointer rounded-xl bg-[#be185d] py-3.5 text-sm font-semibold text-white shadow-xs transition-colors duration-200 hover:bg-[#9f1239] disabled:cursor-not-allowed disabled:opacity-55"
                                 >
-                                    {isCalculating ? "Calculating FLAMES..." : "Reveal Our FLAMES Destiny 🔥"}
+                                    {isCalculating ? "Calculating FLAMES..." : "Reveal Our FLAMES Destiny"}
                                 </button>
                             </form>
                         </>
                     ) : (
                         /* Result Screen */
                         <div className="text-center">
-                            <div className="inline-flex items-center gap-1.5 rounded-full bg-pink-100 px-3 py-1 font-inter text-xs font-semibold text-pink-700">
-                                Result for {responderName} & {targetName}
+                            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#fecdd3] bg-[#fff1f2] px-3 py-1 text-xs font-medium text-[#9f1239]">
+                                Result for {responderName} &amp; {targetName}
                             </div>
 
-                            <div className="mt-4 rounded-2xl bg-linear-to-br from-pink-50 via-rose-50 to-purple-50 p-6 border border-pink-200/80">
-                                <span className="font-inter text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            <div className="velvet-surface mt-4 rounded-2xl border border-rose-200/15 p-6 text-white">
+                                <span className="text-xs font-medium text-rose-200/80">
                                     FLAMES Destiny Outcome
                                 </span>
-                                <h2 className="mt-1 font-poppins text-3xl font-extrabold text-pink-600 sm:text-4xl">
-                                    {result.meaning.label.toUpperCase()}
+                                <h2 className="font-serif-display mt-1 text-3xl font-semibold text-white sm:text-4xl">
+                                    {result.meaning.label}
                                 </h2>
-                                <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-slate-800 shadow-xs">
-                                    <Heart size={13} className="text-pink-500 fill-pink-500" />
+                                <div className="tabular-nums mt-3 inline-flex items-center gap-1.5 rounded-full border border-rose-200/20 bg-[#340e21]/90 px-3.5 py-1 text-xs font-semibold text-[#fda4af]">
+                                    <Heart size={13} strokeWidth={1.5} className="fill-[#fb7185] text-[#fb7185]" />
                                     {result.compatibilityScore}% Compatibility Score
                                 </div>
-                                <p className="mt-3 font-inter text-xs leading-relaxed text-slate-600 sm:text-sm">
+                                <p className="mt-3 text-xs leading-relaxed text-rose-100/85 sm:text-sm">
                                     {result.meaning.short}
                                 </p>
                                 {result.meaning.roast && (
-                                    <div className="mt-3 rounded-xl border border-rose-200 bg-white/80 p-2.5 text-center shadow-2xs">
-                                        <p className="font-inter text-xs italic font-medium text-rose-700">
+                                    <div className="mt-4 rounded-xl border border-rose-200/15 bg-[#340e21]/85 p-3 text-center">
+                                        <p className="text-xs italic text-rose-100">
                                             &ldquo;{result.meaning.roast}&rdquo;
                                         </p>
                                     </div>
@@ -238,9 +242,9 @@ export function DareClient({ initialTo = "" }: DareClientProps) {
                                     href={`https://api.whatsapp.com/send?text=${encodeURIComponent(whatsappReplyMessage)}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#25D366] py-3.5 font-poppins text-sm font-bold text-white shadow-md shadow-emerald-500/20 transition-all hover:bg-[#20ba59] active:scale-[0.99]"
+                                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#15803d] py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#166534]"
                                 >
-                                    <MessageCircle size={18} />
+                                    <MessageCircle size={18} strokeWidth={1.5} />
                                     Send Result to {targetName} on WhatsApp
                                 </a>
 
@@ -250,18 +254,18 @@ export function DareClient({ initialTo = "" }: DareClientProps) {
                                         setMode("create");
                                         setResult(null);
                                     }}
-                                    className="flex w-full items-center justify-center gap-2 rounded-2xl border border-pink-200 bg-white py-3.5 font-poppins text-sm font-bold text-pink-600 shadow-xs transition-all hover:bg-pink-50 active:scale-[0.99]"
+                                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#fecdd3] bg-[#fff5f6] py-3.5 text-sm font-semibold text-[#be185d] transition-colors duration-200 hover:bg-[#ffe4e6]"
                                 >
-                                    <Sparkles size={16} />
+                                    <Sparkles size={16} strokeWidth={1.5} />
                                     Now Create Your Own Dare (Put on Status)
                                 </button>
 
                                 <button
                                     type="button"
                                     onClick={() => setResult(null)}
-                                    className="inline-flex items-center gap-1 text-xs font-semibold text-slate-400 hover:text-slate-600 pt-2"
+                                    className="inline-flex cursor-pointer items-center gap-1.5 pt-2 text-xs font-medium text-[#883d52] hover:text-[#260917]"
                                 >
-                                    <RotateCcw size={12} />
+                                    <RotateCcw size={13} strokeWidth={1.5} />
                                     Test another name
                                 </button>
                             </div>
@@ -270,26 +274,26 @@ export function DareClient({ initialTo = "" }: DareClientProps) {
                 </div>
             )}
 
-            {/* ─── MODE 2: CREATE DARE LINK ─── */}
+            {/* MODE 2: CREATE DARE LINK */}
             {mode === "create" && (
-                <div className="rounded-3xl border border-pink-100 bg-white/90 p-6 shadow-xl shadow-pink-100/50 backdrop-blur-md sm:p-8">
+                <div className="rounded-2xl border border-[#fecdd3] bg-white p-6 shadow-sm sm:p-8">
                     <div className="text-center">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-pink-100 px-3 py-1 font-inter text-xs font-semibold text-pink-700">
-                            <Flame size={13} className="text-pink-600" />
-                            Viral WhatsApp Status Challenge
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#fecdd3] bg-[#fff1f2] px-3 py-1 text-xs font-medium text-[#9f1239]">
+                            <Flame size={13} strokeWidth={1.5} className="text-[#be185d]" />
+                            WhatsApp Status Challenge
                         </span>
-                        <h1 className="mt-3 font-poppins text-2xl font-bold text-slate-900 sm:text-3xl">
+                        <h1 className="font-serif-display mt-3 text-2xl font-semibold text-[#260917] sm:text-3xl">
                             Create Your FLAMES Dare Link
                         </h1>
-                        <p className="mt-2 font-inter text-sm text-slate-600">
-                            Put your dare link on your WhatsApp Status or Instagram Bio. See who dares to check their FLAMES score with you!
+                        <p className="mt-2 text-sm text-[#6d283d]">
+                            Put your dare link on your WhatsApp Status or Instagram Bio. See who dares to check their FLAMES score with you.
                         </p>
                     </div>
 
                     {!generatedLink ? (
                         <form onSubmit={handleGenerate} className="mt-6 space-y-4">
                             <div>
-                                <label className="mb-1 block font-inter text-xs font-semibold text-slate-700">
+                                <label className="mb-1.5 block text-xs font-medium text-[#6d283d]">
                                     Your Name
                                 </label>
                                 <div className="relative">
@@ -300,11 +304,12 @@ export function DareClient({ initialTo = "" }: DareClientProps) {
                                         placeholder="Enter your name (e.g. Rahul, Priya)..."
                                         maxLength={30}
                                         required
-                                        className="w-full rounded-2xl border border-pink-200 px-4 py-3 font-poppins text-sm text-slate-900 shadow-xs transition-all focus:border-pink-500 focus:outline-hidden focus:ring-2 focus:ring-pink-200"
+                                        className="w-full rounded-xl border border-[#fecdd3] bg-[#fff5f6]/60 px-4 py-3 text-sm text-[#260917] placeholder-[#883d52]/50 transition-colors duration-200 focus:border-[#be185d] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#be185d]/15"
                                     />
                                     <User
                                         size={16}
-                                        className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"
+                                        strokeWidth={1.5}
+                                        className="absolute right-4 top-1/2 -translate-y-1/2 text-[#883d52]"
                                     />
                                 </div>
                             </div>
@@ -312,26 +317,27 @@ export function DareClient({ initialTo = "" }: DareClientProps) {
                             <button
                                 type="submit"
                                 disabled={!creatorName.trim()}
-                                className="w-full rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 py-3.5 font-poppins text-sm font-bold text-white shadow-md shadow-pink-500/25 transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50"
+                                className="w-full cursor-pointer rounded-xl bg-[#be185d] py-3.5 text-sm font-semibold text-white shadow-xs transition-colors duration-200 hover:bg-[#9f1239] disabled:cursor-not-allowed disabled:opacity-55"
                             >
-                                Generate My WhatsApp Dare Link 🚀
+                                Generate My WhatsApp Dare Link
                             </button>
                         </form>
                     ) : (
                         /* Generated Link Box */
                         <div className="mt-6 space-y-4">
-                            <div className="rounded-2xl border border-pink-200 bg-pink-50/60 p-4">
-                                <span className="font-inter text-[11px] font-semibold text-slate-500">
+                            <div className="rounded-2xl border border-[#fecdd3] bg-[#fff1f2] p-4">
+                                <span className="text-xs font-medium text-[#883d52]">
                                     Your Personal Dare Link
                                 </span>
-                                <div className="mt-1 flex items-center justify-between gap-2 overflow-hidden rounded-xl border border-pink-200 bg-white px-3 py-2 text-xs font-medium text-slate-700">
+                                <div className="mt-1.5 flex items-center justify-between gap-2 overflow-hidden rounded-xl border border-[#fecdd3] bg-white px-3 py-2.5 text-xs font-medium text-[#260917]">
                                     <span className="truncate">{generatedLink}</span>
                                     <button
                                         type="button"
                                         onClick={() => handleCopy(generatedLink)}
-                                        className="shrink-0 text-pink-600 hover:text-pink-700 font-semibold"
+                                        className="shrink-0 cursor-pointer font-semibold text-[#be185d] hover:text-[#9f1239]"
+                                        aria-label="Copy dare link"
                                     >
-                                        {copied ? <Check size={16} /> : <Copy size={16} />}
+                                        {copied ? <Check size={16} strokeWidth={1.5} /> : <Copy size={16} strokeWidth={1.5} />}
                                     </button>
                                 </div>
                             </div>
@@ -341,32 +347,33 @@ export function DareClient({ initialTo = "" }: DareClientProps) {
                                 href={`https://api.whatsapp.com/send?text=${encodeURIComponent(whatsappStatusMessage)}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#25D366] py-3.5 font-poppins text-sm font-bold text-white shadow-md shadow-emerald-500/20 transition-all hover:bg-[#20ba59] active:scale-[0.99]"
+                                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#15803d] py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#166534]"
                             >
-                                <Share2 size={18} />
-                                Share on WhatsApp Status 🟢
+                                <Share2 size={18} strokeWidth={1.5} />
+                                Share on WhatsApp Status
                             </a>
 
                             <button
                                 type="button"
                                 onClick={() => handleCopy(generatedLink)}
-                                className="flex w-full items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white py-3.5 font-poppins text-sm font-semibold text-slate-700 shadow-xs transition-all hover:bg-slate-50 active:scale-[0.99]"
+                                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#fecdd3] bg-white py-3.5 text-sm font-semibold text-[#260917] transition-colors duration-200 hover:bg-[#fff5f6]"
                             >
                                 {copied ? (
                                     <>
-                                        <CheckCircle2 size={18} className="text-emerald-500" />
-                                        Copied to Clipboard!
+                                        <CheckCircle2 size={18} strokeWidth={1.5} className="text-emerald-600" />
+                                        Copied to Clipboard
                                     </>
                                 ) : (
                                     <>
-                                        <Copy size={18} />
+                                        <Copy size={18} strokeWidth={1.5} />
                                         Copy Link for Instagram Story / Bio
                                     </>
                                 )}
                             </button>
 
-                            <div className="rounded-xl bg-slate-50 p-3 text-center text-xs text-slate-500 font-inter">
-                                💡 <strong>Pro Tip:</strong> Paste this link on your Instagram Story with the <em>&quot;Link&quot;</em> sticker and ask: <em>&quot;What letter do we get? 👀&quot;</em>
+                            <div className="rounded-xl border border-[#fecdd3] bg-[#fff5f6] p-3 text-center text-xs text-[#6d283d]">
+                                <strong className="font-semibold text-[#260917]">Tip:</strong> Paste this link on your Instagram Story with the{" "}
+                                <em>&quot;Link&quot;</em> sticker and ask: <em>&quot;What letter do we get?&quot;</em>
                             </div>
 
                             <button
@@ -375,7 +382,7 @@ export function DareClient({ initialTo = "" }: DareClientProps) {
                                     setGeneratedLink("");
                                     setCreatorName("");
                                 }}
-                                className="w-full text-center text-xs font-semibold text-slate-400 hover:text-slate-600 pt-1"
+                                className="w-full cursor-pointer pt-1 text-center text-xs font-medium text-[#883d52] hover:text-[#260917]"
                             >
                                 Create link with another name
                             </button>
@@ -388,12 +395,12 @@ export function DareClient({ initialTo = "" }: DareClientProps) {
             <div className="mt-8 text-center">
                 <Link
                     href="/"
-                    className="inline-flex items-center gap-1.5 font-inter text-xs font-semibold text-slate-500 hover:text-pink-600 transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#883d52] transition-colors duration-200 hover:text-[#be185d]"
                 >
-                    Back to Standard FLAMES Calculator <ArrowRight size={13} />
+                    Back to Standard FLAMES Calculator
+                    <ArrowRight size={13} strokeWidth={1.5} />
                 </Link>
             </div>
         </div>
     );
 }
-

@@ -15,26 +15,23 @@ const TOC_ITEMS = [
 
 export const TableOfContents = () => {
     return (
-        <nav
-            aria-label="Table of contents"
-            className="mx-auto max-w-4xl px-5 py-12"
-        >
-            <div className="rounded-2xl border border-pink-100 bg-gradient-to-br from-pink-50/60 via-white to-purple-50/40 p-6 sm:p-8">
-                <h2 className="font-poppins text-lg font-bold text-slate-900">
-                    📖 On this page
+        <nav aria-label="Table of contents" className="mx-auto max-w-5xl px-6 py-12">
+            <div className="rounded-2xl border border-[#fecdd3] bg-white p-6 sm:p-8">
+                <h2 className="font-serif-display text-xl font-medium text-[#260917]">
+                    On this page
                 </h2>
 
-                <ol className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-3 font-inter text-sm sm:text-base">
+                <ol className="mt-4 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2 sm:gap-x-8 sm:gap-y-2.5">
                     {TOC_ITEMS.map((item, i) => (
                         <li key={item.id}>
                             <Link
                                 href={`/${item.id}`}
-                                className="group flex items-center gap-2.5 rounded-lg px-2 py-1 text-slate-600 transition-colors hover:bg-pink-50/60 hover:text-pink-600"
+                                className="group flex items-center gap-3 rounded-lg px-2.5 py-1.5 text-[#6d283d] transition-colors duration-150 hover:bg-[#fff1f2] hover:text-[#be185d]"
                             >
-                                <span className="font-poppins text-xs font-bold text-pink-400 group-hover:text-pink-600">
+                                <span className="font-mono text-xs tabular-nums text-[#be185d]">
                                     {String(i + 1).padStart(2, "0")}
                                 </span>
-                                {item.label}
+                                <span>{item.label}</span>
                             </Link>
                         </li>
                     ))}

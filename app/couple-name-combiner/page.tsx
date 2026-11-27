@@ -1,11 +1,6 @@
 import type { Metadata } from "next";
-import { 
-    Sparkles, 
-    Users, 
-    Hash, 
-    Baby 
-} from "lucide-react";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { Sparkles, Users, Hash, Baby } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import { AdSenseDisplay } from "@/components/ads";
 import { NameCombinerClient } from "./NameCombinerClient";
@@ -151,6 +146,33 @@ const faqSchema = {
     ],
 };
 
+const CELEBRITY_EXAMPLES = [
+    {
+        name: "Virushka (Virat Kohli + Anushka Sharma)",
+        desc: "First 3 letters of Virat + last 4 letters of Anushka — a balanced phonetic blend.",
+        bg: "#fff1f2",
+        border: "#fecdd3",
+    },
+    {
+        name: "DeepVeer (Deepika Padukone + Ranveer Singh)",
+        desc: "First root syllable of Deepika + second root syllable of Ranveer.",
+        bg: "#faf5ff",
+        border: "#e9d5ff",
+    },
+    {
+        name: "Saifeena (Saif Ali Khan + Kareena Kapoor)",
+        desc: "Full name Saif combined with the melodic suffix of Kareena.",
+        bg: "#eff6ff",
+        border: "#bfdbfe",
+    },
+    {
+        name: "Brangelina (Brad Pitt + Angelina Jolie)",
+        desc: "Classic Hollywood portmanteau combining two iconic first names.",
+        bg: "#fffbeb",
+        border: "#fde68a",
+    },
+] as const;
+
 export default function CoupleNameCombinerPage() {
     return (
         <>
@@ -167,221 +189,123 @@ export default function CoupleNameCombinerPage() {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
             />
 
-            <main className="min-h-screen bg-slate-50/50 py-10 px-4 sm:px-6">
-                <div className="mx-auto max-w-4xl">
-                    <Breadcrumbs
-                        items={[
-                            { label: "Home", href: "/" },
-                            { label: "Couple Name Combiner", href: "/couple-name-combiner" },
-                        ]}
-                    />
+            <main className="min-h-screen bg-[#fff5f6] text-[#260917]">
+                <PageHero
+                    breadcrumbs={[{ label: "Couple Name Combiner" }]}
+                    eyebrow="Ship names & wedding hashtags"
+                    title="Couple name combiner: create ship & baby names"
+                    description="Blend two names into couple nicknames, relationship ship names, wedding hashtags, and baby name combinations."
+                    align="center"
+                />
 
-                    {/* Hero Header */}
-                    <div className="mt-6 mb-8 text-center space-y-3">
-                        <div className="inline-flex items-center gap-2 rounded-full border border-pink-200 bg-pink-50 px-3.5 py-1 text-xs font-semibold text-pink-700">
-                            <Sparkles size={14} /> Cute Ship Names &amp; Wedding Hashtags
-                        </div>
-
-                        <h1 className="font-poppins text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
-                            Couple Name Combiner: Create Cute Ship &amp; Baby Names
-                        </h1>
-
-                        <p className="mx-auto max-w-2xl font-inter text-sm sm:text-base text-slate-600 leading-relaxed">
-                            Combine two names to generate aesthetic <strong>couple nicknames</strong>, trending 
-                            <strong> relationship ship names</strong>, unique <strong>wedding hashtags</strong>, and 
-                            harmonious <strong>baby names</strong> in seconds!
-                        </p>
-                    </div>
-
-                    {/* Interactive Tool Component */}
+                <div className="mx-auto max-w-4xl px-6 py-10">
                     <NameCombinerClient />
 
-                    {/* Responsive Display Ad Unit */}
                     <AdSenseDisplay className="my-10" />
 
-                    {/* Editorial Content Section */}
-                    <article className="mt-14 space-y-10 rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm font-inter text-slate-700 leading-relaxed">
-                        {/* Section 1 */}
+                    <article className="mt-10 space-y-10 rounded-2xl border border-[#fecdd3] bg-white p-6 leading-relaxed text-[#6d283d] sm:p-10">
                         <section className="space-y-4">
-                            <h2 className="font-poppins text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                                <Users className="text-pink-600" size={22} /> How to Combine Two Names to Make One for a Couple
+                            <h2 className="flex items-center gap-2 font-serif-display text-2xl font-medium text-[#260917]">
+                                <Users className="text-[#be185d]" size={20} strokeWidth={1.5} />
+                                How to combine two names into one for a couple
                             </h2>
                             <p>
-                                A <strong>couple name combiner</strong> (often known as a <em>ship name generator</em>) merges two individuals&apos; 
-                                first names into a seamless composite portmanteau. From fandom shipping on social media to high-profile celebrity 
-                                couples, combining names is a playful, romantic way to celebrate unity and shared identity.
+                                A <strong className="font-medium text-[#260917]">couple name combiner</strong> merges two first names into a composite portmanteau using linguistic syllable splicing rather than random letter shuffling:
                             </p>
-                            <p>
-                                Creating a great couple name combination relies on linguistic phonetics rather than random letter shuffling:
-                            </p>
-                            <ul className="list-disc list-inside space-y-2 pl-2">
-                                <li><strong>Forward Blends:</strong> Taking the first syllable or half of Partner 1 and fusing it with the second half of Partner 2 (e.g., <em>Rahul + Priya = Prahul</em>).</li>
-                                <li><strong>Reverse Blends:</strong> Inverting the order to test phonetic rhythm (e.g., <em>Priya + Rahul = Riya</em>).</li>
-                                <li><strong>Vowel Harmony:</strong> Balancing consonants and vowels so the composite rolls smoothly off the tongue without harsh phonetic stops.</li>
+                            <ul className="list-disc space-y-2 pl-5 text-sm sm:text-base">
+                                <li>
+                                    <strong className="font-medium text-[#260917]">Forward blends:</strong> Pairing the opening syllable of Partner 1 with the closing sound of Partner 2 (e.g., <em>Rahul + Priya = Prahul</em>).
+                                </li>
+                                <li>
+                                    <strong className="font-medium text-[#260917]">Reverse blends:</strong> Flipping the order to test alternative rhythm and stress patterns.
+                                </li>
+                                <li>
+                                    <strong className="font-medium text-[#260917]">Vowel harmony:</strong> Balancing vowels and consonants so the combined name pronounces smoothly.
+                                </li>
                             </ul>
                         </section>
 
-                        {/* Section 2: Celebrity Inspirations */}
                         <section className="space-y-4">
-                            <h2 className="font-poppins text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                                <Sparkles className="text-amber-500" size={22} /> Popular Celebrity Ship Name Combinations for Inspiration
+                            <h2 className="flex items-center gap-2 font-serif-display text-2xl font-medium text-[#260917]">
+                                <Sparkles className="text-[#b45309]" size={20} strokeWidth={1.5} />
+                                Celebrity ship name examples
                             </h2>
-                            <p>
-                                Pop culture has popularized some of the most memorable couple name mashups in history. Here are famous examples 
-                                demonstrating different combination formulas:
-                            </p>
-
-                            <div className="grid gap-3 sm:grid-cols-2 mt-2">
-                                <div className="rounded-2xl border border-pink-100 bg-pink-50/40 p-4">
-                                    <div className="font-poppins font-bold text-slate-900 text-sm">
-                                        🏏 Virushka (Virat Kohli + Anushka Sharma)
+                            <div className="grid gap-3 sm:grid-cols-2">
+                                {CELEBRITY_EXAMPLES.map((ex) => (
+                                    <div
+                                        key={ex.name}
+                                        className="rounded-xl border p-4"
+                                        style={{ backgroundColor: ex.bg, borderColor: ex.border }}
+                                    >
+                                        <div className="text-sm font-medium text-[#260917]">{ex.name}</div>
+                                        <p className="mt-1 text-xs leading-relaxed text-[#6d283d]">{ex.desc}</p>
                                     </div>
-                                    <p className="text-xs text-slate-600 mt-1">
-                                        Formula: First 3 letters of <em>Virat</em> + last 4 letters of <em>Anushka</em>. A timeless, balanced Hindi blend.
-                                    </p>
-                                </div>
-
-                                <div className="rounded-2xl border border-purple-100 bg-purple-50/40 p-4">
-                                    <div className="font-poppins font-bold text-slate-900 text-sm">
-                                        🎬 DeepVeer (Deepika Padukone + Ranveer Singh)
-                                    </div>
-                                    <p className="text-xs text-slate-600 mt-1">
-                                        Formula: First root syllable of <em>Deepika</em> + second root syllable of <em>Ranveer</em>. Energetic and punchy.
-                                    </p>
-                                </div>
-
-                                <div className="rounded-2xl border border-blue-100 bg-blue-50/40 p-4">
-                                    <div className="font-poppins font-bold text-slate-900 text-sm">
-                                        👑 Saifeena (Saif Ali Khan + Kareena Kapoor)
-                                    </div>
-                                    <p className="text-xs text-slate-600 mt-1">
-                                        Formula: Full name of <em>Saif</em> combined with the melodic feminine suffix of <em>Kareena</em>.
-                                    </p>
-                                </div>
-
-                                <div className="rounded-2xl border border-rose-100 bg-rose-50/40 p-4">
-                                    <div className="font-poppins font-bold text-slate-900 text-sm">
-                                        🌟 Brangelina (Brad Pitt + Angelina Jolie)
-                                    </div>
-                                    <p className="text-xs text-slate-600 mt-1">
-                                        The original Hollywood mega-ship that turned couple name combinations into global media phenomena.
-                                    </p>
-                                </div>
+                                ))}
                             </div>
                         </section>
 
-                        {/* Section 3: Wedding Hashtags */}
                         <section className="space-y-4">
-                            <h2 className="font-poppins text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                                <Hash className="text-purple-600" size={22} /> Couple Name Combiner for Wedding Hashtags (#TheWeddingMerge)
+                            <h2 className="flex items-center gap-2 font-serif-display text-2xl font-medium text-[#260917]">
+                                <Hash className="text-[#7e22ce]" size={20} strokeWidth={1.5} />
+                                Wedding hashtags (#TheWeddingMerge)
                             </h2>
                             <p>
-                                In modern Indian and Western weddings, having a personalized couple hashtag is an indispensable tradition. 
-                                Guests use it across Instagram Stories, Reels, and photo galleries to aggregate all wedding memories in one place.
-                            </p>
-                            <p>
-                                Our generator creates ready-to-copy hashtag templates including:
-                            </p>
-                            <ul className="list-disc list-inside space-y-2 pl-2">
-                                <li><strong>#KiShaadi &amp; #Weds:</strong> Traditional Indian celebration tags (e.g., <em>#PrahulKiShaadi</em>).</li>
-                                <li><strong>#GetHitched &amp; #TiesTheKnot:</strong> Modern celebratory event tags.</li>
-                                <li><strong>#HappilyEver:</strong> Timeless romantic fairytale aesthetics for photo captions.</li>
-                            </ul>
-                        </section>
-
-                        {/* Section 4: Baby Names */}
-                        <section className="space-y-4">
-                            <h2 className="font-poppins text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                                <Baby className="text-amber-600" size={22} /> Combining Couple Names for Unique Baby Names
-                            </h2>
-                            <p>
-                                Expecting parents frequently look for meaningful ways to honor both mother and father by combining their names 
-                                for their newborn child. 
-                            </p>
-                            <p>
-                                By using the <strong>Baby Names</strong> tab in our generator, you can view soft, melodious portmanteaus designed 
-                                specifically for boys and girls. For example, parents <em>Aman</em> and <em>Rhea</em> might discover modern names like 
-                                <em>Amara</em>, <em>Rehan</em>, or <em>Ariya</em> that carry family roots while remaining fresh and international.
+                                Guests use personalized hashtags across Instagram Stories and photo galleries to gather wedding memories in one feed. The generator formats ready-to-copy templates including <span className="font-mono text-sm text-[#be185d]">#KiShaadi</span>, <span className="font-mono text-sm text-[#be185d]">#GetHitched</span>, and <span className="font-mono text-sm text-[#be185d]">#HappilyEver</span>.
                             </p>
                         </section>
 
-                        {/* Section 5: FAQ */}
-                        <section className="space-y-6 pt-4 border-t border-slate-100">
-                            <h2 className="font-poppins text-xl sm:text-2xl font-bold text-slate-900">
-                                Frequently Asked Questions (FAQ)
+                        <section className="space-y-4">
+                            <h2 className="flex items-center gap-2 font-serif-display text-2xl font-medium text-[#260917]">
+                                <Baby className="text-[#b45309]" size={20} strokeWidth={1.5} />
+                                Combining couple names for baby names
                             </h2>
+                            <p>
+                                Expecting parents often blend both parents&apos; names into a shared root for their child. Use the <strong className="font-medium text-[#260917]">Baby Names</strong> filter to explore soft vowel endings and pronounceable syllable blends.
+                            </p>
+                        </section>
 
-                            <div className="space-y-4 text-sm">
-                                <div className="rounded-xl border border-slate-200/80 p-4">
-                                    <h3 className="font-poppins font-semibold text-slate-900 mb-1">
-                                        How does the couple name combiner generate names?
-                                    </h3>
-                                    <p className="text-slate-600">
-                                        The tool parses the linguistic roots and syllables of both names, merging the prefix of one with the suffix of the other, 
-                                        adjusting vowels for phonetic fluidity, and producing harmonious ship and baby names.
-                                    </p>
-                                </div>
-
-                                <div className="rounded-xl border border-slate-200/80 p-4">
-                                    <h3 className="font-poppins font-semibold text-slate-900 mb-1">
-                                        Can I use this couple name combiner for wedding hashtags?
-                                    </h3>
-                                    <p className="text-slate-600">
-                                        Yes! The tool automatically formats wedding hashtags pairing your combined names with popular tags like #KiShaadi, #Forever, and #GetHitched.
-                                    </p>
-                                </div>
-
-                                <div className="rounded-xl border border-slate-200/80 p-4">
-                                    <h3 className="font-poppins font-semibold text-slate-900 mb-1">
-                                        Can I combine names for baby boy or baby girl names?
-                                    </h3>
-                                    <p className="text-slate-600">
-                                        Yes. By clicking the Baby Names filter, the tool emphasizes harmonious vowel endings and soft consonant transitions suitable for modern baby names.
-                                    </p>
-                                </div>
-
-                                <div className="rounded-xl border border-slate-200/80 p-4">
-                                    <h3 className="font-poppins font-semibold text-slate-900 mb-1">
-                                        Is this name combination tool free to use?
-                                    </h3>
-                                    <p className="text-slate-600">
-                                        100% free with no registration or limits. Generate as many combinations as you like and share them instantly on WhatsApp.
-                                    </p>
-                                </div>
+                        <section className="space-y-4 border-t border-[#ffe4e6] pt-6">
+                            <h2 className="font-serif-display text-2xl font-medium text-[#260917]">
+                                Frequently asked questions
+                            </h2>
+                            <div className="space-y-3 text-sm">
+                                {faqSchema.mainEntity.map((faq) => (
+                                    <div key={faq.name} className="rounded-xl border border-[#fecdd3] bg-[#fff5f6] p-4">
+                                        <h3 className="font-medium text-[#260917]">{faq.name}</h3>
+                                        <p className="mt-1 text-[#6d283d]">{faq.acceptedAnswer.text}</p>
+                                    </div>
+                                ))}
                             </div>
                         </section>
                     </article>
-
-                    {/* Related Tools Navigation */}
-                    <div className="mt-12">
-                        <RelatedToolsSection
-                            title="Explore Related Love Games &amp; Compatibility Calculators"
-                            description="Test your relationship dynamics with our suite of viral love tests, numerology tools, and horoscope matchmakers."
-                            items={[
-                                {
-                                    title: "Kundali Matching by Name & Date of Birth",
-                                    description: "Check authentic 36 Guna Ashtakoota marriage compatibility, inspect Nadi and Bhakoot doshas, and view detailed horoscope harmony.",
-                                    href: "/kundali-matching",
-                                },
-                                {
-                                    title: "FLAMES Calculator Percentage Meter",
-                                    description: "Calculate your numerical love percentage (0% to 100%) alongside classic FLAMES letters with our animated radial meter.",
-                                    href: "/flames-percentage-calculator",
-                                },
-                                {
-                                    title: "Name Matching for Marriage",
-                                    description: "Discover the art of name matching for marriage compatibility, sound vibrations, and relationship harmony.",
-                                    href: "/name-matching-for-marriage",
-                                },
-                                {
-                                    title: "Retro Name Compatibility Game",
-                                    description: "Step into our nostalgic 90s notebook simulator to calculate phonetic compatibility, letter harmony, and relationship fate.",
-                                    href: "/name-compatibility-game",
-                                },
-                            ]}
-                        />
-                    </div>
                 </div>
+
+                <RelatedToolsSection
+                    title="Explore related love games & compatibility calculators"
+                    description="Test your relationship dynamics with our suite of love tests, numerology tools, and horoscope matchmakers."
+                    items={[
+                        {
+                            title: "Kundali Matching by Name & Date of Birth",
+                            description: "Check 36 Guna Ashtakoota marriage compatibility and horoscope harmony.",
+                            href: "/kundali-matching",
+                        },
+                        {
+                            title: "FLAMES Calculator Percentage Meter",
+                            description: "Calculate your numerical love percentage alongside classic FLAMES letters.",
+                            href: "/flames-percentage-calculator",
+                        },
+                        {
+                            title: "Name Matching for Marriage",
+                            description: "Discover name matching for marriage compatibility and phonetic harmony.",
+                            href: "/name-matching-for-marriage",
+                        },
+                        {
+                            title: "Retro Name Compatibility Game",
+                            description: "Step into our 90s notebook simulator to test phonetic compatibility.",
+                            href: "/name-compatibility-game",
+                        },
+                    ]}
+                />
             </main>
         </>
     );

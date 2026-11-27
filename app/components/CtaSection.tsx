@@ -1,9 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { FloatingHearts } from "@/components/FloatingHearts";
 
 export const CtaSection = (): React.ReactElement => {
     const go = (): void => {
@@ -13,39 +10,23 @@ export const CtaSection = (): React.ReactElement => {
     };
 
     return (
-        <section className="px-5 py-20">
-            <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-gradient-to-br from-pink-500 via-rose-500 to-purple-600 px-6 py-16 text-center shadow-2xl">
-                <FloatingHearts />
+        <section className="border-t border-[#fecdd3] bg-white px-6 py-20">
+            <div className="velvet-surface mx-auto max-w-5xl rounded-2xl border border-rose-200/15 px-6 py-14 text-center sm:px-12">
+                <h2 className="mx-auto max-w-2xl font-serif-display text-3xl font-medium tracking-[-0.02em] text-white sm:text-4xl">
+                    Test another name match
+                </h2>
 
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.7 }}
-                    className="relative z-10"
+                <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#fecdd3]/85">
+                    Try your crush, best friend, or a famous couple with step-by-step paper elimination and exportable story cards.
+                </p>
+
+                <Button
+                    data-testid="final-cta-btn"
+                    onClick={go}
+                    className="mt-8 h-11 cursor-pointer rounded-lg bg-[#be185d] px-6 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-colors duration-150 hover:bg-[#9f1239]"
                 >
-                    <Heart
-                        className="mx-auto mb-5 text-white"
-                        size={40}
-                        fill="white"
-                    />
-
-                    <h2 className="mx-auto max-w-2xl font-poppins text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
-                        Test Another Name Match Now
-                    </h2>
-
-                    <p className="mx-auto mt-4 max-w-2xl font-inter text-base leading-relaxed text-white/95 sm:text-lg">
-                        Ready to check your crush, bestie, or favorite celebrity couple? Use our free <strong className="font-semibold text-white">love calculator flames</strong> tool for instant results, step-by-step math breakdowns, and custom shareable story cards.
-                    </p>
-
-                    <Button
-                        data-testid="final-cta-btn"
-                        onClick={go}
-                        className="mt-8 h-12 sm:h-14 rounded-full bg-white px-8 sm:px-10 font-poppins text-base sm:text-lg font-semibold text-pink-600 shadow-lg transition-transform hover:scale-105"
-                    >
-                        Open Love Calculator FLAMES
-                    </Button>
-                </motion.div>
+                    Open FLAMES Calculator
+                </Button>
             </div>
         </section>
     );

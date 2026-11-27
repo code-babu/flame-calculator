@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ShieldCheck, HelpCircle, Compass, Star, Calculator } from "lucide-react";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ArrowRight, ShieldCheck, HelpCircle, Compass, Calculator } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection, DEFAULT_RELATED_ITEMS } from "@/components/RelatedToolsSection";
 
 const pageTitle = "Numerology Friendly Numbers Chart: 1 to 9 Friend & Enemy Matrix";
@@ -12,7 +12,7 @@ const pageUrl = "https://www.flamecalculator.in/mobile-number-numerology-calcula
 export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
-        keywords: [
+    keywords: [
         "numerology friendly numbers",
         "friendly numbers in numerology",
         "numerology friendly number chart",
@@ -153,7 +153,7 @@ const HARMONY_MATRIX_9X9 = [
 
 export default function NumerologyFriendlyNumbersPage() {
     return (
-        <main className="min-h-screen bg-background text-foreground antialiased selection:bg-purple-500/20">
+        <main className="min-h-screen bg-[#fff5f6] text-[#260917] antialiased">
             {/* Schema Scripts */}
             <script
                 id="article-schema-friendly-matrix"
@@ -171,68 +171,52 @@ export default function NumerologyFriendlyNumbersPage() {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
             />
 
-            {/* Breadcrumb Navigation */}
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-6">
-                <Breadcrumbs
-                    items={[
-                        { label: "Home", href: "/" },
-                        { label: "Mobile Number Numerology", href: "/mobile-number-numerology-calculator" },
-                        { label: "Friendly Numbers Chart", href: "/mobile-number-numerology-calculator/numerology-friendly-numbers" },
-                    ]}
-                />
-            </div>
-
-            {/* Header / Hero */}
-            <header className="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-6 text-center">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/25 text-purple-700 dark:text-purple-300 text-xs sm:text-sm font-semibold mb-4">
-                    <Star className="w-4 h-4 text-purple-500" />
-                    <span>Planetary Relationship &amp; Harmony Science</span>
-                </div>
-
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground font-serif">
-                    Numerology Friendly Numbers: Complete Planetary Compatibility Chart
-                </h1>
-
-                {/* Opening paragraph with primary and secondary keywords */}
-                <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-                    Explore the definitive guide to <strong className="text-foreground">numerology friendly numbers</strong>. Understand the hidden dynamics between <strong className="text-foreground">friendly and enemy numbers in numerology</strong> and reference our complete 1-to-9 <strong className="text-foreground">numerology number harmony chart</strong> for phone numbers, business partners, and marriage dates.
-                </p>
-            </header>
+            <PageHero
+                breadcrumbs={[
+                    { label: "Home", href: "/" },
+                    { label: "Mobile Number Numerology", href: "/mobile-number-numerology-calculator" },
+                    { label: "Friendly Numbers Chart", href: "/mobile-number-numerology-calculator/numerology-friendly-numbers" },
+                ]}
+                eyebrow="Planetary Relationship & Harmony Science"
+                title="Numerology Friendly Numbers: Complete Planetary Compatibility Chart"
+                description="Understand the hidden dynamics between friendly and enemy numbers in numerology using the complete 1-to-9 harmony chart for phone numbers, business partners, and marriage dates."
+                align="center"
+            />
 
             {/* High-Converting Parent CTA Banner */}
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4">
-                <div className="bg-gradient-to-r from-purple-600 via-indigo-600 to-emerald-600 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-4">
+                <div className="velvet-surface border border-rose-200/15 rounded-3xl p-6 sm:p-8 text-white shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
                     <div className="text-center md:text-left space-y-2">
-                        <span className="text-xs font-bold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full">
+                        <span className="inline-block text-xs font-semibold text-[#fda4af] bg-white/10 border border-white/15 px-3 py-1 rounded-full">
                             Harmony Verification
                         </span>
-                        <h2 className="text-xl sm:text-2xl font-bold">
+                        <h2 className="text-xl sm:text-2xl font-bold font-serif">
                             Check Your Phone &amp; Birth Harmony Online
                         </h2>
-                        <p className="text-sm text-white/90 max-w-md">
+                        <p className="text-sm text-rose-100/80 max-w-md">
                             Verify whether your mobile number total resonates with your birth Mulank using our free real-time calculation engine.
                         </p>
                     </div>
 
                     <Link
                         href="/mobile-number-numerology-calculator"
-                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white text-slate-900 font-bold text-sm shadow-md hover:bg-slate-50 hover:scale-105 active:scale-95 transition-all shrink-0 cursor-pointer"
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-[#260917] font-semibold text-sm shadow-sm hover:bg-[#ffe4e6] transition-colors shrink-0 cursor-pointer"
                     >
-                        <Calculator className="w-4 h-4 text-purple-600" />
+                        <Calculator className="w-4 h-4 text-[#be185d]" strokeWidth={1.5} />
                         <span>Launch Phone Checker</span>
-                        <ArrowRight className="w-4 h-4 text-slate-700" />
+                        <ArrowRight className="w-4 h-4 text-[#be185d]" strokeWidth={1.5} />
                     </Link>
                 </div>
             </div>
 
             {/* GEO / AI Overview Citable Answer Capsule */}
             <section className="max-w-4xl mx-auto px-4 sm:px-6 mt-6">
-                <div className="bg-secondary/40 border border-border rounded-2xl p-6 shadow-sm">
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 mb-2">
-                        <Compass className="w-4 h-4" />
+                <div className="bg-[#fff1f2] border border-[#fecdd3] border-l-4 border-l-[#be185d] rounded-2xl p-6 shadow-xs">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#be185d] mb-2">
+                        <Compass className="w-4 h-4" strokeWidth={1.5} />
                         Quick Summary &bull; AI Overview Capsule
                     </div>
-                    <p className="text-sm sm:text-base text-foreground leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#4c1026] leading-relaxed">
                         In Vedic and Chaldean numerology, every digit from 1 to 9 is presided over by a celestial planetary body that maintains ancient alliances, neutral connections, and historical rivalries with other planets. Friendly numbers share complementary vibrations—such as the Sun (1) and Moon (2), or Mercury (5) and Venus (6)—fostering ease, mutual respect, and prosperous outcomes in business partnerships, marriage, and mobile telephone lines. Incompatible or enemy pairings (such as Sun 1 versus Saturn 8, or Jupiter 3 versus Venus 6 in commercial rivalry) generate persistent energetic friction or unexpected delays. Aligning your telephone, vehicle, and key dates with friendly digits ensures smooth daily operations.
                     </p>
                 </div>
@@ -242,40 +226,40 @@ export default function NumerologyFriendlyNumbersPage() {
             <article className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-12">
                 {/* Section 1: Complete 9x9 Compatibility Matrix Table */}
                 <section className="space-y-4">
-                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-[#260917] font-serif">
                         Master 1 to 9 Numerology Number Harmony Matrix
                     </h2>
-                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#6d283d] leading-relaxed">
                         Consult the master compatibility matrix below to see the friendly, neutral, and enemy relations for each root number from 1 to 9:
                     </p>
 
-                    <div className="overflow-x-auto rounded-2xl border border-border shadow-sm">
+                    <div className="overflow-x-auto rounded-2xl border border-[#fecdd3] bg-white shadow-xs">
                         <table className="w-full text-left text-xs sm:text-sm">
-                            <thead className="bg-secondary/70 text-foreground font-semibold border-b border-border">
+                            <thead className="bg-[#fff1f2] text-[#260917] font-semibold border-b border-[#fecdd3]">
                                 <tr>
                                     <th className="p-3.5">Number</th>
                                     <th className="p-3.5">Planetary Ruler</th>
-                                    <th className="p-3.5 text-emerald-700 dark:text-emerald-400">Friendly Numbers</th>
-                                    <th className="p-3.5 text-blue-700 dark:text-blue-400">Neutral Numbers</th>
-                                    <th className="p-3.5 text-rose-700 dark:text-rose-400">Challenging / Enemy</th>
+                                    <th className="p-3.5 text-emerald-800">Friendly Numbers</th>
+                                    <th className="p-3.5 text-amber-800">Neutral Numbers</th>
+                                    <th className="p-3.5 text-[#be185d]">Challenging / Enemy</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-border/60 bg-card">
+                            <tbody className="divide-y divide-[#fecdd3]/70">
                                 {HARMONY_MATRIX_9X9.map((row) => (
-                                    <tr key={row.num} className="hover:bg-secondary/20 transition-colors">
-                                        <td className="p-3.5 font-bold text-purple-600 dark:text-purple-400 text-base">
+                                    <tr key={row.num} className="hover:bg-[#fff1f2]/60 transition-colors">
+                                        <td className="p-3.5 font-bold text-[#be185d] text-base tabular-nums">
                                             {row.num}
                                         </td>
-                                        <td className="p-3.5 font-semibold text-foreground">
+                                        <td className="p-3.5 font-semibold text-[#260917]">
                                             {row.planet}
                                         </td>
-                                        <td className="p-3.5 font-bold text-emerald-600 dark:text-emerald-400">
+                                        <td className="p-3.5 font-bold text-emerald-700 tabular-nums">
                                             {row.friends}
                                         </td>
-                                        <td className="p-3.5 text-blue-600 dark:text-blue-400">
+                                        <td className="p-3.5 text-amber-800 tabular-nums">
                                             {row.neutral}
                                         </td>
-                                        <td className="p-3.5 text-rose-600 dark:text-rose-400 font-medium">
+                                        <td className="p-3.5 text-[#be185d] font-medium tabular-nums">
                                             {row.enemy}
                                         </td>
                                     </tr>
@@ -287,30 +271,30 @@ export default function NumerologyFriendlyNumbersPage() {
 
                 {/* Section 2: Historic Planetary Enmities Explained */}
                 <section className="space-y-4">
-                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-[#260917] font-serif">
                         Historic Planetary Clashes Explained
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-1">
-                        <div className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-2">
-                            <span className="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">
+                        <div className="bg-white border border-[#fecdd3] rounded-2xl p-5 shadow-xs space-y-2">
+                            <span className="text-xs font-semibold text-[#be185d]">
                                 Sun (1) vs. Saturn (8)
                             </span>
-                            <h3 className="text-base font-bold text-foreground">
+                            <h3 className="text-base font-bold text-[#260917]">
                                 The Father-Son Cosmic Tension
                             </h3>
-                            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                            <p className="text-xs sm:text-sm text-[#6d283d] leading-relaxed">
                                 In ancient Vedic mythology, Lord Shani is the son of Surya, yet they hold mutual enmity. Pairings between 1 and 8 in business partnerships, phone lines, or marriage dates can generate ego clashes, delays, and friction over authority.
                             </p>
                         </div>
 
-                        <div className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-2">
-                            <span className="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">
+                        <div className="bg-white border border-[#fecdd3] rounded-2xl p-5 shadow-xs space-y-2">
+                            <span className="text-xs font-semibold text-[#be185d]">
                                 Jupiter (3) vs. Venus (6)
                             </span>
-                            <h3 className="text-base font-bold text-foreground">
+                            <h3 className="text-base font-bold text-[#260917]">
                                 The Two Teachers&apos; Rivalry
                             </h3>
-                            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                            <p className="text-xs sm:text-sm text-[#6d283d] leading-relaxed">
                                 Jupiter represents spiritual wisdom (Deva Guru), while Venus governs worldly luxury and art (Asura Guru). While they do not destroy each other, their conflicting life priorities can lead to philosophical disagreements.
                             </p>
                         </div>
@@ -320,10 +304,10 @@ export default function NumerologyFriendlyNumbersPage() {
                 {/* Section 3: FAQs */}
                 <section className="space-y-6">
                     <div className="text-center sm:text-left">
-                        <span className="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">
+                        <span className="text-xs font-semibold text-[#be185d]">
                             FAQ Guide
                         </span>
-                        <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif mt-1">
+                        <h2 className="text-2xl sm:text-3xl font-bold text-[#260917] font-serif mt-1">
                             Frequently Asked Questions on Number Compatibility
                         </h2>
                     </div>
@@ -332,13 +316,13 @@ export default function NumerologyFriendlyNumbersPage() {
                         {faqSchema.mainEntity.map((faq, index) => (
                             <div
                                 key={index}
-                                className="bg-card border border-border rounded-2xl p-5 sm:p-6 shadow-sm hover:border-purple-500/30 transition-colors"
+                                className="bg-white border border-[#fecdd3] rounded-2xl p-5 sm:p-6 shadow-xs hover:border-[#fb7185] transition-colors"
                             >
-                                <h3 className="text-base sm:text-lg font-bold text-foreground flex items-start gap-2.5">
-                                    <HelpCircle className="w-5 h-5 text-purple-500 shrink-0 mt-0.5" />
+                                <h3 className="text-base sm:text-lg font-bold text-[#260917] flex items-start gap-2.5">
+                                    <HelpCircle className="w-5 h-5 text-[#be185d] shrink-0 mt-0.5" strokeWidth={1.5} />
                                     <span>{faq.name}</span>
                                 </h3>
-                                <p className="mt-2.5 text-xs sm:text-sm text-muted-foreground leading-relaxed pl-7">
+                                <p className="mt-2.5 text-xs sm:text-sm text-[#6d283d] leading-relaxed pl-7">
                                     {faq.acceptedAnswer.text}
                                 </p>
                             </div>
@@ -347,25 +331,25 @@ export default function NumerologyFriendlyNumbersPage() {
                 </section>
 
                 {/* Trust Seal */}
-                <section className="bg-secondary/30 border border-border rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-                    <ShieldCheck className="w-10 h-10 text-purple-500 shrink-0" />
+                <section className="bg-[#fff1f2] border border-[#fecdd3] rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                    <ShieldCheck className="w-10 h-10 text-[#be185d] shrink-0" strokeWidth={1.5} />
                     <div>
-                        <h4 className="text-sm font-bold text-foreground">
+                        <h4 className="text-sm font-bold text-[#260917]">
                             Calculate Your Birth Mulank &amp; Compatibility
                         </h4>
-                        <p className="text-xs text-muted-foreground mt-1">
+                        <p className="text-xs text-[#6d283d] mt-1">
                             Want to discover your root birth number and all its friendly companion digits?
                             {" "}
                             <Link
                                 href="/lucky-number-calculator"
-                                className="text-purple-600 dark:text-purple-400 font-semibold underline underline-offset-2 hover:text-purple-700"
+                                className="text-[#be185d] font-semibold underline underline-offset-2 hover:text-[#9f1239] cursor-pointer"
                             >
                                 Open the Lucky Number by Date of Birth Calculator
                             </Link>
                             {" "}or check your telephone line on the{" "}
                             <Link
                                 href="/mobile-number-numerology-calculator"
-                                className="text-purple-600 dark:text-purple-400 font-semibold underline underline-offset-2 hover:text-purple-700"
+                                className="text-[#be185d] font-semibold underline underline-offset-2 hover:text-[#9f1239] cursor-pointer"
                             >
                                 Mobile Numerology Tool
                             </Link>
@@ -375,15 +359,12 @@ export default function NumerologyFriendlyNumbersPage() {
                 </section>
             </article>
 
-            {/* Related Tools Suite */}
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 pb-12">
-                <RelatedToolsSection
-                    eyebrow="Related Numerology Tools"
-                    title="Deepen Your Compatibility Analysis"
-                    description="Explore our full collection of name spelling meters, birth Mulank guides, and phone compatibility calculators."
-                    items={DEFAULT_RELATED_ITEMS.filter((item) => item.href !== "/mobile-number-numerology-calculator/numerology-friendly-numbers")}
-                />
-            </div>
+            <RelatedToolsSection
+                eyebrow="Related Numerology Tools"
+                title="Deepen Your Compatibility Analysis"
+                description="Explore our full collection of name spelling meters, birth Mulank guides, and phone compatibility calculators."
+                items={DEFAULT_RELATED_ITEMS.filter((item) => item.href !== "/mobile-number-numerology-calculator/numerology-friendly-numbers")}
+            />
         </main>
     );
 }

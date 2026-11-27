@@ -4,19 +4,12 @@ import {
     Sparkles,
     Moon,
     Flame,
-    Heart,
-    Users,
-    CheckCircle2,
-    BookOpen,
-    HelpCircle,
-    Compass,
     ShieldCheck,
     Calendar,
     User,
-    Clock,
-    Zap
+    Zap,
 } from "lucide-react";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import { AuthorBox } from "@/components/AuthorBox";
 import { AdSenseDisplay, AdSenseMultiplex } from "@/components/ads";
@@ -169,10 +162,20 @@ const faqSchema = {
     ],
 };
 
+const STAGES = [
+    ["Yearning & intuition", "Before meeting, both feel a pull toward a connection they have never experienced."],
+    ["The meeting (awakening)", "An instant jolt of recognition, strong eye contact, and déjà vu when paths cross."],
+    ["The honeymoon bubble", "An intense period of emotional safety, synchronicities, and effortless closeness."],
+    ["The mirror crisis", "Old wounds, abandonment fears, and insecurities surface to be confronted."],
+    ["Runner and chaser phase", "One partner pulls back from vulnerability while the other pursues clarity."],
+    ["Surrender & inner healing", "Letting go of control and focusing on personal growth rather than forcing the bond."],
+    ["Self-actualization", "Reaching emotional balance, steadiness, and grounded self-respect."],
+    ["Harmonious union", "Mature reunion built on mutual respect, shared purpose, and steady affection."],
+] as const;
+
 export default function TwinFlameCalculatorPage() {
     return (
-        <main className="min-h-screen bg-slate-50/50 text-slate-800">
-            {/* Structured Data */}
+        <main className="min-h-screen bg-[#fff5f6] text-[#260917]">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
@@ -186,248 +189,177 @@ export default function TwinFlameCalculatorPage() {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
             />
 
-            {/* Header */}
-            <header className="border-b border-purple-100/60 bg-gradient-to-b from-purple-50/70 via-pink-50/30 to-transparent px-5 pb-12 pt-32 sm:pt-36">
-                <div className="mx-auto max-w-4xl text-center">
-                    <Breadcrumbs items={[{ label: "Twin Flame Calculator" }]} className="mb-6 justify-center" />
-
-                    <div className="inline-flex items-center gap-2 rounded-full border border-purple-200 bg-white/80 px-4 py-1.5 text-xs font-semibold text-purple-700 shadow-2xs">
-                        <Moon size={14} className="text-purple-600" /> Free Astrology &amp; Moon Phase Synastry Tool
-                    </div>
-
-                    <h1 className="mt-4 font-poppins text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-                        Twin Flame Calculator by Date of Birth
-                    </h1>
-
-                    <p className="mx-auto mt-4 max-w-2xl font-inter text-base sm:text-lg leading-relaxed text-slate-600">
-                        Discover if you and your crush or partner share a divine mirror soul connection. Calculate your
-                        cosmic harmony score, viral TikTok moon phase match, Life Path numerology, and elemental synastry.
-                    </p>
-
-                    <div className="mt-6 flex flex-wrap items-center justify-center gap-6 border-t border-purple-100/60 pt-4 font-inter text-xs text-slate-500">
-                        <Link href="/author/danish-khan" className="flex items-center gap-1.5 font-medium text-slate-700 hover:text-purple-600 transition">
-                            <User size={14} className="text-purple-500" /> By Danish Khan (Astrology &amp; Math Researcher)
-                        </Link>
-                        <span className="flex items-center gap-1.5">
-                            <Calendar size={14} className="text-purple-500" /> Updated November 2026
-                        </span>
-                        <span className="flex items-center gap-1.5">
-                            <ShieldCheck size={14} className="text-emerald-500" /> 100% Free &amp; Private
-                        </span>
-                    </div>
+            <PageHero
+                breadcrumbs={[{ label: "Twin Flame Calculator" }]}
+                eyebrow="Astrology & moon phase synastry"
+                title="Twin Flame calculator by date of birth"
+                description="Calculate your cosmic harmony score, birth moon phase match, Life Path numerology, and zodiac elemental synastry."
+                align="center"
+            >
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-6 border-t border-rose-200/15 pt-4 text-xs text-[#fecdd3]/80">
+                    <Link href="/author/danish-khan" className="flex items-center gap-1.5 font-medium text-white hover:text-[#fb7185]">
+                        <User size={14} strokeWidth={1.5} className="text-[#fb7185]" /> By Danish Khan
+                    </Link>
+                    <span className="flex items-center gap-1.5">
+                        <Calendar size={14} strokeWidth={1.5} className="text-[#fb7185]" /> Updated November 2026
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                        <ShieldCheck size={14} strokeWidth={1.5} className="text-[#34d399]" /> Free &amp; Private
+                    </span>
                 </div>
-            </header>
+            </PageHero>
 
-            {/* Main Interactive Tool Container */}
-            <div className="mx-auto max-w-4xl px-5 py-10 sm:px-6">
+            <div className="mx-auto max-w-4xl px-6 py-10">
                 <TwinFlameClient />
 
-                {/* Display Ad Unit (Responsive Container, Min-height guaranteed) */}
                 <AdSenseDisplay className="my-10" />
 
-                {/* In-depth Editorial Authority Guide */}
-                <article className="mt-12 space-y-12 font-inter text-base leading-relaxed text-slate-700 sm:text-lg">
-                    {/* Section 1: How it Works */}
+                <article className="mt-10 space-y-12 text-base leading-relaxed text-[#6d283d]">
+                    {/* Section 1: How it works */}
                     <section className="space-y-4">
-                        <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                            How the Twin Flame Calculator by Date of Birth Works
+                        <h2 className="font-serif-display text-2xl font-medium tracking-[-0.02em] text-[#260917] sm:text-3xl">
+                            How the Twin Flame calculator by date of birth works
                         </h2>
                         <p>
-                            A <strong>Twin Flame</strong> (often described as your <em>mirror soul</em>) is based on the ancient
-                            spiritual belief that one consciousness splits into two halves—one embodying divine masculine energy
-                            and the other divine feminine energy—journeying through lifetimes to reunite.
+                            A <strong className="font-medium text-[#260917]">Twin Flame</strong> (mirror soul) reflects complementary masculine and feminine energies across four astrological and numerological checks:
                         </p>
-                        <p>
-                            Unlike basic random name generators, our free Twin Flame calculator combines four distinct metaphysical
-                            disciplines to evaluate your synastry chart:
-                        </p>
-                        <div className="grid gap-4 sm:grid-cols-2 pt-2">
-                            <div className="rounded-2xl border border-purple-100 bg-white p-5 shadow-xs">
-                                <div className="flex items-center gap-2 font-poppins text-base font-bold text-purple-900">
-                                    <Moon size={18} className="text-purple-600" /> 1. Birth Moon Phase Resonance
+                        <div className="grid gap-4 pt-2 sm:grid-cols-2">
+                            <div className="rounded-xl border border-[#e9d5ff] bg-white p-5">
+                                <div className="flex items-center gap-2 text-base font-medium text-[#7e22ce]">
+                                    <Moon size={17} strokeWidth={1.5} /> 1. Birth moon phase resonance
                                 </div>
-                                <p className="mt-2 font-inter text-sm text-slate-600">
-                                    Evaluates the lunar cycle on your exact days of birth. Checks for complementary phases (e.g.,
-                                    Waxing Crescent and Waning Gibbous) that fit together to form a complete celestial sphere.
+                                <p className="mt-2 text-sm text-[#6d283d]">
+                                    Checks lunar cycles on your exact birth dates for complementary phases (such as Waxing Crescent and Waning Gibbous).
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-pink-100 bg-white p-5 shadow-xs">
-                                <div className="flex items-center gap-2 font-poppins text-base font-bold text-pink-900">
-                                    <Zap size={18} className="text-pink-600" /> 2. Life Path Numerology Harmony
+                            <div className="rounded-xl border border-[#fecdd3] bg-white p-5">
+                                <div className="flex items-center gap-2 text-base font-medium text-[#be185d]">
+                                    <Zap size={17} strokeWidth={1.5} /> 2. Life Path numerology
                                 </div>
-                                <p className="mt-2 font-inter text-sm text-slate-600">
-                                    Calculates your single-digit Life Path numbers and Master Numbers (11, 22, 33) from birth dates
-                                    to analyze core soul vibrations and mission alignment.
+                                <p className="mt-2 text-sm text-[#6d283d]">
+                                    Computes single-digit Life Path numbers and Master Numbers (11, 22, 33) from birth dates to compare soul alignment.
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-amber-100 bg-white p-5 shadow-xs">
-                                <div className="flex items-center gap-2 font-poppins text-base font-bold text-amber-900">
-                                    <Flame size={18} className="text-amber-600" /> 3. Western Zodiac Elemental Synastry
+                            <div className="rounded-xl border border-[#fde68a] bg-white p-5">
+                                <div className="flex items-center gap-2 text-base font-medium text-[#b45309]">
+                                    <Flame size={17} strokeWidth={1.5} /> 3. Zodiac elemental synastry
                                 </div>
-                                <p className="mt-2 font-inter text-sm text-slate-600">
-                                    Compares Fire, Earth, Air, and Water elements to determine whether your natural chemistry fuels
-                                    divine inspiration, deep emotional grounding, or transformative steam.
+                                <p className="mt-2 text-sm text-[#6d283d]">
+                                    Compares Fire, Earth, Air, and Water elements to measure grounding, drive, and contrast.
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-blue-100 bg-white p-5 shadow-xs">
-                                <div className="flex items-center gap-2 font-poppins text-base font-bold text-blue-900">
-                                    <Sparkles size={18} className="text-blue-600" /> 4. Phonetic Name Vibration
+                            <div className="rounded-xl border border-[#bfdbfe] bg-white p-5">
+                                <div className="flex items-center gap-2 text-base font-medium text-[#1d4ed8]">
+                                    <Sparkles size={17} strokeWidth={1.5} /> 4. Phonetic name vibration
                                 </div>
-                                <p className="mt-2 font-inter text-sm text-slate-600">
-                                    Integrates subtle name character frequencies and acoustic resonance to calculate unique personal
-                                    synchronicities.
+                                <p className="mt-2 text-sm text-[#6d283d]">
+                                    Evaluates character frequencies and acoustic resonance between both names.
                                 </p>
                             </div>
                         </div>
                     </section>
 
-                    {/* Section 2: Viral TikTok Moon Phase Test */}
-                    <section className="space-y-4 rounded-3xl border border-purple-200 bg-gradient-to-br from-purple-50/70 via-white to-pink-50/50 p-6 sm:p-8 shadow-xs">
-                        <div className="flex items-center gap-2.5 font-poppins text-xl font-bold text-purple-950">
-                            <Moon className="text-purple-600 fill-purple-600" size={22} />
-                            <h2>The Viral TikTok Moon Phase Soulmate Connection Explained</h2>
+                    {/* Section 2: Moon Phase */}
+                    <section className="space-y-4 rounded-2xl border border-[#fecdd3] bg-white p-6 sm:p-8">
+                        <div className="flex items-center gap-2.5 text-[#7e22ce]">
+                            <Moon size={20} strokeWidth={1.5} />
+                            <h2 className="font-serif-display text-2xl font-medium text-[#260917]">
+                                The moon phase soulmate connection explained
+                            </h2>
                         </div>
-                        <p className="font-inter text-sm sm:text-base text-slate-700 leading-relaxed">
-                            If you have spent time on TikTok or Instagram Reels, you have likely seen couples putting their
-                            birth moons side by side to see if they create a full, glowing moon.
+                        <p className="text-sm leading-relaxed sm:text-base">
+                            In lunar synastry, pairing a partner born under an expanding <em>Waxing phase</em> with one born under a reflective <em>Waning phase</em> balances initiative and emotional depth:
                         </p>
-                        <p className="font-inter text-sm sm:text-base text-slate-700 leading-relaxed">
-                            This phenomenon—known as the <strong>Moon Phase Twin Flame test</strong>—is grounded in lunar synastry.
-                            When one partner is born under an expanding <em>Waxing phase</em> (bringing outward energy and initiative)
-                            and the other under a reflective <em>Waning phase</em> (bringing wisdom, contemplation, and emotional depth),
-                            their spirits balance each other&apos;s blind spots like yin and yang.
-                        </p>
-                        <div className="rounded-2xl bg-white p-4 font-inter text-xs sm:text-sm text-slate-600 space-y-2 border border-purple-100">
+                        <div className="space-y-2 rounded-xl border border-[#fecdd3] bg-[#fff5f6] p-4 text-xs text-[#6d283d] sm:text-sm">
                             <p>
-                                <strong>• Complementary Match:</strong> Waxing Crescent (25%) + Waning Gibbous (75%) = 100% Full Moon Union.
+                                <strong className="font-medium text-[#260917]">Complementary match:</strong> Waxing Crescent (25%) + Waning Gibbous (75%) = 100% Full Moon union.
                             </p>
                             <p>
-                                <strong>• Mirror Match:</strong> Both born under a Full Moon or New Moon = Uncanny telepathic understanding and emotional synchronization.
+                                <strong className="font-medium text-[#260917]">Mirror match:</strong> Both born under a Full Moon or New Moon = synchronized temperament.
                             </p>
                         </div>
                     </section>
 
-                    {/* Section 3: Twin Flame vs Soulmate vs Karmic Table */}
+                    {/* Section 3: Comparison Table */}
                     <section className="space-y-4">
-                        <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                            Twin Flame vs Soulmate vs Karmic: Key Differences
+                        <h2 className="font-serif-display text-2xl font-medium tracking-[-0.02em] text-[#260917] sm:text-3xl">
+                            Twin Flame vs Soulmate vs Karmic partner
                         </h2>
-                        <p>
-                            Many people confuse these three distinct soul connections. Here is how relationship psychologists
-                            and spiritual astrologers distinguish them:
-                        </p>
-                        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
-                            <table className="w-full text-left font-inter text-xs sm:text-sm">
-                                <thead className="bg-slate-50 text-slate-900 border-b border-slate-200 font-poppins font-bold">
+                        <div className="overflow-x-auto rounded-xl border border-[#fecdd3] bg-white">
+                            <table className="w-full text-left text-xs sm:text-sm">
+                                <thead className="border-b border-[#fecdd3] bg-[#fff1f2] font-medium text-[#260917]">
                                     <tr>
-                                        <th className="p-3.5 sm:p-4">Trait</th>
-                                        <th className="p-3.5 sm:p-4 text-purple-700">Twin Flame</th>
-                                        <th className="p-3.5 sm:p-4 text-pink-700">Soulmate</th>
-                                        <th className="p-3.5 sm:p-4 text-amber-700">Karmic Partner</th>
+                                        <th className="px-4 py-3">Trait</th>
+                                        <th className="px-4 py-3 text-[#7e22ce]">Twin Flame</th>
+                                        <th className="px-4 py-3 text-[#be185d]">Soulmate</th>
+                                        <th className="px-4 py-3 text-[#b45309]">Karmic Partner</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-100 text-slate-700">
+                                <tbody className="divide-y divide-[#ffe4e6] text-[#6d283d]">
                                     <tr>
-                                        <td className="p-3.5 sm:p-4 font-semibold text-slate-900">Soul Origin</td>
-                                        <td className="p-3.5 sm:p-4">One soul split in two bodies (Mirror)</td>
-                                        <td className="p-3.5 sm:p-4">Compatible souls from same soul tribe</td>
-                                        <td className="p-3.5 sm:p-4">Unfinished business from past lives</td>
+                                        <td className="px-4 py-3 font-medium text-[#260917]">Soul origin</td>
+                                        <td className="px-4 py-3">One soul split in two bodies</td>
+                                        <td className="px-4 py-3">Compatible souls from same tribe</td>
+                                        <td className="px-4 py-3">Unfinished past-life lessons</td>
                                     </tr>
                                     <tr>
-                                        <td className="p-3.5 sm:p-4 font-semibold text-slate-900">Core Purpose</td>
-                                        <td className="p-3.5 sm:p-4">Spiritual awakening &amp; ego dissolution</td>
-                                        <td className="p-3.5 sm:p-4">Loving companionship &amp; mutual support</td>
-                                        <td className="p-3.5 sm:p-4">Clearing karmic debts &amp; growth through pain</td>
+                                        <td className="px-4 py-3 font-medium text-[#260917]">Core purpose</td>
+                                        <td className="px-4 py-3">Awakening &amp; ego growth</td>
+                                        <td className="px-4 py-3">Companionship &amp; mutual support</td>
+                                        <td className="px-4 py-3">Clearing karmic patterns</td>
                                     </tr>
                                     <tr>
-                                        <td className="p-3.5 sm:p-4 font-semibold text-slate-900">Emotional Tone</td>
-                                        <td className="p-3.5 sm:p-4">Intense, electrifying, challenging</td>
-                                        <td className="p-3.5 sm:p-4">Peaceful, secure, soothing</td>
-                                        <td className="p-3.5 sm:p-4">Addictive, volatile, stormy</td>
+                                        <td className="px-4 py-3 font-medium text-[#260917]">Emotional tone</td>
+                                        <td className="px-4 py-3">Intense, electrifying, challenging</td>
+                                        <td className="px-4 py-3">Peaceful, secure, soothing</td>
+                                        <td className="px-4 py-3">Volatile, intense, temporary</td>
                                     </tr>
                                     <tr>
-                                        <td className="p-3.5 sm:p-4 font-semibold text-slate-900">Longevity</td>
-                                        <td className="p-3.5 sm:p-4">Eternal soul thread (intermittent union)</td>
-                                        <td className="p-3.5 sm:p-4">Lifelong harmonious partnership</td>
-                                        <td className="p-3.5 sm:p-4">Ends once the soul lesson is learned</td>
+                                        <td className="px-4 py-3 font-medium text-[#260917]">Longevity</td>
+                                        <td className="px-4 py-3">Eternal thread (intermittent union)</td>
+                                        <td className="px-4 py-3">Lifelong partnership</td>
+                                        <td className="px-4 py-3">Ends once lesson completes</td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
                     </section>
 
-                    {/* Section 4: 8 Stages of a Twin Flame Relationship */}
+                    {/* Section 4: 8 Stages */}
                     <section className="space-y-4">
-                        <h2 className="font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                            The 8 Stages of a Twin Flame Relationship
+                        <h2 className="font-serif-display text-2xl font-medium tracking-[-0.02em] text-[#260917] sm:text-3xl">
+                            The 8 stages of a Twin Flame relationship
                         </h2>
-                        <ol className="space-y-3 font-inter text-sm sm:text-base text-slate-700">
-                            <li className="flex items-start gap-2.5 rounded-xl border border-slate-100 bg-white p-4 shadow-2xs">
-                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-purple-100 font-poppins text-xs font-bold text-purple-700">1</span>
-                                <div>
-                                    <strong className="text-slate-900">Yearning &amp; Intuition:</strong> Before meeting, both feel an intense longing for a connection they have never experienced.
-                                </div>
-                            </li>
-                            <li className="flex items-start gap-2.5 rounded-xl border border-slate-100 bg-white p-4 shadow-2xs">
-                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-purple-100 font-poppins text-xs font-bold text-purple-700">2</span>
-                                <div>
-                                    <strong className="text-slate-900">The Meeting (Awakening):</strong> An instant shock of recognition, uncanny eye contact, and déjà vu when your paths cross.
-                                </div>
-                            </li>
-                            <li className="flex items-start gap-2.5 rounded-xl border border-slate-100 bg-white p-4 shadow-2xs">
-                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-purple-100 font-poppins text-xs font-bold text-purple-700">3</span>
-                                <div>
-                                    <strong className="text-slate-900">The Honeymoon Bubble:</strong> An intoxicating period of emotional safety, psychic synchronicities, and timeless love.
-                                </div>
-                            </li>
-                            <li className="flex items-start gap-2.5 rounded-xl border border-slate-100 bg-white p-4 shadow-2xs">
-                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-purple-100 font-poppins text-xs font-bold text-purple-700">4</span>
-                                <div>
-                                    <strong className="text-slate-900">The Mirror Crisis:</strong> Deep childhood wounds, fears of abandonment, and ego insecurities bubble up to be healed.
-                                </div>
-                            </li>
-                            <li className="flex items-start gap-2.5 rounded-xl border border-slate-100 bg-white p-4 shadow-2xs">
-                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-purple-100 font-poppins text-xs font-bold text-purple-700">5</span>
-                                <div>
-                                    <strong className="text-slate-900">The Runner and Chaser Phase:</strong> One partner retreats due to overwhelming vulnerability while the other pursues.
-                                </div>
-                            </li>
-                            <li className="flex items-start gap-2.5 rounded-xl border border-slate-100 bg-white p-4 shadow-2xs">
-                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-purple-100 font-poppins text-xs font-bold text-purple-700">6</span>
-                                <div>
-                                    <strong className="text-slate-900">Surrender &amp; Inner Healing:</strong> Letting go of control and codependency; realizing that healing yourself heals the mirror.
-                                </div>
-                            </li>
-                            <li className="flex items-start gap-2.5 rounded-xl border border-slate-100 bg-white p-4 shadow-2xs">
-                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-purple-100 font-poppins text-xs font-bold text-purple-700">7</span>
-                                <div>
-                                    <strong className="text-slate-900">Radiant Self-Actualization:</strong> Reaching emotional maturity, inner peace, and unconditional self-love.
-                                </div>
-                            </li>
-                            <li className="flex items-start gap-2.5 rounded-xl border border-slate-100 bg-white p-4 shadow-2xs">
-                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-purple-100 font-poppins text-xs font-bold text-purple-700">8</span>
-                                <div>
-                                    <strong className="text-slate-900">Harmonious Union:</strong> Physical and spiritual reunion based on mature mutual respect, purpose, and unconditional love.
-                                </div>
-                            </li>
+                        <ol className="space-y-3 text-sm sm:text-base">
+                            {STAGES.map(([title, desc], idx) => (
+                                <li
+                                    key={title}
+                                    className="flex items-start gap-3 rounded-xl border border-[#fecdd3] bg-white p-4"
+                                >
+                                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#ffe4e6] font-mono text-xs font-medium tabular-nums text-[#be185d]">
+                                        {idx + 1}
+                                    </span>
+                                    <div>
+                                        <strong className="font-medium text-[#260917]">{title}:</strong> {desc}
+                                    </div>
+                                </li>
+                            ))}
                         </ol>
                     </section>
 
-                    {/* Section 5: FAQ Accordion */}
-                    <section className="space-y-6 pt-4">
-                        <div className="text-center">
-                            <span className="text-xs font-bold uppercase tracking-wider text-purple-600">Got Questions?</span>
-                            <h2 className="mt-1 font-poppins text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                                Frequently Asked Questions
+                    {/* Section 5: FAQ */}
+                    <section className="space-y-5 pt-4">
+                        <div>
+                            <p className="text-xs font-medium text-[#be185d]">Questions &amp; answers</p>
+                            <h2 className="mt-1 font-serif-display text-2xl font-medium tracking-[-0.02em] text-[#260917] sm:text-3xl">
+                                Frequently asked questions
                             </h2>
                         </div>
-                        <div className="space-y-4">
+                        <div className="space-y-3">
                             {faqSchema.mainEntity.map((faq, idx) => (
-                                <div key={idx} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-                                    <h3 className="font-poppins text-base font-bold text-slate-900 sm:text-lg">
-                                        {faq.name}
-                                    </h3>
-                                    <p className="mt-2 font-inter text-sm text-slate-600 leading-relaxed">
+                                <div key={idx} className="rounded-xl border border-[#fecdd3] bg-white p-5">
+                                    <h3 className="text-base font-medium text-[#260917]">{faq.name}</h3>
+                                    <p className="mt-2 text-sm leading-relaxed text-[#6d283d]">
                                         {faq.acceptedAnswer.text}
                                     </p>
                                 </div>
@@ -435,15 +367,12 @@ export default function TwinFlameCalculatorPage() {
                         </div>
                     </section>
 
-                    {/* Autorelaxed Multiplex Ad Unit */}
                     <AdSenseMultiplex className="my-12" />
 
-                    {/* Author Box */}
                     <AuthorBox className="mt-10" />
                 </article>
             </div>
 
-            {/* Cross-linking Related Tools */}
             <RelatedToolsSection />
         </main>
     );

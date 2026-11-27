@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Sparkles, Compass, Star, ArrowRight, HelpCircle, Calculator, Award, ShieldCheck } from "lucide-react";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { Compass, ArrowRight, HelpCircle, Calculator, ShieldCheck } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection, DEFAULT_RELATED_ITEMS } from "@/components/RelatedToolsSection";
 
 const pageTitle = "How to Find My Lucky Number in Astrology: 3 Easy Methods";
@@ -150,7 +150,7 @@ const ZODIAC_TABLE = [
 
 export default function HowToFindLuckyNumberPage() {
     return (
-        <main className="min-h-screen bg-background text-foreground antialiased selection:bg-purple-500/20">
+        <main className="min-h-screen bg-[#fff5f6] text-[#260917] antialiased">
             {/* Schema Scripts */}
             <script
                 id="article-schema-find-lucky"
@@ -168,68 +168,52 @@ export default function HowToFindLuckyNumberPage() {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
             />
 
-            {/* Breadcrumb Navigation */}
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-6">
-                <Breadcrumbs
-                    items={[
-                        { label: "Home", href: "/" },
-                        { label: "Lucky Number Calculator", href: "/lucky-number-calculator" },
-                        { label: "How to Find Lucky Numbers", href: "/lucky-number-calculator/how-to-find-lucky-number" },
-                    ]}
-                />
-            </div>
-
-            {/* Header / Hero */}
-            <header className="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-6 text-center">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/25 text-purple-700 dark:text-purple-300 text-xs sm:text-sm font-semibold mb-4">
-                    <Star className="w-4 h-4 text-purple-500" />
-                    <span>Astrology &amp; Fortune Guide</span>
-                </div>
-
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground font-serif">
-                    How to Find My Lucky Number: 3 Proven Astrological Methods
-                </h1>
-
-                {/* Opening paragraph with primary, secondary, and semantic keywords */}
-                <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-                    If you are searching for <strong className="text-foreground">how to find my lucky number</strong>, understanding <strong className="text-foreground">what is my lucky number astrology</strong> resonance is the most reliable path. Learn <strong className="text-foreground">how to know your lucky number</strong> through date of birth mathematics, zodiac planetary rulers, and daily cosmic cycles.
-                </p>
-            </header>
+            <PageHero
+                breadcrumbs={[
+                    { label: "Home", href: "/" },
+                    { label: "Lucky Number Calculator", href: "/lucky-number-calculator" },
+                    { label: "How to Find Lucky Numbers", href: "/lucky-number-calculator/how-to-find-lucky-number" },
+                ]}
+                eyebrow="Astrology & Fortune Guide"
+                title="How to Find My Lucky Number: 3 Proven Astrological Methods"
+                description="Understand your astrological lucky number resonance. Learn how to know your lucky number through date of birth mathematics, zodiac planetary rulers, and daily cosmic cycles."
+                align="center"
+            />
 
             {/* High-Converting Parent CTA Banner */}
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4">
-                <div className="bg-gradient-to-r from-purple-600 via-indigo-600 to-amber-500 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-4">
+                <div className="velvet-surface border border-rose-200/15 rounded-3xl p-6 sm:p-8 text-white shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
                     <div className="text-center md:text-left space-y-2">
-                        <span className="text-xs font-bold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full">
+                        <span className="inline-block text-xs font-semibold text-[#fda4af] bg-white/10 border border-white/15 px-3 py-1 rounded-full">
                             Instant Computation
                         </span>
-                        <h2 className="text-xl sm:text-2xl font-bold">
+                        <h2 className="text-xl sm:text-2xl font-bold font-serif">
                             Run Your Birth Date Through Our Lucky Number Calculator
                         </h2>
-                        <p className="text-sm text-white/90 max-w-md">
+                        <p className="text-sm text-rose-100/80 max-w-md">
                             Skip manual calculations. Our interactive tool reduces your birth day and full date to reveal your Mulank, Bhagyank, ruling planets, and auspicious colors instantly.
                         </p>
                     </div>
 
                     <Link
                         href="/lucky-number-calculator"
-                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white text-slate-900 font-bold text-sm shadow-md hover:bg-slate-50 hover:scale-105 active:scale-95 transition-all shrink-0 cursor-pointer"
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-[#260917] font-semibold text-sm shadow-sm hover:bg-[#ffe4e6] transition-colors shrink-0 cursor-pointer"
                     >
-                        <Calculator className="w-4 h-4 text-purple-600" />
+                        <Calculator className="w-4 h-4 text-[#be185d]" strokeWidth={1.5} />
                         <span>Run Lucky Number Calculator</span>
-                        <ArrowRight className="w-4 h-4 text-slate-700" />
+                        <ArrowRight className="w-4 h-4 text-[#be185d]" strokeWidth={1.5} />
                     </Link>
                 </div>
             </div>
 
             {/* GEO / AI Overview Citable Answer Capsule */}
             <section className="max-w-4xl mx-auto px-4 sm:px-6 mt-6">
-                <div className="bg-secondary/40 border border-border rounded-2xl p-6 shadow-sm">
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 mb-2">
-                        <Compass className="w-4 h-4" />
+                <div className="bg-[#fff1f2] border border-[#fecdd3] border-l-4 border-l-[#be185d] rounded-2xl p-6 shadow-xs">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#be185d] mb-2">
+                        <Compass className="w-4 h-4" strokeWidth={1.5} />
                         Quick Answer &bull; AI Overview Capsule
                     </div>
-                    <p className="text-sm sm:text-base text-foreground leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#4c1026] leading-relaxed">
                         To find your authentic lucky number in astrology, the most accurate method is calculating your Vedic <strong>Mulank (Root Birth Number)</strong> by adding the digits of your calendar day of birth until you obtain a single digit (1 to 9). The second method calculates your <strong>Bhagyank (Destiny Number)</strong> by adding your complete date, month, and four-digit year. The third method uses your <strong>Zodiac Sun Sign</strong> to determine the number associated with your sign&apos;s ruling celestial body (e.g., Leo ruled by the Sun aligns with 1; Taurus ruled by Venus aligns with 6).
                     </p>
                 </div>
@@ -239,43 +223,43 @@ export default function HowToFindLuckyNumberPage() {
             <article className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-12">
                 {/* Section 1: The 3 Core Methods */}
                 <section className="space-y-6">
-                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-[#260917] font-serif">
                         The 3 Reliable Ways to Find Your Lucky Numbers
                     </h2>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                        <div className="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-3">
-                            <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 font-bold text-base flex items-center justify-center">
+                        <div className="bg-white border border-[#fecdd3] rounded-2xl p-6 shadow-xs space-y-3">
+                            <div className="w-10 h-10 rounded-xl bg-[#fff1f2] border border-[#fecdd3] text-[#be185d] font-bold text-base flex items-center justify-center tabular-nums">
                                 1
                             </div>
-                            <h3 className="text-base font-bold text-foreground">
+                            <h3 className="text-base font-bold text-[#260917]">
                                 Method 1: The Birth Date (Mulank)
                             </h3>
-                            <p className="text-xs text-muted-foreground leading-relaxed">
+                            <p className="text-xs text-[#6d283d] leading-relaxed">
                                 Most powerful for daily decisions, phone numbers, and personal habits. Sum the digits of your birth day (e.g., 23rd = 2 + 3 = 5). Ruled by Mercury.
                             </p>
                         </div>
 
-                        <div className="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-3">
-                            <div className="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 font-bold text-base flex items-center justify-center">
+                        <div className="bg-white border border-[#fecdd3] rounded-2xl p-6 shadow-xs space-y-3">
+                            <div className="w-10 h-10 rounded-xl bg-[#fff1f2] border border-[#fecdd3] text-[#be185d] font-bold text-base flex items-center justify-center tabular-nums">
                                 2
                             </div>
-                            <h3 className="text-base font-bold text-foreground">
+                            <h3 className="text-base font-bold text-[#260917]">
                                 Method 2: Full Life Path (Bhagyank)
                             </h3>
-                            <p className="text-xs text-muted-foreground leading-relaxed">
+                            <p className="text-xs text-[#6d283d] leading-relaxed">
                                 Essential for long-term career choices, house purchases, and major investments. Sum every digit of Day + Month + Year to a single root digit.
                             </p>
                         </div>
 
-                        <div className="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-3">
-                            <div className="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 font-bold text-base flex items-center justify-center">
+                        <div className="bg-white border border-[#fecdd3] rounded-2xl p-6 shadow-xs space-y-3">
+                            <div className="w-10 h-10 rounded-xl bg-[#fff1f2] border border-[#fecdd3] text-[#be185d] font-bold text-base flex items-center justify-center tabular-nums">
                                 3
                             </div>
-                            <h3 className="text-base font-bold text-foreground">
+                            <h3 className="text-base font-bold text-[#260917]">
                                 Method 3: Zodiac Planetary Ruler
                             </h3>
-                            <p className="text-xs text-muted-foreground leading-relaxed">
+                            <p className="text-xs text-[#6d283d] leading-relaxed">
                                 Aligns your astrological solar archetype with celestial ruling digits (e.g., Cancer ruled by Moon = 2; Scorpio ruled by Mars = 9).
                             </p>
                         </div>
@@ -284,16 +268,16 @@ export default function HowToFindLuckyNumberPage() {
 
                 {/* Section 2: Zodiac Sun Signs Table */}
                 <section className="space-y-4">
-                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-[#260917] font-serif">
                         Zodiac Signs, Planetary Rulers &amp; Lucky Numbers Reference Table
                     </h2>
-                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#6d283d] leading-relaxed">
                         Find your astrological zodiac sign below to see its ruling planet, lucky numerical series, elemental harmony, and most favorable day of the week:
                     </p>
 
-                    <div className="overflow-x-auto rounded-2xl border border-border shadow-sm">
+                    <div className="overflow-x-auto rounded-2xl border border-[#fecdd3] bg-white shadow-xs">
                         <table className="w-full text-left text-xs sm:text-sm">
-                            <thead className="bg-secondary/70 text-foreground font-semibold border-b border-border">
+                            <thead className="bg-[#fff1f2] text-[#260917] font-semibold border-b border-[#fecdd3]">
                                 <tr>
                                     <th className="p-3.5">Zodiac Sign</th>
                                     <th className="p-3.5">Calendar Dates</th>
@@ -302,22 +286,22 @@ export default function HowToFindLuckyNumberPage() {
                                     <th className="p-3.5">Auspicious Day</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-border/60 bg-card">
+                            <tbody className="divide-y divide-[#fecdd3]/70">
                                 {ZODIAC_TABLE.map((row) => (
-                                    <tr key={row.sign} className="hover:bg-secondary/20 transition-colors">
-                                        <td className="p-3.5 font-bold text-foreground">
+                                    <tr key={row.sign} className="hover:bg-[#fff1f2]/60 transition-colors">
+                                        <td className="p-3.5 font-bold text-[#260917]">
                                             {row.sign}
                                         </td>
-                                        <td className="p-3.5 text-muted-foreground">
+                                        <td className="p-3.5 text-[#6d283d] tabular-nums">
                                             {row.dates}
                                         </td>
-                                        <td className="p-3.5 text-purple-600 dark:text-purple-400 font-medium">
+                                        <td className="p-3.5 text-[#9f1239] font-medium">
                                             {row.planet}
                                         </td>
-                                        <td className="p-3.5 font-bold text-amber-600 dark:text-amber-400">
+                                        <td className="p-3.5 font-bold text-[#be185d] tabular-nums">
                                             {row.luckyNums}
                                         </td>
-                                        <td className="p-3.5 text-muted-foreground">
+                                        <td className="p-3.5 text-[#6d283d]">
                                             {row.day}
                                         </td>
                                     </tr>
@@ -329,38 +313,38 @@ export default function HowToFindLuckyNumberPage() {
 
                 {/* Section 3: How to Apply Lucky Numbers */}
                 <section className="space-y-4">
-                    <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-[#260917] font-serif">
                         Practical Ways to Apply Your Lucky Numbers for Success
                     </h2>
-                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#6d283d] leading-relaxed">
                         Knowing your lucky numbers is only the first step. Here is how modern practitioners apply these vibrations in daily life:
                     </p>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                        <div className="bg-card border border-border rounded-xl p-5 space-y-1.5 shadow-sm">
-                            <h4 className="font-bold text-sm text-foreground">1. Vehicle &amp; Flat Numbers</h4>
-                            <p className="text-xs text-muted-foreground">
+                        <div className="bg-white border border-[#fecdd3] rounded-xl p-5 space-y-1.5 shadow-xs">
+                            <h4 className="font-bold text-sm text-[#260917]">1. Vehicle &amp; Flat Numbers</h4>
+                            <p className="text-xs text-[#6d283d] leading-relaxed">
                                 Choose vehicle license plates and apartment numbers whose digits sum to your Mulank or Bhagyank to invite harmonious travel and peaceful dwelling.
                             </p>
                         </div>
 
-                        <div className="bg-card border border-border rounded-xl p-5 space-y-1.5 shadow-sm">
-                            <h4 className="font-bold text-sm text-foreground">2. Important Meetings &amp; Launch Dates</h4>
-                            <p className="text-xs text-muted-foreground">
+                        <div className="bg-white border border-[#fecdd3] rounded-xl p-5 space-y-1.5 shadow-xs">
+                            <h4 className="font-bold text-sm text-[#260917]">2. Important Meetings &amp; Launch Dates</h4>
+                            <p className="text-xs text-[#6d283d] leading-relaxed">
                                 Schedule job interviews, business launches, or contract signings on calendar dates that match your primary lucky numbers (e.g., 5th, 14th, 23rd for 5).
                             </p>
                         </div>
 
-                        <div className="bg-card border border-border rounded-xl p-5 space-y-1.5 shadow-sm">
-                            <h4 className="font-bold text-sm text-foreground">3. Bank Accounts &amp; PINs</h4>
-                            <p className="text-xs text-muted-foreground">
+                        <div className="bg-white border border-[#fecdd3] rounded-xl p-5 space-y-1.5 shadow-xs">
+                            <h4 className="font-bold text-sm text-[#260917]">3. Bank Accounts &amp; PINs</h4>
+                            <p className="text-xs text-[#6d283d] leading-relaxed">
                                 Many entrepreneurs configure business phone numbers and bank account preferences with endings that resonate with their prosperity numbers.
                             </p>
                         </div>
 
-                        <div className="bg-card border border-border rounded-xl p-5 space-y-1.5 shadow-sm">
-                            <h4 className="font-bold text-sm text-foreground">4. Relationship &amp; Wedding Timing</h4>
-                            <p className="text-xs text-muted-foreground">
+                        <div className="bg-white border border-[#fecdd3] rounded-xl p-5 space-y-1.5 shadow-xs">
+                            <h4 className="font-bold text-sm text-[#260917]">4. Relationship &amp; Wedding Timing</h4>
+                            <p className="text-xs text-[#6d283d] leading-relaxed">
                                 Select engagement and wedding dates that are friendly to both partners&apos; Mulank numbers to foster long-term marital concord.
                             </p>
                         </div>
@@ -370,10 +354,10 @@ export default function HowToFindLuckyNumberPage() {
                 {/* Section 4: FAQs */}
                 <section className="space-y-6">
                     <div className="text-center sm:text-left">
-                        <span className="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">
+                        <span className="text-xs font-semibold text-[#be185d]">
                             Knowledge Base
                         </span>
-                        <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-serif mt-1">
+                        <h2 className="text-2xl sm:text-3xl font-bold text-[#260917] font-serif mt-1">
                             Frequently Asked Questions on Lucky Numbers in Astrology
                         </h2>
                     </div>
@@ -382,13 +366,13 @@ export default function HowToFindLuckyNumberPage() {
                         {faqSchema.mainEntity.map((faq, index) => (
                             <div
                                 key={index}
-                                className="bg-card border border-border rounded-2xl p-5 sm:p-6 shadow-sm hover:border-purple-500/30 transition-colors"
+                                className="bg-white border border-[#fecdd3] rounded-2xl p-5 sm:p-6 shadow-xs hover:border-[#fb7185] transition-colors"
                             >
-                                <h3 className="text-base sm:text-lg font-bold text-foreground flex items-start gap-2.5">
-                                    <HelpCircle className="w-5 h-5 text-purple-500 shrink-0 mt-0.5" />
+                                <h3 className="text-base sm:text-lg font-bold text-[#260917] flex items-start gap-2.5">
+                                    <HelpCircle className="w-5 h-5 text-[#be185d] shrink-0 mt-0.5" strokeWidth={1.5} />
                                     <span>{faq.name}</span>
                                 </h3>
-                                <p className="mt-2.5 text-xs sm:text-sm text-muted-foreground leading-relaxed pl-7">
+                                <p className="mt-2.5 text-xs sm:text-sm text-[#6d283d] leading-relaxed pl-7">
                                     {faq.acceptedAnswer.text}
                                 </p>
                             </div>
@@ -397,18 +381,18 @@ export default function HowToFindLuckyNumberPage() {
                 </section>
 
                 {/* Trust Seal */}
-                <section className="bg-secondary/30 border border-border rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-                    <ShieldCheck className="w-10 h-10 text-purple-500 shrink-0" />
+                <section className="bg-[#fff1f2] border border-[#fecdd3] rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                    <ShieldCheck className="w-10 h-10 text-[#be185d] shrink-0" strokeWidth={1.5} />
                     <div>
-                        <h4 className="text-sm font-bold text-foreground">
+                        <h4 className="text-sm font-bold text-[#260917]">
                             Calculate Your Personal Lucky Numbers in Real Time
                         </h4>
-                        <p className="text-xs text-muted-foreground mt-1">
+                        <p className="text-xs text-[#6d283d] mt-1">
                             Ready to see your exact Mulank, Bhagyank, and compatibility matrix?
                             {" "}
                             <Link
                                 href="/lucky-number-calculator"
-                                className="text-purple-600 dark:text-purple-400 font-semibold underline underline-offset-2 hover:text-purple-700"
+                                className="text-[#be185d] font-semibold underline underline-offset-2 hover:text-[#9f1239] cursor-pointer"
                             >
                                 Open the Lucky Number by Date of Birth Calculator
                             </Link>
@@ -418,15 +402,12 @@ export default function HowToFindLuckyNumberPage() {
                 </section>
             </article>
 
-            {/* Related Tools Suite */}
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 pb-12">
-                <RelatedToolsSection
-                    eyebrow="Related Astrological & Love Tools"
-                    title="Explore More Compatibility Quizzes & Tools"
-                    description="Complement your lucky numbers with our full range of 90s name games, percentage meters, and marriage horoscope tools."
-                    items={DEFAULT_RELATED_ITEMS.filter((item) => item.href !== "/lucky-number-calculator/how-to-find-lucky-number")}
-                />
-            </div>
+            <RelatedToolsSection
+                eyebrow="Related Astrological & Love Tools"
+                title="Explore More Compatibility Quizzes & Tools"
+                description="Complement your lucky numbers with our full range of 90s name games, percentage meters, and marriage horoscope tools."
+                items={DEFAULT_RELATED_ITEMS.filter((item) => item.href !== "/lucky-number-calculator/how-to-find-lucky-number")}
+            />
         </main>
     );
 }
