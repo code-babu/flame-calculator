@@ -23,7 +23,6 @@ import {
     BookOpen,
     Camera,
     Download,
-    Share2,
     MessageCircle,
     X,
     Zap,
@@ -51,7 +50,6 @@ import { soundManager } from "@/lib/audio";
 import {
     renderStoryCardToCanvas,
     exportCardAsBlob,
-    type CardTheme,
     type CardOptions,
 } from "@/lib/card-canvas";
 
@@ -80,13 +78,11 @@ type CalcExperience = "paper" | "instant";
 
 const fireConfetti = async (): Promise<void> => {
     const confetti = (await import("canvas-confetti")).default;
-    const colors = ["#be185d", "#e11d48", "#d97706", "#7e22ce"];
-
     confetti({
         particleCount: 65,
         spread: 70,
         origin: { y: 0.6 },
-        colors,
+        colors: ["#be185d", "#e11d48", "#fbbf24", "#fda4af"],
     });
 };
 
@@ -103,7 +99,6 @@ export const Calculator = (): React.ReactElement => {
     const [showBreakdown, setShowBreakdown] = useState<boolean>(false);
     const [copied, setCopied] = useState<boolean>(false);
     const [storyModalOpen, setStoryModalOpen] = useState<boolean>(false);
-    const [cardTheme, setCardTheme] = useState<CardTheme>("neon");
     const [isDownloadingCard, setIsDownloadingCard] = useState<boolean>(false);
 
     useEffect(() => {
@@ -232,20 +227,11 @@ export const Calculator = (): React.ReactElement => {
         }
     };
 
-    const shareTo = (net: "whatsapp" | "facebook" | "x"): void => {
+    const shareToWhatsApp = (): void => {
         if (!shareText) return;
         if (soundOn) soundManager.playPop();
-
         const encodedText = encodeURIComponent(shareText);
-        const encodedUrl = encodeURIComponent(shareUrl);
-
-        const links = {
-            whatsapp: `https://api.whatsapp.com/send?text=${encodedText}`,
-            facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}&quote=${encodedText}`,
-            x: `https://twitter.com/intent/tweet?text=${encodedText}`,
-        };
-
-        window.open(links[net], "_blank", "noopener,noreferrer");
+        window.open(`https://api.whatsapp.com/send?text=${encodedText}`, "_blank", "noopener,noreferrer");
     };
 
     const handleQuickDownload = async () => {
@@ -259,14 +245,14 @@ export const Calculator = (): React.ReactElement => {
                 name1: name1.trim() || "Partner 1",
                 name2: name2.trim() || "Partner 2",
                 result,
-                theme: cardTheme,
+                theme: "neon",
                 ratio: "story",
             };
             await renderStoryCardToCanvas(offscreenCanvas, options);
             const blob = await exportCardAsBlob(offscreenCanvas);
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
-            const filename = `FLAMES_${name1}_and_${name2}_${cardTheme}.png`.replace(/\s+/g, "_");
+            const filename = `FLAMES_${name1}_and_${name2}.png`.replace(/\s+/g, "_");
             a.href = url;
             a.download = filename;
             document.body.appendChild(a);
@@ -288,10 +274,10 @@ export const Calculator = (): React.ReactElement => {
         <div
             id="calculator"
             data-testid="calculator-card"
-            className="relative w-full overflow-hidden rounded-2xl border border-[#fecdd3] bg-[#fffafb] p-6 shadow-[0_20px_50px_rgba(12,2,7,0.45)] sm:p-8"
+            className="relative w-full min-w-0 overflow-hidden rounded-2xl border border-[#fecdd3] bg-[#fffafb] p-4 shadow-lg sm:p-8"
         >
             {/* Top Toolbar */}
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#ffe4e6] pb-4">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-[#ffe4e6] pb-4 sm:mb-6">
                 <div className="flex flex-wrap items-center gap-2">
                     {/* Modern vs Classic 90s Mode */}
                     <div className="inline-flex rounded-lg bg-[#ffe4e6] p-1 text-xs font-medium">
@@ -301,7 +287,7 @@ export const Calculator = (): React.ReactElement => {
                                 setMode("modern");
                                 if (soundOn) soundManager.playPop();
                             }}
-                            className={`cursor-pointer rounded-md px-3 py-1 text-xs transition-colors duration-150 ${
+                            className={`cursor-pointer rounded-md px-2.5 py-1.5 text-xs transition-colors duration-150 ${
                                 mode === "modern"
                                     ? "bg-white text-[#be185d] shadow-xs"
                                     : "text-[#6d283d] hover:text-[#260917]"
@@ -315,7 +301,7 @@ export const Calculator = (): React.ReactElement => {
                                 setMode("classic");
                                 if (soundOn) soundManager.playPop();
                             }}
-                            className={`cursor-pointer rounded-md px-3 py-1 text-xs transition-colors duration-150 ${
+                            className={`cursor-pointer rounded-md px-2.5 py-1.5 text-xs transition-colors duration-150 ${
                                 mode === "classic"
                                     ? "bg-white text-[#be185d] shadow-xs"
                                     : "text-[#6d283d] hover:text-[#260917]"
@@ -327,21 +313,21 @@ export const Calculator = (): React.ReactElement => {
 
                     {/* Simulation Mode Toggle */}
                     {phase === "idle" && (
-                        <div className="hidden rounded-lg bg-[#ffe4e6] p-1 text-xs font-medium sm:inline-flex">
+                        <div className="inline-flex rounded-lg bg-[#ffe4e6] p-1 text-xs font-medium">
                             <button
                                 type="button"
                                 onClick={() => {
                                     setCalcExperience("paper");
                                     if (soundOn) soundManager.playPop();
                                 }}
-                                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-1 text-xs transition-colors duration-150 ${
+                                className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1.5 text-xs transition-colors duration-150 ${
                                     calcExperience === "paper"
                                         ? "bg-white text-[#be185d] shadow-xs"
                                         : "text-[#6d283d] hover:text-[#260917]"
                                 }`}
                                 title="Watch letter-by-letter paper elimination"
                             >
-                                <BookOpen size={13} strokeWidth={1.5} />
+                                <BookOpen size={14} strokeWidth={1.5} />
                                 <span>90s Paper</span>
                             </button>
                             <button
@@ -350,14 +336,14 @@ export const Calculator = (): React.ReactElement => {
                                     setCalcExperience("instant");
                                     if (soundOn) soundManager.playPop();
                                 }}
-                                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-1 text-xs transition-colors duration-150 ${
+                                className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1.5 text-xs transition-colors duration-150 ${
                                     calcExperience === "instant"
                                         ? "bg-white text-[#be185d] shadow-xs"
                                         : "text-[#6d283d] hover:text-[#260917]"
                                 }`}
                                 title="Instant result without animation"
                             >
-                                <Zap size={13} strokeWidth={1.5} />
+                                <Zap size={14} strokeWidth={1.5} />
                                 <span>Fast</span>
                             </button>
                         </div>
@@ -369,7 +355,7 @@ export const Calculator = (): React.ReactElement => {
                         <button
                             type="button"
                             onClick={reset}
-                            className="h-8 cursor-pointer rounded-lg border border-[#fecdd3] bg-white px-3 text-xs font-medium text-[#6d283d] transition-colors duration-150 hover:bg-[#fff1f2] hover:text-[#260917]"
+                            className="h-9 cursor-pointer rounded-lg border border-[#fecdd3] bg-white px-3 text-xs font-medium text-[#6d283d] transition-colors duration-150 hover:bg-[#fff1f2] hover:text-[#260917]"
                         >
                             New Names
                         </button>
@@ -380,9 +366,9 @@ export const Calculator = (): React.ReactElement => {
                         onClick={toggleSound}
                         aria-label={soundOn ? "Mute sounds" : "Enable sounds"}
                         title={soundOn ? "Mute sounds" : "Enable sounds"}
-                        className="grid h-8 w-8 cursor-pointer place-items-center rounded-lg border border-[#fecdd3] bg-white text-[#6d283d] transition-colors duration-150 hover:bg-[#fff1f2] hover:text-[#be185d]"
+                        className="grid h-9 w-9 cursor-pointer place-items-center rounded-lg border border-[#fecdd3] bg-white text-[#6d283d] transition-colors duration-150 hover:bg-[#fff1f2] hover:text-[#be185d]"
                     >
-                        {soundOn ? <Volume2 size={15} strokeWidth={1.5} /> : <VolumeX size={15} strokeWidth={1.5} />}
+                        {soundOn ? <Volume2 size={16} strokeWidth={1.5} /> : <VolumeX size={16} strokeWidth={1.5} />}
                     </button>
                 </div>
             </div>
@@ -407,7 +393,6 @@ export const Calculator = (): React.ReactElement => {
                         </div>
 
                         <div className="space-y-4">
-                            {/* Name 1 */}
                             <div>
                                 <div className="mb-1.5 flex items-center justify-between">
                                     <label
@@ -450,7 +435,6 @@ export const Calculator = (): React.ReactElement => {
                                 <span className="h-px flex-1 bg-[#ffe4e6]" />
                             </div>
 
-                            {/* Name 2 */}
                             <div>
                                 <div className="mb-1.5 flex items-center justify-between">
                                     <label
@@ -488,7 +472,6 @@ export const Calculator = (): React.ReactElement => {
                             </div>
                         </div>
 
-                        {/* Quick Presets */}
                         <div className="mt-4 flex flex-wrap items-center gap-1.5 text-xs text-[#883d52]">
                             <span className="mr-1">Try:</span>
                             {SAMPLE_PAIRS.map((pair) => (
@@ -503,7 +486,6 @@ export const Calculator = (): React.ReactElement => {
                             ))}
                         </div>
 
-                        {/* Primary Submit Button */}
                         <Button
                             data-testid="calculate-btn"
                             onClick={handleCalculate}
@@ -536,12 +518,12 @@ export const Calculator = (): React.ReactElement => {
                         transition={{ duration: 0.22, ease: EASE }}
                         className="space-y-4"
                     >
-                        <div className="flex items-center justify-between">
-                            <div>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="min-w-0">
                                 <p className="text-xs font-medium text-[#be185d]">
                                     Live elimination
                                 </p>
-                                <h3 className="font-serif-display text-xl font-medium text-[#260917]">
+                                <h3 className="break-words font-serif-display text-xl font-medium text-[#260917]">
                                     {name1} &amp; {name2}
                                 </h3>
                             </div>
@@ -549,7 +531,7 @@ export const Calculator = (): React.ReactElement => {
                                 type="button"
                                 size="sm"
                                 onClick={() => finishCalculation(result)}
-                                className="h-8 cursor-pointer rounded-lg bg-[#260917] px-3 text-xs font-medium text-white shadow-none hover:bg-[#3e1127]"
+                                className="h-9 shrink-0 cursor-pointer rounded-lg bg-[#260917] px-3 text-xs font-medium text-white shadow-none hover:bg-[#3e1127]"
                             >
                                 Skip to result
                             </Button>
@@ -573,77 +555,65 @@ export const Calculator = (): React.ReactElement => {
                         data-testid="result-card"
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.3, ease: EASE }}
-                        className="relative flex flex-col items-center py-2 text-center"
+                        transition={{ duration: 0.28, ease: EASE }}
+                        className="flex w-full min-w-0 flex-col space-y-4 text-left"
                     >
-                        {/* Outcome Icon Stamp */}
-                        <div
-                            className="grid h-16 w-16 place-items-center rounded-xl border"
-                            style={{
-                                backgroundColor: `${result.meaning.color}16`,
-                                color: result.meaning.color,
-                                borderColor: `${result.meaning.color}40`,
-                            }}
-                        >
-                            <ResultIcon size={30} strokeWidth={1.5} />
-                        </div>
-
-                        <p className="mt-4 text-xs font-medium text-[#883d52]">
-                            Your FLAMES result
-                        </p>
-
-                        <h3
-                            className="mt-1 font-serif-display text-4xl font-medium tracking-[-0.02em] sm:text-5xl"
-                            style={{ color: result.meaning.color }}
-                        >
-                            {result.meaning.label}
-                        </h3>
-
-                        {result.shipName && (
-                            <span className="mt-2.5 inline-flex items-center rounded-md border border-[#fecdd3] bg-[#fff1f2] px-2.5 py-1 font-mono text-xs text-[#881337]">
-                                Ship name: #{result.shipName}
-                            </span>
-                        )}
-
-                        {/* Compatibility Score Meter */}
-                        <div className="mt-5 w-full max-w-sm rounded-xl border border-[#fecdd3] bg-[#fff5f6] p-4 text-left">
-                            <div className="flex items-center justify-between text-xs font-medium">
-                                <span className="text-[#6d283d]">Compatibility score</span>
-                                <span className="font-mono text-sm font-medium tabular-nums text-[#be185d]">
-                                    {result.compatibilityScore}%
-                                </span>
+                        {/* Primary Outcome Header */}
+                        <div className="flex flex-col items-center rounded-xl border border-[#fecdd3] bg-[#fff1f2] p-5 text-center sm:p-6">
+                            <div className="inline-flex items-center gap-2 rounded-full border border-[#fecdd3] bg-white px-3 py-1 text-xs font-medium text-[#be185d]">
+                                <ResultIcon size={15} strokeWidth={1.5} />
+                                <span>FLAMES · {result.letter}</span>
                             </div>
-                            <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[#ffe4e6]">
-                                <motion.div
-                                    initial={{ width: 0 }}
-                                    animate={{ width: `${result.compatibilityScore}%` }}
-                                    transition={{ duration: 0.6, ease: EASE }}
-                                    className="h-full rounded-full bg-[#be185d]"
-                                />
+
+                            <h3 className="mt-3 font-serif-display text-3xl font-medium tracking-[-0.02em] text-[#260917] sm:text-5xl">
+                                {result.meaning.label}
+                            </h3>
+
+                            <p className="mt-2 max-w-md break-words text-sm leading-relaxed text-[#6d283d]">
+                                <span className="font-medium text-[#260917]">{name1}</span> &amp;{" "}
+                                <span className="font-medium text-[#260917]">{name2}</span> — {result.meaning.short}
+                            </p>
+
+                            {result.shipName && (
+                                <span className="mt-3 inline-flex items-center rounded-lg border border-[#fecdd3] bg-white px-3 py-1 font-mono text-xs font-medium text-[#881337]">
+                                    Ship name: {result.shipName}
+                                </span>
+                            )}
+
+                            {/* Compatibility Meter */}
+                            <div className="mt-5 w-full rounded-xl border border-[#fecdd3] bg-white p-4 text-left">
+                                <div className="flex items-center justify-between text-xs font-medium">
+                                    <span className="text-[#6d283d]">Compatibility score</span>
+                                    <span className="font-mono text-sm font-semibold tabular-nums text-[#be185d]">
+                                        {result.compatibilityScore}%
+                                    </span>
+                                </div>
+                                <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[#ffe4e6]">
+                                    <motion.div
+                                        initial={{ width: 0 }}
+                                        animate={{ width: `${result.compatibilityScore}%` }}
+                                        transition={{ duration: 0.55, ease: EASE }}
+                                        className="h-full rounded-full bg-[#be185d]"
+                                    />
+                                </div>
+                            </div>
+
+                            {/* Traits */}
+                            <div className="mt-4 flex flex-wrap justify-center gap-1.5">
+                                {result.meaning.traits.map((trait) => (
+                                    <span
+                                        key={trait}
+                                        className="rounded-lg border border-[#fecdd3] bg-white px-2.5 py-1 text-xs text-[#6d283d]"
+                                    >
+                                        {trait}
+                                    </span>
+                                ))}
                             </div>
                         </div>
 
-                        <p className="mt-4 max-w-md text-sm leading-relaxed text-[#6d283d]">
-                            <span className="font-medium text-[#260917]">{name1}</span> &amp;{" "}
-                            <span className="font-medium text-[#260917]">{name2}</span> —{" "}
-                            {result.meaning.short}
-                        </p>
-
-                        {/* Traits */}
-                        <div className="mt-3 flex flex-wrap justify-center gap-1.5">
-                            {result.meaning.traits.map((trait) => (
-                                <span
-                                    key={trait}
-                                    className="rounded-md border border-[#fecdd3] bg-[#fff1f2] px-2.5 py-1 text-xs text-[#881337]"
-                                >
-                                    {trait}
-                                </span>
-                            ))}
-                        </div>
-
-                        {/* Verdict */}
+                        {/* Verdict Note */}
                         {result.meaning.roast && (
-                            <div className="mt-4 w-full max-w-md rounded-r-lg border-l-2 border-[#be185d] bg-[#fff1f2] px-4 py-3 text-left">
+                            <div className="w-full rounded-xl border border-[#fecdd3] border-l-4 border-l-[#be185d] bg-[#fff1f2] p-4">
                                 <p className="text-xs font-medium text-[#be185d]">
                                     Verdict
                                 </p>
@@ -656,128 +626,78 @@ export const Calculator = (): React.ReactElement => {
                         {/* Primary 1-Tap WhatsApp Share */}
                         <button
                             type="button"
-                            onClick={() => shareTo("whatsapp")}
-                            className="mt-4 flex h-11 w-full max-w-md cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#16a34a] px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#15803d] active:scale-[0.98]"
+                            onClick={shareToWhatsApp}
+                            className="flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#15803d] px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#166534] active:scale-[0.99]"
                         >
-                            <MessageCircle size={16} strokeWidth={1.75} />
-                            <span>Share verdict to WhatsApp</span>
+                            <MessageCircle size={16} strokeWidth={1.5} />
+                            <span>Share verdict on WhatsApp</span>
                         </button>
 
-                        {/* Story Card Preview & Quick Download */}
-                        <div className="mt-5 w-full rounded-xl border border-[#fecdd3] bg-[#fff5f6] p-4 text-left">
-                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ffe4e6] pb-3">
-                                <div>
+                        {/* Story Card Export */}
+                        <div className="w-full rounded-xl border border-[#fecdd3] bg-[#fff5f6] p-4">
+                            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                                <div className="min-w-0">
                                     <span className="flex items-center gap-1.5 text-xs font-medium text-[#260917]">
-                                        <Camera size={14} strokeWidth={1.5} className="text-[#be185d]" />
-                                        Story card
+                                        <Camera size={15} strokeWidth={1.5} className="shrink-0 text-[#be185d]" />
+                                        <span>Story card (1080&times;1920 PNG)</span>
                                     </span>
-                                    <p className="text-xs text-[#883d52]">
-                                        1080×1920 PNG for Instagram or WhatsApp
+                                    <p className="mt-0.5 break-words text-xs tabular-nums text-[#6d283d]">
+                                        {name1} &amp; {name2} · {result.meaning.label} · {result.compatibilityScore}%
                                     </p>
                                 </div>
 
-                                <div className="flex items-center gap-1 rounded-lg bg-[#ffe4e6] p-1">
-                                    {(["neon", "receipt", "polaroid"] as const).map((t) => (
-                                        <button
-                                            key={t}
-                                            type="button"
-                                            onClick={() => {
-                                                setCardTheme(t);
-                                                if (soundOn) soundManager.playPop();
-                                            }}
-                                            className={`cursor-pointer rounded-md px-2.5 py-0.5 text-xs font-medium capitalize transition-colors duration-150 ${
-                                                cardTheme === t
-                                                    ? "bg-white text-[#be185d] shadow-xs"
-                                                    : "text-[#6d283d] hover:text-[#260917]"
-                                            }`}
-                                        >
-                                            {t}
-                                        </button>
-                                    ))}
-                                </div>
-                            </div>
-
-                            <div className="mt-3 flex items-center justify-between rounded-lg border border-[#fecdd3] bg-white p-3">
-                                <div className="flex items-center gap-3">
-                                    <div
-                                        className="grid h-10 w-10 shrink-0 place-items-center rounded-lg"
-                                        style={{
-                                            backgroundColor: `${result.meaning.color}16`,
-                                            color: result.meaning.color,
-                                        }}
+                                <div className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-2 sm:flex sm:shrink-0">
+                                    <Button
+                                        type="button"
+                                        size="sm"
+                                        onClick={handleQuickDownload}
+                                        disabled={isDownloadingCard}
+                                        className="h-9 cursor-pointer rounded-lg bg-[#260917] px-3 text-xs font-medium text-white shadow-none hover:bg-[#3e1127]"
                                     >
-                                        <ResultIcon size={18} strokeWidth={1.5} />
-                                    </div>
-                                    <div>
-                                        <p className="text-xs font-medium text-[#260917]">
-                                            {name1} &amp; {name2}
-                                        </p>
-                                        <p className="text-xs tabular-nums text-[#6d283d]">
-                                            {result.meaning.label} · {result.compatibilityScore}%
-                                        </p>
-                                    </div>
+                                        <Download size={14} strokeWidth={1.5} className="mr-1.5" />
+                                        {isDownloadingCard ? "Saving..." : "Save PNG"}
+                                    </Button>
+
+                                    <Button
+                                        type="button"
+                                        size="sm"
+                                        variant="outline"
+                                        onClick={() => {
+                                            if (soundOn) soundManager.playPop();
+                                            setStoryModalOpen(true);
+                                        }}
+                                        className="h-9 cursor-pointer rounded-lg border-[#fecdd3] bg-white px-3 text-xs font-medium text-[#260917] shadow-none hover:bg-[#fff1f2]"
+                                    >
+                                        Customize card
+                                    </Button>
                                 </div>
-
-                                <Button
-                                    type="button"
-                                    size="sm"
-                                    onClick={handleQuickDownload}
-                                    disabled={isDownloadingCard}
-                                    className="h-8 cursor-pointer rounded-lg bg-[#260917] px-3 text-xs font-medium text-white shadow-none hover:bg-[#3e1127]"
-                                >
-                                    <Download size={14} strokeWidth={1.5} className="mr-1.5" />
-                                    {isDownloadingCard ? "Saving..." : "Save PNG"}
-                                </Button>
-                            </div>
-
-                            <div className="mt-2.5 grid grid-cols-2 gap-2">
-                                <Button
-                                    type="button"
-                                    onClick={() => shareTo("whatsapp")}
-                                    className="h-9 cursor-pointer rounded-lg bg-[#ffe4e6] text-xs font-medium text-[#881337] shadow-none hover:bg-[#fecdd3]"
-                                >
-                                    <Share2 size={14} strokeWidth={1.5} className="mr-1.5" />
-                                    Share link
-                                </Button>
-
-                                <Button
-                                    type="button"
-                                    variant="outline"
-                                    onClick={() => {
-                                        if (soundOn) soundManager.playPop();
-                                        setStoryModalOpen(true);
-                                    }}
-                                    className="h-9 cursor-pointer rounded-lg border-[#fecdd3] bg-white text-xs font-medium text-[#260917] shadow-none hover:bg-[#fff1f2]"
-                                >
-                                    Customize card
-                                </Button>
                             </div>
                         </div>
 
                         {/* WhatsApp Dare Link */}
-                        <div className="mt-4 flex w-full items-center justify-between gap-3 rounded-xl border border-[#fecdd3] bg-[#fff1f2] px-4 py-3 text-left">
+                        <div className="flex w-full flex-col gap-3 rounded-xl border border-[#fecdd3] bg-[#fff1f2] p-4 sm:flex-row sm:items-center sm:justify-between">
                             <div className="min-w-0">
                                 <p className="text-xs font-medium text-[#260917]">
                                     Challenge friends on WhatsApp
                                 </p>
-                                <p className="truncate text-xs text-[#6d283d]">
+                                <p className="mt-0.5 text-xs text-[#6d283d]">
                                     Share a dare link to see what they score with you
                                 </p>
                             </div>
                             <a
                                 href={name1 ? `/dare?to=${encodeURIComponent(name1)}` : "/dare"}
-                                className="shrink-0 rounded-lg bg-[#be185d] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#9f1239]"
+                                className="inline-flex h-9 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-[#be185d] px-3.5 text-xs font-medium text-white transition-colors hover:bg-[#9f1239]"
                             >
                                 Create Dare
                             </a>
                         </div>
 
                         {/* Step-by-Step Breakdown Accordion */}
-                        <div className="mt-4 w-full text-left">
+                        <div className="w-full">
                             <button
                                 type="button"
                                 onClick={() => setShowBreakdown((v) => !v)}
-                                className="flex w-full cursor-pointer items-center justify-between rounded-lg border border-[#fecdd3] bg-[#fff5f6] px-4 py-2.5 text-xs font-medium text-[#881337] transition-colors hover:bg-[#ffe4e6]"
+                                className="flex h-10 w-full cursor-pointer items-center justify-between rounded-lg border border-[#fecdd3] bg-[#fff5f6] px-4 text-xs font-medium text-[#881337] transition-colors hover:bg-[#ffe4e6]"
                             >
                                 <span>Step-by-step mathematical trace</span>
                                 {showBreakdown ? <ChevronUp size={16} strokeWidth={1.5} /> : <ChevronDown size={16} strokeWidth={1.5} />}
@@ -805,7 +725,7 @@ export const Calculator = (): React.ReactElement => {
 
                                     <div>
                                         <p className="font-medium text-[#260917]">2. Leftover letter count</p>
-                                        <p className="mt-1 tabular-nums text-[#6d283d]">
+                                        <p className="mt-1 break-words tabular-nums text-[#6d283d]">
                                             {name1}: <code className="font-mono text-[#be185d]">{result.trace.remainingName1}</code> +{" "}
                                             {name2}: <code className="font-mono text-[#be185d]">{result.trace.remainingName2}</code> ={" "}
                                             <strong className="font-medium text-[#260917]">{result.trace.remainingCount} letters</strong>
@@ -817,10 +737,10 @@ export const Calculator = (): React.ReactElement => {
                                             <p className="font-medium text-[#260917]">
                                                 3. Circular elimination order (count: <span className="font-mono tabular-nums">{result.trace.remainingCount}</span>)
                                             </p>
-                                            <ol className="mt-1 list-decimal space-y-1 pl-4 font-mono text-[11px] tabular-nums text-[#6d283d]">
+                                            <ol className="mt-1 list-decimal space-y-1 break-words pl-4 font-mono text-xs tabular-nums text-[#6d283d]">
                                                 {result.trace.eliminationRounds.map((r) => (
                                                     <li key={r.round}>
-                                                        Round {r.round}: dropped {r.eliminatedLetter} ({r.eliminatedLabel}) → [{r.lettersAfter.join(", ")}]
+                                                        Round {r.round}: dropped {r.eliminatedLetter} ({r.eliminatedLabel}) &rarr; [{r.lettersAfter.join(", ")}]
                                                     </li>
                                                 ))}
                                             </ol>
@@ -831,7 +751,7 @@ export const Calculator = (): React.ReactElement => {
                         </div>
 
                         {/* Secondary Actions */}
-                        <div className="mt-4 flex w-full flex-col gap-2">
+                        <div className="flex w-full flex-col gap-2">
                             <Button
                                 type="button"
                                 variant="outline"
@@ -845,7 +765,7 @@ export const Calculator = (): React.ReactElement => {
                                 Replay paper elimination
                             </Button>
 
-                            <div className="grid grid-cols-2 gap-2">
+                            <div className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-2">
                                 <Button
                                     data-testid="copy-result-btn"
                                     onClick={copyResult}
@@ -854,7 +774,7 @@ export const Calculator = (): React.ReactElement => {
                                 >
                                     {copied ? (
                                         <>
-                                            <Check size={14} strokeWidth={1.5} className="mr-1.5 text-[#16a34a]" />
+                                            <Check size={14} strokeWidth={1.5} className="mr-1.5 text-[#15803d]" />
                                             Copied
                                         </>
                                     ) : (

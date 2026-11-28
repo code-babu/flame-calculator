@@ -17,10 +17,10 @@ export const Hero = () => {
     return (
         <section
             id="top"
-            className="velvet-surface border-b border-rose-200/15 px-6 pb-20 pt-28 sm:pb-24 sm:pt-32"
+            className="velvet-surface border-b border-rose-200/15 px-4 pb-16 pt-24 sm:px-6 sm:pb-24 sm:pt-32"
         >
-            <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
-                <div className="text-left">
+            <div className="mx-auto grid max-w-6xl items-start gap-8 sm:gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
+                <div className="min-w-0 text-left">
                     <p className="inline-flex items-center gap-2 text-xs font-medium text-[#fb7185]">
                         <span className="h-3 w-0.5 bg-[#fb7185]" aria-hidden="true" />
                         1990s Paper Compatibility Game
@@ -74,7 +74,7 @@ export const Hero = () => {
                     </p>
                 </div>
 
-                <div className="w-full">
+                <div className="min-w-0 w-full">
                     <Calculator />
                 </div>
             </div>
