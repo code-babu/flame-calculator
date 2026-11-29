@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Clock, Calendar, User, Sparkles, CheckCircle2 } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
+import { AdSenseDisplay } from "@/components/ads";
 
 const pageTitle = "Best Friend Test Questions: 100+ Deep, Funny & Dare BFF Quiz Ideas";
 const pageDescription =
@@ -154,6 +155,10 @@ export default function BestFriendTestQuestionsPage() {
                 </div>
             </PageHero>
 
+            <div className="mx-auto max-w-4xl px-4 sm:px-6">
+                <AdSenseDisplay eager variant="top" className="mt-8" />
+            </div>
+
             {/* Article Body */}
             <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
                 <article className="space-y-10 text-base leading-relaxed text-[#6d283d] sm:text-lg">
@@ -217,6 +222,8 @@ export default function BestFriendTestQuestionsPage() {
                             className="w-full object-cover"
                         />
                     </div>
+
+                    <AdSenseDisplay className="my-6 px-0" />
 
                     {/* Section 2: Level 1 Questions */}
                     <section className="space-y-4">

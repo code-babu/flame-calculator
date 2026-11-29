@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Clock, ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { AdSenseDisplay } from "@/components/ads";
 
 const pageTitle = "FLAMES Guides & Rules: Complete Love Calculator Library";
 const pageDescription =
@@ -317,6 +318,10 @@ export default function GuidesHubPage() {
             />
 
             <div className="mx-auto max-w-6xl px-6">
+                <AdSenseDisplay eager variant="top" className="mt-8" />
+            </div>
+
+            <div className="mx-auto max-w-6xl px-6">
                 {/* Interactive Tools Highlight Banner */}
                 <aside className="my-10 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#fecdd3] bg-white p-6 sm:flex-row sm:items-center sm:p-8">
                     <div>
@@ -344,6 +349,8 @@ export default function GuidesHubPage() {
                         </Link>
                     </div>
                 </aside>
+
+                <AdSenseDisplay className="my-8 px-0" />
 
                 {/* Guides Directory */}
                 <section aria-label="Guides Directory">

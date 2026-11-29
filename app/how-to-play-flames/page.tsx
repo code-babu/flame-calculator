@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Clock, Calendar, User, CheckCircle2, Flame, Sparkles, ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
-import { AdSenseVertical } from "@/components/ads";
+import { AdSenseDisplay, AdSenseVertical } from "@/components/ads";
 
 const pageTitle = "How to Do FLAMES (or How to Play Flame): Step-by-Step 90s Rules";
 const pageDescription =
@@ -219,6 +219,10 @@ export default function HowToPlayFlamesPage() {
                 </div>
             </PageHero>
 
+            <div className="mx-auto max-w-4xl px-4 sm:px-6">
+                <AdSenseDisplay eager variant="top" className="mt-8" />
+            </div>
+
             {/* Content */}
             <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
                 <article className="space-y-10 text-base leading-relaxed text-[#6d283d] sm:text-lg">
@@ -368,6 +372,8 @@ export default function HowToPlayFlamesPage() {
                             </div>
                         </div>
                     </div>
+
+                    <AdSenseDisplay className="my-6 px-0" />
 
                     {/* Section 2: Step by Step */}
                     <section className="space-y-5">

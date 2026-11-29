@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, useRef, useCallback, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import type { FlamesResult } from "@/lib/flames";
 import { soundManager } from "@/lib/audio";
 import {
@@ -44,7 +43,6 @@ interface SimulationStep {
     winningLetter?: string;
 }
 
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function NotebookSimulator({
     name1,
@@ -354,21 +352,13 @@ export function NotebookSimulator({
                                                 className="relative flex h-8 w-7 items-center justify-center font-serif-display text-xl font-medium text-[#260917] sm:text-2xl"
                                             >
                                                 {isLeftover && (
-                                                    <motion.span
-                                                        initial={{ opacity: 0 }}
-                                                        animate={{ opacity: 1 }}
-                                                        transition={{ duration: 0.16, ease: EASE }}
-                                                        className="absolute inset-0 rounded bg-[#fde68a]/80"
-                                                    />
+                                                    <span className="absolute inset-0 rounded bg-[#fde68a]/80 transition-opacity duration-150" />
                                                 )}
 
                                                 <span className="relative z-10">{slot.char}</span>
 
                                                 {struck && (
-                                                    <motion.svg
-                                                        initial={{ pathLength: 0 }}
-                                                        animate={{ pathLength: 1 }}
-                                                        transition={{ duration: 0.18, ease: EASE }}
+                                                    <svg
                                                         className="absolute inset-0 h-full w-full stroke-[#be185d]"
                                                         viewBox="0 0 30 36"
                                                         fill="none"
@@ -381,7 +371,7 @@ export function NotebookSimulator({
                                                             strokeWidth="2.5"
                                                             strokeLinecap="round"
                                                         />
-                                                    </motion.svg>
+                                                    </svg>
                                                 )}
                                             </div>
                                         );
@@ -422,10 +412,7 @@ export function NotebookSimulator({
                                                     </span>
 
                                                     {eliminated && (
-                                                        <motion.svg
-                                                            initial={{ pathLength: 0 }}
-                                                            animate={{ pathLength: 1 }}
-                                                            transition={{ duration: 0.18, ease: EASE }}
+                                                        <svg
                                                             className="absolute inset-0 h-full w-full stroke-[#be185d]"
                                                             viewBox="0 0 40 40"
                                                         >
@@ -437,16 +424,11 @@ export function NotebookSimulator({
                                                                 strokeWidth="3"
                                                                 strokeLinecap="round"
                                                             />
-                                                        </motion.svg>
+                                                        </svg>
                                                     )}
 
                                                     {isWinner && (
-                                                        <motion.div
-                                                            initial={{ opacity: 0, scale: 0.92 }}
-                                                            animate={{ opacity: 1, scale: 1 }}
-                                                            transition={{ duration: 0.2, ease: EASE }}
-                                                            className="absolute -inset-1 rounded-lg border-2 border-[#be185d] bg-[#be185d]/[0.08]"
-                                                        />
+                                                        <div className="absolute -inset-1 rounded-lg border-2 border-[#be185d] bg-[#be185d]/[0.08]" />
                                                     )}
                                                 </div>
 
@@ -470,15 +452,8 @@ export function NotebookSimulator({
                     </div>
 
                     {/* Result Verdict Box */}
-                    <AnimatePresence>
-                        {currentStep.type === "winner" && (
-                            <motion.div
-                                initial={{ opacity: 0, y: 6 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0 }}
-                                transition={{ duration: 0.2, ease: EASE }}
-                                className="mt-3 pl-8 sm:pl-10"
-                            >
+                    {currentStep.type === "winner" && (
+                        <div className="mt-3 pl-8 sm:pl-10">
                                 <div className="rounded-lg border border-[#fda4af] bg-[#fff1f2] p-3">
                                     <div className="text-xs font-medium tabular-nums text-[#be185d]">
                                         Paper verdict: {result.meaning.label} ({result.compatibilityScore}%)
@@ -496,9 +471,8 @@ export function NotebookSimulator({
                                         </Button>
                                     )}
                                 </div>
-                            </motion.div>
+                            </div>
                         )}
-                    </AnimatePresence>
                 </div>
             </div>
 

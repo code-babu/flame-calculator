@@ -16,7 +16,6 @@ import {
     User,
     CheckCircle2,
 } from "lucide-react";
-import confetti from "canvas-confetti";
 import { calculateFlames, FlamesResult } from "@/lib/flames";
 import { soundManager } from "@/lib/audio";
 import { toast } from "sonner";
@@ -60,11 +59,13 @@ export function DareClient({ initialTo = "" }: DareClientProps) {
                 }
             }
 
-            confetti({
-                particleCount: 75,
-                spread: 65,
-                origin: { y: 0.6 },
-                colors: ["#be185d", "#fb7185", "#fbbf24", "#fda4af"],
+            void import("canvas-confetti").then(({ default: confetti }) => {
+                confetti({
+                    particleCount: 75,
+                    spread: 65,
+                    origin: { y: 0.6 },
+                    colors: ["#be185d", "#fb7185", "#fbbf24", "#fda4af"],
+                });
             });
         }, 450);
     };

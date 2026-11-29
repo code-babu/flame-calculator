@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import {
     Sparkles,
     Check,
@@ -159,12 +158,7 @@ Calculate yours at: https://www.flamecalculator.in/lucky-name-numerology-calcula
     return (
         <div className="w-full max-w-4xl mx-auto">
             {/* Input Card Container */}
-            <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35 }}
-                className="bg-white border border-[#fecdd3] rounded-3xl p-6 sm:p-10 shadow-sm"
-            >
+            <div className="bg-white border border-[#fecdd3] rounded-3xl p-6 sm:p-10 shadow-sm">
                 <div className="flex items-center justify-center gap-2 mb-3">
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#fff1f2] text-[#be185d] border border-[#fecdd3]">
                         <Sparkles className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -307,18 +301,11 @@ Calculate yours at: https://www.flamecalculator.in/lucky-name-numerology-calcula
                         )}
                     </div>
                 </form>
-            </motion.div>
+            </div>
 
             {/* Results Presentation */}
-            <AnimatePresence mode="wait">
-                {result && (
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -15 }}
-                        transition={{ duration: 0.35 }}
-                        className="mt-8 space-y-6"
-                    >
+            {result && (
+                <div className="mt-8 space-y-6 transition-opacity duration-300">
                         {/* Hero Result Banner */}
                         <div className="velvet-surface border border-rose-200/15 rounded-3xl p-6 sm:p-8 shadow-md text-white">
                             <div className="flex flex-col md:flex-row items-center justify-between gap-6">
@@ -631,9 +618,8 @@ Calculate yours at: https://www.flamecalculator.in/lucky-name-numerology-calcula
                                 )}
                             </div>
                         </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+                    </div>
+            )}
         </div>
     );
 }

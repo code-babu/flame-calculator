@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Sparkles, ArrowRight, CheckCircle2, HelpCircle, Calculator } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { AdSenseDisplay } from "@/components/ads";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
 const pageTitle = "Love Calculator FLAMES: Meaning, Formula & Compatibility";
@@ -152,6 +153,8 @@ export default function LoveCalculatorFlamesPage() {
                 maxWidth="4xl"
             />
 
+            <AdSenseDisplay eager variant="top" className="mt-8" />
+
             <div className="mx-auto max-w-4xl space-y-10 px-4 py-12 sm:px-6">
                 {/* GEO Answer Capsule */}
                 <aside className="rounded-2xl border border-[#fecdd3] border-l-4 border-l-[#be185d] bg-[#fff1f2] p-5 text-left">
@@ -228,6 +231,8 @@ export default function LoveCalculatorFlamesPage() {
                             </ol>
                         </div>
                     </div>
+
+                    <AdSenseDisplay className="my-6 px-0" />
 
                     <div>
                         <h2 className="font-serif-display text-2xl font-semibold tracking-tight text-[#260917] sm:text-3xl">
@@ -321,6 +326,8 @@ export default function LoveCalculatorFlamesPage() {
                             </li>
                         </ul>
                     </div>
+
+                    <AdSenseDisplay className="my-6 px-0" />
 
                     {/* FAQ Section */}
                     <div>

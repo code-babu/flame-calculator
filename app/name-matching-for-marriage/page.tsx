@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Clock, Calendar, User, Sparkles, CheckCircle2 } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { AdSenseDisplay } from "@/components/ads";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
 const pageTitle = "Name Matching for Marriage: Check Love Compatibility by Name";
@@ -163,6 +164,8 @@ export default function NameMatchingForMarriagePage() {
                 </div>
             </PageHero>
 
+            <AdSenseDisplay eager variant="top" className="mt-8" />
+
             {/* Article Content */}
             <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
                 <article className="space-y-10 text-base leading-relaxed text-[#6d283d] sm:text-lg">
@@ -224,6 +227,8 @@ export default function NameMatchingForMarriagePage() {
                         </p>
                     </section>
 
+                    <AdSenseDisplay className="my-8 px-0" />
+
                     {/* Section 2 */}
                     <section className="space-y-4">
                         <h2 className="font-serif-display text-2xl font-semibold tracking-tight text-[#260917] sm:text-3xl">
@@ -263,6 +268,8 @@ export default function NameMatchingForMarriagePage() {
                             <strong className="font-semibold text-[#260917]">Destiny Expression Number</strong>. Comparing this number with your partner&apos;s number reveals whether your relationship dynamic is complementary (e.g., 2 and 6), adventurous (e.g., 3 and 5), or intensely driven (e.g., 1 and 8).
                         </p>
                     </section>
+
+                    <AdSenseDisplay className="my-8 px-0" />
 
                     <div className="overflow-hidden rounded-2xl border border-[#fecdd3] shadow-xs">
                         <Image

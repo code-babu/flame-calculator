@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Briefcase, Compass, HelpCircle, Heart } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection, DEFAULT_RELATED_ITEMS } from "@/components/RelatedToolsSection";
+import { AdSenseDisplay } from "@/components/ads";
 import { D10CareerTool } from "./D10CareerTool";
 
 const pageTitle = "D10 Chart Calculator: Free Dashamsha Career Kundali Tool";
@@ -193,6 +194,10 @@ export default function D10ChartCalculatorPage() {
                 <D10CareerTool />
             </section>
 
+            <div className="mx-auto max-w-4xl px-4 sm:px-6">
+                <AdSenseDisplay eager variant="top" className="mt-8" />
+            </div>
+
             {/* GEO / AI Overview Answer Capsule */}
             <section className="mx-auto mt-10 max-w-4xl px-4 sm:px-6">
                 <div className="rounded-2xl border border-[#fecdd3] border-l-4 border-l-[#be185d] bg-[#fff1f2] p-6 sm:p-8">
@@ -271,6 +276,8 @@ export default function D10ChartCalculatorPage() {
                         </div>
                     </div>
                 </section>
+
+                <AdSenseDisplay className="my-6 px-0" />
 
                 {/* Section 3 */}
                 <section className="space-y-6">

@@ -12,7 +12,7 @@ import {
 import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import { AuthorBox } from "@/components/AuthorBox";
-import { AdSenseDisplay, AdSenseMultiplex } from "@/components/ads";
+import { AdSenseDisplay } from "@/components/ads";
 import { TwinFlameClient } from "./TwinFlameClient";
 
 const pageTitle = "Twin Flame Calculator by Date of Birth: Free Moon Phase & Synastry Test";
@@ -212,7 +212,7 @@ export default function TwinFlameCalculatorPage() {
             <div className="mx-auto max-w-4xl px-6 py-10">
                 <TwinFlameClient />
 
-                <AdSenseDisplay className="my-10" />
+                <AdSenseDisplay eager variant="top" className="my-10" />
 
                 <article className="mt-10 space-y-12 text-base leading-relaxed text-[#6d283d]">
                     {/* Section 1: How it works */}
@@ -279,6 +279,8 @@ export default function TwinFlameCalculatorPage() {
                             </p>
                         </div>
                     </section>
+
+                    <AdSenseDisplay className="my-8 px-0" />
 
                     {/* Section 3: Comparison Table */}
                     <section className="space-y-4">
@@ -347,6 +349,8 @@ export default function TwinFlameCalculatorPage() {
                         </ol>
                     </section>
 
+                    <AdSenseDisplay className="my-8 px-0" />
+
                     {/* Section 5: FAQ */}
                     <section className="space-y-5 pt-4">
                         <div>
@@ -366,8 +370,6 @@ export default function TwinFlameCalculatorPage() {
                             ))}
                         </div>
                     </section>
-
-                    <AdSenseMultiplex className="my-12" />
 
                     <AuthorBox className="mt-10" />
                 </article>

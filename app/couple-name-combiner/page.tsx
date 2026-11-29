@@ -201,7 +201,7 @@ export default function CoupleNameCombinerPage() {
                 <div className="mx-auto max-w-4xl px-6 py-10">
                     <NameCombinerClient />
 
-                    <AdSenseDisplay className="my-10" />
+                    <AdSenseDisplay eager variant="top" className="my-10" />
 
                     <article className="mt-10 space-y-10 rounded-2xl border border-[#fecdd3] bg-white p-6 leading-relaxed text-[#6d283d] sm:p-10">
                         <section className="space-y-4">
@@ -244,6 +244,8 @@ export default function CoupleNameCombinerPage() {
                             </div>
                         </section>
 
+                        <AdSenseDisplay className="my-6 px-0" />
+
                         <section className="space-y-4">
                             <h2 className="flex items-center gap-2 font-serif-display text-2xl font-medium text-[#260917]">
                                 <Hash className="text-[#7e22ce]" size={20} strokeWidth={1.5} />
@@ -263,6 +265,8 @@ export default function CoupleNameCombinerPage() {
                                 Expecting parents often blend both parents&apos; names into a shared root for their child. Use the <strong className="font-medium text-[#260917]">Baby Names</strong> filter to explore soft vowel endings and pronounceable syllable blends.
                             </p>
                         </section>
+
+                        <AdSenseDisplay className="my-6 px-0" />
 
                         <section className="space-y-4 border-t border-[#ffe4e6] pt-6">
                             <h2 className="font-serif-display text-2xl font-medium text-[#260917]">

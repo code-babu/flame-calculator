@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ShieldCheck, HelpCircle, Compass, Calculator, Star } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection, DEFAULT_RELATED_ITEMS } from "@/components/RelatedToolsSection";
+import { AdSenseDisplay } from "@/components/ads";
 
 const pageTitle = "Chaldean Numerology Chart: 1 to 8 Letter Values & Alphabet Table";
 const pageDescription =
@@ -207,6 +208,10 @@ export default function ChaldeanNumerologyChartPage() {
                 </div>
             </div>
 
+            <div className="max-w-4xl mx-auto px-4 sm:px-6">
+                <AdSenseDisplay eager variant="top" className="mt-6" />
+            </div>
+
             {/* GEO / AI Overview Citable Answer Capsule */}
             <section className="max-w-4xl mx-auto px-4 sm:px-6 mt-6">
                 <div className="bg-[#fff1f2] border border-[#fecdd3] border-l-4 border-l-[#be185d] rounded-2xl p-6 shadow-xs">
@@ -298,6 +303,8 @@ export default function ChaldeanNumerologyChartPage() {
                         </div>
                     </div>
                 </section>
+
+                <AdSenseDisplay className="my-6 px-0" />
 
                 {/* Section 3: Chaldean vs Pythagorean Comparison */}
                 <section className="space-y-4">

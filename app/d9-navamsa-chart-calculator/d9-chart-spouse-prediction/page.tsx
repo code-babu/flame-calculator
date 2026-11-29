@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Sparkles, ArrowRight, Star, Compass, HelpCircle } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection, DEFAULT_RELATED_ITEMS } from "@/components/RelatedToolsSection";
+import { AdSenseDisplay } from "@/components/ads";
 
 const pageTitle = "D9 Chart Spouse Prediction: 7th House Navamsa Analysis";
 const pageDescription =
@@ -240,6 +241,10 @@ export default function D9ChartSpousePredictionPage() {
                 </div>
             </PageHero>
 
+            <div className="mx-auto max-w-4xl px-4 sm:px-6">
+                <AdSenseDisplay eager variant="top" className="mt-8" />
+            </div>
+
             {/* GEO / AI Overview Answer Capsule */}
             <section className="mx-auto mt-10 max-w-4xl px-4 sm:px-6">
                 <div className="rounded-2xl border border-[#fecdd3] border-l-4 border-l-[#be185d] bg-[#fff1f2] p-6 sm:p-8">
@@ -333,6 +338,8 @@ export default function D9ChartSpousePredictionPage() {
                         </div>
                     </div>
                 </section>
+
+                <AdSenseDisplay className="my-6 px-0" />
 
                 {/* Section 3 */}
                 <section className="space-y-4 rounded-2xl border border-[#fecdd3] bg-white p-6 shadow-xs sm:p-8">

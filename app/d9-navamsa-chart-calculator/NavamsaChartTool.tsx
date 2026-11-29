@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import {
     Sparkles,
     Check,
@@ -115,12 +114,7 @@ Calculate yours at: https://www.flamecalculator.in/d9-navamsa-chart-calculator`;
     return (
         <div className="mx-auto w-full max-w-4xl">
             {/* Input Card Container */}
-            <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3 }}
-                className="rounded-2xl border border-[#fecdd3] bg-white p-6 shadow-sm sm:p-8"
-            >
+            <div className="rounded-2xl border border-[#fecdd3] bg-white p-6 shadow-sm sm:p-8">
                 {/* Header Badge */}
                 <div className="mb-3 flex items-center justify-center">
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-[#fecdd3] bg-[#fff1f2] px-3.5 py-1 text-xs font-semibold text-[#9f1239]">
@@ -256,18 +250,11 @@ Calculate yours at: https://www.flamecalculator.in/d9-navamsa-chart-calculator`;
                         )}
                     </div>
                 </form>
-            </motion.div>
+            </div>
 
             {/* Results Presentation */}
-            <AnimatePresence mode="wait">
-                {result && (
-                    <motion.div
-                        initial={{ opacity: 0, y: 16 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -12 }}
-                        transition={{ duration: 0.3 }}
-                        className="mt-8 space-y-6"
-                    >
+            {result && (
+                <div className="mt-8 space-y-6 transition-opacity duration-300">
                         {/* Hero Result Banner */}
                         <div className="velvet-surface rounded-2xl border border-rose-200/15 p-6 text-white sm:p-8">
                             <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
@@ -499,9 +486,8 @@ Calculate yours at: https://www.flamecalculator.in/d9-navamsa-chart-calculator`;
                                 </table>
                             </div>
                         </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+                    </div>
+            )}
         </div>
     );
 }

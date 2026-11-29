@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
-import { AnimatePresence, motion } from "framer-motion";
 import { toast } from "sonner";
 
 import {
@@ -64,7 +63,6 @@ const ICONS: Record<FlameIcon, React.ComponentType<{ size?: number; strokeWidth?
 };
 
 const MAX_LEN = 30;
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 const SAMPLE_PAIRS = [
     { n1: "Romeo", n2: "Juliet" },
@@ -373,16 +371,10 @@ export const Calculator = (): React.ReactElement => {
                 </div>
             </div>
 
-            <AnimatePresence mode="wait">
+            <div>
                 {/* PHASE 1: IDLE / INPUT FORM */}
                 {phase === "idle" && (
-                    <motion.div
-                        key="form"
-                        initial={false}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -6 }}
-                        transition={{ duration: 0.18, ease: EASE }}
-                    >
+                    <div key="form">
                         <div className="mb-6">
                             <h2 className="font-serif-display text-2xl font-medium tracking-[-0.01em] text-[#260917] sm:text-3xl">
                                 Enter two names
@@ -504,18 +496,14 @@ export const Calculator = (): React.ReactElement => {
                                 Clear fields
                             </button>
                         )}
-                    </motion.div>
+                    </div>
                 )}
 
                 {/* PHASE 2: REAL-TIME NOTEBOOK ELIMINATION SIMULATION */}
                 {phase === "simulating" && result && (
-                    <motion.div
+                    <div
                         key="simulating"
                         data-testid="paper-simulation-canvas"
-                        initial={{ opacity: 0, y: 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -6 }}
-                        transition={{ duration: 0.22, ease: EASE }}
                         className="space-y-4"
                     >
                         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -545,17 +533,14 @@ export const Calculator = (): React.ReactElement => {
                             onComplete={() => finishCalculation(result)}
                             onSkip={() => finishCalculation(result)}
                         />
-                    </motion.div>
+                    </div>
                 )}
 
                 {/* PHASE 3: FINAL RESULT SCREEN */}
                 {phase === "result" && result && (
-                    <motion.div
+                    <div
                         key="result"
                         data-testid="result-card"
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.28, ease: EASE }}
                         className="flex w-full min-w-0 flex-col space-y-4 text-left"
                     >
                         {/* Primary Outcome Header */}
@@ -589,11 +574,9 @@ export const Calculator = (): React.ReactElement => {
                                     </span>
                                 </div>
                                 <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[#ffe4e6]">
-                                    <motion.div
-                                        initial={{ width: 0 }}
-                                        animate={{ width: `${result.compatibilityScore}%` }}
-                                        transition={{ duration: 0.55, ease: EASE }}
-                                        className="h-full rounded-full bg-[#be185d]"
+                                    <div
+                                        style={{ width: `${result.compatibilityScore}%` }}
+                                        className="h-full rounded-full bg-[#be185d] transition-[width] duration-500 ease-out"
                                     />
                                 </div>
                             </div>
@@ -795,9 +778,9 @@ export const Calculator = (): React.ReactElement => {
                                 </Button>
                             </div>
                         </div>
-                    </motion.div>
+                    </div>
                 )}
-            </AnimatePresence>
+            </div>
 
             {storyModalOpen && (
                 <StoryCardModal

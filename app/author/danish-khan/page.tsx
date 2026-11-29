@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
+import { AdSenseDisplay } from "@/components/ads";
 
 const pageTitle = "Danish Khan — Founder, Lead Algorithm Developer & Author | FLAMES Calculator";
 const pageDescription =
@@ -163,6 +164,10 @@ export default function AuthorProfilePage() {
                 </div>
             </header>
 
+            <div className="mx-auto max-w-4xl px-6">
+                <AdSenseDisplay eager variant="top" className="mt-8" />
+            </div>
+
             <div className="mx-auto max-w-4xl space-y-12 px-6 py-14">
                 {/* Biography */}
                 <section className="space-y-4 rounded-2xl border border-[#fecdd3] bg-white p-6 sm:p-8">
@@ -234,6 +239,8 @@ export default function AuthorProfilePage() {
                         </div>
                     </div>
                 </section>
+
+                <AdSenseDisplay className="my-6 px-0" />
 
                 {/* Calculators Architected */}
                 <section className="space-y-6">

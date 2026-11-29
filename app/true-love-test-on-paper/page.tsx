@@ -2,6 +2,7 @@ import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
+import { AdSenseDisplay } from "@/components/ads";
 
 const pageTitle = "How to Do the Love Test on Paper: 90s Notebook Game Rules";
 const pageDescription =
@@ -125,6 +126,8 @@ export default function TrueLoveTestPage() {
                 description="Discover your relationship potential with our easy true love test on paper. Learn how to calculate compatibility using the classic FLAMES method in seconds."
                 maxWidth="4xl"
             />
+
+            <AdSenseDisplay eager variant="top" className="mt-8" />
 
             <article className="mx-auto max-w-4xl space-y-6 px-4 py-12 text-base leading-relaxed text-[#6d283d] sm:px-6 sm:text-lg">
                 {/* Table of Contents */}
@@ -295,6 +298,8 @@ export default function TrueLoveTestPage() {
                     </em>
                 </p>
 
+                <AdSenseDisplay className="my-6 px-0" />
+
                 <h2
                     id="the-flames-game-predicting-your-relationship-destiny"
                     className="font-serif-display pt-4 text-2xl font-semibold text-[#260917]"
@@ -459,6 +464,8 @@ export default function TrueLoveTestPage() {
                 <p>
                     Even so, manual counting introduces opportunities for human error that can skew your result, which is exactly what the next section addresses.
                 </p>
+
+                <AdSenseDisplay className="my-6 px-0" />
 
                 <h2
                     id="upgrade-your-love-test-from-paper-to-precision"

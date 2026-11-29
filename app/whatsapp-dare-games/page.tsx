@@ -177,7 +177,7 @@ export default function WhatsappDareGamesPage() {
                 <WhatsappDareHubClient />
 
                 {/* Responsive Display Ad Unit */}
-                <AdSenseDisplay className="my-4" />
+                <AdSenseDisplay eager variant="top" className="my-4" />
 
                 {/* Editorial Content Section */}
                 <article className="space-y-8 rounded-2xl border border-[#fecdd3] bg-white p-6 text-[#6d283d] shadow-xs sm:p-10">
@@ -210,6 +210,8 @@ export default function WhatsappDareGamesPage() {
                             </li>
                         </ul>
                     </section>
+
+                    <AdSenseDisplay className="my-6 px-0" />
 
                     {/* Section 2: How custom link works */}
                     <section className="space-y-4">
@@ -274,6 +276,8 @@ export default function WhatsappDareGamesPage() {
                             </li>
                         </ol>
                     </section>
+
+                    <AdSenseDisplay className="my-6 px-0" />
 
                     {/* Section 4: FAQ */}
                     <section className="space-y-4 border-t border-[#ffe4e6] pt-6">

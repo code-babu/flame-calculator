@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Sparkles, ArrowRight, HelpCircle } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { AdSenseDisplay } from "@/components/ads";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
 
 const pageTitle = "7 Nostalgic Games Like FLAMES (MASH, Cootie Catcher & Paper Tests)";
@@ -218,6 +219,8 @@ export default function GamesLikeFlamesPage() {
                 maxWidth="4xl"
             />
 
+            <AdSenseDisplay eager variant="top" className="mt-8" />
+
             <div className="mx-auto max-w-4xl space-y-10 px-4 py-12 sm:px-6">
                 {/* GEO Answer Capsule */}
                 <aside className="rounded-2xl border border-[#fecdd3] border-l-4 border-l-[#be185d] bg-[#fff1f2] p-5 text-left">
@@ -261,36 +264,36 @@ export default function GamesLikeFlamesPage() {
 
                 {/* Ranked Listicle of 7 Games */}
                 <div className="space-y-6">
-                    {NOSTALGIA_GAMES.map((game) => (
-                        <div
-                            key={game.rank}
-                            className="rounded-2xl border border-[#fecdd3] bg-white p-6 shadow-xs transition-colors duration-200 hover:border-[#fb7185] sm:p-8"
-                        >
-                            <div className="flex flex-wrap items-center justify-between gap-3">
-                                <span className="font-serif-display inline-flex items-center gap-2.5 text-lg font-semibold text-[#260917] sm:text-xl">
-                                    <span className="tabular-nums flex h-7 w-7 items-center justify-center rounded-lg bg-[#ffe4e6] font-sans text-xs font-semibold text-[#be185d]">
-                                        #{game.rank}
+                    {NOSTALGIA_GAMES.map((game, idx) => (
+                        <div key={game.rank} className="space-y-6">
+                            <div className="rounded-2xl border border-[#fecdd3] bg-white p-6 shadow-xs transition-colors duration-200 hover:border-[#fb7185] sm:p-8">
+                                <div className="flex flex-wrap items-center justify-between gap-3">
+                                    <span className="font-serif-display inline-flex items-center gap-2.5 text-lg font-semibold text-[#260917] sm:text-xl">
+                                        <span className="tabular-nums flex h-7 w-7 items-center justify-center rounded-lg bg-[#ffe4e6] font-sans text-xs font-semibold text-[#be185d]">
+                                            #{game.rank}
+                                        </span>
+                                        {game.name}
                                     </span>
-                                    {game.name}
-                                </span>
-                                <span className="rounded-full border border-[#fecdd3] bg-[#fff1f2] px-3 py-1 text-xs font-medium text-[#6d283d]">
-                                    {game.type}
-                                </span>
-                            </div>
+                                    <span className="rounded-full border border-[#fecdd3] bg-[#fff1f2] px-3 py-1 text-xs font-medium text-[#6d283d]">
+                                        {game.type}
+                                    </span>
+                                </div>
 
-                            <p className="mt-3 text-sm leading-relaxed text-[#6d283d]">
-                                {game.overview}
-                            </p>
+                                <p className="mt-3 text-sm leading-relaxed text-[#6d283d]">
+                                    {game.overview}
+                                </p>
 
-                            <div className="mt-4 border-t border-[#ffe4e6] pt-3">
-                                <Link
-                                    href={game.link}
-                                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#be185d] transition-colors duration-200 hover:text-[#9f1239]"
-                                >
-                                    <span>{game.linkText}</span>
-                                    <ArrowRight size={14} strokeWidth={1.5} />
-                                </Link>
+                                <div className="mt-4 border-t border-[#ffe4e6] pt-3">
+                                    <Link
+                                        href={game.link}
+                                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#be185d] transition-colors duration-200 hover:text-[#9f1239]"
+                                    >
+                                        <span>{game.linkText}</span>
+                                        <ArrowRight size={14} strokeWidth={1.5} />
+                                    </Link>
+                                </div>
                             </div>
+                            {(idx === 1 || idx === 4) && <AdSenseDisplay className="my-6 px-0" />}
                         </div>
                     ))}
                 </div>

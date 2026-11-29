@@ -1,9 +1,14 @@
 import Link from "next/link";
 import { Flame, Mail } from "lucide-react";
+import { AdSenseMultiplex } from "@/components/ads";
 
 export const Footer = () => {
     return (
-        <footer className="border-t border-rose-200/15 bg-[#1c0610] px-6 py-16 text-[#fecdd3]">
+        <>
+            <div className="border-t border-[#fecdd3] bg-[#fff5f6] py-6">
+                <AdSenseMultiplex className="my-0" />
+            </div>
+            <footer className="border-t border-rose-200/15 bg-[#1c0610] px-6 py-16 text-[#fecdd3]">
             <div className="mx-auto max-w-6xl">
                 <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
                     {/* Brand & Mission */}
@@ -191,5 +196,6 @@ export const Footer = () => {
                 </div>
             </div>
         </footer>
+        </>
     );
 };

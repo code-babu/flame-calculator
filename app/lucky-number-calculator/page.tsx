@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Sun, Moon, HelpCircle, ArrowRight, ShieldCheck, Compass } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection, DEFAULT_RELATED_ITEMS } from "@/components/RelatedToolsSection";
+import { AdSenseDisplay } from "@/components/ads";
 import { LuckyNumberTool } from "./LuckyNumberTool";
 
 const pageTitle = "Lucky Number by Date of Birth Calculator: Find Your Mulank";
@@ -261,6 +262,10 @@ export default function LuckyNumberCalculatorPage() {
                 <LuckyNumberTool />
             </section>
 
+            <div className="max-w-4xl mx-auto px-4 sm:px-6">
+                <AdSenseDisplay eager variant="top" className="mt-6" />
+            </div>
+
             {/* GEO / AI Overview Answer Capsule */}
             <section className="max-w-4xl mx-auto px-4 sm:px-6 mt-8">
                 <div className="bg-[#fff1f2] border border-[#fecdd3] border-l-4 border-l-[#be185d] rounded-2xl p-6 sm:p-8 shadow-xs">
@@ -438,6 +443,8 @@ export default function LuckyNumberCalculatorPage() {
                         </table>
                     </div>
                 </section>
+
+                <AdSenseDisplay className="my-6 px-0" />
 
                 {/* H2 Section 3: Comprehensive Table */}
                 <section className="space-y-4">

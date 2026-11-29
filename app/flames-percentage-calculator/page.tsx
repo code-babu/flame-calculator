@@ -217,7 +217,7 @@ export default function FlamesPercentagePage() {
                 </div>
 
                 {/* Responsive Display Ad Unit */}
-                <AdSenseDisplay className="my-4" />
+                <AdSenseDisplay eager variant="top" className="my-4 px-0" />
 
                 {/* Educational SEO & Informational Content */}
                 <article className="space-y-8 rounded-2xl border border-[#fecdd3] bg-white p-6 shadow-xs sm:p-10">
@@ -324,6 +324,8 @@ export default function FlamesPercentagePage() {
                         </div>
                     </div>
 
+                    <AdSenseDisplay className="my-6 px-0" />
+
                     <div>
                         <h2 className="font-serif-display text-2xl font-semibold tracking-tight text-[#260917] sm:text-3xl">
                             Why Combine FLAMES with a Numerical Love Meter?
@@ -418,6 +420,8 @@ export default function FlamesPercentagePage() {
                             </div>
                         </div>
                     </section>
+
+                    <AdSenseDisplay className="my-6 px-0" />
 
                     {/* FAQ Section */}
                     <div>

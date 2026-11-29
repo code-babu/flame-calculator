@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { PageHero } from "@/components/PageHero";
+import { AdSenseDisplay } from "@/components/ads";
 
 const pageTitle = "That 90s Name Game That Predicts Your Future (It's FLAMES & MASH)";
 const pageDescription =
@@ -132,6 +133,8 @@ export default function NameCompatibilityGamePage() {
                 maxWidth="4xl"
             />
 
+            <AdSenseDisplay eager variant="top" className="mt-8" />
+
             <article className="mx-auto max-w-4xl space-y-10 px-4 py-12 text-base leading-relaxed text-[#6d283d] sm:px-6 sm:text-lg">
                 {/* Nostalgia Recall Capsule */}
                 <aside className="rounded-2xl border border-[#fecdd3] border-l-4 border-l-[#be185d] bg-[#fff1f2] p-6 sm:p-8">
@@ -167,6 +170,8 @@ export default function NameCompatibilityGamePage() {
                             className="w-full object-cover"
                         />
                     </div>
+
+                    <AdSenseDisplay className="my-8 px-0" />
 
                     <section className="space-y-4">
                         <h2 className="font-serif-display text-2xl font-semibold text-[#260917]">
@@ -260,6 +265,8 @@ export default function NameCompatibilityGamePage() {
                         </ol>
                     </section>
 
+                    <AdSenseDisplay className="my-8 px-0" />
+
                     <section className="space-y-4">
                         <h2 className="font-serif-display text-2xl font-semibold text-[#260917]">
                             MASH: the ultimate fortune teller
@@ -317,6 +324,8 @@ export default function NameCompatibilityGamePage() {
                             Convert all the letters in your full birth name to numbers and add them up. If the total is a double-digit number (like 24), add those digits together (2 + 4 = 6) until you reach a single root number between 1 and 9. Do the same math for your partner.
                         </p>
                     </section>
+
+                    <AdSenseDisplay className="my-8 px-0" />
 
                     <section className="space-y-5">
                         <h2 className="font-serif-display text-2xl font-semibold text-[#260917]">

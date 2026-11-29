@@ -236,7 +236,7 @@ export default function GunMilanPage() {
                 <GunMilanClient />
 
                 {/* Responsive Display Ad Unit */}
-                <AdSenseDisplay className="my-8" />
+                <AdSenseDisplay eager variant="top" className="my-8" />
             </div>
 
             {/* Main Article Content */}
@@ -327,6 +327,8 @@ export default function GunMilanPage() {
                         </div>
                     </section>
 
+                    <AdSenseDisplay className="my-6 px-0" />
+
                     {/* Section 3: Scoring Thresholds */}
                     <section className="space-y-4">
                         <h2 className="font-serif-display text-2xl font-semibold tracking-tight text-[#260917] sm:text-3xl">
@@ -397,6 +399,8 @@ export default function GunMilanPage() {
                             </div>
                         </div>
                     </section>
+
+                    <AdSenseDisplay className="my-6 px-0" />
 
                     {/* Section 5: Modern Perspective */}
                     <section className="space-y-4">

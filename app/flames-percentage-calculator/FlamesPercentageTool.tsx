@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import {
     Heart,
     Sparkles,
@@ -267,15 +266,8 @@ export function FlamesPercentageTool(): React.ReactElement {
             </form>
 
             {/* Results Section */}
-            <AnimatePresence>
-                {result && (
-                    <motion.div
-                        initial={{ opacity: 0, y: 12 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -8 }}
-                        transition={{ duration: 0.25 }}
-                        className="velvet-surface mt-8 rounded-2xl border border-rose-200/15 p-6 text-white"
-                    >
+            {result && (
+                <div className="velvet-surface mt-8 rounded-2xl border border-rose-200/15 p-6 text-white">
                         <div className="flex flex-col items-center justify-center gap-6 sm:flex-row sm:items-start sm:justify-between">
                             {/* Radial Gauge */}
                             <div className="relative flex flex-col items-center">
@@ -403,9 +395,8 @@ export function FlamesPercentageTool(): React.ReactElement {
                                 </button>
                             </div>
                         </div>
-                    </motion.div>
+                    </div>
                 )}
-            </AnimatePresence>
         </div>
     );
 }

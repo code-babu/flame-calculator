@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Compass, ArrowRight, HelpCircle, Calculator, ShieldCheck } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection, DEFAULT_RELATED_ITEMS } from "@/components/RelatedToolsSection";
+import { AdSenseDisplay } from "@/components/ads";
 
 const pageTitle = "How to Find My Lucky Number in Astrology: 3 Easy Methods";
 const pageDescription =
@@ -206,6 +207,10 @@ export default function HowToFindLuckyNumberPage() {
                 </div>
             </div>
 
+            <div className="max-w-4xl mx-auto px-4 sm:px-6">
+                <AdSenseDisplay eager variant="top" className="mt-6" />
+            </div>
+
             {/* GEO / AI Overview Citable Answer Capsule */}
             <section className="max-w-4xl mx-auto px-4 sm:px-6 mt-6">
                 <div className="bg-[#fff1f2] border border-[#fecdd3] border-l-4 border-l-[#be185d] rounded-2xl p-6 shadow-xs">
@@ -310,6 +315,8 @@ export default function HowToFindLuckyNumberPage() {
                         </table>
                     </div>
                 </section>
+
+                <AdSenseDisplay className="my-6 px-0" />
 
                 {/* Section 3: How to Apply Lucky Numbers */}
                 <section className="space-y-4">

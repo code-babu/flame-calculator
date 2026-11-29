@@ -206,7 +206,7 @@ export default function LoveCalculatorByNamePage() {
                 <div className="mx-auto max-w-4xl px-6 py-10">
                     <LoveCalculatorClient />
 
-                    <AdSenseDisplay className="my-10" />
+                    <AdSenseDisplay eager variant="top" className="my-10" />
 
                     {/* Editorial Content */}
                     <article className="mt-10 space-y-10 rounded-2xl border border-[#fecdd3] bg-white p-6 leading-relaxed text-[#6d283d] sm:p-10">
@@ -240,6 +240,8 @@ export default function LoveCalculatorByNamePage() {
                                 <div className="pl-4 font-medium tabular-nums text-[#be185d]">→ Result: 82% compatibility score</div>
                             </div>
                         </section>
+
+                        <AdSenseDisplay className="my-6 px-0" />
 
                         <section className="space-y-4">
                             <h2 className="flex items-center gap-2 font-serif-display text-2xl font-medium text-[#260917]">
@@ -305,6 +307,8 @@ export default function LoveCalculatorByNamePage() {
                             </div>
                         </section>
 
+                        <AdSenseDisplay className="my-6 px-0" />
+
                         <section className="space-y-4">
                             <h2 className="flex items-center gap-2 font-serif-display text-2xl font-medium text-[#260917]">
                                 <Users className="text-[#be185d]" size={20} strokeWidth={1.5} />
@@ -325,6 +329,8 @@ export default function LoveCalculatorByNamePage() {
                                 </li>
                             </ul>
                         </section>
+
+                        <AdSenseDisplay className="my-6 px-0" />
 
                         <section className="space-y-4 border-t border-[#ffe4e6] pt-6">
                             <h2 className="font-serif-display text-2xl font-medium text-[#260917]">

@@ -16,7 +16,7 @@ import { ToolsHubSection } from "@/components/ToolsHubSection";
 import { SupportingGuidesSection } from "@/components/SupportingGuidesSection";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
-import { AdSenseDisplay, AdSenseMultiplex } from "@/components/ads";
+import { AdSenseDisplay } from "@/components/ads";
 
 /* ─── Page-level metadata (only works in a Server Component) ─── */
 export const metadata: Metadata = {
@@ -262,25 +262,33 @@ export default function Home() {
         <main>
           <Hero />
 
-          {/* Responsive Display Ad Unit */}
-          <AdSenseDisplay className="my-8" />
+          {/* Slot 1: Below Calculator */}
+          <AdSenseDisplay eager variant="top" className="my-8" />
 
           <TableOfContents />
           <SeoIntro />
+
+          {/* Slot 2: After 2nd section */}
+          <AdSenseDisplay className="my-8" />
 
           <FlamesFullForm />
           <HowItWorks />
 
           <Meaning />
+
+          {/* Slot 3: After 4th section */}
+          <AdSenseDisplay className="my-8" />
+
           <FlamesExamples />
           <FlamesHistory />
 
           <FlamesComparison />
+
+          {/* Slot 4: After 6th section */}
+          <AdSenseDisplay className="my-8" />
+
           <ToolsHubSection />
           <SupportingGuidesSection />
-
-          {/* Autorelaxed Multiplex Sponsored Content */}
-          <AdSenseMultiplex className="my-12" />
 
           <Faq />
           <CtaSection />

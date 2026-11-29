@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import {
     Briefcase,
     Sparkles,
@@ -221,15 +220,8 @@ Calculated free at: https://www.flamecalculator.in/d9-navamsa-chart-calculator/d
             </form>
 
             {/* Results Display */}
-            <AnimatePresence>
-                {result && !isCalculating && (
-                    <motion.div
-                        initial={{ opacity: 0, y: 12 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -8 }}
-                        transition={{ duration: 0.25 }}
-                        className="mt-8 border-t border-[#ffe4e6] pt-8"
-                    >
+            {result && !isCalculating && (
+                <div className="mt-8 border-t border-[#ffe4e6] pt-8 transition-opacity duration-200">
                         <div className="velvet-surface rounded-2xl border border-rose-200/15 p-6 text-white sm:p-8">
                             <div className="flex flex-col justify-between gap-4 border-b border-rose-200/15 pb-6 sm:flex-row sm:items-center">
                                 <div>
@@ -338,9 +330,8 @@ Calculated free at: https://www.flamecalculator.in/d9-navamsa-chart-calculator/d
                                 </div>
                             </div>
                         </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+                    </div>
+            )}
         </div>
     );
 }

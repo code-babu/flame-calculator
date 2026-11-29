@@ -14,7 +14,6 @@ import {
     Heart,
     MessageCircle,
 } from "lucide-react";
-import confetti from "canvas-confetti";
 import { soundManager } from "@/lib/audio";
 import { toast } from "sonner";
 
@@ -144,11 +143,13 @@ export function FriendshipQuizClient({ initialBy = "", initialA = "" }: Friendsh
             setCreatorStep("ready");
 
             if (soundManager.isEnabled()) soundManager.playCelebration();
-            confetti({
-                particleCount: 80,
-                spread: 70,
-                origin: { y: 0.6 },
-                colors: ["#be185d", "#fb7185", "#fbbf24", "#fda4af"],
+            void import("canvas-confetti").then(({ default: confetti }) => {
+                confetti({
+                    particleCount: 80,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ["#be185d", "#fb7185", "#fbbf24", "#fda4af"],
+                });
             });
         }
     };
@@ -187,11 +188,13 @@ export function FriendshipQuizClient({ initialBy = "", initialA = "" }: Friendsh
                 setSelectedOption(null);
 
                 if (soundManager.isEnabled()) soundManager.playCelebration();
-                confetti({
-                    particleCount: 80,
-                    spread: 75,
-                    origin: { y: 0.6 },
-                    colors: ["#be185d", "#fb7185", "#fbbf24", "#fda4af"],
+                void import("canvas-confetti").then(({ default: confetti }) => {
+                    confetti({
+                        particleCount: 80,
+                        spread: 75,
+                        origin: { y: 0.6 },
+                        colors: ["#be185d", "#fb7185", "#fbbf24", "#fda4af"],
+                    });
                 });
             }
         }, 800);

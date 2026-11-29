@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
+import { AdSenseDisplay } from "@/components/ads";
 
 const pageTitle = "FLAMES vs MASH: Which 90s Paper Game Was Better? (Rules & Differences)";
 const pageDescription =
@@ -151,6 +152,10 @@ export default function FlamesVsMashPage() {
                     </span>
                 </div>
             </PageHero>
+
+            <div className="mx-auto max-w-4xl px-4 sm:px-6">
+                <AdSenseDisplay eager variant="top" className="mt-8" />
+            </div>
 
             {/* Content Article */}
             <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
@@ -292,6 +297,8 @@ export default function FlamesVsMashPage() {
                             </ol>
                         </div>
                     </section>
+
+                    <AdSenseDisplay className="my-6 px-0" />
 
                     {/* Section 3: What is FLAMES? */}
                     <section className="space-y-4">

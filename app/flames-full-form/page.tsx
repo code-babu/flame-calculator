@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Clock, Calendar, User, CheckCircle2 } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
+import { AdSenseDisplay } from "@/components/ads";
 
 const pageTitle = "FLAMES Full Form: Exact Meaning of Each Letter (Official 90s)";
 const pageDescription =
@@ -274,6 +275,10 @@ export default function FlamesFullFormPage() {
                 </div>
             </PageHero>
 
+            <div className="mx-auto max-w-4xl px-4 sm:px-6">
+                <AdSenseDisplay eager variant="top" className="mt-8" />
+            </div>
+
             {/* Content */}
             <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
                 <article className="space-y-10 text-base leading-relaxed text-[#6d283d] sm:text-lg">
@@ -469,6 +474,8 @@ export default function FlamesFullFormPage() {
                             </div>
                         ))}
                     </section>
+
+                    <AdSenseDisplay className="my-6 px-0" />
 
                     {/* Step-by-Step Mathematical Logic Block (Modulo 6) */}
                     <section className="velvet-surface space-y-4 rounded-2xl border border-rose-200/15 p-6 text-white sm:p-8">

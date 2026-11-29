@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
+import { AdSenseDisplay } from "@/components/ads";
 
 const pageTitle = "About FLAMES Calculator — Mission, Math & Editorial Team";
 const pageDescription =
@@ -124,6 +125,10 @@ export default function AboutPage() {
                 </div>
             </PageHero>
 
+            <div className="mx-auto max-w-4xl px-6">
+                <AdSenseDisplay eager variant="top" className="mt-8" />
+            </div>
+
             <div className="mx-auto max-w-4xl px-6 py-14">
                 <article className="space-y-12 text-base leading-relaxed text-[#6d283d]">
                     {/* Section 1: Origin Story */}
@@ -184,6 +189,8 @@ export default function AboutPage() {
                             Testing the same two names always produces the identical outcome — just like on paper.
                         </p>
                     </section>
+
+                    <AdSenseDisplay className="my-6 px-0" />
 
                     {/* Section 3: Privacy */}
                     <section className="space-y-4">

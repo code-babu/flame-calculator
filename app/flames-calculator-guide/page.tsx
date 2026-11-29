@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Clock, Calendar, User, Sparkles, CheckCircle2, Flame, ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection } from "@/components/RelatedToolsSection";
-import { AdSenseVertical } from "@/components/ads";
+import { AdSenseDisplay, AdSenseVertical } from "@/components/ads";
 
 const pageTitle = "FLAMES Calculator Guide: Rules, Math Algorithm & Accuracy";
 const pageDescription =
@@ -164,6 +164,10 @@ export default function FlamesCalculatorGuidePage() {
                 </div>
             </PageHero>
 
+            <div className="mx-auto max-w-4xl px-4 sm:px-6">
+                <AdSenseDisplay eager variant="top" className="mt-8" />
+            </div>
+
             {/* Article Content */}
             <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
                 <article className="space-y-10 text-base leading-relaxed text-[#6d283d] sm:text-lg">
@@ -269,6 +273,8 @@ export default function FlamesCalculatorGuidePage() {
                             </Link>.
                         </p>
                     </section>
+
+                    <AdSenseDisplay className="my-6 px-0" />
 
                     {/* Section 2 */}
                     <section className="space-y-4">

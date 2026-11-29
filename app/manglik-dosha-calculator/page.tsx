@@ -179,7 +179,7 @@ export default function ManglikDoshaPage() {
                 <ManglikClient />
 
                 {/* Responsive Display Ad Unit */}
-                <AdSenseDisplay className="my-10" />
+                <AdSenseDisplay eager variant="top" className="my-10" />
 
                 {/* Editorial Content */}
                 <article className="mt-12 space-y-12 text-[#6d283d]">
@@ -260,6 +260,8 @@ export default function ManglikDoshaPage() {
                             </div>
                         </div>
                     </section>
+
+                    <AdSenseDisplay className="my-6 px-0" />
 
                     {/* Section 3: Cancellation Rules */}
                     <section className="space-y-4">
@@ -347,6 +349,8 @@ export default function ManglikDoshaPage() {
                             </div>
                         </div>
                     </section>
+
+                    <AdSenseDisplay className="my-6 px-0" />
 
                     {/* Section 5: FAQ */}
                     <section className="space-y-4">

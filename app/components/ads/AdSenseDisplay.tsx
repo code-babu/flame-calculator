@@ -1,57 +1,34 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { AdSlotBase } from "./AdSlotBase";
 
 interface AdSenseDisplayProps {
   className?: string;
   slot?: string;
+  eager?: boolean;
+  variant?: "top" | "in-article" | "footer";
 }
+
+const VARIANT_HEIGHT: Record<NonNullable<AdSenseDisplayProps["variant"]>, string> = {
+  top: "min-h-[100px] sm:min-h-[90px]",
+  "in-article": "min-h-[250px]",
+  footer: "min-h-[100px] sm:min-h-[90px]",
+};
 
 export function AdSenseDisplay({
   className = "",
   slot = "6345821929",
+  eager = false,
+  variant = "in-article",
 }: AdSenseDisplayProps) {
-  const adRef = useRef<HTMLModElement>(null);
-  const [unfilled, setUnfilled] = useState(false);
-
-  useEffect(() => {
-    try {
-      if (typeof window !== "undefined" && adRef.current) {
-        const isLoaded = adRef.current.getAttribute("data-adsbygoogle-status");
-        if (!isLoaded) {
-          (window.adsbygoogle = window.adsbygoogle || []).push({});
-        }
-
-        const observer = new MutationObserver(() => {
-          const status = adRef.current?.getAttribute("data-ad-status");
-          if (status === "unfilled") {
-            setUnfilled(true);
-          }
-        });
-
-        observer.observe(adRef.current, { attributes: true, attributeFilter: ["data-ad-status"] });
-        return () => observer.disconnect();
-      }
-    } catch (err) {
-      console.debug("AdSense display ad notice:", err);
-    }
-  }, []);
-
-  if (unfilled) {
-    return null;
-  }
-
   return (
-    <div className={`adsense-display-container mx-auto my-6 w-full text-center ${className}`}>
-      <ins
-        ref={adRef}
-        className="adsbygoogle"
-        style={{ display: "block" }}
-        data-ad-client="ca-pub-1846137430180625"
-        data-ad-slot={slot}
-        data-ad-format="auto"
-        data-full-width-responsive="true"
-      />
-    </div>
+    <AdSlotBase
+      slot={slot}
+      format="auto"
+      fullWidthResponsive
+      eager={eager}
+      minHeightClass={VARIANT_HEIGHT[variant]}
+      className={className}
+    />
   );
 }

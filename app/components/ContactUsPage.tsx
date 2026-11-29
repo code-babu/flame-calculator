@@ -8,6 +8,7 @@ import {
     Mail,
 } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { AdSenseDisplay } from "@/components/ads";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -64,6 +65,10 @@ export function ContactUsPage() {
                 align="left"
                 maxWidth="6xl"
             />
+
+            <div className="mx-auto max-w-6xl px-6">
+                <AdSenseDisplay eager variant="top" className="mt-8" />
+            </div>
 
             <div className="mx-auto max-w-6xl px-6 py-12">
                 <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">

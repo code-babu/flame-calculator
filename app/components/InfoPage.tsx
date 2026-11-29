@@ -1,7 +1,8 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, Flame, Mail } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { AdSenseDisplay } from "@/components/ads";
 
 interface InfoPageSection {
     title: string;
@@ -70,6 +71,10 @@ export function InfoPage({
                 </div>
             </PageHero>
 
+            <div className="mx-auto max-w-4xl px-6">
+                <AdSenseDisplay eager variant="top" className="mt-8" />
+            </div>
+
             <div className="mx-auto max-w-4xl px-6 py-12 space-y-8">
                 {/* Summary Callout */}
                 <section className="rounded-2xl border border-[#fecdd3] border-l-4 border-l-[#be185d] bg-[#fff1f2] p-6 sm:p-8 shadow-xs">
@@ -96,34 +101,36 @@ export function InfoPage({
                 {/* Numbered Policy Clauses */}
                 <article className="space-y-4">
                     {sections.map((section, idx) => (
-                        <section
-                            key={section.title}
-                            className="rounded-2xl border border-[#fecdd3] bg-white p-6 sm:p-8 shadow-xs"
-                        >
-                            <div className="flex items-baseline gap-3">
-                                <span className="font-mono text-xs font-medium text-[#be185d] tabular-nums shrink-0">
-                                    {String(idx + 1).padStart(2, "0")}
-                                </span>
-                                <h2 className="font-serif-display text-xl font-medium tracking-[-0.01em] text-[#260917]">
-                                    {section.title.replace(/^\d+\.\s*/, "")}
-                                </h2>
-                            </div>
+                        <Fragment key={section.title}>
+                            <section className="rounded-2xl border border-[#fecdd3] bg-white p-6 sm:p-8 shadow-xs">
+                                <div className="flex items-baseline gap-3">
+                                    <span className="font-mono text-xs font-medium text-[#be185d] tabular-nums shrink-0">
+                                        {String(idx + 1).padStart(2, "0")}
+                                    </span>
+                                    <h2 className="font-serif-display text-xl font-medium tracking-[-0.01em] text-[#260917]">
+                                        {section.title.replace(/^\d+\.\s*/, "")}
+                                    </h2>
+                                </div>
 
-                            <p className="mt-3 pl-7 text-sm leading-relaxed text-[#6d283d]">
-                                {section.body}
-                            </p>
+                                <p className="mt-3 pl-7 text-sm leading-relaxed text-[#6d283d]">
+                                    {section.body}
+                                </p>
 
-                            {section.bullets && section.bullets.length > 0 && (
-                                <ul className="mt-4 space-y-2 pl-7">
-                                    {section.bullets.map((bullet) => (
-                                        <li key={bullet} className="flex items-start gap-2.5 text-sm leading-relaxed text-[#6d283d]">
-                                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#be185d]" />
-                                            <span>{bullet}</span>
-                                        </li>
-                                    ))}
-                                </ul>
+                                {section.bullets && section.bullets.length > 0 && (
+                                    <ul className="mt-4 space-y-2 pl-7">
+                                        {section.bullets.map((bullet) => (
+                                            <li key={bullet} className="flex items-start gap-2.5 text-sm leading-relaxed text-[#6d283d]">
+                                                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#be185d]" />
+                                                <span>{bullet}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
+                            </section>
+                            {(idx === 1 || idx === 3 || idx === 5) && idx < sections.length - 1 && (
+                                <AdSenseDisplay className="my-4 px-0" />
                             )}
-                        </section>
+                        </Fragment>
                     ))}
                 </article>
 

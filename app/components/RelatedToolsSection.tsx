@@ -152,7 +152,7 @@ export const RelatedToolsSection = ({
     title = "Explore more relationship & compatibility guides",
     description = "Dive into our curated guides and calculators on name compatibility, friendship quizzes, and relationship dynamics.",
     items = DEFAULT_RELATED_ITEMS,
-    showMultiplexAd = true,
+    showMultiplexAd = false,
 }: RelatedToolsSectionProps) => {
     return (
         <section

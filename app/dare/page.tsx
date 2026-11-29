@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { DareClient } from "./DareClient";
+import { AdSenseDisplay } from "@/components/ads";
 
 export const metadata: Metadata = {
     title: "FLAMES WhatsApp Dare Link Generator – Challenge Friends & Crush Online",
@@ -51,6 +52,10 @@ export default async function DarePage({
             >
                 <DareClient initialTo={initialTo} />
             </Suspense>
+
+            <div className="mx-auto max-w-4xl">
+                <AdSenseDisplay eager variant="top" className="mt-8" />
+            </div>
         </main>
     );
 }

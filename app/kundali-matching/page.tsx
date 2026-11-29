@@ -175,7 +175,7 @@ export default function KundaliMatchingPage() {
                 <KundaliClient />
 
                 {/* Responsive Display Ad Unit */}
-                <AdSenseDisplay className="my-4" />
+                <AdSenseDisplay eager variant="top" className="my-4" />
 
                 {/* Comprehensive SEO Content Section */}
                 <article className="space-y-10 rounded-2xl border border-[#fecdd3] bg-white p-6 leading-relaxed text-[#6d283d] shadow-xs sm:p-10">
@@ -275,6 +275,8 @@ export default function KundaliMatchingPage() {
                         </div>
                     </section>
 
+                    <AdSenseDisplay className="my-6 px-0" />
+
                     {/* Section 3: Scoring Thresholds */}
                     <section className="space-y-4">
                         <h2 className="font-serif-display flex items-center gap-2 text-xl font-semibold text-[#260917] sm:text-2xl">
@@ -350,6 +352,8 @@ export default function KundaliMatchingPage() {
                             Our tool maps first-letter phonetics to compute authentic Guna scores even without birth timestamps.
                         </p>
                     </section>
+
+                    <AdSenseDisplay className="my-6 px-0" />
 
                     {/* Section 5: Critical Doshas */}
                     <section className="space-y-4">

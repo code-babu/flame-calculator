@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { RelatedToolsSection, DEFAULT_RELATED_ITEMS } from "@/components/RelatedToolsSection";
+import { AdSenseDisplay } from "@/components/ads";
 import { NavamsaChartTool } from "./NavamsaChartTool";
 
 const pageTitle = "D9 Chart Calculator: Free Navamsa Chart & Spouse Prediction";
@@ -203,6 +204,10 @@ export default function D9NavamsaChartCalculatorPage() {
                 <NavamsaChartTool />
             </section>
 
+            <div className="mx-auto max-w-4xl px-4 sm:px-6">
+                <AdSenseDisplay eager variant="top" className="mt-8" />
+            </div>
+
             {/* GEO / AI Overview Answer Capsule */}
             <section className="mx-auto mt-10 max-w-4xl px-4 sm:px-6">
                 <div className="rounded-2xl border border-[#fecdd3] border-l-4 border-l-[#be185d] bg-[#fff1f2] p-6 sm:p-8">
@@ -380,6 +385,8 @@ export default function D9NavamsaChartCalculatorPage() {
                     </div>
                 </section>
 
+                <AdSenseDisplay className="my-6 px-0" />
+
                 {/* Section 3 */}
                 <section>
                     <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
@@ -418,6 +425,8 @@ export default function D9NavamsaChartCalculatorPage() {
                         </div>
                     </div>
                 </section>
+
+                <AdSenseDisplay className="my-6 px-0" />
 
                 {/* Section 4 */}
                 <section className="velvet-surface rounded-2xl border border-rose-200/15 p-6 text-white sm:p-8">
